@@ -78,6 +78,8 @@ def _compress_scope(
                     is_computational=st.is_computational,
                     branches=new_branches,
                     branch_labels=list(st.branch_labels),
+                    sos_base=st.sos_base,
+                    field_deps=list(st.field_deps),
                 )
             )
         else:
@@ -131,6 +133,8 @@ def _compress_scope(
                     justification="Chained equational rewriting (`Eq.trans`).",
                     deps=list(dict.fromkeys(cur.deps + nxt.deps)),
                     cited_theorems=list(dict.fromkeys(cur.cited_theorems + nxt.cited_theorems)),
+                    sos_base=cur.sos_base,
+                    field_deps=list(dict.fromkeys(cur.field_deps + nxt.field_deps)),
                 )
             )
             i += 2

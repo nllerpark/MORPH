@@ -171,6 +171,12 @@ class MorphReverseCompiler:
         discourse = generate_discourse_from_derivation(decoded, active_deriv)
         if discourse.controlled_discourse:
             trust.controlled_discourse_generated = True
+        # Round 6 (OB-R5-02/OB-R5-04 integrity): an incomplete justification never
+        # collapses into a silent success — the gap is recorded as an explicit
+        # unresolved obligation in the trust ledger.
+        if not discourse.justification_complete:
+            trust.unresolved_obligations.append("DERIVATION_NOT_EXPRESSED_IN_DISCOURSE")
+            trust.unresolved_obligations.extend(f"DERIVATION_NOTE: {n}" for n in discourse.discourse_notes)
 
         # 6. Independent Forward Re-Parse Verification of Generated Controlled Discourse!
         #    (Non-circular: parses generated controlled discourse with Round 4 Lambek+DRT parser

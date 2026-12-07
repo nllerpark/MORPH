@@ -198,7 +198,7 @@ def emit_exposition_tex(
             body_lines = _render_steps_tex(derivation.steps, level="exposition")
             if body_lines:
                 out.extend(body_lines)
-            if decoded.conclusion is not None:
+            if decoded.conclusion is not None and not discourse.discourse_notes:
                 out.append(rf"Therefore ${prop_to_tex(decoded.conclusion)}$.")
         else:
             body_list = _render_steps_tex(derivation.steps, level=level, in_list=True)
@@ -206,6 +206,18 @@ def emit_exposition_tex(
                 out.append(r"\begin{enumerate}")
                 out.extend(body_list)
                 out.append(r"\end{enumerate}")
+        # Round 6 (OB-R5-02/OB-R5-04 honesty): when the derivation could not be
+        # fully expressed, the exposition says so explicitly instead of closing
+        # with an unjustified "Therefore ...".
+        if discourse.discourse_notes:
+            out.append(r"\begin{remark}[Derivation Note]")
+            for n in discourse.discourse_notes:
+                out.append(rf"{_escape_tex_text(n)}.")
+            out.append(
+                r"The statement above is independently certified and the original Lean "
+                r"proof remains kernel-verified; no complete derivation trace is claimed."
+            )
+            out.append(r"\end{remark}")
 
     # Level 5: Detailed Audit Metadata
     if level == "audit":

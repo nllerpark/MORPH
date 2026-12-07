@@ -30,6 +30,13 @@ class GeneratedDiscourse:
     prose_paragraphs: list[str] = field(default_factory=list)
     anaphora_emitted: list[dict[str, str]] = field(default_factory=list)
     drs_snapshot: dict[str, Any] = field(default_factory=dict)
+    # Round 6: explicit-justification integrity tracking.
+    # `justification_complete` is True only when the controlled discourse contains at
+    # least one emitted proof step line and no honest derivation notes; a bare
+    # `Therefore <goal>. QED.` without reconstructible steps is never presented as a
+    # complete derivation (it remains a kernel-checkable obligation for round-trips).
+    justification_complete: bool = True
+    discourse_notes: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -38,6 +45,8 @@ class GeneratedDiscourse:
             "prose_paragraphs": list(self.prose_paragraphs),
             "anaphora_emitted": list(self.anaphora_emitted),
             "drs_snapshot": dict(self.drs_snapshot),
+            "justification_complete": self.justification_complete,
+            "discourse_notes": list(self.discourse_notes),
         }
 
 
@@ -70,30 +79,65 @@ def generate_discourse_from_derivation(
     concl_ctrl = realize_prop_controlled(decoded.conclusion) if decoded.conclusion else "True"
     ctrl_lines.append(f"Goal: {concl_ctrl}.")
 
-    # 5. Emit controlled proof steps
-    emitted_step = False
-    for st in derivation.steps:
-        if st.rule in ("intro_var", "intro_hyp"):
-            continue
-        if st.kind == ReconstructionKind.COMPUTATIONAL_CERTIFICATE and decoded.conclusion is not None:
-            ctrl_lines.append(f"Certify c_eval: {concl_ctrl}.")
-            emitted_step = True
-            break
-        if st.rule == "classical_cases" and len(st.branches) == 2:
-            # Keep controlled discourse cleanly structured
-            ctrl_lines.append(f"Therefore {concl_ctrl}.")
-            emitted_step = True
-            break
-        if st.rule == "certificate" and st.step_id.startswith("c_sos_") and st.claim and st.claim != concl_ctrl:
-            ctrl_lines.append(f"Therefore {st.step_id}: {st.claim}.")
-            continue
-    if not emitted_step:
+    # 5. Emit controlled proof steps — explicit, kernel-checkable justifications only.
+    #    Round 6 (OB-R5-02): certificate families are emitted as explicit discourse
+    #    chains; a bare `Therefore <goal>. QED.` is never presented as a reconstructed
+    #    derivation (it is accompanied by an honest note and stays a kernel obligation).
+    step_lines: list[str] = []
+    notes: list[str] = []
+    comp_step = next(
+        (st for st in derivation.steps if st.kind == ReconstructionKind.COMPUTATIONAL_CERTIFICATE),
+        None,
+    )
+    sos1 = next(
+        (st for st in derivation.steps if st.step_id == "c_sos_1" and st.sos_base is not None),
+        None,
+    )
+    sos2 = next((st for st in derivation.steps if st.step_id == "c_sos_2"), None)
+    field_step = next((st for st in derivation.steps if st.step_id == "c_field"), None)
+    classical_step = next(
+        (st for st in derivation.steps if st.rule == "classical_cases" and len(st.branches) == 2),
+        None,
+    )
+
+    if comp_step is not None and decoded.conclusion is not None:
+        step_lines.append(f"Certify c_eval: {concl_ctrl}.")
+    elif sos1 is not None and sos2 is not None and decoded.conclusion is not None:
+        # Explicit sum-of-squares AM-GM chain: every line is a kernel-checkable obligation
+        # (`By theorem sq_nonneg`, ring expansion, and dependency-declared rearrangement).
+        step_lines.append(f"By theorem sq_nonneg({sos1.sos_base}), h_sos: {sos1.statement}.")
+        step_lines.append(f"Have h_expand: {sos2.statement}.")
+        step_lines.append(f"Since h_sos, h_expand, h_final: {concl_ctrl}.")
+    elif field_step is not None and decoded.conclusion is not None:
+        nz = list(field_step.field_deps) or [
+            a.name for a in decoded.assumptions if "!=" in format_prop(a.prop)
+        ]
+        if nz:
+            step_lines.append(f"Since {', '.join(nz)}, h_field: {field_step.statement}.")
+    elif classical_step is not None:
+        step_lines.append(f"Therefore {concl_ctrl}.")
+        notes.append(
+            "classical case-split branches are not expressed as explicit discourse steps; "
+            "the goal line is a kernel-checkable obligation, not a reconstructed derivation trace"
+        )
+    if not step_lines:
         if decoded.assumptions:
             dep_str = ", ".join(a.name for a in decoded.assumptions)
-            ctrl_lines.append(f"Since {dep_str}, h_final: {concl_ctrl}.")
+            step_lines.append(f"Since {dep_str}, h_final: {concl_ctrl}.")
+        elif decoded.conclusion is not None:
+            step_lines.append(f"Therefore {concl_ctrl}.")
+            notes.append(
+                "explicit derivation steps could not be reconstructed for this proof term; "
+                "the goal line is a kernel-checkable obligation, not a reconstructed derivation trace"
+            )
         else:
-            ctrl_lines.append(f"Therefore {concl_ctrl}.")
-    ctrl_lines.append("QED.")
+            notes.append("decoded conclusion unavailable; no proof obligations could be stated")
+    justification_complete = bool(step_lines) and not notes
+    if notes:
+        ctrl_lines.extend(f"# [MORPH] derivation note: {n}" for n in notes)
+    ctrl_lines.extend(step_lines)
+    if decoded.conclusion is not None:
+        ctrl_lines.append("QED.")
 
     # ------------------------------------------------------------------
     # Build coherent human-readable prose with DRS-checked safe anaphora
@@ -149,7 +193,10 @@ def generate_discourse_from_derivation(
 
     render_steps_prose(derivation.steps)
 
-    if decoded.conclusion is not None:
+    if notes:
+        for n in notes:
+            prose.append(f"Derivation note: {n}.")
+    elif decoded.conclusion is not None:
         prose.append(f"Consequently, ${prop_to_tex(decoded.conclusion)}$, completing the proof.")
 
     return GeneratedDiscourse(
@@ -158,4 +205,6 @@ def generate_discourse_from_derivation(
         prose_paragraphs=prose,
         anaphora_emitted=anaphora_log,
         drs_snapshot=drs.to_dict(),
+        justification_complete=justification_complete,
+        discourse_notes=list(notes),
     )

@@ -758,6 +758,14 @@ def parse_rich_discourse(source: str, filename: str = "<discourse>") -> Discours
                     conclusion = prop
             continue
 
+        if kind == "have_step":
+            prop = _parse_math_prop(sem["prop"], filename, lineno, diagnostics)
+            if prop is not None:
+                hname = sem["name"] or fresh("h_have")
+                current_step_list().append(HaveStepAST(hname, prop, "auto", span=span))
+                drs.E.append(DRSFact(hname, prop, current_scope_id(), "auto"))
+            continue
+
         if kind == "certify":
             prop = _parse_math_prop(sem["prop"], filename, lineno, diagnostics)
             if prop is not None:

@@ -47,9 +47,13 @@ class ReconstructedCertStep:
     prop_ast: PropExpr | None = None
     is_computational: bool = False
     is_classical: bool = False
+    # Machine-readable justification data for explicit controlled-discourse emission
+    # (Round 6: `By theorem sq_nonneg(<sos_base>), ...` chains and `Since <field_deps>, ...`)
+    sos_base: str | None = None
+    field_deps: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
-        return {
+        d: dict[str, Any] = {
             "step_id": self.step_id,
             "kind": self.kind.value,
             "claim": self.claim,
@@ -58,6 +62,52 @@ class ReconstructedCertStep:
             "is_computational": self.is_computational,
             "is_classical": self.is_classical,
         }
+        if self.sos_base is not None:
+            d["sos_base"] = self.sos_base
+        if self.field_deps:
+            d["field_deps"] = list(self.field_deps)
+        return d
+
+
+def _flatten_binop(e: Expr, op: str) -> list[Expr]:
+    """Flatten an associative `op` chain (`mul`/`add`) into its operand list."""
+    if isinstance(e, BinOp) and e.op == op:
+        return _flatten_binop(e.left, op) + _flatten_binop(e.right, op)
+    return [e]
+
+
+def _factor_key(e: Expr) -> tuple[Any, ...]:
+    """Canonical structural key of one multiplicative/additive factor."""
+    if isinstance(e, IntLit):
+        return ("int", e.value)
+    if isinstance(e, Var):
+        return ("var", e.name)
+    if isinstance(e, BinOp) and e.op == "pow":
+        return ("pow", _factor_key(e.left), _factor_key(e.right))
+    if isinstance(e, UnaryOp) and e.op == "neg":
+        return ("neg", _factor_key(e.operand))
+    return ("other", format_expr(e))
+
+
+def _am_gm_pattern_matches(concl: Compare, a: str, b: str) -> bool:
+    """Structural match for the canonical two-variable AM-GM certificate fragment.
+
+    Accepts exactly `2*a*b <= a^2 + b^2` (or the `ge` orientation) for the named
+    binders `a`, `b`, up to association/commutativity of `+`/`*`. Substring heuristics
+    are insufficient: a loose match would fabricate an intermediate claim
+    (`0 <= (a - b)^2`) that does not follow for non-matching goals (Round 6 honesty fix).
+    """
+    prod_key = sorted([("int", 2), ("var", a), ("var", b)])
+    sq_key = sorted([("pow", ("var", a), ("int", 2)), ("pow", ("var", b), ("int", 2))])
+    if concl.op == "le":
+        prod = sorted(_factor_key(x) for x in _flatten_binop(concl.left, "mul"))
+        sqs = sorted(_factor_key(x) for x in _flatten_binop(concl.right, "add"))
+        return prod == prod_key and sqs == sq_key
+    if concl.op == "ge":
+        prod = sorted(_factor_key(x) for x in _flatten_binop(concl.right, "mul"))
+        sqs = sorted(_factor_key(x) for x in _flatten_binop(concl.left, "add"))
+        return prod == prod_key and sqs == sq_key
+    return False
 
 
 # Filter out low-level Lean/Mathlib plumbing constants to surface genuine mathematical lemmas
@@ -99,7 +149,13 @@ def detect_tactic_families(proof_deps: list[str], source_snippet: str | None) ->
         fams.append("linear_omega_certificate")
     if "sq_nonneg" in joined or "mul_self_nonneg" in joined or "add_nonneg" in joined:
         fams.append("sos_positivity_certificate")
-    if "div_mul_cancel" in joined or "field_simp" in (source_snippet or "") or "mul_inv_cancel" in joined:
+    if (
+        "div_mul_cancel" in joined
+        or "field_simp" in (source_snippet or "")
+        or "mul_inv_cancel" in joined
+        or "Mathlib.Tactic.FieldSimp" in joined
+        or "FieldSimp" in joined
+    ):
         fams.append("field_cancellation_certificate")
     if "Nat.rec" in joined or "Nat.brecOn" in joined:
         fams.append("structural_induction")
@@ -149,40 +205,40 @@ def reconstruct_tactic_certificate(
 
     # 2. Sum-of-squares / quadratic inequality certificate (e.g., `2ab <= a^2 + b^2` via `(a - b)^2 >= 0`)
     if isinstance(concl, Compare) and concl.op in ("le", "ge") and "sos_positivity_certificate" in fams:
-        lhs_s = format_expr(concl.left)
-        rhs_s = format_expr(concl.right)
-        # Check for canonical 2-var AM-GM pattern `2*a*b <= a^2 + b^2`
-        if "2" in lhs_s and "^ 2" in rhs_s or "** 2" in rhs_s:
-            vars_2 = [b.name for b in decoded.binders[:2]]
-            if len(vars_2) == 2:
-                a, b = vars_2
-                steps.append(
-                    ReconstructedCertStep(
-                        step_id="c_sos_1",
-                        kind=ReconstructionKind.CERTIFIED_ALTERNATIVE_DERIVATION,
-                        claim=f"0 <= ({a} - {b})^2",
-                        justification="By nonnegativity of squares (`sq_nonneg`).",
-                        cited_theorems=["sq_nonneg"],
-                    )
+        # Round 6: the canonical AM-GM fragment requires a STRUCTURAL match on the
+        # decoded proposition (up to +/* association & commutativity), never a substring
+        # heuristic — a loose match would fabricate intermediate claims for unrelated goals.
+        vars_2 = [b.name for b in decoded.binders[:2]]
+        if len(vars_2) == 2 and _am_gm_pattern_matches(concl, vars_2[0], vars_2[1]):
+            a, b = vars_2
+            steps.append(
+                ReconstructedCertStep(
+                    step_id="c_sos_1",
+                    kind=ReconstructionKind.CERTIFIED_ALTERNATIVE_DERIVATION,
+                    claim=f"0 <= ({a} - {b})^2",
+                    justification="By nonnegativity of squares (`sq_nonneg`).",
+                    cited_theorems=["sq_nonneg"],
+                    sos_base=f"{a} - {b}",
                 )
-                steps.append(
-                    ReconstructedCertStep(
-                        step_id="c_sos_2",
-                        kind=ReconstructionKind.CERTIFIED_ALTERNATIVE_DERIVATION,
-                        claim=f"({a} - {b})^2 = {a}^2 - 2*{a}*{b} + {b}^2",
-                        justification="Expanding the square algebraically in the commutative ring.",
-                    )
+            )
+            steps.append(
+                ReconstructedCertStep(
+                    step_id="c_sos_2",
+                    kind=ReconstructionKind.CERTIFIED_ALTERNATIVE_DERIVATION,
+                    claim=f"({a} - {b})^2 = {a}^2 - 2*{a}*{b} + {b}^2",
+                    justification="Expanding the square algebraically in the commutative ring.",
                 )
-                steps.append(
-                    ReconstructedCertStep(
-                        step_id="c_sos_3",
-                        kind=ReconstructionKind.CERTIFIED_ALTERNATIVE_DERIVATION,
-                        claim=concl_str,
-                        justification="Rearranging the nonnegative expansion yields the target inequality.",
-                        prop_ast=concl,
-                    )
+            )
+            steps.append(
+                ReconstructedCertStep(
+                    step_id="c_sos_3",
+                    kind=ReconstructionKind.CERTIFIED_ALTERNATIVE_DERIVATION,
+                    claim=concl_str,
+                    justification="Rearranging the nonnegative expansion yields the target inequality.",
+                    prop_ast=concl,
                 )
-                return steps
+            )
+            return steps
 
         steps.append(
             ReconstructedCertStep(
@@ -222,6 +278,7 @@ def reconstruct_tactic_certificate(
                 justification=f"Clearing denominators{guard_note} reduces the identity to polynomial equality in the field.",
                 cited_theorems=math_lemmas[:5],
                 prop_ast=concl,
+                field_deps=nz_hyps,
             )
         )
         return steps

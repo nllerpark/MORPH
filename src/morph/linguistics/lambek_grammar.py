@@ -606,6 +606,16 @@ def _segment_discourse_sentence(sentence: str) -> list[LexToken]:
             LexToken(prop_txt, ((CAT_PROP, prop_txt),)),
         ]
 
+    # Have <h>: <prop>   (explicit local assertion; mirrors the forward discourse frontend)
+    m = re.match(r"^Have\s+([A-Za-z_][A-Za-z0-9_]*)\s*:\s*(.+)$", s_no_dot, re.IGNORECASE)
+    if m:
+        lbl = m.group(1).strip()
+        prop_txt = m.group(2).strip()
+        return [
+            LexToken("Have", ((RDiv(CAT_STEP, CAT_PROP), lambda p: {"kind": "have_step", "name": lbl, "prop": p}),)),
+            LexToken(prop_txt, ((CAT_PROP, prop_txt),)),
+        ]
+
     # Since h1, h2, h3: <prop>   (or "Since h1, h2, we have <prop>")
     m = re.match(r"^Since\s+(.+?)\s*,\s*([A-Za-z_][A-Za-z0-9_]*)\s*:\s*(.+)$", s_no_dot, re.IGNORECASE)
     if m:

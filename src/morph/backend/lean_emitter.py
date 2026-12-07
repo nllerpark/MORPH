@@ -12,6 +12,7 @@ from its normalized Typed Proof IR and resolved against the live environment.
 from __future__ import annotations
 
 import hashlib
+import re
 from dataclasses import dataclass
 
 from ..ast_nodes import (
@@ -536,7 +537,9 @@ class _LeanEmitter:
         if node.rule in {"linarith", "nlinarith"}:
             return [node.rule] if self.is_mathlib else ["grind"]
         if node.rule == "field_simp":
-            return ["field_simp; ring"] if self.is_mathlib else ["grind"]
+            # `<;>` (not `;`): `field_simp` may already close the goal, in which case
+            # `; ring` fails with "No goals to be solved" (Round 6 OB-R5-02 fix).
+            return ["field_simp <;> ring"] if self.is_mathlib else ["grind"]
         if node.rule == "positivity":
             if self.is_mathlib:
                 return ["positivity"]
@@ -713,7 +716,8 @@ class _LeanEmitter:
         if gc == "poly_eq":
             return ["ring"]
         if gc == "field_div":
-            return ["field_simp; ring"]
+            # `<;>` tolerates `field_simp` already closing the goal (Round 6 fix).
+            return ["field_simp <;> ring"]
         if gc == "ordered_ring_ineq":
             return ["nlinarith"]
         if gc == "logic_prop":
@@ -964,6 +968,32 @@ class _LeanEmitter:
                 params.append(f"{{{n} : Type}} [MeasurableSpace {n}]")
         return params
 
+    def _add_theorem_module_imports(self, imports: list[str]) -> list[str]:
+        """Round 6: ensure the module providing each environment-resolved theorem
+        reference (`By theorem <name>`) is imported by the generated file.
+
+        Never fabricates module names: only registry-resolved entries (statically
+        registered or live-environment-verified) contribute, and only safe import
+        tokens are appended.
+        """
+        safe = re.compile(r"^[A-Za-z][A-Za-z0-9_.]*$")
+
+        def walk(nodes: list) -> None:
+            for n in nodes:
+                ref = getattr(n, "theorem_ref", None)
+                if ref:
+                    entry = self.registry.resolve(ref)
+                    if entry is not None and entry.module and safe.match(entry.module):
+                        if entry.module not in imports:
+                            imports.append(entry.module)
+                for attr in ("then_nodes", "else_nodes", "base_nodes", "step_nodes"):
+                    children = getattr(n, attr, None)
+                    if children:
+                        walk(children)
+
+        walk(self.ir.nodes)
+        return imports
+
     def emit(self) -> EmittedLean:
         fp = hashlib.sha256(self.source_text.encode("utf-8")).hexdigest()
         stmt_hash = self.ir.canonical_statement_hash()
@@ -973,6 +1003,7 @@ class _LeanEmitter:
         self._emit(f"-- morph profile: {self.profile}")
         if self.is_mathlib:
             self.selected_imports = select_mathlib_imports(self.ir)
+            self.selected_imports = self._add_theorem_module_imports(self.selected_imports)
             for imp in self.selected_imports:
                 self._emit(f"import {imp}")
         else:

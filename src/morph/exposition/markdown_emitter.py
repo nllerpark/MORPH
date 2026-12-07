@@ -92,6 +92,16 @@ def emit_exposition_markdown(
     else:
         lines.extend(_render_steps_md(derivation.steps, level=level))
 
+    # Round 6 (OB-R5-02/OB-R5-04 honesty): explicit derivation-note disclosure.
+    if discourse.discourse_notes:
+        lines.append("\n> **Derivation Note**:")
+        for n in discourse.discourse_notes:
+            lines.append(f"> - {n}.")
+        lines.append(
+            "> - The statement above is independently certified and the original Lean proof "
+            "remains kernel-verified; no complete derivation trace is claimed."
+        )
+
     if level == "audit":
         lines.append("\n### Detailed Verification Audit")
         lines.append(f"- **Profile**: `{extracted.profile}` (`{extracted.toolchain}`)")

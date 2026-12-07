@@ -160,10 +160,30 @@ class TheoremRegistry:
             return self.linker.search_candidates(self._mathlib_queries[concept_name])
         return []
 
+    # Round 6 (OB trust-boundary fix): import candidates used to resolve MORPH-local
+    # (`MorphRuntime`) theorem names against the LIVE Mathlib environment. The
+    # `MorphRuntime` module does not exist in the Mathlib workspace target environment,
+    # so emitting `Morph.*` names under `lean-mathlib` produced sorryAx-dependent
+    # artifacts. Such names are now resolved live or fail honestly (never fabricated).
+    _LIVE_IMPORT_CANDIDATES: dict[str, tuple[str, ...]] = {
+        "ordered_field": ("Mathlib.Data.Real.Basic",),
+        "int": ("Mathlib.Data.Int.Order.Basic", "Mathlib.Data.Real.Basic"),
+        "matrix": ("Mathlib.LinearAlgebra.Matrix.Determinant.Basic",),
+        "sum": ("Mathlib.Algebra.BigOperators.Group.Finset.Basic",),
+    }
+
     def resolve(self, name: str) -> TheoremEntry | None:
-        if name in self._entries:
-            return self._entries[name]
+        entry = self._entries.get(name)
         if self.has_mathlib:
+            if entry is not None and entry.module != "MorphRuntime":
+                return entry
+            live = self._resolve_live_mathlib(name, entry)
+            if live is not None:
+                return live
+            if entry is not None:
+                # Honest failure: the static MorphRuntime name is unavailable in the
+                # Mathlib workspace profile; emitting it would be fabrication.
+                return None
             cands = self.resolve_concept_in_env(name)
             if cands:
                 top = cands[0]
@@ -175,6 +195,35 @@ class TheoremRegistry:
                     module=top.import_module or "Mathlib",
                     description=top.signature,
                     verified_in_env=top.verified_in_env,
+                )
+            return None
+        if entry is not None:
+            return entry
+        return None
+
+    def _resolve_live_mathlib(
+        self, name: str, entry: TheoremEntry | None
+    ) -> TheoremEntry | None:
+        """Resolve `name` against the live Mathlib environment (exact-name lookup, disk-cached)."""
+        candidates: list[tuple[str, ...]] = []
+        if entry is not None:
+            candidates.append(self._LIVE_IMPORT_CANDIDATES.get(entry.domain, ()))
+        candidates.append(("Mathlib.Data.Real.Basic",))
+        seen: set[tuple[str, ...]] = set()
+        for imps in candidates:
+            if imps in seen:
+                continue
+            seen.add(imps)
+            cand = self.linker.verify_declaration_exists(name, imps)
+            if cand is not None:
+                return TheoremEntry(
+                    morph_name=name,
+                    lean_name=cand.lean_name,
+                    arity=0,
+                    domain="mathlib-live",
+                    module=cand.import_module or imps[0],
+                    description=cand.signature,
+                    verified_in_env=cand.verified_in_env,
                 )
         return None
 

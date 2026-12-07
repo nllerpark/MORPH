@@ -17,12 +17,37 @@ from typing import Any
 from ..ast_nodes import Expr, PropExpr, format_expr, format_prop
 from .certificate_decoder import (
     ReconstructedCertStep,
+    detect_tactic_families,
     extract_mathematical_lemmas,
     reconstruct_tactic_certificate,
 )
 from .expression_decoder import DecodedStatement, LeanExprDecoder, _head_const
 from .lean_environment import ExtractedDeclaration
 from .status import ReconstructionKind
+
+
+# Lean term-construction wrappers used by tactics to package kernel certificates.
+# A structural trace whose ONLY non-intro step is one of these is not an exact
+# mathematical reconstruction when kernel `proof_deps` evidence a certificate family
+# (e.g. `nlinarith` -> `le_of_not_gt`, `field_simp` -> `of_eq_true`).
+_WRAPPER_PLUMBING_HEADS = frozenset({
+    "le_of_not_gt",
+    "of_eq_true",
+    "id",
+    "congrArg",
+})
+
+# Tactic-certificate families that `reconstruct_tactic_certificate` turns into
+# explicit mathematical reconstruction steps.
+_CERTIFICATE_FAMILIES = frozenset({
+    "sos_positivity_certificate",
+    "ring_certificate",
+    "norm_num_certificate",
+    "computational_decide",
+    "linear_omega_certificate",
+    "field_cancellation_certificate",
+    "grind_smt_certificate",
+})
 
 
 @dataclass
@@ -42,6 +67,10 @@ class DerivStep:
     is_computational: bool = False
     branches: list[list[DerivStep]] = field(default_factory=list)  # preserved child scopes!
     branch_labels: list[str] = field(default_factory=list)
+    # Machine-readable justification data propagated from reconstructed certificate steps
+    # (Round 6: explicit `By theorem sq_nonneg(<sos_base>)` / `Since <field_deps>` discourse)
+    sos_base: str | None = None
+    field_deps: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         d: dict[str, Any] = {
@@ -58,6 +87,10 @@ class DerivStep:
         }
         if self.witness is not None:
             d["witness"] = self.witness
+        if self.sos_base is not None:
+            d["sos_base"] = self.sos_base
+        if self.field_deps:
+            d["field_deps"] = list(self.field_deps)
         if self.branches:
             d["branches"] = [
                 {"label": lbl, "steps": [s.to_dict() for s in br]}
@@ -202,10 +235,43 @@ class ProofTermDecompiler:
         body_steps, exact_hit = self._decode_proof_node(node, ctx, scope_id=0, depth=0)
         steps.extend(body_steps)
 
-        # If the inner proof term was an opaque tactic certificate (ring/omega/linarith/etc.),
-        # enrich with honest reconstructed certificate steps
-        if not exact_hit:
+        # Round 6 (OB-R5-02/OB-R5-04 honesty fix): a structural trace consisting SOLELY of
+        # an opaque tactic-certificate wrapper application (e.g. `le_of_not_gt` around an
+        # `nlinarith` certificate, or `of_eq_true` around a `field_simp` normalisation) is
+        # NOT an exact mathematical reconstruction. When kernel `proof_deps` evidence shows
+        # a tactic-certificate family, replace the wrapper with the honest family
+        # reconstruction instead of emitting an unjustified derivation.
+        fams = detect_tactic_families(self.extracted.proof_deps, self.extracted.source_snippet)
+        non_intro = [s for s in steps if s.rule not in ("intro_var", "intro_hyp")]
+        wrapper_only = bool(non_intro) and all(
+            s.rule == "apply_theorem"
+            and len(s.cited_theorems) == 1
+            and s.cited_theorems[0] in _WRAPPER_PLUMBING_HEADS
+            for s in non_intro
+        )
+        family_evidenced = any(f in _CERTIFICATE_FAMILIES for f in fams)
+        if not exact_hit or (wrapper_only and family_evidenced):
             cert_steps = reconstruct_tactic_certificate(self.extracted, self.decoded)
+            if wrapper_only and cert_steps and all(
+                cs.kind
+                in (
+                    ReconstructionKind.CERTIFIED_ALTERNATIVE_DERIVATION,
+                    ReconstructionKind.COMPUTATIONAL_CERTIFICATE,
+                    ReconstructionKind.VERIFIED_THEOREM_REFERENCE,
+                )
+                for cs in cert_steps
+            ):
+                # The wrapper lemma carries no mathematical content; the family
+                # reconstruction supersedes it (cited lemmas are preserved below).
+                steps = [
+                    s
+                    for s in steps
+                    if not (
+                        s.rule == "apply_theorem"
+                        and len(s.cited_theorems) == 1
+                        and s.cited_theorems[0] in _WRAPPER_PLUMBING_HEADS
+                    )
+                ]
             for cs in cert_steps:
                 if cs.is_computational:
                     self.uses_computational = True
@@ -224,6 +290,8 @@ class ProofTermDecompiler:
                         cited_theorems=cs.cited_theorems,
                         is_classical=cs.is_classical,
                         is_computational=cs.is_computational,
+                        sos_base=cs.sos_base,
+                        field_deps=list(cs.field_deps),
                     )
                 )
 
