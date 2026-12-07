@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+title: "MORPH: Bidirectional Certified Mathematical Language Infrastructure"
+message: "If you reference this research software in authorized private or future academic work, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: "Park"
+    given-names: "Junhu"
+version: "0.5.0"
+abstract: >-
+  MORPH is a mathematically grounded, model-independent bidirectional infrastructure
+  for compiling human mathematical representations (Python, TeX, and controlled
+  mathematical discourse) into Lean 4 proofs verified by the Lean kernel, and
+  deterministically decompiling verified Lean 4 declarations into human-readable
+  mathematical exposition (controlled discourse, LaTeX, and Markdown) without
+  requiring LLM inference.
+keywords:
+  - formal verification
+  - Lean 4
+  - proof compilation
+  - proof decompilation
+  - certified translation validation
+  - mathematical linguistics
+  - Curry-Howard-Lambek correspondence
+  - Discourse Representation Theory
+  - bidirectional semantics

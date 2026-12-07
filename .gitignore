@@ -1,0 +1,50 @@
+# Lean 4 / Lake build artifacts
+.lake/
+*.olean
+*.ilean
+*.trace
+*.hash
+build/
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+
+# MORPH local runtime caches
+.morph_cache/
+
+# TeX compilation build outputs (keep source .tex files)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.pdf
+
+# OS / Editor files
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local secrets & credentials (never commit)
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.secrets
+credentials.json

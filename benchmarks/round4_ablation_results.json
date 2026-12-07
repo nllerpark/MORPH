@@ -1,0 +1,231 @@
+{
+  "timestamp_utc": "2026-12-07T05:54:23Z",
+  "wall_time_s": 14.638,
+  "astop_before": "IDLE gpu=0.0% cpu=7.7% mem_free=41.3GiB jobs=3 job=arcana-architecture-tests proc=completed",
+  "astop_after": "IDLE gpu=0.0% cpu=10.3% mem_free=40.9GiB jobs=3 job=arcana-architecture-tests proc=completed",
+  "dag_and_scheduling": [
+    {
+      "name": "dag_dup_3x",
+      "full_proved": true,
+      "no_opt_proved": true,
+      "nodes_no_opt": 4,
+      "nodes_full": 2,
+      "duplicates_removed": 2,
+      "ir_bytes_no_share": 457,
+      "ir_bytes_full": 294,
+      "peak_live_before": 1,
+      "peak_live_after": 1,
+      "avg_live_before": 0.5,
+      "avg_live_after": 0.5,
+      "peak_live_no_sched": 1,
+      "admissibility_preserved": true
+    },
+    {
+      "name": "dag_dup_chain_4x",
+      "full_proved": true,
+      "no_opt_proved": true,
+      "nodes_no_opt": 5,
+      "nodes_full": 3,
+      "duplicates_removed": 2,
+      "ir_bytes_no_share": 573,
+      "ir_bytes_full": 415,
+      "peak_live_before": 2,
+      "peak_live_after": 2,
+      "avg_live_before": 1.0,
+      "avg_live_after": 1.0,
+      "peak_live_no_sched": 2,
+      "admissibility_preserved": true
+    },
+    {
+      "name": "sched_interleaved_2chains",
+      "full_proved": true,
+      "no_opt_proved": true,
+      "nodes_no_opt": 5,
+      "nodes_full": 5,
+      "duplicates_removed": 0,
+      "ir_bytes_no_share": 507,
+      "ir_bytes_full": 507,
+      "peak_live_before": 2,
+      "peak_live_after": 2,
+      "avg_live_before": 1.4,
+      "avg_live_after": 1.2,
+      "peak_live_no_sched": 2,
+      "admissibility_preserved": true
+    },
+    {
+      "name": "sched_interleaved_3chains",
+      "full_proved": true,
+      "no_opt_proved": true,
+      "nodes_no_opt": 7,
+      "nodes_full": 7,
+      "duplicates_removed": 0,
+      "ir_bytes_no_share": 703,
+      "ir_bytes_full": 703,
+      "peak_live_before": 3,
+      "peak_live_after": 3,
+      "avg_live_before": 2.143,
+      "avg_live_after": 1.714,
+      "peak_live_no_sched": 3,
+      "admissibility_preserved": true
+    }
+  ],
+  "discourse_lambek_drt_vs_legacy": [
+    {
+      "name": "anaphora_inequality",
+      "expected": "positive_proved",
+      "r4_lambek_drt_pass": true,
+      "r4_status": "PROVED",
+      "r4_diag_codes": [],
+      "r4_anaphora_resolved": 1,
+      "legacy_discourse_pass": false,
+      "legacy_status": "OPEN",
+      "legacy_diag_codes": [
+        "UNRECOGNIZED_DISCOURSE",
+        "UNRECOGNIZED_DISCOURSE"
+      ]
+    },
+    {
+      "name": "anaphora_assumption",
+      "expected": "positive_proved",
+      "r4_lambek_drt_pass": true,
+      "r4_status": "PROVED",
+      "r4_diag_codes": [
+        "LEAN_VERIFICATION_ERROR",
+        "LEAN_VERIFICATION_ERROR",
+        "LEAN_VERIFICATION_ERROR"
+      ],
+      "r4_anaphora_resolved": 1,
+      "legacy_discourse_pass": false,
+      "legacy_status": "OPEN",
+      "legacy_diag_codes": [
+        "UNRECOGNIZED_DISCOURSE",
+        "UNRECOGNIZED_DISCOURSE"
+      ]
+    },
+    {
+      "name": "complementary_case",
+      "expected": "positive_proved",
+      "r4_lambek_drt_pass": true,
+      "r4_status": "PROVED",
+      "r4_diag_codes": [],
+      "r4_anaphora_resolved": 1,
+      "legacy_discourse_pass": false,
+      "legacy_status": "OPEN",
+      "legacy_diag_codes": [
+        "UNRECOGNIZED_DISCOURSE",
+        "UNRECOGNIZED_DISCOURSE"
+      ]
+    },
+    {
+      "name": "natural_let_and_same_arg",
+      "expected": "positive_proved",
+      "r4_lambek_drt_pass": true,
+      "r4_status": "PROVED",
+      "r4_diag_codes": [],
+      "r4_anaphora_resolved": 1,
+      "legacy_discourse_pass": false,
+      "legacy_status": "OPEN",
+      "legacy_diag_codes": [
+        "UNRECOGNIZED_DISCOURSE",
+        "UNRECOGNIZED_DISCOURSE"
+      ]
+    },
+    {
+      "name": "ambiguous_quantifier_scope",
+      "expected": "negative_must_reject",
+      "r4_lambek_drt_pass": true,
+      "r4_status": "OPEN",
+      "r4_diag_codes": [
+        "QUANTIFIER_SCOPE_AMBIGUITY"
+      ],
+      "r4_anaphora_resolved": 0,
+      "legacy_discourse_pass": false,
+      "legacy_status": "OPEN",
+      "legacy_diag_codes": [
+        "UNRECOGNIZED_DISCOURSE"
+      ]
+    },
+    {
+      "name": "discharged_branch_hyp",
+      "expected": "negative_must_reject",
+      "r4_lambek_drt_pass": true,
+      "r4_status": "OPEN",
+      "r4_diag_codes": [
+        "DISCHARGED_HYPOTHESIS_REFERENCE"
+      ],
+      "r4_anaphora_resolved": 1,
+      "legacy_discourse_pass": false,
+      "legacy_status": "OPEN",
+      "legacy_diag_codes": [
+        "UNRECOGNIZED_DISCOURSE",
+        "UNRECOGNIZED_DISCOURSE"
+      ]
+    }
+  ],
+  "attribute_constraints": [
+    {
+      "name": "unchecked_partial_div",
+      "expected": "expect_obligation",
+      "attr_on_obligations": 4,
+      "attr_on_codes": [
+        "MISSING_PROOF_OBLIGATION",
+        "MISSING_PROOF_OBLIGATION",
+        "MISSING_PROOF_OBLIGATION",
+        "MISSING_PROOF_OBLIGATION",
+        "DIVISION_NONZERO_OBLIGATION",
+        "DIVISION_NONZERO_OBLIGATION",
+        "DIVISION_NONZERO_OBLIGATION",
+        "DIVISION_NONZERO_OBLIGATION"
+      ],
+      "attr_off_codes": [
+        "MISSING_PROOF_OBLIGATION",
+        "MISSING_PROOF_OBLIGATION",
+        "MISSING_PROOF_OBLIGATION",
+        "MISSING_PROOF_OBLIGATION"
+      ],
+      "detected_by_attr_on": true,
+      "detected_by_attr_off": false
+    },
+    {
+      "name": "guarded_partial_div",
+      "expected": "expect_clean",
+      "attr_on_obligations": 0,
+      "attr_on_codes": [],
+      "attr_off_codes": [],
+      "detected_by_attr_on": true,
+      "detected_by_attr_off": true
+    },
+    {
+      "name": "operator_domain_det_scalar",
+      "expected": "expect_error",
+      "attr_on_obligations": 0,
+      "attr_on_codes": [
+        "TYPE_MISMATCH",
+        "TYPE_MISMATCH"
+      ],
+      "attr_off_codes": [
+        "TYPE_MISMATCH",
+        "TYPE_MISMATCH"
+      ],
+      "detected_by_attr_on": true,
+      "detected_by_attr_off": true
+    }
+  ],
+  "spec_compression_mdl": {
+    "full_spec_bytes": 2796,
+    "compact_spec_bytes": 832,
+    "full_spec_est_tokens": 699,
+    "compact_spec_est_tokens": 208,
+    "compression_ratio_pct": 70.24
+  },
+  "summary": {
+    "dag_total_duplicates_removed": 4,
+    "sched_cases_peak_reduced": 2,
+    "discourse_r4_passed": 6,
+    "discourse_legacy_passed": 0,
+    "discourse_total": 6,
+    "attr_on_correct": 3,
+    "attr_off_correct": 2,
+    "attr_total": 3
+  }
+}

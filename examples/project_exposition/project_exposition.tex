@@ -1,0 +1,83 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\title{MORPH Example Project Exposition}
+\author{Generated deterministically by MORPH Round 5 Reverse Compiler}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+This document is a deterministic, machine-verified mathematical exposition generated directly from elaborated Lean 4 declarations without LLM proof synthesis. No research motivation, historical commentary, or literature citations have been fabricated.
+\end{abstract}
+
+\section{Mathematical Setting and Notation}
+This exposition covers 3 verified Lean 4 declaration(s) in dependency-admissible order.
+
+\section{Preliminary Results and Main Lemmas}
+% MORPH_SYNC_MANIFEST: {"assumptions":["a <= b"],"axioms":["propext","Quot.sound"],"certification_status":"EXPOSITION_SEMANTICALLY_CERTIFIED","conclusion_str":"(a + 1) <= (b + 1)","debruijn_hash":"0fd7a595b925bc096426bb44","declaration":"step_shift","dependency_digest":"165a687eb11b7412ec2454a5","module_imports":["Lean"],"morph_version":"0.5.0-round5","profile":"lean-core","proof_digest":"5e9a6f73ff19919899f7bc97","source_file":"examples/project_exposition/mini_project.lean","statement_digest":"bbdeb1f42972924ced457f7d","toolchain":"Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"}
+% MORPH Reverse Compilation Level: exposition
+% Verification Status: EXPOSITION_SEMANTICALLY_CERTIFIED
+\begin{theorem}[step\_shift]\label{thm:step_shift}
+For every $a, b \in \mathbb{Z}$, assume (h)\; $a \leq b$. Then
+\[
+  a + 1 \leq b + 1.
+\]
+\end{theorem}
+\begin{proof}[Proof]
+Direct instantiation of \texttt{Decidable.byContradiction}. In particular, Apply verified theorem \texttt{Decidable.byContradiction}.
+Therefore $a + 1 \leq b + 1$.
+\end{proof}
+
+% MORPH_SYNC_MANIFEST: {"assumptions":[],"axioms":[],"certification_status":"EXPOSITION_SEMANTICALLY_CERTIFIED","conclusion_str":"((3 ^ 2) + (4 ^ 2)) = (5 ^ 2)","debruijn_hash":"adae5226a93bfa02fcc5fa08","declaration":"exact_triple_cert","dependency_digest":"ac1edc0b5c652d04e4d59942","module_imports":["Lean"],"morph_version":"0.5.0-round5","profile":"lean-core","proof_digest":"f28c52b7edf425affe765029","source_file":"examples/project_exposition/mini_project.lean","statement_digest":"04452f60af7ce5f359e9132e","toolchain":"Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"}
+% MORPH Reverse Compilation Level: exposition
+% Verification Status: EXPOSITION_SEMANTICALLY_CERTIFIED
+\begin{theorem}[exact\_triple\_cert]\label{thm:exact_triple_cert}
+\[
+  3^{2} + 4^{2} = 5^{2}.
+\]
+\end{theorem}
+\begin{proof}[Proof]
+Direct exact rational/integer evaluation verified by Lean's decidable kernel evaluator. In particular, ((3 \^{} 2) + (4 \^{} 2)) = (5 \^{} 2). \emph{[computational certificate]}
+Therefore $3^{2} + 4^{2} = 5^{2}$.
+\end{proof}
+
+
+\section{Principal Theorem}
+% MORPH_SYNC_MANIFEST: {"assumptions":["a <= b","b <= c"],"axioms":["propext","Quot.sound"],"certification_status":"EXPOSITION_SEMANTICALLY_CERTIFIED","conclusion_str":"(a + 1) <= (c + 1)","debruijn_hash":"70aebafcf7a97df7516a4a73","declaration":"shifted_transitivity","dependency_digest":"8edfbec50e743f5a941ec5cc","module_imports":["Lean"],"morph_version":"0.5.0-round5","profile":"lean-core","proof_digest":"55759d608a7146ee8145b19e","source_file":"examples/project_exposition/mini_project.lean","statement_digest":"612f14b85efd59f64fff9125","toolchain":"Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"}
+% MORPH Reverse Compilation Level: exposition
+% Verification Status: EXPOSITION_SEMANTICALLY_CERTIFIED
+\begin{theorem}[shifted\_transitivity]\label{thm:shifted_transitivity}
+For every $a, b, c \in \mathbb{Z}$, assume (h1)\; $a \leq b$, (h2)\; $b \leq c$. Then
+\[
+  a + 1 \leq c + 1.
+\]
+\end{theorem}
+\begin{proof}[Proof]
+Direct instantiation of \texttt{step\_shift}. In particular, s1 : (a + 1) <= (b + 1).
+Direct instantiation of \texttt{step\_shift}. In particular, s2 : (b + 1) <= (c + 1).
+Direct instantiation of \texttt{Decidable.byContradiction}. In particular, Apply verified theorem \texttt{Decidable.byContradiction}.
+Therefore $a + 1 \leq c + 1$.
+\end{proof}
+
+\section{Computational Certificates}
+\begin{itemize}
+\item \texttt{exact\_triple\_cert}: verified computational certificate (\texttt{04452f60af7c}).
+\end{itemize}
+
+\appendix
+\section{Dependency Appendix}
+\begin{itemize}
+\item \texttt{step\_shift} $\longrightarrow$ \texttt{shifted\_transitivity}
+\end{itemize}
+
+\section{Formal Verification Provenance Appendix}
+\begin{tabular}{llll}
+\textbf{Declaration} & \textbf{Status} & \textbf{Axioms} & \textbf{Stmt Digest} \\ \hline
+\texttt{step\_shift} & \texttt{EXPOSITION\_SEMANTICALLY\_CERTIFIED} & \texttt{propext, Quot.sound} & \texttt{bbdeb1f42972} \\
+\texttt{exact\_triple\_cert} & \texttt{EXPOSITION\_SEMANTICALLY\_CERTIFIED} & \texttt{none} & \texttt{04452f60af7c} \\
+\texttt{shifted\_transitivity} & \texttt{EXPOSITION\_SEMANTICALLY\_CERTIFIED} & \texttt{propext, Quot.sound} & \texttt{612f14b85efd} \\
+\end{tabular}
+\end{document}

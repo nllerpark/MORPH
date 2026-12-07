@@ -1,0 +1,22 @@
+{
+  "lean_core_modules": [
+    ".lake/build/lib/lean/Morphed.olean",
+    ".lake/build/lib/lean/SemanticIntegrity.olean",
+    ".lake/build/lib/lean/RepresentationBoundary.olean",
+    ".lake/build/lib/lean/MorphRuntime.olean",
+    ".lake/build/lib/lean/MorphMetatheory.olean",
+    ".lake/build/lib/lean/MorphCertValidator.olean",
+    ".lake/build/lib/lean/MorphScheduling.olean"
+  ],
+  "round1_benchmarks": "benchmarks/generated/benchmark_report.json (12/12 PROVED, 7/7 negative rejected)",
+  "round2_mathlib_benchmarks": "benchmarks/mathlib_generated/mathlib_benchmark_report.json (20/20 PROVED)",
+  "round3_research_benchmarks": "benchmarks/research_generated/research_report.json (10/10 PROVED)",
+  "round3_controlled_experiment": {
+    "report": "benchmarks/controlled_experiment_results.json",
+    "theorem_count": 40,
+    "held_out_count": 15,
+    "llama3_1_8b": {"A_direct_lean": "1/40", "B_morph": "14/40", "C_assisted_lean": "6/40"},
+    "qwen3_5_9b": {"A_direct_lean": "5/40", "B_morph": "26/40", "C_assisted_lean": "3/40"}
+  },
+  "round3_adversarial_mutations": "12/12 detected (100%)"
+}

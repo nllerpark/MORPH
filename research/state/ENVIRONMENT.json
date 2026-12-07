@@ -1,0 +1,9 @@
+{
+  "os": "Darwin",
+  "os_version": "27.2.0",
+  "architecture": "arm64",
+  "shell": "zsh",
+  "lean_version": "4.36.0",
+  "python_version": "3.14.2",
+  "timezone": "Asia/Seoul"
+}

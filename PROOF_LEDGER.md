@@ -1,0 +1,131 @@
+# Proof Ledger
+
+The **Proof Ledger** records the verification status and Lean kernel axiom audit
+of formal theorems in the MORPH repository.
+
+## Core Lean Library Theorems (`lake build Morphed`)
+
+| Theorem | Location | Status | Kernel Axioms |
+|---|---|---|---|
+| `Morphed.eval_int` | `src/lean/Morphed.lean` | PROVED | none |
+| `tr_preserves_type` | `src/lean/SemanticIntegrity.lean` | PROVED | none |
+| `tr_preserves_eval` | `src/lean/SemanticIntegrity.lean` | PROVED | none |
+| `preserves_comp` | `src/lean/RepresentationBoundary.lean` | PROVED | `[propext]` |
+| `representation_boundary_integrity` | `src/lean/RepresentationBoundary.lean` | PROVED | `[propext]` |
+| `Morph.mul_nonneg_of_nonneg` | `src/lean/MorphRuntime.lean` | PROVED | `[propext, Classical.choice, Quot.sound]` |
+| `Morph.mul_self_nonneg` | `src/lean/MorphRuntime.lean` | PROVED | `[propext, Classical.choice, Quot.sound]` |
+| `Morph.sq_nonneg` | `src/lean/MorphRuntime.lean` | PROVED | `[propext, Classical.choice, Quot.sound]` |
+| `Morph.am_gm_two` | `src/lean/MorphRuntime.lean` | PROVED | `[propext, Classical.choice, Quot.sound]` |
+| `Morph.four_mul_le_add_sq` | `src/lean/MorphRuntime.lean` | PROVED | `[propext, Classical.choice, Quot.sound]` |
+| `Morph.div_pos_of_pos` | `src/lean/MorphRuntime.lean` | PROVED | `[propext, Classical.choice, Quot.sound]` |
+| `Morph.ordered_field_nonvacuous` | `src/lean/MorphRuntime.lean` | PROVED | `[propext, Classical.choice, Quot.sound]` |
+| `Morph.gauss_sum_nat` | `src/lean/MorphRuntime.lean` | PROVED | `[propext, Classical.choice, Quot.sound]` |
+| `Morph.Mat2.det_mul` | `src/lean/MorphRuntime.lean` | PROVED | `[propext, Classical.choice, Quot.sound]` |
+| `Morph.Mat2.trace_add` | `src/lean/MorphRuntime.lean` | PROVED | `[propext, Classical.choice, Quot.sound]` |
+| `Morph.Mat2.trace_mul_comm` | `src/lean/MorphRuntime.lean` | PROVED | `[propext, Classical.choice, Quot.sound]` |
+| `Morph.Metatheory.morphed_type_soundness` | `src/lean/MorphMetatheory.lean` | PROVED | `[propext, Quot.sound]` |
+| `Morph.Metatheory.validBlock_sound` | `src/lean/MorphMetatheory.lean` | PROVED | `[propext, Classical.choice, Quot.sound]` |
+| `Morph.Metatheory.scoped_case_split_sound` | `src/lean/MorphMetatheory.lean` | PROVED | `[propext, Classical.choice, Quot.sound]` |
+| `Morph.Metatheory.scope_weakening` | `src/lean/MorphMetatheory.lean` | PROVED | none |
+| `Morph.Metatheory.independent_swap_sound` | `src/lean/MorphMetatheory.lean` | PROVED | `[propext, Classical.choice, Quot.sound]` |
+| `Morph.Metatheory.frontend_independence` | `src/lean/MorphMetatheory.lean` | PROVED | none |
+| `Morph.Metatheory.statement_preservation` | `src/lean/MorphMetatheory.lean` | PROVED | none |
+| `Morph.Cert.validateTyCert_sound` | `src/lean/MorphCertValidator.lean` | PROVED | none |
+| `Morph.Cert.envAgrees_cons` | `src/lean/MorphCertValidator.lean` | PROVED | `[propext, Classical.choice, Quot.sound]` |
+| `Morph.Cert.validateExprCert_sound` | `src/lean/MorphCertValidator.lean` | PROVED | `[propext, Classical.choice, Quot.sound]` |
+| `Morph.Cert.validatePropCert_sound` | `src/lean/MorphCertValidator.lean` | PROVED | `[propext, Classical.choice, Quot.sound]` |
+| `Morph.Cert.validateStmtCert_sound` | `src/lean/MorphCertValidator.lean` | PROVED | `[propext, Classical.choice, Quot.sound]` |
+| `Morph.Scheduling.exists_admissible_schedule` | `src/lean/MorphScheduling.lean` | PROVED | `[propext, Classical.choice, Quot.sound]` |
+| `Morph.Scheduling.adjacent_swap_preserves_admissible` | `src/lean/MorphScheduling.lean` | PROVED | `[propext, Classical.choice, Quot.sound]` |
+| `Morph.Scheduling.connected_by_independent_swaps` | `src/lean/MorphScheduling.lean` | PROVED | `[propext, Classical.choice, Quot.sound]` |
+| `Morph.Scheduling.valid_under_admissible_schedule` | `src/lean/MorphScheduling.lean` | PROVED | `[propext]` |
+| `Morph.Scheduling.global_scheduling_invariance` | `src/lean/MorphScheduling.lean` | PROVED | `[propext, Classical.choice, Quot.sound]` |
+| `Morph.Scheduling.scoped_block_scheduling_invariance` | `src/lean/MorphScheduling.lean` | PROVED | `[propext, Classical.choice, Quot.sound]` |
+
+## Compiled End-to-End Benchmarks (`benchmarks/generated/`)
+
+| ID | Category | Theorem | Generated Lean | Statement Preserved | Status | Kernel Axioms |
+|---|---|---|---|---|---|---|
+| A | Polynomial identities | `(a - b)^2 = a^2 - 2ab + b^2` | `Bench_A.lean` | Yes (Python + TeX + Discourse) | PROVED | `[propext, Classical.choice, Quot.sound]` |
+| B | Elementary real inequalities | `2ab <= a^2 + b^2` | `Bench_B.lean` | Yes (Python + TeX + Discourse) | PROVED | `[propext, Classical.choice, Quot.sound]` |
+| C | Rational arithmetic | `b != 0 -> (a / b) * b = a` | `Bench_C.lean` | Yes (Python + TeX) | PROVED | `[propext, Classical.choice, Quot.sound]` |
+| D | Integer arithmetic | `2n + 1 != 2n` | `Bench_D.lean` | Yes (Python + TeX) | PROVED | `[propext, Quot.sound]` |
+| E | Quantified propositions | `forall x : Int, exists y : Int, x + y = 0` | `Bench_E.lean` | Yes (Python + TeX) | PROVED | `[propext, Classical.choice, Quot.sound]` |
+| F | Implications & conjunctions | `(P /\ Q) -> (Q /\ P)` | `Bench_F.lean` | Yes (Python + TeX) | PROVED | `[propext, Classical.choice, Quot.sound]` |
+| G | Scoped case analysis | `0 <= x^2` via `by_cases (0 <= x)` | `Bench_G.lean` | Yes (Python + TeX) | PROVED | `[propext, Classical.choice, Quot.sound]` |
+| H | Explicit theorem composition | `4ab <= (a + b)^2` via `am_gm_two`, `add_sq_expand` | `Bench_H.lean` | Yes (Python + TeX) | PROVED | `[propext, Classical.choice, Quot.sound]` |
+| I | Finite sums | `2 * sum_{i=0}^n i = n(n + 1)` | `Bench_I.lean` | Yes (Python + TeX) | PROVED | `[propext, Classical.choice, Quot.sound]` |
+| J | Basic induction | `2 * sum_{i=0}^n i = n(n + 1)` by induction | `Bench_J.lean` | Yes (Python + TeX) | PROVED | `[propext, Classical.choice, Quot.sound]` |
+| K | Matrix identities | `det(A * B) = det(A) * det(B)` (`Mat2 Int`) | `Bench_K.lean` | Yes (Python + TeX) | PROVED | `[propext, Classical.choice, Quot.sound]` |
+| L | Exact computational certificates | `17^2 + 144^2 = 145^2` via `decide` | `Bench_L.lean` | Yes (Python + TeX) | PROVED | none |
+
+## Round 2 Mathlib Benchmarks (`benchmarks/mathlib_generated/`, `lean-mathlib` / Mathlib `06535612`, `v4.35.0-rc2`)
+
+| ID | Category | Theorem | Generated Lean | Highest Trust Stage | Kernel Axioms |
+|---|---|---|---|---|---|
+| A | Linear algebra & linear maps | `T (a • x + b • y) = a • T x + b • T y` | `Mathlib_A.lean` | `SEMANTICALLY_CERTIFIED` | `[propext, Classical.choice, Quot.sound]` |
+| B | Matrix multiplication & determinants | `(A * B).det = A.det * B.det` (`Matrix (Fin n) (Fin n) ℤ`) | `Mathlib_B.lean` | `SEMANTICALLY_CERTIFIED` | `[propext, Classical.choice, Quot.sound]` |
+| C | Inner product spaces | `inner ℝ (x + y) z = inner ℝ x z + inner ℝ y z` | `Mathlib_C.lean` | `SEMANTICALLY_CERTIFIED` | `[propext, Classical.choice, Quot.sound]` |
+| D | Cauchy-Schwarz inequalities | `\|inner ℝ x y\| ≤ ‖x‖ * ‖y‖` | `Mathlib_D.lean` | `SEMANTICALLY_CERTIFIED` | `[propext, Classical.choice, Quot.sound]` |
+| E | Orthogonal projections | `inner ℝ (K.starProjection x) y = inner ℝ x (K.starProjection y)` | `Mathlib_E.lean` | `SEMANTICALLY_CERTIFIED` | `[propext, Classical.choice, Quot.sound]` |
+| F | Operator norm inequalities | `‖S.comp T‖ ≤ ‖S‖ * ‖T‖` | `Mathlib_F.lean` | `SEMANTICALLY_CERTIFIED` | `[propext, Classical.choice, Quot.sound]` |
+| G | Finite-dimensional spectral arguments | Symmetric `T`, `T u = λ • u`, `T v = μ • v`, `λ ≠ μ` → `inner ℝ u v = 0` | `Mathlib_G.lean` | `SEMANTICALLY_CERTIFIED` | `[propext, Classical.choice, Quot.sound]` |
+| H | Group homomorphisms | `f (x * y⁻¹) = f x * (f y)⁻¹` | `Mathlib_H.lean` | `SEMANTICALLY_CERTIFIED` | `[propext, Classical.choice, Quot.sound]` |
+| I | Ring and field identities | `(a + b)^3 = a^3 + 3a^2b + 3ab^2 + b^3` in arbitrary `[CommRing R]` | `Mathlib_I.lean` | `SEMANTICALLY_CERTIFIED` | `[propext, Classical.choice, Quot.sound]` |
+| J | Modular arithmetic & congruences | `a ≡ b [ZMOD n] → c ≡ d [ZMOD n] → a * c ≡ b * d [ZMOD n]` | `Mathlib_J.lean` | `SEMANTICALLY_CERTIFIED` | `[propext, Classical.choice, Quot.sound]` |
+| K | Limits and continuity | `Tendsto f atTop (nhds L1) → Tendsto g atTop (nhds L2) → Tendsto (f+g) atTop (nhds (L1+L2))` | `Mathlib_K.lean` | `SEMANTICALLY_CERTIFIED` | `[propext, Classical.choice, Quot.sound]` |
+| L | Finite sums & quantitative bounds | `(∀ i < n, f i ≤ c) → ∑ i ∈ range n, f i ≤ n * c` | `Mathlib_L.lean` | `SEMANTICALLY_CERTIFIED` | `[propext, Classical.choice, Quot.sound]` |
+| M | Measure-theoretic statements | `A ⊆ B → μ A ≤ μ B` | `Mathlib_M.lean` | `SEMANTICALLY_CERTIFIED` | `[propext, Classical.choice, Quot.sound]` |
+| N | Complex arithmetic | `starRingEnd ℂ (z + w) = starRingEnd ℂ z + starRingEnd ℂ w` | `Mathlib_N.lean` | `SEMANTICALLY_CERTIFIED` | `[propext, Classical.choice, Quot.sound]` |
+| O | Structured induction | `∀ n : ℕ, n < 2 ^ n` by induction | `Mathlib_O.lean` | `SEMANTICALLY_CERTIFIED` | `[propext, Classical.choice, Quot.sound]` |
+| H1 | Held-out: Matrix trace cyclic | `trace (A * B) = trace (B * A)` | `Mathlib_H1.lean` | `SEMANTICALLY_CERTIFIED` | `[propext, Classical.choice, Quot.sound]` |
+| H2 | Held-out: Operator pointwise bound | `‖T x‖ ≤ ‖T‖ * ‖x‖` | `Mathlib_H2.lean` | `SEMANTICALLY_CERTIFIED` | `[propext, Classical.choice, Quot.sound]` |
+| H3 | Held-out: Continuity of sum | `Continuous f → Continuous g → Continuous (fun x => f x + g x)` | `Mathlib_H3.lean` | `SEMANTICALLY_CERTIFIED` | `[propext, Classical.choice, Quot.sound]` |
+| H4 | Held-out: Measure subadditivity | `μ (A ∪ B) ≤ μ A + μ B` | `Mathlib_H4.lean` | `SEMANTICALLY_CERTIFIED` | `[propext, Classical.choice, Quot.sound]` |
+| H5 | Held-out: Complex difference of squares | `(z + w) * (z - w) = z^2 - w^2` | `Mathlib_H5.lean` | `SEMANTICALLY_CERTIFIED` | `[propext, Classical.choice, Quot.sound]` |
+
+## Round 3 Research-Level Mathlib Benchmarks (`benchmarks/research_generated/`, `lean-mathlib`)
+
+| ID | Area | Theorem | Generated Lean | `P ↔ Q` Cert | Highest Trust Stage |
+|---|---|---|---|---|---|
+| R1 | Finite-dimensional Hilbert spaces | `‖x + y‖^2 + ‖x - y‖^2 = 2‖x‖^2 + 2‖y‖^2` | `Research_R1.lean` | Yes | `SEMANTICALLY_CERTIFIED` |
+| R2 | Orthogonal decompositions | `x = P_K(x) + (x - P_K(x))` | `Research_R2.lean` | N/A (Subspace instance) | `SEMANTICALLY_CERTIFIED` |
+| R3 | Operator inequalities | `‖S + T‖ ≤ ‖S‖ + ‖T‖` | `Research_R3.lean` | Yes | `SEMANTICALLY_CERTIFIED` |
+| R4 | Positive semidefinite matrices | `Matrix.PosSemidef (Aᴴ * A)` over `ℝ` | `Research_R4.lean` | Yes | `SEMANTICALLY_CERTIFIED` |
+| R5 | Schur complements | `0 < a ∧ 0 ≤ ac - b^2 → 0 ≤ ax^2 + 2bxy + cy^2` | `Research_R5.lean` | Yes | `SEMANTICALLY_CERTIFIED` |
+| R6 | Determinant identities | `det(Aᵀ * B) = det(A) * det(B)` | `Research_R6.lean` | Yes | `SEMANTICALLY_CERTIFIED` |
+| R7 | Norm estimates | `\|‖x‖ - ‖y‖\| ≤ ‖x - y‖` | `Research_R7.lean` | Yes | `SEMANTICALLY_CERTIFIED` |
+| R8 | Exact rational certificates | `(1/2)^2 + (1/3)^2 < 1/2` (`norm_num`) | `Research_R8.lean` | Yes | `SEMANTICALLY_CERTIFIED` |
+| R9 | Convergence arguments | `Tendsto f L1 → Tendsto g L2 → Tendsto (c·f + g) (c·L1 + L2)` | `Research_R9.lean` | Yes | `SEMANTICALLY_CERTIFIED` |
+| R10 | Valuation & congruence arithmetic | `a ≡ b [ZMOD n] → a^k ≡ b^k [ZMOD n]` | `Research_R10.lean` | Yes | `SEMANTICALLY_CERTIFIED` |
+
+All entries above contain zero `sorry`, zero `admit`, and zero custom axioms.
+
+
+---
+
+## Round 4 Machine-Checked Lean 4 Metatheory Declarations (27 Declarations across 4 New Modules)
+
+| Module | Declarations | Status | Axioms |
+|--------|-------------|--------|--------|
+| `src/lean/MorphLambek.lean` (`Morph.Linguistics`) | `compositionality_rdiv`, `compositionality_ldiv`, `left_residuation`, `right_residuation`, `grammatical_not_logically_valid`, `sem_id_comp`, `sem_comp_id`, `sem_comp_assoc`, `compile_preserves_id` | PROVED | None |
+| `src/lean/MorphDiscourse.lean` (`Morph.Discourse`) | `introEntity_preserves_wf`, `introAssumption_preserves_wf`, `deriveEstablished_preserves_wf`, `discharged_hyp_inaccessible`, `attr_div_sound`, `transduceExpr_preserves_denotation`, `transduceProp_preserves_denotation` | PROVED | None / Standard Lean (`propext`, `Classical.choice`, `Quot.sound`) |
+| `src/lean/MorphInformation.lean` (`Morph.Information`) | `det_preservation_implies_zero_risk_loss`, `sufficiency_not_logical_validity`, `fin_pigeonhole`, `zero_distortion_cardinality_bound`, `mdl_amortized_dominance`, `mdl_overhead_counterexample` | PROVED | Standard Lean (`propext`, `Classical.choice`, `Quot.sound`) |
+| `src/lean/MorphRepComplexity.lean` (`Morph.Complexity`) | `certified_representation_transfer`, `admin_transfer_and_separation`, `complexity_transfer_lower_bound`, `context_pressure_scheduling_reduction`, `dag_sharing_sound` | PROVED | None / Standard Lean (`propext`, `Classical.choice`, `Quot.sound`) |
+
+All 11 Lean modules (`lake build Morphed`, 24 jobs) contain zero `sorry`, zero `admit`, zero `sorryAx`, and zero custom axioms.
+
+
+---
+
+## Round 5 Machine-Checked Lean 4 Bidirectional Metatheory Declarations (23 Declarations across 5 New Modules)
+
+| Module | Declarations | Status | Axioms |
+|--------|-------------|--------|--------|
+| `src/lean/MorphReverseSemantics.lean` (`Morph.Reverse`) | `decodeLeanExpr_sound`, `reverse_statement_soundness`, `decode_encode_expr`, `forward_reverse_semantic_stability`, `unsupported_never_approximated` | PROVED | None / Standard Lean |
+| `src/lean/MorphProofDecompilation.lean` (`Morph.Decomp`) | `proof_decompilation_soundness`, `recompileND_sound`, `compositional_decompilation`, `decompile_scope_preservation` | PROVED | None / `propext` |
+| `src/lean/MorphSemanticGeneration.lean` (`Morph.SemGen`) | `interp_genPhrase`, `parse_genDiscourseProof`, `semantic_generation_soundness`, `discourse_non_uniqueness` | PROVED | None / `propext` |
+| `src/lean/MorphExpositionCompression.lean` (`Morph.ExpComp`) | `elimUnusedSteps_length_le`, `elimUnused_sound`, `eqChain_compression_sound`, `shortest_not_clearest_tradeoff` | PROVED | None / `propext` |
+| `src/lean/MorphBidirectional.lean` (`Morph.Bidirectional`) | `reverse_forward_verification`, `roundTripProp_semEquiv`, `quotient_roundtrip_id`, `forward_non_injective_info_loss`, `prism_det_exposition_sufficiency`, `statistical_sufficiency_not_proof_validity` | PROVED | None / Standard Lean |
+
+All 16 Lean modules (`lake build Morphed`, 34 jobs) contain zero `sorry`, zero `admit`, zero `sorryAx`, and zero custom axioms.

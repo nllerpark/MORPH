@@ -1,0 +1,12 @@
+# MORPH Round 5 — Remaining Obligations & Honest Limitations
+
+**Epistemic Status**: `OPEN OBLIGATION` ledger
+
+| ID | Area | Remaining Obligation / Limitation | Current Mitigation |
+|----|------|-----------------------------------|--------------------|
+| **OB-R5-01** | Metric / Custom Constant Decoding | 9/102 extracted declarations (`Dist.dist` in 4 metric lemmas, `id` in `continuous_id`, and 4 custom Lean metatheory constants) decode partially with explicit `opaque_terms`. | Honestly labeled `PARTIAL_EXPOSITION` with `Opaque Terms Preserved`; never silently approximated. |
+| **OB-R5-02** | Round-Trip Coverage on Nonlinear / Field Certificates | 8/10 round-trip targets reached `ROUND_TRIP_VERIFIED`; 2 (`elem_07_am_gm_2`, `elem_11_rat_div_cancel`) reached `EXPOSITION_SEMANTICALLY_CERTIFIED` because forward discourse lowering didn't automatically attach explicit `By theorem sq_nonneg` / `field_simp` directives on reconstructed steps. | Statement equivalence is still hash-certified; emitting explicit tactic-free intermediate algebraic steps in controlled discourse will close the remaining 2/10. |
+| **OB-R5-03** | General Dependent Types & Higher-Order Proofs | `MorphReverseSemantics.lean` mechanizes soundness for the scalar arithmetic + FOL fragment; arbitrary dependent type families (e.g., dependent sheaves, category-theoretic functors in Mathlib) are outside the mechanized decoder. | Unsupported expressions decode to `opaque` and never claim `STATEMENT_SEMANTICALLY_CERTIFIED`. |
+| **OB-R5-04** | Deep Tactic Term Inversion | Complex `aesop`/`simp`/`grind` proof terms can exceed `value_depth=16` or erase intermediate strategy steps (proved irrecoverable in general by `forward_non_injective_info_loss`). | Honestly classified as `CERTIFIED_ALTERNATIVE_DERIVATION`, `VERIFIED_THEOREM_REFERENCE`, or `PARTIAL_EXPLANATION`. |
+| **OB-R5-05** | Empirical Human Mathematician Study | No human-subject comprehension study was conducted in Round 5 (only structural metrics + PRISM audit). | Reproducible human-study protocol provided in `docs/ROUND5_EXPERIMENTAL_RESULTS.md`; structural metrics are never conflated with measured human comprehension. |
+| **OB-R5-06** | General Logical Equivalence Undecidability in `morph sync` | Determining whether two syntactically different changed Lean statements are logically equivalent is undecidable in general. | `compare_manifests` checks exact digest, alpha-invariant De Bruijn hash, and structural hypothesis strengthening/weakening, returning `UNKNOWN` otherwise. |

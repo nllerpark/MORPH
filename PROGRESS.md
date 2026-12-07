@@ -1,0 +1,198 @@
+# MORPH Progress Log
+
+This document records the milestones achieved during the development of the
+MORPH compiler, its Semantic Integrity Layer, and Implementation Round 1.
+
+## Prior Milestones (Preserved Baseline)
+
+* **Environment inspection** – Verified Python 3.14.2, Lean 4.36.0, Lake 5.0.0.
+* **Minimal language** – Defined `Expr`, `Ty`, typing rules, and evaluator in
+  `src/lean/Morphed.lean`.
+* **Identity translation** – Implemented a Python‑to‑Lean translator (`src/morph_translator.py`)
+  that emits Lean code using the `Expr` datatype.
+* **Semantic Integrity Layer** – Added fingerprint embedding, verification, and
+  regression tests (`src/semantic_integrity.py`, `tests/test_semantic_integrity.py`).
+* **Lean library configuration** – Fixed `lakefile.lean` and added `SemanticIntegrity`
+  to the library roots.
+* **Documentation** – Created introductory docs for semantic integrity, definition
+  soundness, underdetermination, mutation benchmark, quantitative information loss,
+  and dynamic sufficiency.
+* **SemanticIntegrity fix** – Fixed pattern matching in `SemanticIntegrity.lean`
+  by using dot-prefixed constructors (`.var`, `.add`, …).
+
+## Implementation Round 1 — Multi-Frontend Mathematical Proof Compiler
+
+* **Repository Audit** – Recorded baseline state (branch `main`, no prior commits,
+  all existing files preserved untouched except syntax repair in `RepresentationBoundary.lean`
+  and root registration in `lakefile.lean`). Verified Lean 4.36.0 + `Std` environment
+  (`packages: []` in `lake-manifest.json`).
+* **Lean Runtime & Formal Metatheory (`src/lean/`)**:
+  * Repaired comment/bind syntax in `src/lean/RepresentationBoundary.lean` and verified
+    `representation_boundary_integrity` under `lake build Morphed` (axioms: `[propext]`).
+  * Added zero-axiom `src/lean/MorphRuntime.lean` with linearly ordered field lemmas
+    (`sq_nonneg`, `mul_nonneg_of_nonneg`, `am_gm_two`, `four_mul_le_add_sq`, `div_pos_of_pos`,
+    non-vacuity witness `ordered_field_nonvacuous`), finite sums (`finSumNat`, `gauss_sum_nat`),
+    exact 2×2 matrices (`Mat2.det_mul`, `Mat2.trace_add`, `Mat2.trace_mul_comm`), and exact
+    computational certificate helpers.
+  * Added `src/lean/MorphMetatheory.lean` proving full progress & type preservation for
+    `Morphed.Expr` (`morphed_type_soundness`), SSA proof block soundness (`validBlock_sound`),
+    scoped case-split soundness (`scoped_case_split_sound`), scope weakening (`scope_weakening`),
+    independent-step scheduling soundness (`independent_swap_sound`), frontend independence
+    (`frontend_independence`), and statement preservation (`statement_preservation`) — all
+    zero `sorry`, zero custom axioms.
+* **Multi-Frontend Compiler Architecture (`src/morph/`)**:
+  * Implemented unified AST & mathematical type system (`types.py`, `ast_nodes.py`, `diagnostics.py`).
+  * Implemented MLIR-inspired SSA Typed Proof IR with lexical scopes (`ir.py`).
+  * Implemented three frontends: safe AST-only mathematical Python (`python_frontend.py`),
+    strict disambiguating mathematical TeX (`tex_frontend.py`), and Controlled Mathematical
+    Discourse (`discourse_frontend.py`).
+  * Implemented lowering, bidirectional typechecker with division-obligation detection and
+    goal classification, scoped dependency graph with cycle detection & topological scheduling,
+    alpha-canonical statement preservation checker, and environment-aware theorem registry.
+  * Implemented scope-aware Lean 4 emitter with line-level `SourceMap`, actual Lean 4 compiler
+    verification driver (`lake env lean`), `#print axioms` & forbidden-token auditor,
+    source-mapped mathematical diagnostic translator, and bounded local IR node repair.
+  * Implemented model-independent local LLM JSON protocol (`protocol.py`) and full CLI
+    (`./morph parse|lower|compile|verify|explain|protocol`).
+* **End-to-End Benchmarks & Verification**:
+  * Verified **12/12 positive benchmarks (A–L)** against the actual Lean 4.36.0 kernel
+    with 100% statement preservation, 100% clean axiom audits, and 0 compiler warnings
+    (artifacts in `benchmarks/generated/Bench_A.lean`–`Bench_L.lean` and `benchmark_report.json`).
+  * Verified multi-frontend independence across Python, TeX, and Controlled Mathematical Discourse.
+  * Verified **7/7 negative tests (N1–N7)** (false theorem, missing denominator assumption,
+    invalid type, invalid branch scope, unsupported operation, ambiguous TeX, numerical
+    loop masquerading as proof) are properly rejected or flagged `OPEN`/`TESTED`.
+  * Verified all **13/13 automated tests** (`tests/test_morph_compiler.py` +
+    `tests/test_semantic_integrity.py`).
+* **Foundational & Architectural Docs** – Added `docs/MATHEMATICAL_FOUNDATIONS.md` and
+  `docs/COMPILER_ARCHITECTURE.md`.
+
+## Implementation Round 2 — Mathlib Linking, Semantic Audit, and Real-World Proof Compilation
+
+* **Round 1 Freeze & Independent Audit**:
+  * Froze SHA-256 checksums of all 69 Round 1 files in `research/state/ROUND1_BASELINE.json`.
+  * Published independent theorem-by-theorem critique in `docs/ROUND1_AUDIT.md`, explicitly
+    documenting that `MorphMetatheory.lean` models a separate abstract integer fragment and
+    does **not** establish mechanized correspondence with the executable Python compiler.
+* **Dual Backend Profiles (`src/morph/env_config.py`)**:
+  * Preserved standalone `lean-core` (`leanprover/lean4:v4.36.0`, `Init`/`Std`/`MorphRuntime`).
+  * Added `lean-mathlib` reusing local prebuilt Mathlib `06535612` (`leanprover/lean4:v4.35.0-rc2`
+    at `/Users/ada/opt/finer/lean`) read-only with zero downloads or rebuilds.
+* **Environment-Backed Theorem Linker (`src/morph/passes/linker.py`)**:
+  * Implemented live `Lean.Meta` / `Lean.Environment` declaration lookup, signature/typeclass
+    extraction, candidate ranking, live Lean applicability verification, and disk caching
+    (`.morph_cache/linker_cache.json`). Successfully discovered Mathlib `06535612` API updates
+    (`Submodule.starProjection`, `Mathlib.Basic.Complex.Basic`, `abs_real_inner_le_norm`,
+    `Matrix.det_mul`, `ContinuousLinearMap.opNorm_comp_le`, `MeasureTheory.measure_mono`).
+* **Adversarial Semantic Audit, Extended IR, & 5-Stage Security Trust Boundary**:
+  * Added `src/morph/security.py` blocking raw Lean injection (`sorry`, `admit`, `axiom`, `:= by`,
+    `#eval`, `unsafe`) and path traversal.
+  * Added `src/morph/passes/semantic_audit.py` catching `Nat` truncating subtraction, `Int`
+    truncating division, variable shadowing/capture, vacuous/inconsistent assumptions, quantifier
+    and strict/non-strict flips, plus independent inspection of Lean's actual `#check @<thm>`
+    elaborated theorem type.
+  * Extended `ProofIR` with `TypeclassConstraint`, scoped `MetaVar`, `implicit_deps`, `metavar_deps`,
+    dependent matrix dimensions, and higher-order lambdas/applications; upgraded `dependency.py`
+    scheduler to respect implicit & metavariable dependencies.
+  * Separated 5 independent trust stages (`SOURCE_VALIDATED`, `IR_VALIDATED`, `TARGET_ELABORATED`,
+    `KERNEL_VERIFIED`, `SEMANTICALLY_CERTIFIED`).
+* **Advanced Mathlib Benchmarks A–O + Held-Out H1–H5 (`benchmarks/mathlib_suite.py`)**:
+  * Verified **20/20** Mathlib benchmarks (**15/15 categories A–O** + **5/5 held-out structural
+    variations H1–H5**) reaching `PROVED` and `SEMANTICALLY_CERTIFIED` against live Mathlib `06535612`,
+    with minimal auto-selected imports and zero hardcoded per-benchmark Lean output.
+* **Local LLM Blind Benchmark (`benchmarks/llm_blind_benchmark.py`, `docs/MORPH_SOURCE_SPEC.md`)**:
+  * Ran a live blind head-to-head benchmark using local Ollama `llama3.1:8b` across 8 theorems
+    (strict automated leak-guard ensuring zero Lean syntax, tactic names, or Mathlib names in
+    MORPH prompts; `astop` telemetry recorded before/after):
+    * **MORPH (blind, zero Lean knowledge)**: **1/8 first-pass**, **4/8 (50%) verified &
+      `SEMANTICALLY_CERTIFIED` after <= 2 mathematical repair rounds**, **37.1s** total runtime,
+      **1,719** completion tokens.
+    * **Direct Lean 4 (same `llama3.1:8b`, same 8 theorems, full Mathlib)**: **0/8 (0%)
+      first-pass**, **0/8 (0%) after <= 2 repair rounds**, **126.6s** total runtime, **1,909**
+      completion tokens.
+  * Full raw results recorded in `benchmarks/llm_blind_results.json`.
+
+## Implementation Round 3 — Certified Translation Validation, Scoped Scheduling Invariance, and Controlled Multi-Model Experiment
+
+* **Lean-Verified Translation Certificate Validator (`src/lean/MorphCertValidator.lean`)**:
+  * Defined independent `SourceExpr`/`SourceProp` and `TargetExpr`/`TargetProp` denotational
+    semantics over exact rationals with domain predicates (`Nat`/`Int`/`Rat`), binder-capture
+    checking (`noBinderCapture`), executable validator `validateStmtCert`, and machine-checked
+    non-circular soundness theorem `Morph.Cert.validateStmtCert_sound` (zero `sorry`, zero
+    custom axioms).
+* **Global Scoped Proof Scheduling Invariance (`src/lean/MorphScheduling.lean`)**:
+  * Modeled unified explicit + implicit + metavariable dependencies and lexical `ScopedBlock`
+    regions (`flat`, `caseSplit`, `induction`) without flattening dependent scopes.
+  * Proved `exists_admissible_schedule`, `adjacent_swap_preserves_admissible`,
+    `connected_by_independent_swaps`, `valid_under_admissible_schedule`,
+    `global_scheduling_invariance`, and `scoped_block_scheduling_invariance` (zero `sorry`,
+    zero custom axioms).
+* **Certificate-Producing Pipeline & Independent `P ↔ Q` Oracle**:
+  * Added `src/morph/passes/cert_builder.py` and `src/morph/passes/independent_oracle.py`.
+  * Compiled theorems now emit kernel-checked `_cert_valid := by decide`,
+    `_sem_equiv := Morph.Cert.validateStmtCert_sound ...`, and `_stmt_iff : P_oracle ↔ Q_emitted`.
+* **Source Ergonomics Upgrade**:
+  * Added Pythonic quantifier generators (`all(... for x in T)`, `any(... for y in T)`),
+    Curry-Howard proof-handle returns (`return h`, `return h1 and h2`), and `if cond: ... return ...`
+    implication syntax in `src/morph/frontends/python_frontend.py` and `docs/MORPH_SOURCE_SPEC.md`.
+* **Research-Level Mathlib Benchmarks (`benchmarks/research_math_suite.py`)**:
+  * Verified **10/10** research-level theorems (`R1–R10`: Hilbert-space parallelogram law,
+    orthogonal projection decomposition, operator norm triangle inequality, PSD Gram matrix
+    `Matrix.PosSemidef (Aᴴ * A)`, 2×2 Schur complement positivity, determinant of transpose-product,
+    reverse triangle inequality, exact rational certificate, scaled-sum sequence convergence,
+    and modular power congruence) — all `PROVED` and `SEMANTICALLY_CERTIFIED`.
+* **12-Category Adversarial Mutation Suite (`tests/test_round3_adversarial.py`)**:
+  * Verified **12/12 (100% detection coverage)** across quantifier reversal, binder capture
+    (both compiler and Lean `MorphCertValidator`), altered constants, strict/non-strict swap,
+    hidden hypotheses, type substitution, incorrect coercions, inconsistent assumptions, false
+    theorem references, dependency omission, invalid scheduling (both compiler and Lean
+    `MorphScheduling.Admissible`), and corrupted translation certificates rejected by Lean `decide`.
+* **Controlled 40-Theorem × 3-Arm × 2-Model Blind Experiment (`benchmarks/controlled_experiment.py`)**:
+  * Ran 240 paired trials across `llama3.1:8b` and `qwen3.5:9b` (`think: false`, `N=40` randomized
+    theorems with 15 held-out, `temperature=0.1`, `seed=42`, `max_repairs=1`, `astop` telemetry):
+    * **`llama3.1:8b`**: Arm A (Direct Lean) `1/40` (2.5%), **Arm B (MORPH Blind) `14/40` (35.0%, 95% CI `[22.1%, 50.5%]`, 14/14 kernel-certified)**, Arm C (Assisted Lean) `6/40` (15.0%); McNemar B vs A $p = 0.000977$, B vs C $p = 0.0574$.
+    * **`qwen3.5:9b`**: Arm A (Direct Lean) `5/40` (12.5%), **Arm B (MORPH Blind) `26/40` (65.0%, 95% CI `[49.5%, 77.9%]`, 26/26 kernel-certified)**, Arm C (Assisted Lean) `3/40` (7.5%); McNemar B vs A $p = 4.9\times 10^{-5}$, B vs C $p < 10^{-6}$.
+  * Full raw metrics recorded in `benchmarks/controlled_experiment_results.json`.
+
+
+
+## Implementation Round 4 — Mathematical Linguistics, Information Theory, and Certified Semantic Compilation
+
+* **Round 3 Baseline Frozen (`research/state/ROUND3_BASELINE.json`)**:
+  * Recorded SHA-256 checksums for all 120 Round 3 files; preserved all Round 1–3 code, tests, and benchmarks intact.
+* **4 New Machine-Checked Lean 4 Metatheory Modules (11 Modules Total, 24 Build Jobs, 0 Errors/Warnings, 27 New Verified Declarations, Zero `sorry`/Custom Axioms)**:
+  * `src/lean/MorphLambek.lean`: Noncommutative Lambek calculus (`LambekSeq`), Montague compositionality (`compositionality_rdiv`, `compositionality_ldiv`), exact residuation (`left_residuation`, `right_residuation`), counterexample (`grammatical_not_logically_valid`), semantic category laws (`sem_id_comp`, `sem_comp_id`, `sem_comp_assoc`, `compile_preserves_id`).
+  * `src/lean/MorphDiscourse.lean`: Structured DRS `D = (U, C, H, B, E, O)` (`introEntity_preserves_wf`, `introAssumption_preserves_wf`, `deriveEstablished_preserves_wf`, `discharged_hyp_inaccessible`), partial-division attribute soundness (`attr_div_sound`), binding-aware De Bruijn tree transducers (`transduceExpr_preserves_denotation`, `transduceProp_preserves_denotation`).
+  * `src/lean/MorphInformation.lean`: Zero Bayes-risk loss (`det_preservation_implies_zero_risk_loss`), sufficiency counterexample (`sufficiency_not_logical_validity`), constructive pigeonhole & zero-distortion compression bound (`fin_pigeonhole`, `zero_distortion_cardinality_bound`), MDL amortized dominance & overhead counterexample (`mdl_amortized_dominance`, `mdl_overhead_counterexample`).
+  * `src/lean/MorphRepComplexity.lean`: Vector proof complexity `(mathCost, adminCost)` Theorems A–F (`certified_representation_transfer`, `admin_transfer_and_separation`, `complexity_transfer_lower_bound`), peak-live-context scheduling reduction (`context_pressure_scheduling_reduction`), and common subproof sharing soundness (`dag_sharing_sound`).
+* **Round 4 Compiler Packages & Passes**:
+  * `src/morph/linguistics/{lambek_grammar,compositional_semantics,discourse_context}.py`
+  * `src/morph/semantics/{attribute_constraints,tree_transducer}.py`
+  * `src/morph/information/{metrics,semantic_compression}.py` + `docs/MORPH_SOURCE_SPEC_COMPACT.md` (-70.24% static spec size)
+  * `src/morph/passes/context_pressure_scheduling.py`
+  * Integrated into `MorphCompiler` (`src/morph/pipeline.py`) with causal ablation toggles.
+* **Round 4 Test Suites (`tests/test_round4_linguistics.py`, `tests/test_round4_compression_scheduling.py`)**:
+  * **16/16** tests passing across all 12 targeted linguistic families, attribute constraints, De Bruijn transducers, DAG sharing, context-pressure scheduling, and vector complexity.
+* **Deterministic Causal Ablations (`benchmarks/round4_ablation.py`, `benchmarks/round4_ablation_results.json`)**:
+  * Lambek+DRT discourse **6/6 (100%) vs 0/6 (0%)** legacy Round 1 discourse; DAG sharing **-40% to -50% IR nodes**; context-pressure scheduling **-14.3% to -20.0% avg live context** (admissibility preserved, Lean-verified); attribute constraints **3/3 vs 2/3** (catching unguarded partial division).
+* **Controlled 7-Arm Held-Out Experiment (`benchmarks/round4_experiment.py`, `benchmarks/round4_experiment_results.json`, 20 Fresh Held-Out Theorems × 2 Models = 280 Trials, `astop` Telemetry Recorded)**:
+  * **`qwen3.5:9b`**: Arm A (Direct Lean) `6/20`, Arm B (Assisted Lean w/ per-thm hint, uncertified) `15/20`, Arm C (MORPH R3 Full Spec) `9/20` (38,220 in tok), Arm D (MORPH R4 Compact Python) `6/20` (18,673 in tok, **-51.1%**), **Arm E (MORPH R4 Discourse Lambek+DRT) `12/20` (60%, 12/12 certified, 12,972 in tok, -66.1% vs C)**, Arm F (Unopt) `6/20`, Arm G (Uncertified diagnostic) `8/20` (**4/8 = 50% silent statement slips caught by certification!**).
+  * **`llama3.1:8b`**: Arm A `2/20`, Arm B `10/20`, Arm C `5/20` (37,917 in tok), Arm D `3/20` (16,954 in tok, **-55.3%**), Arm E `3/20` (13,568 in tok, **-64.2%**), Arm F `3/20`, Arm G `3/20`.
+* **19 Round 4 Technical Reports**: All 19 `docs/ROUND4_*.md` deliverables completed and cross-referenced.
+
+## Implementation Round 5 — Certified Mathematical Proof Decompilation, Bidirectional Semantics, and Human-Readable Mathematics
+
+* **Round 4 Baseline Frozen (`research/state/ROUND4_BASELINE.json`, `docs/ROUND5_FROZEN_BASELINE.md`)**:
+  * Recorded SHA-256 checksums for all 163 Round 4 files; preserved all Round 1–4 code, Lean proofs, and tests intact.
+* **5 New Machine-Checked Lean 4 Bidirectional Metatheory Modules (16 Modules Total, 34 Build Jobs, 0 Errors/Warnings, 23 New Verified Declarations, Zero `sorry`/Custom Axioms)**:
+  * `src/lean/MorphReverseSemantics.lean`, `MorphProofDecompilation.lean`, `MorphSemanticGeneration.lean`, `MorphExpositionCompression.lean`, `MorphBidirectional.lean` — proving **Theorems A–H**, semantic quotient retraction (`quotient_roundtrip_id`), PRISM deterministic exposition sufficiency, and formal impossibility/tradeoff counterexamples.
+* **Deterministic LLM-Independent Reverse Compiler & Exposition Stack**:
+  * Real `Lean.Environment` / `Lean.Expr` / `ConstantInfo` / `Lean.collectAxioms` extractor (`src/morph/reverse/lean_environment.py`), reverse semantics (`expression_decoder.py`), Curry–Howard proof-term & tactic-certificate decompilers (`proof_term_decoder.py`, `certificate_decoder.py`), reverse Lambek/Montague/DRT generation (`semantic_generation.py`, `discourse_generation.py`), certified exposition compression (`proof_compression.py`), PRISM audit & human vector complexity (`exposition_metrics.py`), Levels 1–6 TeX & Markdown backends (`tex_emitter.py`, `markdown_emitter.py`, `document_builder.py`), and formal synchronization (`synchronization.py`).
+  * CLI extended with `decompile`, `document`, `roundtrip`, `audit-exposition`, and `sync`.
+* **Round 5 Tests & 19-Category Adversarial Suite**:
+  * `tests/test_round5_reverse_compiler.py` (**6/6 PASS**, including real Mathlib `.olean` decompilation, true Lean-kernel round-trip, Level 6 dependency ordering, sync change classification, CLI).
+  * `tests/test_round5_adversarial.py` (**19/19 = 100% detection** across all reverse-compilation mutation categories `RM01–RM19`).
+* **104-Declaration 4-Tier Benchmark, 6-Arm Comparison & Ablations (`benchmarks/round5_benchmark.py`)**:
+  * Extracted **102/104** real Lean/Mathlib declarations (102/102 clean axioms & proof terms), fully decoded **93/102 (91.2%)** with **9/102 (8.8%)** honestly preserved as `PARTIAL_EXPOSITION` opaque terms, achieved **8/10** full kernel `ROUND_TRIP_VERIFIED`, compressed Level 4 vs Level 3 steps by **-44.57%** (`341 → 189`) and TeX bytes by **-20.00%** with **0.0000** PRISM sufficiency loss (`0.9979`), and generated Level 6 project artifacts in `benchmarks/round5_artifacts/`.
+  * Strictly separated optional Arm F (`qwen3.5:9b`, 12 theorems): **0/12 certified**, missed classical-axiom disclosure on **3/12** declarations (`4,447` tokens).
+* **24 Round 5 Technical Reports**: All 24 `docs/ROUND5_*.md` deliverables completed and verified.

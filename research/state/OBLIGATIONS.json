@@ -1,0 +1,10 @@
+[
+  "Mechanized correspondence between executable Python compiler (src/morph/) and Lean metatheory (MorphMetatheory.lean)",
+  "Kernel-checked Iff equivalence certificates against an independent secondary Lean parser for full Mathlib statements",
+  "TeX frontend coverage for inner products, norms, linear maps, limits, and measures",
+  "Full Dedekind-complete analysis and spectral decomposition theorems",
+  "General Kahn permutation induction with implicit metavariable dependencies in Lean",
+  "Local LLM quantifier ergonomics to push ordinary 8B models above 4/8 blind verification",
+  "Native MLIR morph dialect bridge",
+  "Complexity bounds (S6-S7)"
+]

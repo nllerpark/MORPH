@@ -1,0 +1,15 @@
+% MORPH_SYNC_MANIFEST: {"assumptions":["a <= b","b <= c"],"axioms":["propext","Quot.sound"],"certification_status":"EXPOSITION_SEMANTICALLY_CERTIFIED","conclusion_str":"(a + 1) <= (c + 1)","debruijn_hash":"70aebafcf7a97df7516a4a73","declaration":"shifted_transitivity","dependency_digest":"8edfbec50e743f5a941ec5cc","module_imports":["Lean"],"morph_version":"0.5.0-round5","profile":"lean-core","proof_digest":"55759d608a7146ee8145b19e","source_file":"examples/project_exposition/mini_project.lean","statement_digest":"612f14b85efd59f64fff9125","toolchain":"Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"}
+% MORPH Reverse Compilation Level: exposition
+% Verification Status: EXPOSITION_SEMANTICALLY_CERTIFIED
+\begin{theorem}[shifted\_transitivity]\label{thm:shifted_transitivity}
+For every $a, b, c \in \mathbb{Z}$, assume (h1)\; $a \leq b$, (h2)\; $b \leq c$. Then
+\[
+  a + 1 \leq c + 1.
+\]
+\end{theorem}
+\begin{proof}[Proof]
+Direct instantiation of \texttt{step\_shift}. In particular, s1 : (a + 1) <= (b + 1).
+Direct instantiation of \texttt{step\_shift}. In particular, s2 : (b + 1) <= (c + 1).
+Direct instantiation of \texttt{Decidable.byContradiction}. In particular, Apply verified theorem \texttt{Decidable.byContradiction}.
+Therefore $a + 1 \leq c + 1$.
+\end{proof}

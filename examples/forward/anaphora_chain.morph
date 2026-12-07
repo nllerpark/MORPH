@@ -1,0 +1,8 @@
+Theorem anaphora_chain:
+Let a, b, c be integers.
+Assume h1: a <= b.
+Assume h2: b <= c.
+Goal: a <= c + 1.
+By the preceding inequality, s1: b <= c + 1.
+Since h1, s1, s2: a <= c + 1.
+QED.

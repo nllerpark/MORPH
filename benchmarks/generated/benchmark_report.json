@@ -1,0 +1,291 @@
+{
+  "profile": "lean4-std",
+  "positive_total": 12,
+  "positive_proved": 12,
+  "negative_total": 7,
+  "negative_rejected": 7,
+  "positive": [
+    {
+      "id": "A",
+      "category": "Polynomial identities",
+      "title": "Square of difference identity",
+      "status": "PROVED",
+      "statement_preserved": true,
+      "axiom_audit_clean": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "repairs_applied": 0,
+      "lean_file": "/Users/ada/opt/MORPH/benchmarks/generated/Bench_A.lean",
+      "diagnostics": [],
+      "discourse_status": "PROVED",
+      "discourse_statement_hash_matches": true
+    },
+    {
+      "id": "B",
+      "category": "Elementary real inequalities",
+      "title": "Two-variable AM-GM inequality",
+      "status": "PROVED",
+      "statement_preserved": true,
+      "axiom_audit_clean": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "repairs_applied": 0,
+      "lean_file": "/Users/ada/opt/MORPH/benchmarks/generated/Bench_B.lean",
+      "diagnostics": [],
+      "discourse_status": "PROVED",
+      "discourse_statement_hash_matches": true
+    },
+    {
+      "id": "C",
+      "category": "Rational arithmetic",
+      "title": "Rational division cancellation under nonzero denominator",
+      "status": "PROVED",
+      "statement_preserved": true,
+      "axiom_audit_clean": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "repairs_applied": 0,
+      "lean_file": "/Users/ada/opt/MORPH/benchmarks/generated/Bench_C.lean",
+      "diagnostics": []
+    },
+    {
+      "id": "D",
+      "category": "Integer arithmetic",
+      "title": "Linear integer monotonicity and parity separation",
+      "status": "PROVED",
+      "statement_preserved": true,
+      "axiom_audit_clean": true,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "repairs_applied": 0,
+      "lean_file": "/Users/ada/opt/MORPH/benchmarks/generated/Bench_D.lean",
+      "diagnostics": []
+    },
+    {
+      "id": "E",
+      "category": "Quantified propositions",
+      "title": "Additive inverse existence over integers",
+      "status": "PROVED",
+      "statement_preserved": true,
+      "axiom_audit_clean": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "repairs_applied": 0,
+      "lean_file": "/Users/ada/opt/MORPH/benchmarks/generated/Bench_E.lean",
+      "diagnostics": []
+    },
+    {
+      "id": "F",
+      "category": "Implications and conjunctions",
+      "title": "Conjunction commutativity implication",
+      "status": "PROVED",
+      "statement_preserved": true,
+      "axiom_audit_clean": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "repairs_applied": 0,
+      "lean_file": "/Users/ada/opt/MORPH/benchmarks/generated/Bench_F.lean",
+      "diagnostics": []
+    },
+    {
+      "id": "G",
+      "category": "Scoped case analysis",
+      "title": "Nonnegativity of squares via explicit sign case split",
+      "status": "PROVED",
+      "statement_preserved": true,
+      "axiom_audit_clean": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "repairs_applied": 0,
+      "lean_file": "/Users/ada/opt/MORPH/benchmarks/generated/Bench_G.lean",
+      "diagnostics": []
+    },
+    {
+      "id": "H",
+      "category": "Explicit theorem composition",
+      "title": "Composing am_gm_two and add_sq_expand to prove 4ab <= (a+b)^2",
+      "status": "PROVED",
+      "statement_preserved": true,
+      "axiom_audit_clean": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "repairs_applied": 0,
+      "lean_file": "/Users/ada/opt/MORPH/benchmarks/generated/Bench_H.lean",
+      "diagnostics": []
+    },
+    {
+      "id": "I",
+      "category": "Finite sums",
+      "title": "Gauss finite sum closed form",
+      "status": "PROVED",
+      "statement_preserved": true,
+      "axiom_audit_clean": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "repairs_applied": 0,
+      "lean_file": "/Users/ada/opt/MORPH/benchmarks/generated/Bench_I.lean",
+      "diagnostics": []
+    },
+    {
+      "id": "J",
+      "category": "Basic induction",
+      "title": "Gauss sum proved directly by structural induction on n",
+      "status": "PROVED",
+      "statement_preserved": true,
+      "axiom_audit_clean": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "repairs_applied": 0,
+      "lean_file": "/Users/ada/opt/MORPH/benchmarks/generated/Bench_J.lean",
+      "diagnostics": []
+    },
+    {
+      "id": "K",
+      "category": "Matrix identities",
+      "title": "2x2 determinant multiplicativity over integers",
+      "status": "PROVED",
+      "statement_preserved": true,
+      "axiom_audit_clean": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "repairs_applied": 0,
+      "lean_file": "/Users/ada/opt/MORPH/benchmarks/generated/Bench_K.lean",
+      "diagnostics": []
+    },
+    {
+      "id": "L",
+      "category": "Exact computational certificates",
+      "title": "Exact Pythagorean triple certificate verified by kernel decide",
+      "status": "PROVED",
+      "statement_preserved": true,
+      "axiom_audit_clean": true,
+      "axioms": [],
+      "repairs_applied": 0,
+      "lean_file": "/Users/ada/opt/MORPH/benchmarks/generated/Bench_L.lean",
+      "diagnostics": []
+    }
+  ],
+  "negative": [
+    {
+      "id": "N1",
+      "title": "False theorem rejected by Lean kernel",
+      "status": "OPEN",
+      "rejected_properly": true,
+      "diagnostic_codes": [
+        "UNRESOLVED_INFERENCE",
+        "FORBIDDEN_AXIOM"
+      ],
+      "expected_codes": [
+        "UNRESOLVED_INFERENCE",
+        "LEAN_VERIFICATION_ERROR"
+      ]
+    },
+    {
+      "id": "N2",
+      "title": "Missing nonzero denominator assumption produces explicit obligation",
+      "status": "OPEN",
+      "rejected_properly": true,
+      "diagnostic_codes": [
+        "MISSING_PROOF_OBLIGATION",
+        "MISSING_PROOF_OBLIGATION"
+      ],
+      "expected_codes": [
+        "MISSING_PROOF_OBLIGATION"
+      ]
+    },
+    {
+      "id": "N3",
+      "title": "Invalid type (adding Bool and Int) rejected by typechecker",
+      "status": "OPEN",
+      "rejected_properly": true,
+      "diagnostic_codes": [
+        "TYPE_MISMATCH",
+        "TYPE_MISMATCH"
+      ],
+      "expected_codes": [
+        "TYPE_MISMATCH"
+      ]
+    },
+    {
+      "id": "N4",
+      "title": "Invalid scope (referencing sibling case branch hypothesis) rejected",
+      "status": "OPEN",
+      "rejected_properly": true,
+      "diagnostic_codes": [
+        "INVALID_SCOPE"
+      ],
+      "expected_codes": [
+        "INVALID_SCOPE"
+      ]
+    },
+    {
+      "id": "N5",
+      "title": "Unsupported operation (arbitrary Python call / float) rejected",
+      "status": "OPEN",
+      "rejected_properly": true,
+      "diagnostic_codes": [
+        "UNSUPPORTED_OPERATION"
+      ],
+      "expected_codes": [
+        "UNSUPPORTED_OPERATION",
+        "FLOAT_IN_PROOF"
+      ]
+    },
+    {
+      "id": "N6",
+      "title": "Ambiguous TeX (unbound variables without domain) rejected",
+      "status": "OPEN",
+      "rejected_properly": true,
+      "diagnostic_codes": [
+        "AMBIGUOUS_TEX"
+      ],
+      "expected_codes": [
+        "AMBIGUOUS_TEX"
+      ]
+    },
+    {
+      "id": "N7",
+      "title": "Numerical evidence masquerading as universal proof rejected",
+      "status": "TESTED",
+      "rejected_properly": true,
+      "diagnostic_codes": [
+        "NUMERICAL_TESTING_NOT_PROOF"
+      ],
+      "expected_codes": [
+        "NUMERICAL_TESTING_NOT_PROOF"
+      ]
+    }
+  ]
+}

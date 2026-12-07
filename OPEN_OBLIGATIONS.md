@@ -1,0 +1,76 @@
+# Open Obligations
+
+This ledger distinguishes **discharged obligations** from **remaining unresolved
+semantic, mathematical, and compiler-correctness obligations** after Round 3.
+
+## Discharged in Round 3
+
+- ~~**Certified translation validation for the untrusted Python compiler**~~ — Implemented
+  `src/lean/MorphCertValidator.lean` (`validateStmtCert_sound`, non-circular independent
+  source & target denotational semantics, binder-capture check) + `src/morph/passes/cert_builder.py`
+  emitting kernel-checked `_cert_valid := by decide` and `_sem_equiv`.
+- ~~**Independent kernel-checked `P ↔ Q` statement equivalence certificates**~~ — Implemented
+  `src/morph/passes/independent_oracle.py` emitting kernel-checked `<name>_stmt_iff`.
+- ~~**General proof scheduling invariance theorem**~~ — Proved `exists_admissible_schedule`,
+  `adjacent_swap_preserves_admissible`, `connected_by_independent_swaps`,
+  `valid_under_admissible_schedule`, `global_scheduling_invariance`, and
+  `scoped_block_scheduling_invariance` in `src/lean/MorphScheduling.lean`.
+- ~~**12-category adversarial mutation validation**~~ — 12/12 (100%) detected in
+  `tests/test_round3_adversarial.py`, including Lean kernel rejection of corrupted certificates.
+- ~~**Controlled 40-theorem multi-model 3-arm blind experiment**~~ — Executed across
+  `llama3.1:8b` and `qwen3.5:9b` (240 paired trials, Wilson 95% CIs, paired McNemar p-values).
+
+## Remaining Unresolved Semantic Correspondence Obligations
+
+1. **Mechanized source parser verification**: The initial raw text -> AST parsing step
+   (`python_frontend.py`, `tex_frontend.py`, `discourse_frontend.py`) remains in Python;
+   `MorphCertValidator` certifies the AST -> Target IR translation once parsed, not raw
+   character tokenization/parsing.
+2. **Extending `MorphCertValidator` beyond the scalar arithmetic/first-order fragment**:
+   Theorems over abstract Mathlib spaces (`InnerProductSpace`, `Matrix`, `Measure`, `LinearMap`,
+   `Submodule`) currently use the kernel-checked `P_oracle ↔ Q_emitted` theorem and `#check`
+   elaborated-type audit rather than a deep `MorphCertValidator` denotational model.
+3. **`Subspace` implicit-instance `stmt_iff` support**: `R2` (`Subspace[InnerSpace]`) skips
+   `_stmt_iff` because `K.starProjection` requires `[K.HasOrthogonalProjection]` right after `K`.
+
+## Remaining Unresolved Mathematical & Compiler Obligations
+
+1. **Higher-analysis & full spectral decomposition coverage**: Multi-step $\varepsilon$-$\delta$
+   analysis, Lebesgue integration / Dominated Convergence, and existence of orthonormal
+   eigenbases remain unsupported in the current DSL/emitter.
+2. **TeX frontend parity for research-math notation**: Extending `tex_frontend.py` to inner
+   products (`\langle x, y \rangle`), norms (`\|x\|`), measures, limits (`\lim_{n\to\infty}`),
+   and matrix/operator expressions.
+3. **Further reducing local-LLM syntax/statement friction**: Even with Round 3 improvements
+   (`llama3.1:8b` 35%, `qwen3.5:9b` 65% on N=40), remaining failures in Arm B are primarily
+   source-syntax and statement-mismatch slips on 8B–9B models; prompt-cached prefix reuse
+   will also reduce Arm B's input-token overhead.
+4. **Native MLIR `morph` dialect bridge & complexity bounds (S6–S7)**.
+
+
+---
+
+## Round 4 Open Obligations (Explicit Epistemic Boundaries)
+
+5. **Minimal Surface Parser TCB (`OB-R4-01`)**: Character-level surface lexing (`ast.parse`, TeX tokenizer, discourse sentence segmentation) remains in Python rather than mechanized inside Lean 4 (mitigated by `FrontendTransducerCertificate` De Bruijn AST→IR hashing and `independent_oracle.py`).
+6. **Non-Scalar Certificate Fragment (`OB-R4-02`)**: Extending `MorphCertValidator.lean` (`validateStmtCert_sound`) from scalar arithmetic + first-order logic to Hilbert spaces, matrices, and topological filters.
+7. **General Multi-Premise Lambek Cut-Elimination & Free Prose (`OB-R4-03`)**: Full cut-elimination for arbitrary multi-premise Lambek contexts and unrestricted textbook mathematical English outside MORPH's lexicon.
+8. **Global Minimum-Register DAG Pebbling (`OB-R4-04`)**: Exact optimal `peakLiveContext` scheduling on general DAGs is NP-hard; MORPH uses a monotone admissibility-preserving greedy scheduler.
+9. **Hybrid Compact Spec with 1–2 Micro-Examples (`OB-R4-05`)**: Round 4 Arm D showed stripping all worked Python examples saves >51% tokens at the cost of Python DSL formatting accuracy on 8B–9B models; combining compact syntax with 1–2 minimal examples or defaulting to compact Discourse (`Arm E`) is a high-value next optimization.
+10. **Intrinsic Mathematical Discovery (`OB-R4-07`)**: By `Morph.Complexity.complexity_transfer_lower_bound` (Theorem E), MORPH transfers administrative Lean complexity (`adminCost`) while conserving genuine mathematical proof invention (`mathCost`).
+
+See `docs/ROUND4_REMAINING_OBLIGATIONS.md` for full details.
+
+
+---
+
+## Round 5 Open Obligations (Reverse Compilation & Exposition Boundaries)
+
+11. **Metric & Custom Mathlib Constant Decoding (`OB-R5-01`)**: `Dist.dist`, `id`, and custom metatheory inductives currently decode explicitly as `PARTIAL_EXPOSITION` opaque terms (9/102 in benchmark) rather than specialized mathematical notation.
+12. **Nonlinear/Field Round-Trip Tactic Directives (`OB-R5-02`)**: 2/10 round-trip targets (`elem_07_am_gm_2`, `elem_11_rat_div_cancel`) reached `EXPOSITION_SEMANTICALLY_CERTIFIED` but need explicit reconstructed intermediate steps in controlled discourse to reach `ROUND_TRIP_VERIFIED`.
+13. **General Dependent Type Families (`OB-R5-03`)**: `MorphReverseSemantics.lean` mechanizes scalar arithmetic + FOL; higher dependent types remain explicit opaque objects.
+14. **Irrecoverable Tactic & Authorial History (`OB-R5-04`)**: Proved impossible to invert without optional provenance metadata (`Morph.Bidirectional.forward_non_injective_info_loss`).
+15. **Empirical Human-Mathematician Comprehension Study (`OB-R5-05`)**: Structural metrics & PRISM audits are measured; actual human comprehension requires an authorized mathematician study (protocol provided in `docs/ROUND5_EXPERIMENTAL_RESULTS.md`).
+16. **Undecidability of General Logical Equivalence in `morph sync` (`OB-R5-06`)**: Handled conservatively by returning `UNKNOWN` when neither exact digest, De Bruijn hash, nor structural strengthening/weakening applies.
+
+See `docs/ROUND5_REMAINING_OBLIGATIONS.md`.

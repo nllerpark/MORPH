@@ -1,0 +1,74 @@
+{
+  "project": "MORPH",
+  "version": "v0.5.0",
+  "author": "Park Junhu",
+  "visibility_policy": "PRIVATE",
+  "license": "UNDECIDED (all rights reserved)",
+  "verified_at_utc": "2026-12-07T07:26:03Z",
+  "toolchains": {
+    "lean_core": "Lean 4.36.0 (commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9)",
+    "lean_mathlib": "leanprover/lean4:v4.35.0-rc2 (Mathlib 06535612)",
+    "python": "3.14.2",
+    "latex": "TeX Live 2026 pdflatex"
+  },
+  "lean_build": {
+    "modules": 16,
+    "jobs": 34,
+    "errors": 0,
+    "warnings": 0,
+    "clean_axioms": true
+  },
+  "unittest_suite": {
+    "passed": 80,
+    "total": 80,
+    "elapsed_s": 97.16
+  },
+  "adversarial_mutations": {
+    "forward_detected": "12/12",
+    "reverse_detected": "19/19"
+  },
+  "round5_benchmark": {
+    "targeted": 104,
+    "extracted": 102,
+    "fully_decoded": 93,
+    "partial_opaque": 9,
+    "roundtrip_verified": "8/10",
+    "step_compression_pct": 44.57,
+    "tex_byte_compression_pct": 20.0,
+    "prism_sufficiency": 0.9979
+  },
+  "pdflatex_verification": {
+    "examples/project_exposition/project_exposition.tex": "OK",
+    "benchmarks/round5_artifacts/project_exposition.tex": "OK"
+  },
+  "security_and_hygiene": {
+    "secret_hits": 0,
+    "large_binaries_over_500kb": 0,
+    "broken_md_links": 0
+  },
+  "artifact_sha256": {
+    "README.md": "04646ac171f680ba06743cf6621d32e17bf80bc7bacaac8cdc784a057ab42b2d",
+    "CHANGELOG.md": "06ffd3ebb94bf1d1711ca1297b971527fdee9e074a989e7f6c2bf5712a482eac",
+    "CITATION.cff": "83bd710a45530906946794a6f2d2198e3465e3bd3484ecc0f26fcc367aceafdb",
+    "lakefile.lean": "df244947508db2483be4d66a98b4fa625fd69b55477b388c38be06b4558d7120",
+    "morph": "a953bda49c9345d09c54aad06eec7e376862fd10bbf334be06abfbd67190db02",
+    "docs/DOCUMENTATION_INDEX.md": "d6b65ef8a932f29f8be18a466e18c2d508fb0b3c855217d449355c17a533bf2c",
+    "docs/THEOREM_INVENTORY.md": "423703ba791d0d336fae2a074e4efff1267b87bd7e09b6624435d04a04d716c2",
+    "docs/RELEASE_VERIFICATION.md": "93e73f5089900411babae9b2b9a14d856372a5d154450743c9258f5adf2dcc7f",
+    "docs/REPOSITORY_AUDIT.md": "071b8f28834844c15e3fc97c3b487a72daf07018f69276c73cbbd2006647c601",
+    "benchmarks/round5_benchmark_results.json": "96f092548d4d7c1872f0aaa67cfe091d6c93bf08767c7e6916bde39312755fa6",
+    "benchmarks/round5_ablation_results.json": "e4ec5f689a8582ee9e011c714d43482afe47c32585580002fcd6cb322a586e2e",
+    "benchmarks/round5_artifacts/project_exposition.tex": "72e3a124016232b3ea8a9393f2953eeb2ca7cad0b12b41592c5f221eeabaa572",
+    "benchmarks/round5_artifacts/project_manifest.json": "d24d086c1937c9e7e579fdc17a1423fb2dbc0ec216d5cb16dc34d3ef580cacaa",
+    "examples/project_exposition/project_exposition.tex": "908e42b2ba5c7fdb8408706ed782ef1d09616165adac019e0acbc57c11b748a4",
+    "examples/project_exposition/mini_project_generated.tex": "a6fe245bd54e4d442fa23facaac841764cbd4ace46b3ff67a42b5ac403e879e8",
+    "examples/reverse/human_exists_witness_generated.tex": "203905fbd2bae7f5659447f5063b0a3a0b04513dc945b460574762e87f361336"
+  },
+  "known_limitations": [
+    "Minimal Python surface-lexing TCB outside Lean kernel",
+    "9/102 extracted declarations contain explicit opaque unmodeled constants",
+    "Elaboration non-injectivity prevents exact recovery of erased authorial/tactic history",
+    "Intrinsic mathematical proof discovery (mathCost) is conserved",
+    "No human-subject comprehension study conducted"
+  ]
+}

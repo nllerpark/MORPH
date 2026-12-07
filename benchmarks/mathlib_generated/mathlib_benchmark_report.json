@@ -1,0 +1,1301 @@
+{
+  "env": {
+    "profile": "lean-mathlib",
+    "workspace_dir": "/Users/ada/opt/finer/lean",
+    "lean_toolchain": "leanprover/lean4:v4.35.0-rc2",
+    "mathlib_available": true,
+    "mathlib_dir": "/Users/ada/opt/finer/lean/.lake/packages/mathlib",
+    "mathlib_commit": "06535612"
+  },
+  "total": 20,
+  "proved": 20,
+  "core_AO_total": 15,
+  "core_AO_proved": 15,
+  "held_out_total": 5,
+  "held_out_proved": 5,
+  "results": [
+    {
+      "id": "A",
+      "category": "Linear algebra and linear maps",
+      "title": "Linear map preserves linear combinations",
+      "is_held_out": false,
+      "status": "PROVED",
+      "trust_stages": {
+        "SOURCE_VALIDATED": true,
+        "IR_VALIDATED": true,
+        "TARGET_ELABORATED": true,
+        "KERNEL_VERIFIED": true,
+        "SEMANTICALLY_CERTIFIED": true,
+        "highest_stage": "SEMANTICALLY_CERTIFIED"
+      },
+      "axiom_audit_clean": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "elaborated_type": "\u2200 {V : Type} [inst : AddCommGroup V] [inst_1 : Module \u211d V] {W : Type} [inst_2 : AddCommGroup W] [inst_3 : Module \u211d W] (T : V \u2192\u2097[\u211d] W) (a b : \u211d) (x y : V), T (a \u2022 x + b \u2022 y) = a \u2022 T x + b \u2022 T y",
+      "lean_file": "/Users/ada/opt/MORPH/benchmarks/mathlib_generated/Mathlib_A.lean",
+      "diagnostics": [
+        {
+          "code": "LEAN_VERIFICATION_ERROR",
+          "severity": "warning",
+          "message": "Formal verification failed at `unknown`: ",
+          "span": null,
+          "ir_node_id": null,
+          "lean_line": 9,
+          "lean_message": "",
+          "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+          "details": {}
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "category": "Matrix multiplication and determinants",
+      "title": "General n x n determinant multiplicativity over integers",
+      "is_held_out": false,
+      "status": "PROVED",
+      "trust_stages": {
+        "SOURCE_VALIDATED": true,
+        "IR_VALIDATED": true,
+        "TARGET_ELABORATED": true,
+        "KERNEL_VERIFIED": true,
+        "SEMANTICALLY_CERTIFIED": true,
+        "highest_stage": "SEMANTICALLY_CERTIFIED"
+      },
+      "axiom_audit_clean": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "elaborated_type": "\u2200 (n : \u2115) (A B : Matrix (Fin n) (Fin n) \u2124), (A * B).det = A.det * B.det",
+      "lean_file": "/Users/ada/opt/MORPH/benchmarks/mathlib_generated/Mathlib_B.lean",
+      "diagnostics": []
+    },
+    {
+      "id": "C",
+      "category": "Inner product spaces",
+      "title": "Real inner product bilinearity in left argument",
+      "is_held_out": false,
+      "status": "PROVED",
+      "trust_stages": {
+        "SOURCE_VALIDATED": true,
+        "IR_VALIDATED": true,
+        "TARGET_ELABORATED": true,
+        "KERNEL_VERIFIED": true,
+        "SEMANTICALLY_CERTIFIED": true,
+        "highest_stage": "SEMANTICALLY_CERTIFIED"
+      },
+      "axiom_audit_clean": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "elaborated_type": "\u2200 {E : Type} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace \u211d E] (x y z : E), inner \u211d (x + y) z = inner \u211d x z + inner \u211d y z",
+      "lean_file": "/Users/ada/opt/MORPH/benchmarks/mathlib_generated/Mathlib_C.lean",
+      "diagnostics": [
+        {
+          "code": "LEAN_VERIFICATION_ERROR",
+          "severity": "warning",
+          "message": "Formal verification failed at `unknown`: ",
+          "span": null,
+          "ir_node_id": null,
+          "lean_line": 9,
+          "lean_message": "",
+          "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+          "details": {}
+        },
+        {
+          "code": "LEAN_VERIFICATION_ERROR",
+          "severity": "warning",
+          "message": "Formal verification failed at `have h1 : inner((x + y), z) = (inner(x, z) + inner(y, z))`: This simp argument is unused:",
+          "span": {
+            "file": "mathlib_C.py",
+            "line": 3,
+            "col": 5,
+            "end_line": 3,
+            "end_col": 60,
+            "frontend": "python",
+            "snippet": "h1 = have(inner(x + y, z) == inner(x, z) + inner(y, z))"
+          },
+          "ir_node_id": "have1",
+          "lean_line": 16,
+          "lean_message": "This simp argument is unused:",
+          "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+          "details": {}
+        },
+        {
+          "code": "LEAN_VERIFICATION_ERROR",
+          "severity": "warning",
+          "message": "Formal verification failed at `have h1 : inner((x + y), z) = (inner(x, z) + inner(y, z))`: This simp argument is unused:",
+          "span": {
+            "file": "mathlib_C.py",
+            "line": 3,
+            "col": 5,
+            "end_line": 3,
+            "end_col": 60,
+            "frontend": "python",
+            "snippet": "h1 = have(inner(x + y, z) == inner(x, z) + inner(y, z))"
+          },
+          "ir_node_id": "have1",
+          "lean_line": 16,
+          "lean_message": "This simp argument is unused:",
+          "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+          "details": {}
+        },
+        {
+          "code": "LEAN_VERIFICATION_ERROR",
+          "severity": "warning",
+          "message": "Formal verification failed at `have h1 : inner((x + y), z) = (inner(x, z) + inner(y, z))`: This simp argument is unused:",
+          "span": {
+            "file": "mathlib_C.py",
+            "line": 3,
+            "col": 5,
+            "end_line": 3,
+            "end_col": 60,
+            "frontend": "python",
+            "snippet": "h1 = have(inner(x + y, z) == inner(x, z) + inner(y, z))"
+          },
+          "ir_node_id": "have1",
+          "lean_line": 16,
+          "lean_message": "This simp argument is unused:",
+          "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+          "details": {}
+        },
+        {
+          "code": "LEAN_VERIFICATION_ERROR",
+          "severity": "warning",
+          "message": "Formal verification failed at `have h1 : inner((x + y), z) = (inner(x, z) + inner(y, z))`: This simp argument is unused:",
+          "span": {
+            "file": "mathlib_C.py",
+            "line": 3,
+            "col": 5,
+            "end_line": 3,
+            "end_col": 60,
+            "frontend": "python",
+            "snippet": "h1 = have(inner(x + y, z) == inner(x, z) + inner(y, z))"
+          },
+          "ir_node_id": "have1",
+          "lean_line": 16,
+          "lean_message": "This simp argument is unused:",
+          "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+          "details": {}
+        },
+        {
+          "code": "LEAN_VERIFICATION_ERROR",
+          "severity": "warning",
+          "message": "Formal verification failed at `have h1 : inner((x + y), z) = (inner(x, z) + inner(y, z))`: Unused tactic linter: `ring` does nothing",
+          "span": {
+            "file": "mathlib_C.py",
+            "line": 3,
+            "col": 5,
+            "end_line": 3,
+            "end_col": 60,
+            "frontend": "python",
+            "snippet": "h1 = have(inner(x + y, z) == inner(x, z) + inner(y, z))"
+          },
+          "ir_node_id": "have1",
+          "lean_line": 16,
+          "lean_message": "Unused tactic linter: `ring` does nothing",
+          "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+          "details": {}
+        },
+        {
+          "code": "LEAN_VERIFICATION_ERROR",
+          "severity": "warning",
+          "message": "Formal verification failed at `have h1 : inner((x + y), z) = (inner(x, z) + inner(y, z))`: this tactic is never executed",
+          "span": {
+            "file": "mathlib_C.py",
+            "line": 3,
+            "col": 5,
+            "end_line": 3,
+            "end_col": 60,
+            "frontend": "python",
+            "snippet": "h1 = have(inner(x + y, z) == inner(x, z) + inner(y, z))"
+          },
+          "ir_node_id": "have1",
+          "lean_line": 16,
+          "lean_message": "this tactic is never executed",
+          "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+          "details": {}
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "category": "Cauchy-Schwarz inequalities",
+      "title": "Real Cauchy-Schwarz inequality in arbitrary inner product space",
+      "is_held_out": false,
+      "status": "PROVED",
+      "trust_stages": {
+        "SOURCE_VALIDATED": true,
+        "IR_VALIDATED": true,
+        "TARGET_ELABORATED": true,
+        "KERNEL_VERIFIED": true,
+        "SEMANTICALLY_CERTIFIED": true,
+        "highest_stage": "SEMANTICALLY_CERTIFIED"
+      },
+      "axiom_audit_clean": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "elaborated_type": "\u2200 {E : Type} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace \u211d E] (x y : E), |inner \u211d x y| \u2264 \u2016x\u2016 * \u2016y\u2016",
+      "lean_file": "/Users/ada/opt/MORPH/benchmarks/mathlib_generated/Mathlib_D.lean",
+      "diagnostics": [
+        {
+          "code": "LEAN_VERIFICATION_ERROR",
+          "severity": "warning",
+          "message": "Formal verification failed at `unknown`: ",
+          "span": null,
+          "ir_node_id": null,
+          "lean_line": 9,
+          "lean_message": "",
+          "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+          "details": {}
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "category": "Orthogonal projections",
+      "title": "Orthogonal projection onto complete subspace is symmetric",
+      "is_held_out": false,
+      "status": "PROVED",
+      "trust_stages": {
+        "SOURCE_VALIDATED": true,
+        "IR_VALIDATED": true,
+        "TARGET_ELABORATED": true,
+        "KERNEL_VERIFIED": true,
+        "SEMANTICALLY_CERTIFIED": true,
+        "highest_stage": "SEMANTICALLY_CERTIFIED"
+      },
+      "axiom_audit_clean": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "elaborated_type": "\u2200 {E : Type} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace \u211d E] (K : Submodule \u211d E) [inst_2 : K.HasOrthogonalProjection] (x y : E), inner \u211d (K.starProjection x) y = inner \u211d x (K.starProjection y)",
+      "lean_file": "/Users/ada/opt/MORPH/benchmarks/mathlib_generated/Mathlib_E.lean",
+      "diagnostics": [
+        {
+          "code": "LEAN_VERIFICATION_ERROR",
+          "severity": "warning",
+          "message": "Formal verification failed at `unknown`: ",
+          "span": null,
+          "ir_node_id": null,
+          "lean_line": 9,
+          "lean_message": "",
+          "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+          "details": {}
+        }
+      ]
+    },
+    {
+      "id": "F",
+      "category": "Operator norm inequalities",
+      "title": "Submultiplicativity of continuous linear operator norm",
+      "is_held_out": false,
+      "status": "PROVED",
+      "trust_stages": {
+        "SOURCE_VALIDATED": true,
+        "IR_VALIDATED": true,
+        "TARGET_ELABORATED": true,
+        "KERNEL_VERIFIED": true,
+        "SEMANTICALLY_CERTIFIED": true,
+        "highest_stage": "SEMANTICALLY_CERTIFIED"
+      },
+      "axiom_audit_clean": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "elaborated_type": "\u2200 {F : Type} [inst : NormedAddCommGroup F] [inst_1 : NormedSpace \u211d F] {G : Type} [inst_2 : NormedAddCommGroup G] [inst_3 : NormedSpace \u211d G] {E : Type} [inst_4 : NormedAddCommGroup E] [inst_5 : NormedSpace \u211d E] (S : F \u2192L[\u211d] G) (T : E \u2192L[\u211d] F), \u2016S \u2218SL T\u2016 \u2264 \u2016S\u2016 * \u2016T\u2016",
+      "lean_file": "/Users/ada/opt/MORPH/benchmarks/mathlib_generated/Mathlib_F.lean",
+      "diagnostics": [
+        {
+          "code": "LEAN_VERIFICATION_ERROR",
+          "severity": "warning",
+          "message": "Formal verification failed at `unknown`: ",
+          "span": null,
+          "ir_node_id": null,
+          "lean_line": 9,
+          "lean_message": "",
+          "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+          "details": {}
+        }
+      ]
+    },
+    {
+      "id": "G",
+      "category": "Finite-dimensional spectral arguments",
+      "title": "Eigenvectors of a symmetric operator with distinct eigenvalues are orthogonal",
+      "is_held_out": false,
+      "status": "PROVED",
+      "trust_stages": {
+        "SOURCE_VALIDATED": true,
+        "IR_VALIDATED": true,
+        "TARGET_ELABORATED": true,
+        "KERNEL_VERIFIED": true,
+        "SEMANTICALLY_CERTIFIED": true,
+        "highest_stage": "SEMANTICALLY_CERTIFIED"
+      },
+      "axiom_audit_clean": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "elaborated_type": "\u2200 {E : Type} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace \u211d E] [FiniteDimensional \u211d E] (T : E \u2192\u2097[\u211d] E) (u v : E) (lam mu : \u211d), T.IsSymmetric \u2192 T u = lam \u2022 u \u2192 T v = mu \u2022 v \u2192 lam \u2260 mu \u2192 inner \u211d u v = 0",
+      "lean_file": "/Users/ada/opt/MORPH/benchmarks/mathlib_generated/Mathlib_G.lean",
+      "diagnostics": [
+        {
+          "code": "LEAN_VERIFICATION_ERROR",
+          "severity": "warning",
+          "message": "Formal verification failed at `unknown`: ",
+          "span": null,
+          "ir_node_id": null,
+          "lean_line": 9,
+          "lean_message": "",
+          "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+          "details": {}
+        },
+        {
+          "code": "LEAN_VERIFICATION_ERROR",
+          "severity": "warning",
+          "message": "Formal verification failed at `have h1 : inner(T(u), v) = inner(u, T(v))`: Unused tactic linter: `(simpa [real_inner_smul_left, real_inner_smul_right, inner_add_left, inner_add_right] using",
+          "span": {
+            "file": "mathlib_G.py",
+            "line": 7,
+            "col": 5,
+            "end_line": 7,
+            "end_col": 62,
+            "frontend": "python",
+            "snippet": "h1 = have(inner(T(u), v) == inner(u, T(v)), using=[hsym])"
+          },
+          "ir_node_id": "have1",
+          "lean_line": 18,
+          "lean_message": "Unused tactic linter: `(simpa [real_inner_smul_left, real_inner_smul_right, inner_add_left, inner_add_right] using",
+          "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+          "details": {}
+        },
+        {
+          "code": "LEAN_VERIFICATION_ERROR",
+          "severity": "warning",
+          "message": "Formal verification failed at `have h1 : inner(T(u), v) = inner(u, T(v))`: Unused tactic linter: `(rcases lt_or_gt_of_ne hsym with _ | _ <;> nlinarith)` does nothing",
+          "span": {
+            "file": "mathlib_G.py",
+            "line": 7,
+            "col": 5,
+            "end_line": 7,
+            "end_col": 62,
+            "frontend": "python",
+            "snippet": "h1 = have(inner(T(u), v) == inner(u, T(v)), using=[hsym])"
+          },
+          "ir_node_id": "have1",
+          "lean_line": 18,
+          "lean_message": "Unused tactic linter: `(rcases lt_or_gt_of_ne hsym with _ | _ <;> nlinarith)` does nothing",
+          "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+          "details": {}
+        },
+        {
+          "code": "LEAN_VERIFICATION_ERROR",
+          "severity": "warning",
+          "message": "Formal verification failed at `have h1 : inner(T(u), v) = inner(u, T(v))`: Unused tactic linter: `linarith` does nothing",
+          "span": {
+            "file": "mathlib_G.py",
+            "line": 7,
+            "col": 5,
+            "end_line": 7,
+            "end_col": 62,
+            "frontend": "python",
+            "snippet": "h1 = have(inner(T(u), v) == inner(u, T(v)), using=[hsym])"
+          },
+          "ir_node_id": "have1",
+          "lean_line": 18,
+          "lean_message": "Unused tactic linter: `linarith` does nothing",
+          "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+          "details": {}
+        },
+        {
+          "code": "LEAN_VERIFICATION_ERROR",
+          "severity": "warning",
+          "message": "Formal verification failed at `have h2 : (lam * inner(u, v)) = (mu * inner(u, v))`: Unused tactic linter: `(rcases lt_or_gt_of_ne hv with _ | _ <;> nlinarith)` does nothing",
+          "span": {
+            "file": "mathlib_G.py",
+            "line": 8,
+            "col": 5,
+            "end_line": 8,
+            "end_col": 73,
+            "frontend": "python",
+            "snippet": "h2 = have(lam * inner(u, v) == mu * inner(u, v), using=[h1, hu, hv])"
+          },
+          "ir_node_id": "have2",
+          "lean_line": 20,
+          "lean_message": "Unused tactic linter: `(rcases lt_or_gt_of_ne hv with _ | _ <;> nlinarith)` does nothing",
+          "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+          "details": {}
+        },
+        {
+          "code": "LEAN_VERIFICATION_ERROR",
+          "severity": "warning",
+          "message": "Formal verification failed at `have h2 : (lam * inner(u, v)) = (mu * inner(u, v))`: Unused tactic linter: `linarith` does nothing",
+          "span": {
+            "file": "mathlib_G.py",
+            "line": 8,
+            "col": 5,
+            "end_line": 8,
+            "end_col": 73,
+            "frontend": "python",
+            "snippet": "h2 = have(lam * inner(u, v) == mu * inner(u, v), using=[h1, hu, hv])"
+          },
+          "ir_node_id": "have2",
+          "lean_line": 20,
+          "lean_message": "Unused tactic linter: `linarith` does nothing",
+          "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+          "details": {}
+        },
+        {
+          "code": "LEAN_VERIFICATION_ERROR",
+          "severity": "warning",
+          "message": "Formal verification failed at `have h3 : inner(u, v) = 0`: Unused tactic linter: `(rcases lt_or_gt_of_ne hne with _ | _ <;> nlinarith)` does nothing",
+          "span": {
+            "file": "mathlib_G.py",
+            "line": 9,
+            "col": 5,
+            "end_line": 9,
+            "end_col": 49,
+            "frontend": "python",
+            "snippet": "h3 = have(inner(u, v) == 0, using=[h2, hne])"
+          },
+          "ir_node_id": "have3",
+          "lean_line": 22,
+          "lean_message": "Unused tactic linter: `(rcases lt_or_gt_of_ne hne with _ | _ <;> nlinarith)` does nothing",
+          "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+          "details": {}
+        },
+        {
+          "code": "LEAN_VERIFICATION_ERROR",
+          "severity": "warning",
+          "message": "Formal verification failed at `have h3 : inner(u, v) = 0`: Unused tactic linter: `linarith` does nothing",
+          "span": {
+            "file": "mathlib_G.py",
+            "line": 9,
+            "col": 5,
+            "end_line": 9,
+            "end_col": 49,
+            "frontend": "python",
+            "snippet": "h3 = have(inner(u, v) == 0, using=[h2, hne])"
+          },
+          "ir_node_id": "have3",
+          "lean_line": 22,
+          "lean_message": "Unused tactic linter: `linarith` does nothing",
+          "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+          "details": {}
+        },
+        {
+          "code": "LEAN_VERIFICATION_ERROR",
+          "severity": "warning",
+          "message": "Formal verification failed at `have h1 : inner(T(u), v) = inner(u, T(v))`: this tactic is never executed",
+          "span": {
+            "file": "mathlib_G.py",
+            "line": 7,
+            "col": 5,
+            "end_line": 7,
+            "end_col": 62,
+            "frontend": "python",
+            "snippet": "h1 = have(inner(T(u), v) == inner(u, T(v)), using=[hsym])"
+          },
+          "ir_node_id": "have1",
+          "lean_line": 18,
+          "lean_message": "this tactic is never executed",
+          "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+          "details": {}
+        },
+        {
+          "code": "LEAN_VERIFICATION_ERROR",
+          "severity": "warning",
+          "message": "Formal verification failed at `have h1 : inner(T(u), v) = inner(u, T(v))`: this tactic is never executed",
+          "span": {
+            "file": "mathlib_G.py",
+            "line": 7,
+            "col": 5,
+            "end_line": 7,
+            "end_col": 62,
+            "frontend": "python",
+            "snippet": "h1 = have(inner(T(u), v) == inner(u, T(v)), using=[hsym])"
+          },
+          "ir_node_id": "have1",
+          "lean_line": 18,
+          "lean_message": "this tactic is never executed",
+          "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+          "details": {}
+        },
+        {
+          "code": "LEAN_VERIFICATION_ERROR",
+          "severity": "warning",
+          "message": "Formal verification failed at `have h1 : inner(T(u), v) = inner(u, T(v))`: this tactic is never executed",
+          "span": {
+            "file": "mathlib_G.py",
+            "line": 7,
+            "col": 5,
+            "end_line": 7,
+            "end_col": 62,
+            "frontend": "python",
+            "snippet": "h1 = have(inner(T(u), v) == inner(u, T(v)), using=[hsym])"
+          },
+          "ir_node_id": "have1",
+          "lean_line": 18,
+          "lean_message": "this tactic is never executed",
+          "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+          "details": {}
+        },
+        {
+          "code": "LEAN_VERIFICATION_ERROR",
+          "severity": "warning",
+          "message": "Formal verification failed at `have h2 : (lam * inner(u, v)) = (mu * inner(u, v))`: this tactic is never executed",
+          "span": {
+            "file": "mathlib_G.py",
+            "line": 8,
+            "col": 5,
+            "end_line": 8,
+            "end_col": 73,
+            "frontend": "python",
+            "snippet": "h2 = have(lam * inner(u, v) == mu * inner(u, v), using=[h1, hu, hv])"
+          },
+          "ir_node_id": "have2",
+          "lean_line": 20,
+          "lean_message": "this tactic is never executed",
+          "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+          "details": {}
+        },
+        {
+          "code": "LEAN_VERIFICATION_ERROR",
+          "severity": "warning",
+          "message": "Formal verification failed at `have h2 : (lam * inner(u, v)) = (mu * inner(u, v))`: this tactic is never executed",
+          "span": {
+            "file": "mathlib_G.py",
+            "line": 8,
+            "col": 5,
+            "end_line": 8,
+            "end_col": 73,
+            "frontend": "python",
+            "snippet": "h2 = have(lam * inner(u, v) == mu * inner(u, v), using=[h1, hu, hv])"
+          },
+          "ir_node_id": "have2",
+          "lean_line": 20,
+          "lean_message": "this tactic is never executed",
+          "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+          "details": {}
+        },
+        {
+          "code": "LEAN_VERIFICATION_ERROR",
+          "severity": "warning",
+          "message": "Formal verification failed at `have h3 : inner(u, v) = 0`: this tactic is never executed",
+          "span": {
+            "file": "mathlib_G.py",
+            "line": 9,
+            "col": 5,
+            "end_line": 9,
+            "end_col": 49,
+            "frontend": "python",
+            "snippet": "h3 = have(inner(u, v) == 0, using=[h2, hne])"
+          },
+          "ir_node_id": "have3",
+          "lean_line": 22,
+          "lean_message": "this tactic is never executed",
+          "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+          "details": {}
+        },
+        {
+          "code": "LEAN_VERIFICATION_ERROR",
+          "severity": "warning",
+          "message": "Formal verification failed at `have h3 : inner(u, v) = 0`: this tactic is never executed",
+          "span": {
+            "file": "mathlib_G.py",
+            "line": 9,
+            "col": 5,
+            "end_line": 9,
+            "end_col": 49,
+            "frontend": "python",
+            "snippet": "h3 = have(inner(u, v) == 0, using=[h2, hne])"
+          },
+          "ir_node_id": "have3",
+          "lean_line": 22,
+          "lean_message": "this tactic is never executed",
+          "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+          "details": {}
+        }
+      ]
+    },
+    {
+      "id": "H",
+      "category": "Group homomorphisms",
+      "title": "Group homomorphism preserves division x * y^(-1)",
+      "is_held_out": false,
+      "status": "PROVED",
+      "trust_stages": {
+        "SOURCE_VALIDATED": true,
+        "IR_VALIDATED": true,
+        "TARGET_ELABORATED": true,
+        "KERNEL_VERIFIED": true,
+        "SEMANTICALLY_CERTIFIED": true,
+        "highest_stage": "SEMANTICALLY_CERTIFIED"
+      },
+      "axiom_audit_clean": true,
+      "axioms": [
+        "propext"
+      ],
+      "elaborated_type": "\u2200 {G : Type} [inst : Group G] {H : Type} [inst_1 : Group H] (f : G \u2192* H) (x y : G), f (x * y\u207b\u00b9) = f x * (f y)\u207b\u00b9",
+      "lean_file": "/Users/ada/opt/MORPH/benchmarks/mathlib_generated/Mathlib_H.lean",
+      "diagnostics": [
+        {
+          "code": "LEAN_VERIFICATION_ERROR",
+          "severity": "warning",
+          "message": "Formal verification failed at `have h1 : f((x * inv(y))) = (f(x) * inv(f(y)))`: This simp argument is unused:",
+          "span": {
+            "file": "mathlib_H.py",
+            "line": 3,
+            "col": 5,
+            "end_line": 3,
+            "end_col": 49,
+            "frontend": "python",
+            "snippet": "h1 = have(f(x * inv(y)) == f(x) * inv(f(y)))"
+          },
+          "ir_node_id": "have1",
+          "lean_line": 15,
+          "lean_message": "This simp argument is unused:",
+          "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+          "details": {}
+        },
+        {
+          "code": "LEAN_VERIFICATION_ERROR",
+          "severity": "warning",
+          "message": "Formal verification failed at `have h1 : f((x * inv(y))) = (f(x) * inv(f(y)))`: This simp argument is unused:",
+          "span": {
+            "file": "mathlib_H.py",
+            "line": 3,
+            "col": 5,
+            "end_line": 3,
+            "end_col": 49,
+            "frontend": "python",
+            "snippet": "h1 = have(f(x * inv(y)) == f(x) * inv(f(y)))"
+          },
+          "ir_node_id": "have1",
+          "lean_line": 15,
+          "lean_message": "This simp argument is unused:",
+          "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+          "details": {}
+        }
+      ]
+    },
+    {
+      "id": "I",
+      "category": "Ring and field identities",
+      "title": "Binomial cube identity in an arbitrary commutative ring",
+      "is_held_out": false,
+      "status": "PROVED",
+      "trust_stages": {
+        "SOURCE_VALIDATED": true,
+        "IR_VALIDATED": true,
+        "TARGET_ELABORATED": true,
+        "KERNEL_VERIFIED": true,
+        "SEMANTICALLY_CERTIFIED": true,
+        "highest_stage": "SEMANTICALLY_CERTIFIED"
+      },
+      "axiom_audit_clean": true,
+      "axioms": [
+        "propext"
+      ],
+      "elaborated_type": "\u2200 {R : Type} [inst : CommRing R] (a b : R), (a + b) ^ 3 = a ^ 3 + 3 * a ^ 2 * b + 3 * a * b ^ 2 + b ^ 3",
+      "lean_file": "/Users/ada/opt/MORPH/benchmarks/mathlib_generated/Mathlib_I.lean",
+      "diagnostics": []
+    },
+    {
+      "id": "J",
+      "category": "Modular arithmetic and congruences",
+      "title": "Multiplicative compatibility of integer modular congruences",
+      "is_held_out": false,
+      "status": "PROVED",
+      "trust_stages": {
+        "SOURCE_VALIDATED": true,
+        "IR_VALIDATED": true,
+        "TARGET_ELABORATED": true,
+        "KERNEL_VERIFIED": true,
+        "SEMANTICALLY_CERTIFIED": true,
+        "highest_stage": "SEMANTICALLY_CERTIFIED"
+      },
+      "axiom_audit_clean": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "elaborated_type": "\u2200 (a b c d n : \u2124), a \u2261 b [ZMOD n] \u2192 c \u2261 d [ZMOD n] \u2192 a * c \u2261 b * d [ZMOD n]",
+      "lean_file": "/Users/ada/opt/MORPH/benchmarks/mathlib_generated/Mathlib_J.lean",
+      "diagnostics": []
+    },
+    {
+      "id": "K",
+      "category": "Limits and continuity",
+      "title": "Sum of convergent sequences converges to sum of limits",
+      "is_held_out": false,
+      "status": "PROVED",
+      "trust_stages": {
+        "SOURCE_VALIDATED": true,
+        "IR_VALIDATED": true,
+        "TARGET_ELABORATED": true,
+        "KERNEL_VERIFIED": true,
+        "SEMANTICALLY_CERTIFIED": true,
+        "highest_stage": "SEMANTICALLY_CERTIFIED"
+      },
+      "axiom_audit_clean": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "elaborated_type": "\u2200 (f g : \u2115 \u2192 \u211d) (L1 L2 : \u211d), Filter.Tendsto f Filter.atTop (nhds L1) \u2192 Filter.Tendsto g Filter.atTop (nhds L2) \u2192 Filter.Tendsto (fun k => f k + g k) Filter.atTop (nhds (L1 + L2))",
+      "lean_file": "/Users/ada/opt/MORPH/benchmarks/mathlib_generated/Mathlib_K.lean",
+      "diagnostics": [
+        {
+          "code": "LEAN_VERIFICATION_ERROR",
+          "severity": "warning",
+          "message": "Formal verification failed at `unknown`: ",
+          "span": null,
+          "ir_node_id": null,
+          "lean_line": 9,
+          "lean_message": "",
+          "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+          "details": {}
+        },
+        {
+          "code": "LEAN_VERIFICATION_ERROR",
+          "severity": "warning",
+          "message": "Formal verification failed at `have h1 : tendsto_at_top((fun k => (f(k) + g(k))), (L1 + L2))`: Unused tactic linter: `exact Filter.Tendsto.mul hf hg` does nothing",
+          "span": {
+            "file": "mathlib_K.py",
+            "line": 5,
+            "col": 5,
+            "end_line": 5,
+            "end_col": 78,
+            "frontend": "python",
+            "snippet": "h1 = have(tendsto_at_top(lambda k: f(k) + g(k), L1 + L2), using=[hf, hg])"
+          },
+          "ir_node_id": "have1",
+          "lean_line": 17,
+          "lean_message": "Unused tactic linter: `exact Filter.Tendsto.mul hf hg` does nothing",
+          "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+          "details": {}
+        },
+        {
+          "code": "LEAN_VERIFICATION_ERROR",
+          "severity": "warning",
+          "message": "Formal verification failed at `have h1 : tendsto_at_top((fun k => (f(k) + g(k))), (L1 + L2))`: this tactic is never executed",
+          "span": {
+            "file": "mathlib_K.py",
+            "line": 5,
+            "col": 5,
+            "end_line": 5,
+            "end_col": 78,
+            "frontend": "python",
+            "snippet": "h1 = have(tendsto_at_top(lambda k: f(k) + g(k), L1 + L2), using=[hf, hg])"
+          },
+          "ir_node_id": "have1",
+          "lean_line": 17,
+          "lean_message": "this tactic is never executed",
+          "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+          "details": {}
+        }
+      ]
+    },
+    {
+      "id": "L",
+      "category": "Finite sums and quantitative bounds",
+      "title": "Uniform upper bound on a finite real sum over range n",
+      "is_held_out": false,
+      "status": "PROVED",
+      "trust_stages": {
+        "SOURCE_VALIDATED": true,
+        "IR_VALIDATED": true,
+        "TARGET_ELABORATED": true,
+        "KERNEL_VERIFIED": true,
+        "SEMANTICALLY_CERTIFIED": true,
+        "highest_stage": "SEMANTICALLY_CERTIFIED"
+      },
+      "axiom_audit_clean": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "elaborated_type": "\u2200 (n : \u2115) (f : \u2115 \u2192 \u211d) (c : \u211d), (\u2200 i < n, f i \u2264 c) \u2192 \u2211 i \u2208 Finset.range n, f i \u2264 \u2191n * c",
+      "lean_file": "/Users/ada/opt/MORPH/benchmarks/mathlib_generated/Mathlib_L.lean",
+      "diagnostics": [
+        {
+          "code": "LEAN_VERIFICATION_ERROR",
+          "severity": "warning",
+          "message": "Formal verification failed at `unknown`: ",
+          "span": null,
+          "ir_node_id": null,
+          "lean_line": 9,
+          "lean_message": "",
+          "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+          "details": {}
+        }
+      ]
+    },
+    {
+      "id": "M",
+      "category": "Measure-theoretic elementary statements",
+      "title": "Monotonicity of a measure under set inclusion",
+      "is_held_out": false,
+      "status": "PROVED",
+      "trust_stages": {
+        "SOURCE_VALIDATED": true,
+        "IR_VALIDATED": true,
+        "TARGET_ELABORATED": true,
+        "KERNEL_VERIFIED": true,
+        "SEMANTICALLY_CERTIFIED": true,
+        "highest_stage": "SEMANTICALLY_CERTIFIED"
+      },
+      "axiom_audit_clean": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "elaborated_type": "\u2200 {X : Type} [inst : MeasurableSpace X] (mu : MeasureTheory.Measure X) (A B : Set X), A \u2286 B \u2192 mu A \u2264 mu B",
+      "lean_file": "/Users/ada/opt/MORPH/benchmarks/mathlib_generated/Mathlib_M.lean",
+      "diagnostics": []
+    },
+    {
+      "id": "N",
+      "category": "Complex arithmetic",
+      "title": "Complex conjugation distributes over addition",
+      "is_held_out": false,
+      "status": "PROVED",
+      "trust_stages": {
+        "SOURCE_VALIDATED": true,
+        "IR_VALIDATED": true,
+        "TARGET_ELABORATED": true,
+        "KERNEL_VERIFIED": true,
+        "SEMANTICALLY_CERTIFIED": true,
+        "highest_stage": "SEMANTICALLY_CERTIFIED"
+      },
+      "axiom_audit_clean": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "elaborated_type": "\u2200 (z w : \u2102), (starRingEnd \u2102) (z + w) = (starRingEnd \u2102) z + (starRingEnd \u2102) w",
+      "lean_file": "/Users/ada/opt/MORPH/benchmarks/mathlib_generated/Mathlib_N.lean",
+      "diagnostics": [
+        {
+          "code": "LEAN_VERIFICATION_ERROR",
+          "severity": "warning",
+          "message": "Formal verification failed at `have h1 : conj((z + w)) = (conj(z) + conj(w))`: This simp argument is unused:",
+          "span": {
+            "file": "mathlib_N.py",
+            "line": 3,
+            "col": 5,
+            "end_line": 3,
+            "end_col": 48,
+            "frontend": "python",
+            "snippet": "h1 = have(conj(z + w) == conj(z) + conj(w))"
+          },
+          "ir_node_id": "have1",
+          "lean_line": 15,
+          "lean_message": "This simp argument is unused:",
+          "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+          "details": {}
+        },
+        {
+          "code": "LEAN_VERIFICATION_ERROR",
+          "severity": "warning",
+          "message": "Formal verification failed at `have h1 : conj((z + w)) = (conj(z) + conj(w))`: This simp argument is unused:",
+          "span": {
+            "file": "mathlib_N.py",
+            "line": 3,
+            "col": 5,
+            "end_line": 3,
+            "end_col": 48,
+            "frontend": "python",
+            "snippet": "h1 = have(conj(z + w) == conj(z) + conj(w))"
+          },
+          "ir_node_id": "have1",
+          "lean_line": 15,
+          "lean_message": "This simp argument is unused:",
+          "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+          "details": {}
+        },
+        {
+          "code": "LEAN_VERIFICATION_ERROR",
+          "severity": "warning",
+          "message": "Formal verification failed at `have h1 : conj((z + w)) = (conj(z) + conj(w))`: This simp argument is unused:",
+          "span": {
+            "file": "mathlib_N.py",
+            "line": 3,
+            "col": 5,
+            "end_line": 3,
+            "end_col": 48,
+            "frontend": "python",
+            "snippet": "h1 = have(conj(z + w) == conj(z) + conj(w))"
+          },
+          "ir_node_id": "have1",
+          "lean_line": 15,
+          "lean_message": "This simp argument is unused:",
+          "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+          "details": {}
+        },
+        {
+          "code": "LEAN_VERIFICATION_ERROR",
+          "severity": "warning",
+          "message": "Formal verification failed at `have h1 : conj((z + w)) = (conj(z) + conj(w))`: This simp argument is unused:",
+          "span": {
+            "file": "mathlib_N.py",
+            "line": 3,
+            "col": 5,
+            "end_line": 3,
+            "end_col": 48,
+            "frontend": "python",
+            "snippet": "h1 = have(conj(z + w) == conj(z) + conj(w))"
+          },
+          "ir_node_id": "have1",
+          "lean_line": 15,
+          "lean_message": "This simp argument is unused:",
+          "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+          "details": {}
+        },
+        {
+          "code": "LEAN_VERIFICATION_ERROR",
+          "severity": "warning",
+          "message": "Formal verification failed at `have h1 : conj((z + w)) = (conj(z) + conj(w))`: Unused tactic linter: `ring` does nothing",
+          "span": {
+            "file": "mathlib_N.py",
+            "line": 3,
+            "col": 5,
+            "end_line": 3,
+            "end_col": 48,
+            "frontend": "python",
+            "snippet": "h1 = have(conj(z + w) == conj(z) + conj(w))"
+          },
+          "ir_node_id": "have1",
+          "lean_line": 15,
+          "lean_message": "Unused tactic linter: `ring` does nothing",
+          "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+          "details": {}
+        },
+        {
+          "code": "LEAN_VERIFICATION_ERROR",
+          "severity": "warning",
+          "message": "Formal verification failed at `have h1 : conj((z + w)) = (conj(z) + conj(w))`: this tactic is never executed",
+          "span": {
+            "file": "mathlib_N.py",
+            "line": 3,
+            "col": 5,
+            "end_line": 3,
+            "end_col": 48,
+            "frontend": "python",
+            "snippet": "h1 = have(conj(z + w) == conj(z) + conj(w))"
+          },
+          "ir_node_id": "have1",
+          "lean_line": 15,
+          "lean_message": "this tactic is never executed",
+          "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+          "details": {}
+        }
+      ]
+    },
+    {
+      "id": "O",
+      "category": "Structured induction",
+      "title": "Exponential strictly dominates linear: n < 2^n by induction",
+      "is_held_out": false,
+      "status": "PROVED",
+      "trust_stages": {
+        "SOURCE_VALIDATED": true,
+        "IR_VALIDATED": true,
+        "TARGET_ELABORATED": true,
+        "KERNEL_VERIFIED": true,
+        "SEMANTICALLY_CERTIFIED": true,
+        "highest_stage": "SEMANTICALLY_CERTIFIED"
+      },
+      "axiom_audit_clean": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "elaborated_type": "\u2200 (n : \u2115), n < 2 ^ n",
+      "lean_file": "/Users/ada/opt/MORPH/benchmarks/mathlib_generated/Mathlib_O.lean",
+      "diagnostics": []
+    },
+    {
+      "id": "H1",
+      "category": "Held-out: Matrix trace commutativity",
+      "title": "Trace of matrix product is cyclic: tr(AB) = tr(BA)",
+      "is_held_out": true,
+      "status": "PROVED",
+      "trust_stages": {
+        "SOURCE_VALIDATED": true,
+        "IR_VALIDATED": true,
+        "TARGET_ELABORATED": true,
+        "KERNEL_VERIFIED": true,
+        "SEMANTICALLY_CERTIFIED": true,
+        "highest_stage": "SEMANTICALLY_CERTIFIED"
+      },
+      "axiom_audit_clean": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "elaborated_type": "\u2200 (n : \u2115) (A B : Matrix (Fin n) (Fin n) \u2124), (A * B).trace = (B * A).trace",
+      "lean_file": "/Users/ada/opt/MORPH/benchmarks/mathlib_generated/Mathlib_H1.lean",
+      "diagnostics": [
+        {
+          "code": "LEAN_VERIFICATION_ERROR",
+          "severity": "warning",
+          "message": "Formal verification failed at `have h1 : trace((A * B)) = trace((B * A))`: Unused tactic linter: `simp [Matrix.trace_add, Matrix.trace_transpose]` does nothing",
+          "span": {
+            "file": "mathlib_H1.py",
+            "line": 3,
+            "col": 5,
+            "end_line": 3,
+            "end_col": 44,
+            "frontend": "python",
+            "snippet": "h1 = have(trace(A * B) == trace(B * A))"
+          },
+          "ir_node_id": "have1",
+          "lean_line": 16,
+          "lean_message": "Unused tactic linter: `simp [Matrix.trace_add, Matrix.trace_transpose]` does nothing",
+          "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+          "details": {}
+        },
+        {
+          "code": "LEAN_VERIFICATION_ERROR",
+          "severity": "warning",
+          "message": "Formal verification failed at `have h1 : trace((A * B)) = trace((B * A))`: this tactic is never executed",
+          "span": {
+            "file": "mathlib_H1.py",
+            "line": 3,
+            "col": 5,
+            "end_line": 3,
+            "end_col": 44,
+            "frontend": "python",
+            "snippet": "h1 = have(trace(A * B) == trace(B * A))"
+          },
+          "ir_node_id": "have1",
+          "lean_line": 16,
+          "lean_message": "this tactic is never executed",
+          "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+          "details": {}
+        }
+      ]
+    },
+    {
+      "id": "H2",
+      "category": "Held-out: Operator pointwise norm bound",
+      "title": "Pointwise boundedness of continuous linear operator",
+      "is_held_out": true,
+      "status": "PROVED",
+      "trust_stages": {
+        "SOURCE_VALIDATED": true,
+        "IR_VALIDATED": true,
+        "TARGET_ELABORATED": true,
+        "KERNEL_VERIFIED": true,
+        "SEMANTICALLY_CERTIFIED": true,
+        "highest_stage": "SEMANTICALLY_CERTIFIED"
+      },
+      "axiom_audit_clean": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "elaborated_type": "\u2200 {E : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace \u211d E] {F : Type} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace \u211d F] (T : E \u2192L[\u211d] F) (x : E), \u2016T x\u2016 \u2264 \u2016T\u2016 * \u2016x\u2016",
+      "lean_file": "/Users/ada/opt/MORPH/benchmarks/mathlib_generated/Mathlib_H2.lean",
+      "diagnostics": [
+        {
+          "code": "LEAN_VERIFICATION_ERROR",
+          "severity": "warning",
+          "message": "Formal verification failed at `unknown`: ",
+          "span": null,
+          "ir_node_id": null,
+          "lean_line": 9,
+          "lean_message": "",
+          "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+          "details": {}
+        }
+      ]
+    },
+    {
+      "id": "H3",
+      "category": "Held-out: Continuity of sum",
+      "title": "Sum of continuous real functions is continuous",
+      "is_held_out": true,
+      "status": "PROVED",
+      "trust_stages": {
+        "SOURCE_VALIDATED": true,
+        "IR_VALIDATED": true,
+        "TARGET_ELABORATED": true,
+        "KERNEL_VERIFIED": true,
+        "SEMANTICALLY_CERTIFIED": true,
+        "highest_stage": "SEMANTICALLY_CERTIFIED"
+      },
+      "axiom_audit_clean": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "elaborated_type": "\u2200 (f g : \u211d \u2192 \u211d), Continuous f \u2192 Continuous g \u2192 Continuous fun x => f x + g x",
+      "lean_file": "/Users/ada/opt/MORPH/benchmarks/mathlib_generated/Mathlib_H3.lean",
+      "diagnostics": [
+        {
+          "code": "LEAN_VERIFICATION_ERROR",
+          "severity": "warning",
+          "message": "Formal verification failed at `unknown`: ",
+          "span": null,
+          "ir_node_id": null,
+          "lean_line": 9,
+          "lean_message": "",
+          "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+          "details": {}
+        },
+        {
+          "code": "LEAN_VERIFICATION_ERROR",
+          "severity": "warning",
+          "message": "Formal verification failed at `have h1 : continuous((fun x => (f(x) + g(x))))`: Unused tactic linter: `exact Continuous.mul hf hg` does nothing",
+          "span": {
+            "file": "mathlib_H3.py",
+            "line": 5,
+            "col": 5,
+            "end_line": 5,
+            "end_col": 65,
+            "frontend": "python",
+            "snippet": "h1 = have(continuous(lambda x: f(x) + g(x)), using=[hf, hg])"
+          },
+          "ir_node_id": "have1",
+          "lean_line": 17,
+          "lean_message": "Unused tactic linter: `exact Continuous.mul hf hg` does nothing",
+          "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+          "details": {}
+        },
+        {
+          "code": "LEAN_VERIFICATION_ERROR",
+          "severity": "warning",
+          "message": "Formal verification failed at `have h1 : continuous((fun x => (f(x) + g(x))))`: Unused tactic linter: `fun_prop` does nothing",
+          "span": {
+            "file": "mathlib_H3.py",
+            "line": 5,
+            "col": 5,
+            "end_line": 5,
+            "end_col": 65,
+            "frontend": "python",
+            "snippet": "h1 = have(continuous(lambda x: f(x) + g(x)), using=[hf, hg])"
+          },
+          "ir_node_id": "have1",
+          "lean_line": 17,
+          "lean_message": "Unused tactic linter: `fun_prop` does nothing",
+          "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+          "details": {}
+        },
+        {
+          "code": "LEAN_VERIFICATION_ERROR",
+          "severity": "warning",
+          "message": "Formal verification failed at `have h1 : continuous((fun x => (f(x) + g(x))))`: this tactic is never executed",
+          "span": {
+            "file": "mathlib_H3.py",
+            "line": 5,
+            "col": 5,
+            "end_line": 5,
+            "end_col": 65,
+            "frontend": "python",
+            "snippet": "h1 = have(continuous(lambda x: f(x) + g(x)), using=[hf, hg])"
+          },
+          "ir_node_id": "have1",
+          "lean_line": 17,
+          "lean_message": "this tactic is never executed",
+          "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+          "details": {}
+        },
+        {
+          "code": "LEAN_VERIFICATION_ERROR",
+          "severity": "warning",
+          "message": "Formal verification failed at `have h1 : continuous((fun x => (f(x) + g(x))))`: this tactic is never executed",
+          "span": {
+            "file": "mathlib_H3.py",
+            "line": 5,
+            "col": 5,
+            "end_line": 5,
+            "end_col": 65,
+            "frontend": "python",
+            "snippet": "h1 = have(continuous(lambda x: f(x) + g(x)), using=[hf, hg])"
+          },
+          "ir_node_id": "have1",
+          "lean_line": 17,
+          "lean_message": "this tactic is never executed",
+          "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+          "details": {}
+        }
+      ]
+    },
+    {
+      "id": "H4",
+      "category": "Held-out: Measure finite subadditivity",
+      "title": "Measure of union bounded by sum of measures",
+      "is_held_out": true,
+      "status": "PROVED",
+      "trust_stages": {
+        "SOURCE_VALIDATED": true,
+        "IR_VALIDATED": true,
+        "TARGET_ELABORATED": true,
+        "KERNEL_VERIFIED": true,
+        "SEMANTICALLY_CERTIFIED": true,
+        "highest_stage": "SEMANTICALLY_CERTIFIED"
+      },
+      "axiom_audit_clean": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "elaborated_type": "\u2200 {X : Type} [inst : MeasurableSpace X] (mu : MeasureTheory.Measure X) (A B : Set X), mu (A \u222a B) \u2264 mu A + mu B",
+      "lean_file": "/Users/ada/opt/MORPH/benchmarks/mathlib_generated/Mathlib_H4.lean",
+      "diagnostics": []
+    },
+    {
+      "id": "H5",
+      "category": "Held-out: Complex difference of squares",
+      "title": "Difference of squares over Complex field",
+      "is_held_out": true,
+      "status": "PROVED",
+      "trust_stages": {
+        "SOURCE_VALIDATED": true,
+        "IR_VALIDATED": true,
+        "TARGET_ELABORATED": true,
+        "KERNEL_VERIFIED": true,
+        "SEMANTICALLY_CERTIFIED": true,
+        "highest_stage": "SEMANTICALLY_CERTIFIED"
+      },
+      "axiom_audit_clean": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "elaborated_type": "\u2200 (z w : \u2102), (z + w) * (z - w) = z ^ 2 - w ^ 2",
+      "lean_file": "/Users/ada/opt/MORPH/benchmarks/mathlib_generated/Mathlib_H5.lean",
+      "diagnostics": []
+    }
+  ]
+}

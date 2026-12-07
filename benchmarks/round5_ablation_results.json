@@ -1,0 +1,1056 @@
+{
+  "timestamp_utc": "2026-12-07T07:04:31Z",
+  "summary": {
+    "total_declarations": 104,
+    "total_steps_uncompressed": 341,
+    "total_steps_compressed": 189,
+    "step_compression_pct": 44.57,
+    "total_tex_bytes_uncompressed": 156607,
+    "total_tex_bytes_compressed": 125292,
+    "tex_byte_compression_pct": 20.0,
+    "mean_prism_uncompressed": 0.9979,
+    "mean_prism_compressed": 0.9979
+  },
+  "rows": [
+    {
+      "tier": "Tier_A_Elementary",
+      "name": "elem_01_sq_sum",
+      "steps_no_comp": 3,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1491,
+      "tex_bytes_comp": 1157,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_A_Elementary",
+      "name": "elem_02_sq_diff",
+      "steps_no_comp": 3,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1494,
+      "tex_bytes_comp": 1188,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_A_Elementary",
+      "name": "elem_03_diff_sq",
+      "steps_no_comp": 3,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1458,
+      "tex_bytes_comp": 1140,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_A_Elementary",
+      "name": "elem_04_cube_sum",
+      "steps_no_comp": 3,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1585,
+      "tex_bytes_comp": 1307,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_A_Elementary",
+      "name": "elem_05_cube_diff",
+      "steps_no_comp": 3,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1532,
+      "tex_bytes_comp": 1234,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_A_Elementary",
+      "name": "elem_06_lagrange_2d",
+      "steps_no_comp": 5,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1900,
+      "tex_bytes_comp": 1406,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_A_Elementary",
+      "name": "elem_07_am_gm_2",
+      "steps_no_comp": 3,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1355,
+      "tex_bytes_comp": 1048,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_A_Elementary",
+      "name": "elem_08_four_prod",
+      "steps_no_comp": 3,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1354,
+      "tex_bytes_comp": 1047,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_A_Elementary",
+      "name": "elem_09_sum_sq_nonneg",
+      "steps_no_comp": 3,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1345,
+      "tex_bytes_comp": 1022,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_A_Elementary",
+      "name": "elem_10_cyclic_3",
+      "steps_no_comp": 4,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1534,
+      "tex_bytes_comp": 1131,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_A_Elementary",
+      "name": "elem_11_rat_div_cancel",
+      "steps_no_comp": 4,
+      "steps_comp": 2,
+      "tex_bytes_no_comp": 1462,
+      "tex_bytes_comp": 1049,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_A_Elementary",
+      "name": "elem_12_rat_div_self",
+      "steps_no_comp": 3,
+      "steps_comp": 2,
+      "tex_bytes_no_comp": 1320,
+      "tex_bytes_comp": 1018,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_A_Elementary",
+      "name": "elem_13_rat_add_div",
+      "steps_no_comp": 5,
+      "steps_comp": 2,
+      "tex_bytes_no_comp": 1613,
+      "tex_bytes_comp": 1101,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_A_Elementary",
+      "name": "elem_14_int_succ_lt",
+      "steps_no_comp": 2,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1192,
+      "tex_bytes_comp": 951,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_A_Elementary",
+      "name": "elem_15_int_odd_ne_even",
+      "steps_no_comp": 2,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1271,
+      "tex_bytes_comp": 1077,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_A_Elementary",
+      "name": "elem_16_int_mono_add",
+      "steps_no_comp": 5,
+      "steps_comp": 2,
+      "tex_bytes_no_comp": 1577,
+      "tex_bytes_comp": 1039,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_A_Elementary",
+      "name": "elem_17_int_trans",
+      "steps_no_comp": 6,
+      "steps_comp": 3,
+      "tex_bytes_no_comp": 1672,
+      "tex_bytes_comp": 1002,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_A_Elementary",
+      "name": "elem_18_nat_mono",
+      "steps_no_comp": 4,
+      "steps_comp": 2,
+      "tex_bytes_no_comp": 1470,
+      "tex_bytes_comp": 1067,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_A_Elementary",
+      "name": "elem_19_exists_neg",
+      "steps_no_comp": 3,
+      "steps_comp": 2,
+      "tex_bytes_no_comp": 1377,
+      "tex_bytes_comp": 1154,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_A_Elementary",
+      "name": "elem_20_exists_succ",
+      "steps_no_comp": 3,
+      "steps_comp": 2,
+      "tex_bytes_no_comp": 1320,
+      "tex_bytes_comp": 1097,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_A_Elementary",
+      "name": "elem_21_exists_double",
+      "steps_no_comp": 3,
+      "steps_comp": 2,
+      "tex_bytes_no_comp": 1330,
+      "tex_bytes_comp": 1111,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_A_Elementary",
+      "name": "elem_22_and_comm",
+      "steps_no_comp": 6,
+      "steps_comp": 6,
+      "tex_bytes_no_comp": 1777,
+      "tex_bytes_comp": 1443,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_A_Elementary",
+      "name": "elem_23_and_left",
+      "steps_no_comp": 3,
+      "steps_comp": 3,
+      "tex_bytes_no_comp": 1209,
+      "tex_bytes_comp": 975,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_A_Elementary",
+      "name": "elem_24_or_comm",
+      "steps_no_comp": 6,
+      "steps_comp": 6,
+      "tex_bytes_no_comp": 1839,
+      "tex_bytes_comp": 1505,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_A_Elementary",
+      "name": "elem_25_imp_trans",
+      "steps_no_comp": 4,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1407,
+      "tex_bytes_comp": 907,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_A_Elementary",
+      "name": "elem_26_modus_ponens",
+      "steps_no_comp": 3,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1265,
+      "tex_bytes_comp": 901,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_A_Elementary",
+      "name": "elem_27_pythag_345",
+      "steps_no_comp": 1,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1079,
+      "tex_bytes_comp": 973,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_A_Elementary",
+      "name": "elem_28_pythag_51213",
+      "steps_no_comp": 1,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1091,
+      "tex_bytes_comp": 1015,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_A_Elementary",
+      "name": "elem_29_cubes_3456",
+      "steps_no_comp": 1,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1111,
+      "tex_bytes_comp": 1041,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_A_Elementary",
+      "name": "elem_30_pow2_lt",
+      "steps_no_comp": 1,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1034,
+      "tex_bytes_comp": 948,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_B_Mathlib_Undergrad",
+      "name": "sq_nonneg",
+      "steps_no_comp": 4,
+      "steps_comp": 3,
+      "tex_bytes_no_comp": 1912,
+      "tex_bytes_comp": 1625,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_B_Mathlib_Undergrad",
+      "name": "add_comm",
+      "steps_no_comp": 1,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1171,
+      "tex_bytes_comp": 1081,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_B_Mathlib_Undergrad",
+      "name": "add_assoc",
+      "steps_no_comp": 1,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1199,
+      "tex_bytes_comp": 1117,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_B_Mathlib_Undergrad",
+      "name": "mul_comm",
+      "steps_no_comp": 1,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1170,
+      "tex_bytes_comp": 1088,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_B_Mathlib_Undergrad",
+      "name": "mul_assoc",
+      "steps_no_comp": 1,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1206,
+      "tex_bytes_comp": 1140,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_B_Mathlib_Undergrad",
+      "name": "left_distrib",
+      "steps_no_comp": 4,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1679,
+      "tex_bytes_comp": 1246,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_B_Mathlib_Undergrad",
+      "name": "right_distrib",
+      "steps_no_comp": 4,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1687,
+      "tex_bytes_comp": 1254,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_B_Mathlib_Undergrad",
+      "name": "neg_neg",
+      "steps_no_comp": 2,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1277,
+      "tex_bytes_comp": 1058,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_B_Mathlib_Undergrad",
+      "name": "sub_self",
+      "steps_no_comp": 2,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1264,
+      "tex_bytes_comp": 1047,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_B_Mathlib_Undergrad",
+      "name": "mul_zero",
+      "steps_no_comp": 1,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1024,
+      "tex_bytes_comp": 976,
+      "prism_no_comp": 0.8889,
+      "prism_comp": 0.8889
+    },
+    {
+      "tier": "Tier_B_Mathlib_Undergrad",
+      "name": "zero_mul",
+      "steps_no_comp": 1,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1024,
+      "tex_bytes_comp": 976,
+      "prism_no_comp": 0.8889,
+      "prism_comp": 0.8889
+    },
+    {
+      "tier": "Tier_B_Mathlib_Undergrad",
+      "name": "mul_one",
+      "steps_no_comp": 1,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1154,
+      "tex_bytes_comp": 1064,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_B_Mathlib_Undergrad",
+      "name": "one_mul",
+      "steps_no_comp": 1,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1154,
+      "tex_bytes_comp": 1064,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_B_Mathlib_Undergrad",
+      "name": "add_zero",
+      "steps_no_comp": 1,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1158,
+      "tex_bytes_comp": 1064,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_B_Mathlib_Undergrad",
+      "name": "zero_add",
+      "steps_no_comp": 1,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1158,
+      "tex_bytes_comp": 1064,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_B_Mathlib_Undergrad",
+      "name": "div_self",
+      "steps_no_comp": 3,
+      "steps_comp": 2,
+      "tex_bytes_no_comp": 1444,
+      "tex_bytes_comp": 1138,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_B_Mathlib_Undergrad",
+      "name": "div_mul_cancel\u2080",
+      "steps_no_comp": 4,
+      "steps_comp": 2,
+      "tex_bytes_no_comp": 1604,
+      "tex_bytes_comp": 1182,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_B_Mathlib_Undergrad",
+      "name": "mul_div_cancel\u2080",
+      "steps_no_comp": 4,
+      "steps_comp": 2,
+      "tex_bytes_no_comp": 1632,
+      "tex_bytes_comp": 1209,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_B_Mathlib_Undergrad",
+      "name": "add_div",
+      "steps_no_comp": 4,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1601,
+      "tex_bytes_comp": 1172,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_B_Mathlib_Undergrad",
+      "name": "sub_div",
+      "steps_no_comp": 4,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1618,
+      "tex_bytes_comp": 1189,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_B_Mathlib_Undergrad",
+      "name": "inv_inv",
+      "steps_no_comp": 2,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1301,
+      "tex_bytes_comp": 1100,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_B_Mathlib_Undergrad",
+      "name": "abs_nonneg",
+      "steps_no_comp": 2,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1422,
+      "tex_bytes_comp": 1218,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_B_Mathlib_Undergrad",
+      "name": "abs_neg",
+      "steps_no_comp": 2,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1318,
+      "tex_bytes_comp": 1126,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_B_Mathlib_Undergrad",
+      "name": "abs_mul",
+      "steps_no_comp": 3,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1564,
+      "tex_bytes_comp": 1278,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_B_Mathlib_Undergrad",
+      "name": "abs_add_le",
+      "steps_no_comp": 3,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1540,
+      "tex_bytes_comp": 1249,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_B_Mathlib_Undergrad",
+      "name": "Matrix.det_mul",
+      "steps_no_comp": 3,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1589,
+      "tex_bytes_comp": 1257,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_B_Mathlib_Undergrad",
+      "name": "Matrix.det_transpose",
+      "steps_no_comp": 2,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1458,
+      "tex_bytes_comp": 1245,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_B_Mathlib_Undergrad",
+      "name": "Matrix.det_one",
+      "steps_no_comp": 1,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1222,
+      "tex_bytes_comp": 1130,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_B_Mathlib_Undergrad",
+      "name": "Matrix.trace_mul_comm",
+      "steps_no_comp": 3,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1690,
+      "tex_bytes_comp": 1366,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_B_Mathlib_Undergrad",
+      "name": "Matrix.trace_transpose",
+      "steps_no_comp": 2,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1435,
+      "tex_bytes_comp": 1236,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_C_Mathlib_Advanced",
+      "name": "norm_nonneg",
+      "steps_no_comp": 2,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1307,
+      "tex_bytes_comp": 1103,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_C_Mathlib_Advanced",
+      "name": "norm_neg",
+      "steps_no_comp": 2,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1316,
+      "tex_bytes_comp": 1124,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_C_Mathlib_Advanced",
+      "name": "norm_add_le",
+      "steps_no_comp": 3,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1492,
+      "tex_bytes_comp": 1201,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_C_Mathlib_Advanced",
+      "name": "norm_sub_rev",
+      "steps_no_comp": 3,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1473,
+      "tex_bytes_comp": 1165,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_C_Mathlib_Advanced",
+      "name": "norm_smul",
+      "steps_no_comp": 3,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1591,
+      "tex_bytes_comp": 1305,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_C_Mathlib_Advanced",
+      "name": "dist_comm",
+      "steps_no_comp": 3,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1509,
+      "tex_bytes_comp": 1189,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_C_Mathlib_Advanced",
+      "name": "dist_triangle",
+      "steps_no_comp": 4,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1693,
+      "tex_bytes_comp": 1269,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_C_Mathlib_Advanced",
+      "name": "dist_self",
+      "steps_no_comp": 2,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1359,
+      "tex_bytes_comp": 1150,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_C_Mathlib_Advanced",
+      "name": "dist_nonneg",
+      "steps_no_comp": 3,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1571,
+      "tex_bytes_comp": 1242,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_C_Mathlib_Advanced",
+      "name": "norm_zero",
+      "steps_no_comp": 1,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1145,
+      "tex_bytes_comp": 1061,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_C_Mathlib_Advanced",
+      "name": "real_inner_comm",
+      "steps_no_comp": 3,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1538,
+      "tex_bytes_comp": 1232,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_C_Mathlib_Advanced",
+      "name": "real_inner_self_nonneg",
+      "steps_no_comp": 2,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1413,
+      "tex_bytes_comp": 1214,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_C_Mathlib_Advanced",
+      "name": "inner_add_left",
+      "steps_no_comp": 4,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1748,
+      "tex_bytes_comp": 1346,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_C_Mathlib_Advanced",
+      "name": "inner_add_right",
+      "steps_no_comp": 4,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1728,
+      "tex_bytes_comp": 1326,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_C_Mathlib_Advanced",
+      "name": "inner_zero_left",
+      "steps_no_comp": 2,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1398,
+      "tex_bytes_comp": 1196,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_C_Mathlib_Advanced",
+      "name": "inner_zero_right",
+      "steps_no_comp": 2,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1401,
+      "tex_bytes_comp": 1199,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_C_Mathlib_Advanced",
+      "name": "parallelogram_law_with_norm",
+      "steps_no_comp": 3,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1708,
+      "tex_bytes_comp": 1462,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_C_Mathlib_Advanced",
+      "name": "continuous_id",
+      "steps_no_comp": 1,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1150,
+      "tex_bytes_comp": 1080,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_C_Mathlib_Advanced",
+      "name": "continuous_const",
+      "steps_no_comp": 2,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1362,
+      "tex_bytes_comp": 1172,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_C_Mathlib_Advanced",
+      "name": "Matrix.PosSemidef.conjTranspose_mul_mul_same",
+      "steps_no_comp": 5,
+      "steps_comp": 3,
+      "tex_bytes_no_comp": 2069,
+      "tex_bytes_comp": 1590,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_D_Structured_And_Meta",
+      "name": "struct_01_lemma_a",
+      "steps_no_comp": 4,
+      "steps_comp": 2,
+      "tex_bytes_no_comp": 1519,
+      "tex_bytes_comp": 1072,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_D_Structured_And_Meta",
+      "name": "struct_02_lemma_b",
+      "steps_no_comp": 8,
+      "steps_comp": 5,
+      "tex_bytes_no_comp": 2026,
+      "tex_bytes_comp": 1322,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_D_Structured_And_Meta",
+      "name": "struct_03_chain_3",
+      "steps_no_comp": 9,
+      "steps_comp": 5,
+      "tex_bytes_no_comp": 2115,
+      "tex_bytes_comp": 1196,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_D_Structured_And_Meta",
+      "name": "struct_04_case_sign",
+      "steps_no_comp": 6,
+      "steps_comp": 5,
+      "tex_bytes_no_comp": 2103,
+      "tex_bytes_comp": 1757,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_D_Structured_And_Meta",
+      "name": "struct_05_nested_cases",
+      "steps_no_comp": 5,
+      "steps_comp": 3,
+      "tex_bytes_no_comp": 1932,
+      "tex_bytes_comp": 1567,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_D_Structured_And_Meta",
+      "name": "struct_06_ind_add_zero",
+      "steps_no_comp": 4,
+      "steps_comp": 3,
+      "tex_bytes_no_comp": 1654,
+      "tex_bytes_comp": 1368,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_D_Structured_And_Meta",
+      "name": "struct_07_ind_zero_add",
+      "steps_no_comp": 4,
+      "steps_comp": 3,
+      "tex_bytes_no_comp": 1654,
+      "tex_bytes_comp": 1368,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_D_Structured_And_Meta",
+      "name": "struct_08_eq_chain",
+      "steps_no_comp": 6,
+      "steps_comp": 3,
+      "tex_bytes_no_comp": 1698,
+      "tex_bytes_comp": 1027,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_D_Structured_And_Meta",
+      "name": "struct_09_eq_symm",
+      "steps_no_comp": 4,
+      "steps_comp": 2,
+      "tex_bytes_no_comp": 1451,
+      "tex_bytes_comp": 1022,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_D_Structured_And_Meta",
+      "name": "struct_10_nested_quant",
+      "steps_no_comp": 4,
+      "steps_comp": 2,
+      "tex_bytes_no_comp": 1591,
+      "tex_bytes_comp": 1249,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_D_Structured_And_Meta",
+      "name": "struct_11_contra",
+      "steps_no_comp": 3,
+      "steps_comp": 2,
+      "tex_bytes_no_comp": 1289,
+      "tex_bytes_comp": 966,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_D_Structured_And_Meta",
+      "name": "struct_12_iff_symm",
+      "steps_no_comp": 2,
+      "steps_comp": 2,
+      "tex_bytes_no_comp": 1180,
+      "tex_bytes_comp": 988,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_D_Structured_And_Meta",
+      "name": "struct_13_and_assoc",
+      "steps_no_comp": 11,
+      "steps_comp": 11,
+      "tex_bytes_no_comp": 2698,
+      "tex_bytes_comp": 2186,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_D_Structured_And_Meta",
+      "name": "struct_14_or_assoc",
+      "steps_no_comp": 11,
+      "steps_comp": 11,
+      "tex_bytes_no_comp": 2831,
+      "tex_bytes_comp": 2319,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_D_Structured_And_Meta",
+      "name": "struct_15_dup_subproof",
+      "steps_no_comp": 7,
+      "steps_comp": 5,
+      "tex_bytes_no_comp": 1910,
+      "tex_bytes_comp": 1329,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_D_Structured_And_Meta",
+      "name": "struct_16_nat_sub_hazard",
+      "steps_no_comp": 2,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1235,
+      "tex_bytes_comp": 1022,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_D_Structured_And_Meta",
+      "name": "struct_17_int_div_hazard",
+      "steps_no_comp": 2,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1250,
+      "tex_bytes_comp": 1043,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_D_Structured_And_Meta",
+      "name": "struct_18_comp_cert_large",
+      "steps_no_comp": 1,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1181,
+      "tex_bytes_comp": 1080,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_D_Structured_And_Meta",
+      "name": "struct_19_exists_pair",
+      "steps_no_comp": 3,
+      "steps_comp": 2,
+      "tex_bytes_no_comp": 1470,
+      "tex_bytes_comp": 1248,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_D_Structured_And_Meta",
+      "name": "struct_20_let_binding",
+      "steps_no_comp": 4,
+      "steps_comp": 3,
+      "tex_bytes_no_comp": 1530,
+      "tex_bytes_comp": 1190,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_D_Structured_And_Meta",
+      "name": "Morph.Linguistics.compositionality_rdiv",
+      "steps_no_comp": 5,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1819,
+      "tex_bytes_comp": 1236,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_D_Structured_And_Meta",
+      "name": "Morph.Complexity.dag_sharing_sound",
+      "steps_no_comp": 5,
+      "steps_comp": 3,
+      "tex_bytes_no_comp": 2421,
+      "tex_bytes_comp": 2160,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_D_Structured_And_Meta",
+      "name": "Morph.Reverse.forward_reverse_semantic_stability",
+      "steps_no_comp": 2,
+      "steps_comp": 1,
+      "tex_bytes_no_comp": 1545,
+      "tex_bytes_comp": 1348,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    },
+    {
+      "tier": "Tier_D_Structured_And_Meta",
+      "name": "Morph.Bidirectional.reverse_forward_verification",
+      "steps_no_comp": 8,
+      "steps_comp": 3,
+      "tex_bytes_no_comp": 2395,
+      "tex_bytes_comp": 1590,
+      "prism_no_comp": 1.0,
+      "prism_comp": 1.0
+    }
+  ]
+}

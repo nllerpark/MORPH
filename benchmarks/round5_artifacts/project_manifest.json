@@ -1,0 +1,150 @@
+{
+  "title": "MORPH Round 5 Sample Verified Mathematical Exposition",
+  "root_theorem": "struct_02_lemma_b",
+  "exposition_order": [
+    "struct_01_lemma_a",
+    "struct_03_chain_3",
+    "struct_04_case_sign",
+    "struct_06_ind_add_zero",
+    "struct_18_comp_cert_large",
+    "struct_02_lemma_b"
+  ],
+  "dependency_edges": [
+    [
+      "struct_01_lemma_a",
+      "struct_02_lemma_b"
+    ]
+  ],
+  "declarations": [
+    {
+      "morph_version": "0.5.0-round5",
+      "declaration": "struct_01_lemma_a",
+      "profile": "lean-core",
+      "toolchain": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "source_file": "tier_d_structured.lean",
+      "module_imports": [
+        "Lean"
+      ],
+      "statement_digest": "bbdeb1f42972924ced457f7d",
+      "debruijn_hash": "0fd7a595b925bc096426bb44",
+      "proof_digest": "f5281df34b54c40234b4ada4",
+      "dependency_digest": "a7f944a5c8b029667dabfbd0",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "assumptions": [
+        "a <= b"
+      ],
+      "conclusion_str": "(a + 1) <= (b + 1)",
+      "certification_status": "ROUND_TRIP_VERIFIED"
+    },
+    {
+      "morph_version": "0.5.0-round5",
+      "declaration": "struct_03_chain_3",
+      "profile": "lean-core",
+      "toolchain": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "source_file": "tier_d_structured.lean",
+      "module_imports": [
+        "Lean"
+      ],
+      "statement_digest": "a497a02b584db1fd19487736",
+      "debruijn_hash": "718b540d716cd9b6a2874cb8",
+      "proof_digest": "9653c5b23e14fc895ea36717",
+      "dependency_digest": "d558ca073f76d40c443d4639",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "assumptions": [
+        "a <= b",
+        "b <= c",
+        "c <= d"
+      ],
+      "conclusion_str": "a <= d",
+      "certification_status": "ROUND_TRIP_VERIFIED"
+    },
+    {
+      "morph_version": "0.5.0-round5",
+      "declaration": "struct_04_case_sign",
+      "profile": "lean-core",
+      "toolchain": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "source_file": "tier_d_structured.lean",
+      "module_imports": [
+        "Lean"
+      ],
+      "statement_digest": "de3b1305a835675c084a6ece",
+      "debruijn_hash": "dcd29d7fc17b7bac84b4ac75",
+      "proof_digest": "6053f75bb7fdb6c73c917819",
+      "dependency_digest": "86d423415d4d8a3e8aca90a6",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "assumptions": [],
+      "conclusion_str": "(x >= 0 or x < 0)",
+      "certification_status": "EXPOSITION_SEMANTICALLY_CERTIFIED"
+    },
+    {
+      "morph_version": "0.5.0-round5",
+      "declaration": "struct_06_ind_add_zero",
+      "profile": "lean-core",
+      "toolchain": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "source_file": "tier_d_structured.lean",
+      "module_imports": [
+        "Lean"
+      ],
+      "statement_digest": "c703e1b2ed2f0b98c5b17fa9",
+      "debruijn_hash": "b546cb04468d7fa29550b93b",
+      "proof_digest": "9fb2720e27249c4c7fb7c92b",
+      "dependency_digest": "769ed6b71f8e771ef8cf78b0",
+      "axioms": [],
+      "assumptions": [],
+      "conclusion_str": "(n + 0) = n",
+      "certification_status": "EXPOSITION_SEMANTICALLY_CERTIFIED"
+    },
+    {
+      "morph_version": "0.5.0-round5",
+      "declaration": "struct_18_comp_cert_large",
+      "profile": "lean-core",
+      "toolchain": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "source_file": "tier_d_structured.lean",
+      "module_imports": [
+        "Lean"
+      ],
+      "statement_digest": "b87161a66cb1c5d093682bac",
+      "debruijn_hash": "daba81ee3f08150791a99349",
+      "proof_digest": "595b17316c6c4b866120feea",
+      "dependency_digest": "ac1edc0b5c652d04e4d59942",
+      "axioms": [],
+      "assumptions": [],
+      "conclusion_str": "((17 ^ 2) + (144 ^ 2)) = (145 ^ 2)",
+      "certification_status": "ROUND_TRIP_VERIFIED"
+    },
+    {
+      "morph_version": "0.5.0-round5",
+      "declaration": "struct_02_lemma_b",
+      "profile": "lean-core",
+      "toolchain": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "source_file": "tier_d_structured.lean",
+      "module_imports": [
+        "Lean"
+      ],
+      "statement_digest": "612f14b85efd59f64fff9125",
+      "debruijn_hash": "70aebafcf7a97df7516a4a73",
+      "proof_digest": "dce67bbb9b6ca11afbf9d458",
+      "dependency_digest": "501e0ad414b8d9944258989b",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "assumptions": [
+        "a <= b",
+        "b <= c"
+      ],
+      "conclusion_str": "(a + 1) <= (c + 1)",
+      "certification_status": "EXPOSITION_SEMANTICALLY_CERTIFIED"
+    }
+  ]
+}

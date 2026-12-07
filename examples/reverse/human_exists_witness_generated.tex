@@ -1,0 +1,14 @@
+% MORPH_SYNC_MANIFEST: {"assumptions":[],"axioms":["propext","Quot.sound"],"certification_status":"EXPOSITION_SEMANTICALLY_CERTIFIED","conclusion_str":"exists y : Int, (x + y) = 0","debruijn_hash":"67986f8bc2382d78b91a3a5d","declaration":"human_exists_witness","dependency_digest":"0e11a46c718c47e331305e1e","module_imports":["Lean"],"morph_version":"0.5.0-round5","profile":"lean-core","proof_digest":"1a7d2ceea2f6b40a495f9ab0","source_file":"examples/reverse/human_proofs.lean","statement_digest":"99b70233eb5b8920fd8b493b","toolchain":"Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"}
+% MORPH Reverse Compilation Level: exposition
+% Verification Status: EXPOSITION_SEMANTICALLY_CERTIFIED
+\begin{theorem}[human\_exists\_witness]\label{thm:human_exists_witness}
+For every $x \in \mathbb{Z}$, we have
+\[
+  \exists y \in \mathbb{Z},\; x + y = 0.
+\]
+\end{theorem}
+\begin{proof}[Proof]
+Exhibit witness $(-x)$. Existential introduction (\texttt{Exists.intro}) with witness \texttt{(-x)}.
+Direct instantiation of \texttt{Decidable.byContradiction}. In particular, Apply verified theorem \texttt{Decidable.byContradiction}.
+Therefore $\exists y \in \mathbb{Z},\; x + y = 0$.
+\end{proof}

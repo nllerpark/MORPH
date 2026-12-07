@@ -1,0 +1,151 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\title{MORPH Round 5 Sample Verified Mathematical Exposition}
+\author{Generated deterministically by MORPH Round 5 Reverse Compiler}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+This document is a deterministic, machine-verified mathematical exposition generated directly from elaborated Lean 4 declarations without LLM proof synthesis. No research motivation, historical commentary, or literature citations have been fabricated.
+\end{abstract}
+
+\section{Mathematical Setting and Notation}
+This exposition covers 6 verified Lean 4 declaration(s) in dependency-admissible order.
+
+\section{Preliminary Results and Main Lemmas}
+% MORPH_SYNC_MANIFEST: {"assumptions":["a <= b"],"axioms":["propext","Quot.sound"],"certification_status":"EXPOSITION_SEMANTICALLY_CERTIFIED","conclusion_str":"(a + 1) <= (b + 1)","debruijn_hash":"0fd7a595b925bc096426bb44","declaration":"struct_01_lemma_a","dependency_digest":"a7f944a5c8b029667dabfbd0","module_imports":["Lean"],"morph_version":"0.5.0-round5","profile":"lean-core","proof_digest":"f5281df34b54c40234b4ada4","source_file":"tier_d_structured.lean","statement_digest":"bbdeb1f42972924ced457f7d","toolchain":"Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"}
+% MORPH Reverse Compilation Level: exposition
+% Verification Status: EXPOSITION_SEMANTICALLY_CERTIFIED
+\begin{theorem}[struct\_01\_lemma\_a]\label{thm:struct_01_lemma_a}
+For every $a, b \in \mathbb{Z}$, assume (h)\; $a \leq b$. Then
+\[
+  a + 1 \leq b + 1.
+\]
+\end{theorem}
+\begin{proof}[Proof]
+Direct instantiation of \texttt{Decidable.byContradiction}. In particular, Apply verified theorem \texttt{Decidable.byContradiction}.
+Therefore $a + 1 \leq b + 1$.
+\end{proof}
+
+% MORPH_SYNC_MANIFEST: {"assumptions":["a <= b","b <= c","c <= d"],"axioms":["propext","Quot.sound"],"certification_status":"EXPOSITION_SEMANTICALLY_CERTIFIED","conclusion_str":"a <= d","debruijn_hash":"718b540d716cd9b6a2874cb8","declaration":"struct_03_chain_3","dependency_digest":"d558ca073f76d40c443d4639","module_imports":["Lean"],"morph_version":"0.5.0-round5","profile":"lean-core","proof_digest":"9653c5b23e14fc895ea36717","source_file":"tier_d_structured.lean","statement_digest":"a497a02b584db1fd19487736","toolchain":"Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"}
+% MORPH Reverse Compilation Level: exposition
+% Verification Status: EXPOSITION_SEMANTICALLY_CERTIFIED
+\begin{theorem}[struct\_03\_chain\_3]\label{thm:struct_03_chain_3}
+For every $a, b, c, d \in \mathbb{Z}$, assume (h1)\; $a \leq b$, (h2)\; $b \leq c$, (h3)\; $c \leq d$. Then
+\[
+  a \leq d.
+\]
+\end{theorem}
+\begin{proof}[Proof]
+Direct instantiation of \texttt{Decidable.byContradiction}. In particular, h12 : a <= c.
+Direct instantiation of \texttt{Decidable.byContradiction}. In particular, Apply verified theorem \texttt{Decidable.byContradiction}.
+Therefore $a \leq d$.
+\end{proof}
+
+% MORPH_SYNC_MANIFEST: {"assumptions":[],"axioms":["propext","Classical.choice","Quot.sound"],"certification_status":"EXPOSITION_SEMANTICALLY_CERTIFIED","conclusion_str":"(x >= 0 or x < 0)","debruijn_hash":"dcd29d7fc17b7bac84b4ac75","declaration":"struct_04_case_sign","dependency_digest":"86d423415d4d8a3e8aca90a6","module_imports":["Lean"],"morph_version":"0.5.0-round5","profile":"lean-core","proof_digest":"6053f75bb7fdb6c73c917819","source_file":"tier_d_structured.lean","statement_digest":"de3b1305a835675c084a6ece","toolchain":"Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"}
+% MORPH Reverse Compilation Level: exposition
+% Verification Status: EXPOSITION_SEMANTICALLY_CERTIFIED
+\begin{theorem}[struct\_04\_case\_sign]\label{thm:struct_04_case_sign}
+For every $x \in \mathbb{Z}$, we have
+\[
+  x \geq 0 \lor x < 0.
+\]
+\end{theorem}
+\begin{proof}[Proof]
+Split into two complementary cases on \texttt{x >= 0}. Classical law of excluded middle (\texttt{Classical.byCases}); branch hypotheses are discharged. \emph{[classical]}
+\begin{itemize}
+\item \textbf{Case 1: x >= 0}:
+\begin{enumerate}
+\item Direct hypothesis reference (\texttt{h\_pos}). Hence Conclude directly from hypothesis \texttt{h\_pos}.
+\item Disjunction introduction (\texttt{Or.inl}). Hence Conclude disjunction via its left disjunct.
+\end{enumerate}
+\item \textbf{Case 2: $\neg$(x >= 0)}:
+\begin{enumerate}
+\item Direct instantiation of \texttt{Decidable.byContradiction}. Hence Apply verified theorem \texttt{Decidable.byContradiction}.
+\item Disjunction introduction (\texttt{Or.inr}). Hence Conclude disjunction via its right disjunct.
+\end{enumerate}
+\end{itemize}
+Therefore $x \geq 0 \lor x < 0$.
+\end{proof}
+
+% MORPH_SYNC_MANIFEST: {"assumptions":[],"axioms":[],"certification_status":"EXPOSITION_SEMANTICALLY_CERTIFIED","conclusion_str":"(n + 0) = n","debruijn_hash":"b546cb04468d7fa29550b93b","declaration":"struct_06_ind_add_zero","dependency_digest":"769ed6b71f8e771ef8cf78b0","module_imports":["Lean"],"morph_version":"0.5.0-round5","profile":"lean-core","proof_digest":"9fb2720e27249c4c7fb7c92b","source_file":"tier_d_structured.lean","statement_digest":"c703e1b2ed2f0b98c5b17fa9","toolchain":"Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"}
+% MORPH Reverse Compilation Level: exposition
+% Verification Status: EXPOSITION_SEMANTICALLY_CERTIFIED
+\begin{theorem}[struct\_06\_ind\_add\_zero]\label{thm:struct_06_ind_add_zero}
+For every $n \in \mathbb{N}$, we have
+\[
+  n + 0 = n.
+\]
+\end{theorem}
+\begin{proof}[Proof]
+Proof by structural induction on natural number. Natural-number induction (\texttt{Nat.rec}) with base case (n = 0) and inductive step (k $\to$ k + 1).
+\begin{itemize}
+\item \textbf{Base case (0)}:
+\begin{enumerate}
+\item Verified base branch. Hence Base case n = 0 holds.
+\end{enumerate}
+\item \textbf{Inductive step (k + 1)}:
+\begin{enumerate}
+\item Verified inductive step. Hence Inductive step k $\to$ k + 1 holds using IH.
+\end{enumerate}
+\end{itemize}
+Therefore $n + 0 = n$.
+\end{proof}
+
+% MORPH_SYNC_MANIFEST: {"assumptions":[],"axioms":[],"certification_status":"EXPOSITION_SEMANTICALLY_CERTIFIED","conclusion_str":"((17 ^ 2) + (144 ^ 2)) = (145 ^ 2)","debruijn_hash":"daba81ee3f08150791a99349","declaration":"struct_18_comp_cert_large","dependency_digest":"ac1edc0b5c652d04e4d59942","module_imports":["Lean"],"morph_version":"0.5.0-round5","profile":"lean-core","proof_digest":"595b17316c6c4b866120feea","source_file":"tier_d_structured.lean","statement_digest":"b87161a66cb1c5d093682bac","toolchain":"Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"}
+% MORPH Reverse Compilation Level: exposition
+% Verification Status: EXPOSITION_SEMANTICALLY_CERTIFIED
+\begin{theorem}[struct\_18\_comp\_cert\_large]\label{thm:struct_18_comp_cert_large}
+\[
+  17^{2} + 144^{2} = 145^{2}.
+\]
+\end{theorem}
+\begin{proof}[Proof]
+Direct exact rational/integer evaluation verified by Lean's decidable kernel evaluator. In particular, ((17 \^{} 2) + (144 \^{} 2)) = (145 \^{} 2). \emph{[computational certificate]}
+Therefore $17^{2} + 144^{2} = 145^{2}$.
+\end{proof}
+
+
+\section{Principal Theorem}
+% MORPH_SYNC_MANIFEST: {"assumptions":["a <= b","b <= c"],"axioms":["propext","Quot.sound"],"certification_status":"EXPOSITION_SEMANTICALLY_CERTIFIED","conclusion_str":"(a + 1) <= (c + 1)","debruijn_hash":"70aebafcf7a97df7516a4a73","declaration":"struct_02_lemma_b","dependency_digest":"501e0ad414b8d9944258989b","module_imports":["Lean"],"morph_version":"0.5.0-round5","profile":"lean-core","proof_digest":"dce67bbb9b6ca11afbf9d458","source_file":"tier_d_structured.lean","statement_digest":"612f14b85efd59f64fff9125","toolchain":"Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"}
+% MORPH Reverse Compilation Level: exposition
+% Verification Status: EXPOSITION_SEMANTICALLY_CERTIFIED
+\begin{theorem}[struct\_02\_lemma\_b]\label{thm:struct_02_lemma_b}
+For every $a, b, c \in \mathbb{Z}$, assume (h1)\; $a \leq b$, (h2)\; $b \leq c$. Then
+\[
+  a + 1 \leq c + 1.
+\]
+\end{theorem}
+\begin{proof}[Proof]
+Direct instantiation of \texttt{struct\_01\_lemma\_a}. In particular, s1 : (a + 1) <= (b + 1).
+Direct instantiation of \texttt{struct\_01\_lemma\_a}. In particular, s2 : (b + 1) <= (c + 1).
+Direct instantiation of \texttt{Decidable.byContradiction}. In particular, Apply verified theorem \texttt{Decidable.byContradiction}.
+Therefore $a + 1 \leq c + 1$.
+\end{proof}
+
+\section{Computational Certificates}
+\begin{itemize}
+\item \texttt{struct\_18\_comp\_cert\_large}: verified computational certificate (\texttt{b87161a66cb1}).
+\end{itemize}
+
+\appendix
+\section{Dependency Appendix}
+\begin{itemize}
+\item \texttt{struct\_01\_lemma\_a} $\longrightarrow$ \texttt{struct\_02\_lemma\_b}
+\end{itemize}
+
+\section{Formal Verification Provenance Appendix}
+\begin{tabular}{llll}
+\textbf{Declaration} & \textbf{Status} & \textbf{Axioms} & \textbf{Stmt Digest} \\ \hline
+\texttt{struct\_01\_lemma\_a} & \texttt{EXPOSITION\_SEMANTICALLY\_CERTIFIED} & \texttt{propext, Quot.sound} & \texttt{bbdeb1f42972} \\
+\texttt{struct\_03\_chain\_3} & \texttt{EXPOSITION\_SEMANTICALLY\_CERTIFIED} & \texttt{propext, Quot.sound} & \texttt{a497a02b584d} \\
+\texttt{struct\_04\_case\_sign} & \texttt{EXPOSITION\_SEMANTICALLY\_CERTIFIED} & \texttt{propext, Classical.choice, Quot.sound} & \texttt{de3b1305a835} \\
+\texttt{struct\_06\_ind\_add\_zero} & \texttt{EXPOSITION\_SEMANTICALLY\_CERTIFIED} & \texttt{none} & \texttt{c703e1b2ed2f} \\
+\texttt{struct\_18\_comp\_cert\_large} & \texttt{EXPOSITION\_SEMANTICALLY\_CERTIFIED} & \texttt{none} & \texttt{b87161a66cb1} \\
+\texttt{struct\_02\_lemma\_b} & \texttt{EXPOSITION\_SEMANTICALLY\_CERTIFIED} & \texttt{propext, Quot.sound} & \texttt{612f14b85efd} \\
+\end{tabular}
+\end{document}

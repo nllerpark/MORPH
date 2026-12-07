@@ -1,0 +1,55 @@
+# MORPH Mathematical Theorem Inventory (16 Lean 4 Modules)
+
+This inventory catalogs the machine-checked Lean 4 metatheory in `src/lean/` (built via `lake build Morphed` — **34/34 build jobs, 0 errors, 0 warnings, zero `sorry`, zero `admit`, zero `sorryAx`, zero custom axioms**) and explicitly separates **abstract Lean metatheoretical guarantees** from **executable Python implementation guarantees**.
+
+## Epistemic Status Legend
+- **`KERNEL-VERIFIED THEOREM`**: Proved inside Lean 4's kernel with only standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) or no axioms.
+- **`ABSTRACT METATHEORETICAL GUARANTEE`**: Kernel-verified theorem over a formal Lean model of MORPH's calculus/IR (does **not** by itself mechanize the Python code).
+- **`EXECUTABLE IMPLEMENTATION GUARANTEE`**: Runtime certificate emitted by Python and re-checked directly by Lean 4's kernel per compiled theorem (`MorphCertValidator.lean` `decide` + `independent_oracle.py` `P ↔ Q`).
+- **`EXPERIMENTALLY VERIFIED BEHAVIOR`**: Validated via regression tests, adversarial mutations, or controlled benchmarks.
+- **`OPEN OBLIGATION`**: Known unmechanized boundary or unsupported fragment.
+
+---
+
+## 1. Round 1–3 Core Metatheory & Certified Translation Validation (Modules 1–7)
+
+| Module | Key Declarations | Axioms | Semantic Fragment | Implementation Correspondence | Status |
+|--------|-----------------|--------|-------------------|-------------------------------|--------|
+| `src/lean/Morphed.lean` | `morphed_type_soundness` | Standard Lean | Core typed proof state model | Formal model of MORPH type discipline | `KERNEL-VERIFIED THEOREM` (`ABSTRACT METATHEORETICAL GUARANTEE`) |
+| `src/lean/SemanticIntegrity.lean` | Semantic fingerprint & boundary lemmas | Standard Lean | Source-hash integrity | Mirrors `src/morph/passes/semantic_audit.py` | `KERNEL-VERIFIED THEOREM` (`ABSTRACT METATHEORETICAL GUARANTEE`) |
+| `src/lean/RepresentationBoundary.lean` | Representation-boundary separation lemmas | Standard Lean | Boundary discipline | Mirrors `src/morph/security.py` | `KERNEL-VERIFIED THEOREM` (`ABSTRACT METATHEORETICAL GUARANTEE`) |
+| `src/lean/MorphRuntime.lean` | Standalone runtime helpers (`sq_nonneg`, etc.) | Standard Lean | `lean-core` Init/Std backend | Imported directly by generated `lean-core` proofs | `KERNEL-VERIFIED THEOREM` (`EXECUTABLE IMPLEMENTATION GUARANTEE`) |
+| `src/lean/MorphMetatheory.lean` | `validBlock_sound`, `scoped_case_split_sound`, `scope_weakening`, `independent_swap_sound`, `frontend_independence`, `statement_preservation` | Standard Lean | Scoped IR blocks & multi-frontend lowering model | Abstract model of `src/morph/ir.py` & `dependency.py` | `KERNEL-VERIFIED THEOREM` (`ABSTRACT METATHEORETICAL GUARANTEE`) |
+| `src/lean/MorphCertValidator.lean` | `validateStmtCert_sound : validateStmtCert src tgt cert = true → SemanticallyEquivalent src tgt` | `propext`, `Classical.choice`, `Quot.sound` | Scalar `Nat`/`Int`/`Rat` arithmetic + FOL + quantifiers + binder-capture freedom | **Directly executed per compiled theorem** via emitted `_cert_valid := by decide` and `_sem_equiv` | `KERNEL-VERIFIED THEOREM` (`EXECUTABLE IMPLEMENTATION GUARANTEE`) |
+| `src/lean/MorphScheduling.lean` | `exists_admissible_schedule`, `adjacent_swap_preserves_admissible`, `connected_by_independent_swaps`, `valid_under_admissible_schedule`, `global_scheduling_invariance`, `scoped_block_scheduling_invariance` | `propext` / Standard Lean | Explicit + implicit + metavariable deps across `flat`/`caseSplit`/`induction` scopes | Formal justification for `src/morph/passes/dependency.py` & `context_pressure_scheduling.py` | `KERNEL-VERIFIED THEOREM` (`ABSTRACT METATHEORETICAL GUARANTEE`) |
+
+---
+
+## 2. Round 4 Mathematical Linguistics, Information Theory & Complexity (Modules 8–11, 27 Declarations)
+
+| Module | Key Declarations | Axioms | Semantic Fragment | Implementation Correspondence | Status |
+|--------|-----------------|--------|-------------------|-------------------------------|--------|
+| `src/lean/MorphLambek.lean` | `compositionality_rdiv`, `compositionality_ldiv`, `left_residuation`, `right_residuation`, `grammatical_not_logically_valid`, `sem_id_comp`, `sem_comp_id`, `sem_comp_assoc`, `compile_preserves_id` | **None** | Noncommutative Lambek calculus (`\`, `/`, `⊗`) + Montague semantics (`Type 0`) | Formal basis for `src/morph/linguistics/lambek_grammar.py` & `compositional_semantics.py` | `KERNEL-VERIFIED THEOREM` (`ABSTRACT METATHEORETICAL GUARANTEE`) |
+| `src/lean/MorphDiscourse.lean` | `introEntity_preserves_wf`, `introAssumption_preserves_wf`, `deriveEstablished_preserves_wf`, `discharged_hyp_inaccessible`, `attr_div_sound`, `transduceExpr_preserves_denotation`, `transduceProp_preserves_denotation` | None / Standard Lean | DRS `D=(U,C,H,B,E,O)`, partial division `b ≠ 0`, nameless De Bruijn transducers | Formal basis for `discourse_context.py`, `attribute_constraints.py`, `tree_transducer.py` | `KERNEL-VERIFIED THEOREM` (`ABSTRACT METATHEORETICAL GUARANTEE`) |
+| `src/lean/MorphInformation.lean` | `det_preservation_implies_zero_risk_loss`, `sufficiency_not_logical_validity`, `fin_pigeonhole`, `zero_distortion_cardinality_bound`, `mdl_amortized_dominance`, `mdl_overhead_counterexample` | Standard Lean | Finite distributions, lossless encoding, cardinality lower bounds, MDL | Formal basis for `src/morph/information/metrics.py` & `COMPACT_MORPH_SPEC` | `KERNEL-VERIFIED THEOREM` (`ABSTRACT METATHEORETICAL GUARANTEE`) |
+| `src/lean/MorphRepComplexity.lean` | `certified_representation_transfer` (Thm A), `admin_transfer_and_separation` (Thms B & D), `complexity_transfer_lower_bound` (Thm E), `context_pressure_scheduling_reduction`, `dag_sharing_sound` | None / Standard Lean | Vector `(mathCost, adminCost)`, `peakLiveContext`, scoped list dedup | Formal basis for `metrics.py`, `semantic_compression.py`, `context_pressure_scheduling.py` | `KERNEL-VERIFIED THEOREM` (`ABSTRACT METATHEORETICAL GUARANTEE`) |
+
+---
+
+## 3. Round 5 Bidirectional Semantics, Proof Decompilation & Exposition (Modules 12–16, 23 Declarations)
+
+| Module | Key Declarations | Axioms | Semantic Fragment | Implementation Correspondence | Status |
+|--------|-----------------|--------|-------------------|-------------------------------|--------|
+| `src/lean/MorphReverseSemantics.lean` | `decodeLeanExpr_sound`, `reverse_statement_soundness` (**Thm A**), `decode_encode_expr`, `forward_reverse_semantic_stability` (**Thm D**), `unsupported_never_approximated` | None / Standard Lean | Partial decoder `D_Lean : LeanPropAST ⇀ SourceProp` over scalar arithmetic + FOL; explicit `lopaque`/`lnatSub` rejection | Formal model of `src/morph/reverse/expression_decoder.py` | `KERNEL-VERIFIED THEOREM` (`ABSTRACT METATHEORETICAL GUARANTEE`) |
+| `src/lean/MorphProofDecompilation.lean` | `proof_decompilation_soundness` (**Thm B**), `recompileND_sound`, `compositional_decompilation` (**Thm H**), `decompile_scope_preservation` (**Thm G**) | None / `propext` | Curry–Howard proof terms (`lam`, `app`, `And`, `Or`, `exfalso`, `emCase`, `thmRef`) ↔ scoped `NDDeriv` | Formal model of `src/morph/reverse/proof_term_decoder.py` | `KERNEL-VERIFIED THEOREM` (`ABSTRACT METATHEORETICAL GUARANTEE`) |
+| `src/lean/MorphSemanticGeneration.lean` | `interp_genPhrase`, `parse_genDiscourseProof`, `semantic_generation_soundness` (**Thm C**), `discourse_non_uniqueness` | None / `propext` | Controlled mathematical discourse AST with independent `parseDiscourseToND` | Formal model of `src/morph/linguistics/semantic_generation.py` & `discourse_generation.py` | `KERNEL-VERIFIED THEOREM` (`ABSTRACT METATHEORETICAL GUARANTEE`) |
+| `src/lean/MorphExpositionCompression.lean` | `elimUnusedSteps_length_le`, `elimUnused_sound` (**Thm F1**), `eqChain_compression_sound` (**Thm F2**), `shortest_not_clearest_tradeoff` | None / `propext` | Unused-step elimination, transitive equality-chain fusion, vector `HumanExpCost` | Formal model of `src/morph/exposition/proof_compression.py` & `exposition_metrics.py` | `KERNEL-VERIFIED THEOREM` (`ABSTRACT METATHEORETICAL GUARANTEE`) |
+| `src/lean/MorphBidirectional.lean` | `reverse_forward_verification` (**Thm E**), `roundTripProp_semEquiv`, `quotient_roundtrip_id`, `forward_non_injective_info_loss`, `prism_det_exposition_sufficiency`, `statistical_sufficiency_not_proof_validity` | None / Standard Lean | End-to-end `Lean → ND → Discourse → Parse → Lean`, semantic quotient retraction, elaboration non-injectivity, PRISM sufficiency | Formal basis for `reverse_pipeline.py` & `exposition_metrics.py` | `KERNEL-VERIFIED THEOREM` (`ABSTRACT METATHEORETICAL GUARANTEE`) |
+
+---
+
+## 4. Explicit Remaining Trusted Computing Base (TCB)
+1. **Lean 4 Kernel & Standard Library**: Trusted foundation for all proof checking and `#print axioms`.
+2. **Surface Character Lexing / Parsing (`OPEN OBLIGATION`)**: Python's `ast.parse`, TeX tokenizer, and discourse sentence segmentation are implemented in Python (bounded by `FrontendTransducerCertificate` De Bruijn hashing and `independent_oracle.py`).
+3. **Non-Scalar Mathlib Fragment (`OPEN OBLIGATION`)**: Theorems involving Hilbert spaces, matrices, measures, and filters outside `MorphCertValidator.lean`'s scalar fragment rely on `independent_oracle.py`'s kernel-checked `P_oracle ↔ Q_emitted` theorem and `#check` elaborated-type auditing.
+4. **Python Reverse-Compiler Orchestration**: `MorphReverseSemantics.lean` and `MorphProofDecompilation.lean` prove soundness of the formal algorithms; executable fidelity of the Python reverse pipeline is additionally checked per-theorem via De Bruijn re-parsing (`EXPOSITION_SEMANTICALLY_CERTIFIED`) and optional Lean-kernel round-trip compilation (`ROUND_TRIP_VERIFIED`).
