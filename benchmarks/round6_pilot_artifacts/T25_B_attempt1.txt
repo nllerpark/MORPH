@@ -1,0 +1,5 @@
+```python
+def t25_thm(x: Int) -> Prop:
+    h = assume(exists(y, Int, x + y == 0))
+    return h
+```

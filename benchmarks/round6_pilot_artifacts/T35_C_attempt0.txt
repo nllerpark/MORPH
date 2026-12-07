@@ -1,0 +1,10 @@
+```discourse
+Theorem pythagorean_triple_3_4_5:
+Certify c1: 3^2 = 9.
+Certify c2: 4^2 = 16.
+Certify c3: 5^2 = 25.
+Since c1 and c2, s1: 3^2 + 4^2 = 9 + 16 = 25.
+Since c3 and s1, s2: 3^2 + 4^2 = 5^2.
+Therefore 3^2 + 4^2 = 5^2.
+QED.
+```

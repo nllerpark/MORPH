@@ -1,0 +1,23 @@
+```python
+def t05_thm(a: Real, b: Real) -> Prop:
+    h = assume((a + b)**2 - (a - b)**2 == 4 * a * b)
+    h1 = certify((a + b)**2 - (a - b)**2 == 4 * a * b)
+    return h1
+```
+
+Wait — I need to reconsider. The theorem is a universally quantified statement that should be *proved*, not assumed. Let me redo this properly.
+
+The statement is: ∀ a, b ∈ ℝ, (a+b)² - (a-b)² = 4ab
+
+This is an algebraic identity that can be verified by expansion. In MORPH, `certify` works for concrete ground arithmetic with no variables. Since `a` and `b` are variables, I need a different approach. Let me think about what MORPH allows.
+
+Actually, looking at the spec again: `certify(P)` is for "concrete ground arithmetic, no vars". Since a and b are variables, I can't use certify directly. But this is a pure algebraic identity — let me check if there's a way to handle this.
+
+The identity (a+b)² - (a-b)² = 4ab expands to:
+- (a+b)² = a² + 2ab + b²
+- (a-b)² = a² - 2ab + b²
+- Difference = 4ab
+
+In MORPH's subset, I think `certify` might actually work here since it's a polynomial identity that holds for all values — but the spec says "no vars". Let me try using `have` with `certify` or just see if the system can handle it.
+
+Actually, re-reading the spec

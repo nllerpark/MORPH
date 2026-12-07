@@ -1,0 +1,14 @@
+```discourse
+Theorem three_var_cyclic_inequality:
+Let a, b, c in Real.
+Goal: a*b + b*c + c*a <= a^2 + b^2 + c^2.
+Therefore s1: (a - b)^2 >= 0.
+Therefore s2: (b - c)^2 >= 0.
+Therefore s3: (c - a)^2 >= 0.
+Therefore s4: (a - b)^2 + (b - c)^2 + (c - a)^2 >= 0.
+Therefore s5: (a - b)^2 + (b - c)^2 + (c - a)^2 = 2*(a^2 + b^2 + c^2) - 2*(a*b + b*c + c*a).
+Therefore s6: 2*(a^2 + b^2 + c^2) - 2*(a*b + b*c + c*a) >= 0.
+Therefore s7: a^2 + b^2 + c^2 - (a*b + b*c + c*a) >= 0.
+Therefore a*b + b*c + c*a <= a^2 + b^2 + c^2.
+QED.
+```

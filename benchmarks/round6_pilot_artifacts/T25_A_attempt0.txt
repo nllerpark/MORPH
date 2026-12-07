@@ -1,0 +1,11 @@
+```lean4
+theorem additive_inverse_exists : ∀ x : ℤ, ∃ y : ℤ, x + y = 0 := by
+  intro x
+  use -x
+  simp
+```
+
+This proof works by:
+1. Introducing an arbitrary integer `x`.
+2. Providing the witness `y = -x` (the negation of `x`).
+3. Simplifying `x + (-x) = 0` using `simp`, which resolves this via the standard ring/group axioms for integers.

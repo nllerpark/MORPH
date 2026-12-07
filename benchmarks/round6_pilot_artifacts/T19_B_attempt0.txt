@@ -1,0 +1,17 @@
+Looking at this theorem, I need to prove that for all integers $n$, $2n+1 \neq 2n$. This is a straightforward algebraic fact: if $2n+1 = 2n$, then subtracting $2n$ from both sides gives $1 = 0$, a contradiction.
+
+```python
+def t19_thm(n: Int) -> Prop:
+    h = assume(2 * n + 1 == 2 * n)
+    h1 = certify(1 != 0)
+    h2 = have(1 == 0, using=[h, h1])
+    return h2
+```
+
+Wait — I need to reconsider the structure. The theorem is `forall n in Z, 2n+1 != 2n`, so the function should return a `Prop` representing the full statement, or take `n` and prove the inequality. Let me re-read: "Define `def t19_thm(...) -> Prop:` matching the exact statement."
+
+The statement is `∀n ∈ ℤ, 2n+1 ≠ 2n`. So the function should take no parameters (or take `n`) and return the proposition. Given the signature hint with `...`, and that the theorem is universally quantified, I think the cleanest approach is to have the function take `n: Int` and prove `2*n + 1 != 2*n` for that `n`.
+
+But actually, looking more carefully at the proof structure — I'm trying to derive a contradiction from assuming `2n+1 == 2n`. The `certify` and `have` approach needs to be more careful. Let me think about what's valid.
+
+If I assume `2*n + 1 == 2*n`, I can derive `1 ==

@@ -21,9 +21,10 @@ This index organizes MORPH's documentation across six clearly separated categori
 - [reproducibility.md](reproducibility.md) — Exact commands to reproduce Lean builds, tests, benchmarks, and TeX artifacts
 
 ## 3. Mathematical Theory & Machine-Checked Metatheory
-- [THEOREM_INVENTORY.md](THEOREM_INVENTORY.md) — Navigable inventory of all 16 Lean 4 metatheory modules, axioms, and implementation correspondence
+- [THEOREM_INVENTORY.md](THEOREM_INVENTORY.md) — Navigable inventory of all 17 Lean 4 metatheory modules, axioms, and implementation correspondence
 - [MATHEMATICAL_FOUNDATIONS.md](MATHEMATICAL_FOUNDATIONS.md) — Unified formal foundations across Rounds 1–5
 - [PROOF_LEDGER.md](../PROOF_LEDGER.md) — Chronological ledger of all verified Lean theorems and benchmark proofs
+- [ROUND6_BIDIRECTIONAL_THEOREMS.md](ROUND6_BIDIRECTIONAL_THEOREMS.md) — Round 6 properties A–F mapping + `MorphJustification` J1–J3 (emitted-chain soundness, premise discharge, fragment-gate necessity)
 - [ROUND5_BIDIRECTIONAL_THEOREMS.md](ROUND5_BIDIRECTIONAL_THEOREMS.md) — Bidirectional Theorems A–H and quotient retraction
 - [ROUND5_COMPLETE_THEOREMS.md](ROUND5_COMPLETE_THEOREMS.md) — Round 5 23-declaration theorem ledger
 - [ROUND5_COUNTEREXAMPLES.md](ROUND5_COUNTEREXAMPLES.md) — Round 5 formal & empirical counterexamples
@@ -34,6 +35,12 @@ This index organizes MORPH's documentation across six clearly separated categori
 - [experimental_results.md](experimental_results.md) — Consolidated Round 2–5 experimental record, controls, and caveats
 - [RELEASE_VERIFICATION.md](RELEASE_VERIFICATION.md) — Round 5 `v0.5.0` release verification record & checksums
 - [REPOSITORY_AUDIT.md](REPOSITORY_AUDIT.md) — Repository hygiene, link, and security/privacy audit
+- [ROUND6_BASELINE_AUDIT.md](ROUND6_BASELINE_AUDIT.md) — Round 6 repository-state recovery & defect reproduction audit
+- [ROUND6_TRUST_BOUNDARY.md](ROUND6_TRUST_BOUNDARY.md) — Per-boundary trust map (verified / validated / tested / trusted / unsupported)
+- [ROUND6_COMPILER_IMPROVEMENTS.md](ROUND6_COMPILER_IMPROVEMENTS.md) — Round 6 reverse & forward compiler change inventory
+- [ROUND6_VERIFICATION.md](ROUND6_VERIFICATION.md) — Round 6 verification receipts (89/89 tests, 36 jobs, 10/10 round-trips)
+- [ROUND6_LOCAL_MODEL_EXPERIMENT.md](ROUND6_LOCAL_MODEL_EXPERIMENT.md) — Local-model self-hosting pilot (`qwen4:35b-a3b-nvfp4`, N=10, 5 arms)
+- [ROUND6_COUNTEREXAMPLES.md](ROUND6_COUNTEREXAMPLES.md) — Round 6 kernel-checked & reproduced counterexamples
 - [ROUND5_EXPERIMENTAL_RESULTS.md](ROUND5_EXPERIMENTAL_RESULTS.md) — 104-declaration 6-arm reverse benchmark
 - [ROUND5_ABLATION_REPORT.md](ROUND5_ABLATION_REPORT.md) — Round 5 exposition compression & component ablations
 - [ROUND5_ADVERSARIAL_AUDIT.md](ROUND5_ADVERSARIAL_AUDIT.md) — 19/19 reverse-compilation adversarial mutation audit
@@ -49,4 +56,5 @@ This index organizes MORPH's documentation across six clearly separated categori
 ## 6. Open Obligations & Limitations
 - [limitations.md](limitations.md) — Consolidated limitations and scope boundaries
 - [OPEN_OBLIGATIONS.md](../OPEN_OBLIGATIONS.md) — Master open obligation tracker
-- [ROUND4_REMAINING_OBLIGATIONS.md](ROUND4_REMAINING_OBLIGATIONS.md), [ROUND5_REMAINING_OBLIGATIONS.md](ROUND5_REMAINING_OBLIGATIONS.md)
+- [ROUND4_REMAINING_OBLIGATIONS.md](ROUND4_REMAINING_OBLIGATIONS.md), [ROUND5_REMAINING_OBLIGATIONS.md](ROUND5_REMAINING_OBLIGATIONS.md), [ROUND6_REMAINING_OBLIGATIONS.md](ROUND6_REMAINING_OBLIGATIONS.md)
+- [ROUND6_FINAL_VERDICT.md](ROUND6_FINAL_VERDICT.md) — Round 6 final verdict (verified improvements, discharged obligations, honest limitations)

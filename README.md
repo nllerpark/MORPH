@@ -5,7 +5,7 @@
 A mathematically grounded, model-independent infrastructure for compiling human mathematical representations (Python, TeX, and controlled mathematical discourse) into formally verifiable Lean 4 proofs and deterministically decompiling verified Lean 4 declarations into human-readable mathematical exposition (controlled discourse, LaTeX, and Markdown).
 
 **Author**: Park Junhu  
-**Development Status**: Private research milestone `v0.5.0` (Rounds 1–5 consolidated; active research software, not production-ready; licensing undecided).
+**Development Status**: Private research milestone `v0.6.0` (Rounds 1–6 consolidated; active research software, not production-ready; licensing undecided).
 
 ---
 
@@ -52,8 +52,9 @@ flowchart TB
 
 ## 3. Mathematical Foundations
 
-MORPH's metatheory is formalized across **16 machine-checked Lean 4 modules** (34 Lake build jobs, 0 errors/warnings, zero `sorry`/`admit`/`sorryAx`/custom axioms):
+MORPH's metatheory is formalized across **17 machine-checked Lean 4 modules** (36 Lake build jobs, 0 errors/warnings, zero `sorry`/`admit`/`sorryAx`/custom axioms):
 
+- **Justification-preserving round-trip (Round 6)**: `MorphJustification.lean` — emitted SOS-chain soundness (J1), kernel-discharged chain premises (J2), and the kernel-checked counterexample proving the structural fragment gate necessary (J3)
 - **Curry–Howard & Curry–Howard–Lambek correspondence**: `MorphLambek.lean`, `MorphProofDecompilation.lean`
 - **Noncommutative Lambek calculus & Montague compositional semantics**: `MorphLambek.lean`, `MorphSemanticGeneration.lean`
 - **Discourse Representation Theory (`D = (U, C, H, B, E, O)`) & scope discharge**: `MorphDiscourse.lean`
@@ -82,6 +83,7 @@ See [docs/THEOREM_INVENTORY.md](docs/THEOREM_INVENTORY.md) and [docs/MATHEMATICA
 - Direct `Lean.Environment` / `ConstantInfo` / `Lean.Expr` / `Lean.collectAxioms` extraction for human-written `.lean` files, compiled Mathlib `.olean` modules, and project modules.
 - Partial reverse mathematical semantics (`D_Lean`) preserving typeclass assumptions (`Semiring`, `LinearOrder`, `FiniteDimensional`, etc.), semantic hazards (`NAT_TRUNCATED_SUBTRACTION`, `LEAN_TOTALIZED_FIELD_DIVISION`, `CLASSICAL_CHOICE_AXIOM`), and explicit opaque terms (never silently approximated).
 - Curry–Howard proof-term decompiler (`And`, `Or.elim`, `Exists.intro` witnesses, `Classical.byCases`, `Nat.rec`, `Eq.refl`/`Eq.trans`) + mathematical tactic-certificate reconstruction explicitly tagged with `ReconstructionKind`.
+- **Explicit-justification round-trip chains (Round 6)**: reconstructed SOS/AM-GM and field-cancellation certificates are emitted as kernel-checkable controlled discourse (`By theorem sq_nonneg(a - b) / Have / Since …`); unjustified closings are never emitted — incomplete derivations produce explicit notes and recorded ledger obligations.
 - Six exposition levels: Level 1 (`statement`), Level 2 (`dependency`), Level 3 (`structured-proof`), Level 4 (`exposition`, compressed), Level 5 (`audit`), and Level 6 (`document`, project-level dependency-ordered exposition).
 - Traceable provenance manifests (`% MORPH_SYNC_MANIFEST`) and stale-document change classification (`morph sync`, `morph audit-exposition`).
 
@@ -96,10 +98,10 @@ See [docs/THEOREM_INVENTORY.md](docs/THEOREM_INVENTORY.md) and [docs/MATHEMATICA
 - **Ollama (optional, strictly for LLM benchmarks)**: Local Ollama server (`127.0.0.1:11434`). Deterministic forward and reverse compilation requires **zero** LLM inference.
 
 ```bash
-# Build all 16 Lean 4 metatheory modules
+# Build all 17 Lean 4 metatheory modules
 lake build Morphed
 
-# Verify the complete Round 1–5 test suite (80 tests)
+# Verify the complete Round 1–6 test suite (89 tests)
 python3 -m unittest discover -s tests -p 'test_*.py' -v
 
 # Check CLI help
@@ -169,6 +171,11 @@ All raw experimental logs and reproduction scripts are preserved under [benchmar
 - **Round 4 (20 fresh held-out theorems, 7 arms)**:
   - `qwen3.5:9b`: Blind Direct Lean `6/20`, **MORPH R4 Discourse (Lambek+DRT) `12/20`** (`12/12` certified, **-66.1% input tokens** vs R3 full spec), MORPH R3 Full-Spec Python `9/20`, Compact Python `6/20` (**-51.1% input tokens**, illustrating a prompt-compression vs example tradeoff). Assisted Lean with explicit per-theorem tactic hints scored `15/20` (`0/20` certified — unequal oracle resource). Disabling certification (`Arm G`) allowed **4/8 (50%)** passing proofs to silently drift from the target statement.
 
+### Round 6 Verification & Local-Model Self-Hosting Pilot
+- **True round-trip re-run: 10/10 verified** against the actual Lean 4 kernel (OB-R5-02 discharged; `elem_07_am_gm_2` and `elem_11_rat_div_cancel` now carry explicit justification chains) — `benchmarks/round6_roundtrip_results.json`.
+- **Local-model pilot (`qwen4:35b-a3b-nvfp4`, N=10, zero Lean training in prompts)**: Direct Lean 5/10 (50%); MORPH Python 6/10 (60%, 100% statement-certified); MORPH Discourse 5/10 (50%, 100% certified, best first-pass); deterministic reverse interpretation 27/27 clean-axiom extractions; true round-trip of compiled output **6/6**. Live integrity catches: 2 statement-drift and 2 `sorry` attempts detected, never counted as success. Effective context inspected at 131,072 tokens (the reported 1M window was not assumed) — `docs/ROUND6_LOCAL_MODEL_EXPERIMENT.md`.
+- **Honest disclosure**: at pilot scale (N=10) the direct-Lean vs MORPH raw-verification gap narrowed versus 8B–9B models and confidence intervals overlap; no statistical superiority claim is made.
+
 ### Reverse Compilation (Round 5 Deterministic Benchmark, Zero LLM)
 - **104 diverse verified declarations** across 4 tiers (30 external elementary Lean, 30 Mathlib undergrad, 20 Mathlib advanced Hilbert/norms/PSD/topology, 24 structured + MORPH metatheory):
   - **102/104** extracted cleanly (`102/102` clean axioms and proof terms; 2 Mathlib names absent from imported submodule and honestly reported as `missing`).
@@ -206,15 +213,15 @@ MORPH/
 ├── PROGRESS.md                  # Chronological round-by-round progress log
 ├── OPEN_OBLIGATIONS.md          # Open formal & engineering obligations
 ├── PROOF_LEDGER.md              # Verified theorem & benchmark ledger
-├── lakefile.lean                # Lean 4 package configuration (16 modules)
+├── lakefile.lean                # Lean 4 package configuration (17 modules)
 ├── morph                        # Executable CLI entry point
 ├── src/
-│   ├── lean/                    # 16 machine-checked Lean 4 metatheory modules
+│   ├── lean/                    # 17 machine-checked Lean 4 metatheory modules
 │   └── morph/                   # Forward compiler, linguistics, semantics, information, reverse compiler & exposition
 ├── examples/                    # Runnable verified Examples A–F
-├── tests/                       # 80 regression, linguistic, reverse & adversarial tests
+├── tests/                       # 89 regression, linguistic, reverse & adversarial tests
 ├── benchmarks/                  # Controlled experiments, ablations, raw JSON & generated artifacts
-├── docs/                        # Consolidated documentation index + Round 1–5 research reports
+├── docs/                        # Consolidated documentation index + Round 1–6 research reports
 └── research/state/              # Frozen baselines (Rounds 1, 3, 4) & release verification manifest
 ```
 

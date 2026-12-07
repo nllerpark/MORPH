@@ -1,0 +1,16 @@
+Looking at this problem, I need to prove that for all real numbers $a, b, c$: $ab + bc + ca \leq a^2 + b^2 + c^2$.
+
+**Key insight:** The inequality $a^2 + b^2 + c^2 - ab - bc - ca \geq 0$ follows from the identity:
+$$a^2 + b^2 + c^2 - ab - bc - ca = \frac{1}{2}\left[(a-b)^2 + (b-c)^2 + (c-a)^2\right]$$
+
+Since squares of reals are non-negative, the sum is non-negative, giving us the result.
+
+```python
+def t12_thm(a: Real, b: Real, c: Real) -> Prop:
+    h1 = certify((a - b)**2 >= 0)
+    h2 = certify((b - c)**2 >= 0)
+    h3 = certify((c - a)**2 >= 0)
+    h4 = have((a - b)**2 + (b - c)**2 + (c - a)**2 >= 0, using=[h1, h2, h3])
+    h5 = certify(2 * (a**2 + b**2 + c**2 - a*b - b*c - c*a) == (a - b)**2 + (b - c)**2 + (c - a)**2)
+    h6 = have(2 * (a**2 + b**2 + c**2 - a*b - b*c - c*a) >= 0, using=[h4, h5])
+    h7 = have(a**2 + b**2 + c**2 - a*b - b*c - c*a

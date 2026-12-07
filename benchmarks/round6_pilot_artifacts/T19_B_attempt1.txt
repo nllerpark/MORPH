@@ -1,0 +1,8 @@
+Looking at this theorem, I need to prove that for all integers $n$, $2n+1 \neq 2n$. This is a straightforward algebraic fact: if $2n+1 = 2n$, then subtracting $2n$ from both sides gives $1 = 0$, a contradiction.
+```python
+def t19_thm(n: Int) -> Prop:
+    h = assume(2 * n + 1 == 2 * n)
+    h1 = certify(1 != 0)
+    h2 = have(1 == 0, using=[h, h1])
+    return h2
+```

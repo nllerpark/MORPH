@@ -1,0 +1,7 @@
+```lean
+theorem conj_comm : ∀ (P Q : Prop), (P ∧ Q) → (Q ∧ P) := by
+  intro P Q h
+  cases h with
+  | intro hp hq =>
+    exact ⟨hq, hp⟩
+```

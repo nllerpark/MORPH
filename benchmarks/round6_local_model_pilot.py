@@ -4,10 +4,14 @@ Investigates whether MORPH can be effectively used by the currently running
 local model (`qwen4:35b-a3b-nvfp4` via Ollama, mlx runner).
 
 Arms (identical controls: theorem order, temperature=0.1, seed=42, num_predict=384,
-max_repairs=1; the model NEVER receives hidden reference proofs):
+max_repairs=1; the model NEVER receives hidden reference proofs; every generated
+prompt passes the strict zero-Lean-knowledge leak guard):
   A_direct_lean      : direct Lean 4 generation (full Mathlib workspace)
-  B_morph_python     : MORPH Python subset + TeX statement -> certified compilation
-  C_morph_discourse  : MORPH controlled discourse (Lambek+DRT) -> certified compilation
+  B_morph_python     : MORPH Python subset (Round 4 PRISM-compact spec,
+                       leak-guard clean) + TeX statement -> certified compilation
+                       (lean-mathlib profile)
+  C_morph_discourse  : MORPH controlled discourse (Lambek+DRT, Round 4 compact
+                       discourse spec) -> certified compilation (lean-mathlib)
   D_reverse          : deterministic (zero-LLM) reverse compilation of every
                        kernel-verified Lean source from arms A/B/C
   E_roundtrip        : deterministic true round-trip (Lean -> discourse -> Lean kernel)
@@ -42,6 +46,7 @@ sys.path.insert(0, str(REPO_ROOT))
 sys.path.insert(0, str(REPO_ROOT / "benchmarks"))
 
 from src.morph.diagnostics import ProofStatus  # noqa: E402
+from src.morph.information.semantic_compression import COMPACT_MORPH_SPEC  # noqa: E402
 from src.morph.pipeline import MorphCompiler  # noqa: E402
 from src.morph.protocol import build_local_repair_requests, format_human_explanation  # noqa: E402
 from src.morph.reverse.reverse_pipeline import MorphReverseCompiler  # noqa: E402
@@ -151,16 +156,19 @@ def _summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
 def run_pilot() -> dict[str, Any]:
     ART_DIR.mkdir(parents=True, exist_ok=True)
     env = inspect_environment()
-    spec_text = (REPO_ROOT / "docs" / "MORPH_SOURCE_SPEC.md").read_text(encoding="utf-8")
+    # Round 4 protocol: PRISM-compressed compact Python spec + compact discourse
+    # spec (both leak-guard clean). The full Round 3 spec currently contains an
+    # architecture-level "Mathlib" mention (added in the Round 5 consolidation)
+    # and is intentionally NOT used: the strict zero-Lean-knowledge leak guard
+    # must hold for every generated prompt.
+    spec_text = COMPACT_MORPH_SPEC
     for leak in FORBIDDEN_PROMPT_LEAKS:
-        assert leak not in spec_text, f"Leak guard triggered: `{leak}` in MORPH_SOURCE_SPEC.md"
+        assert leak not in spec_text, f"Leak guard triggered: `{leak}` in compact MORPH spec"
     for leak in FORBIDDEN_PROMPT_LEAKS:
         assert leak not in COMPACT_DISCOURSE_SPEC, f"Leak guard triggered: `{leak}` in discourse spec"
 
-    core_compiler = MorphCompiler(REPO_ROOT, profile="lean-core")
     ml_compiler = MorphCompiler(REPO_ROOT, profile="lean-mathlib")
     lean_ws = ml_compiler.env_info.workspace_dir
-    rev_core = MorphReverseCompiler(REPO_ROOT, profile="lean-core")
     rev_math = MorphReverseCompiler(REPO_ROOT, profile="lean-mathlib")
 
     theorems = [t for t in THEOREMS_40 if t.id in PILOT_IDS]
@@ -255,7 +263,7 @@ def run_pilot() -> dict[str, Any]:
             (ART_DIR / f"{thm.id}_B_attempt{turn}.txt").write_text(raw, encoding="utf-8")
             py_code = extract_code(raw, "python")
             t0 = time.perf_counter()
-            res = core_compiler.compile_and_verify(
+            res = ml_compiler.compile_and_verify(
                 proof_source=py_code,
                 proof_frontend="python",
                 proof_filename=f"{thm.id}_{turn}.py",
@@ -337,7 +345,7 @@ def run_pilot() -> dict[str, Any]:
             (ART_DIR / f"{thm.id}_C_attempt{turn}.txt").write_text(raw, encoding="utf-8")
             disc = extract_code(raw, "discourse")
             t0 = time.perf_counter()
-            res = core_compiler.compile_and_verify(
+            res = ml_compiler.compile_and_verify(
                 proof_source=disc,
                 proof_frontend="discourse",
                 proof_filename=f"{thm.id}_{turn}.morph",
@@ -400,7 +408,7 @@ def run_pilot() -> dict[str, Any]:
             for it in items:
                 src = Path(td) / f"{it['id']}_{arm}.lean"
                 src.write_text(it["lean"], encoding="utf-8")
-                rev = rev_math if arm == "A" else rev_core
+                rev = rev_math  # all pilot sources live in the Mathlib workspace
                 try:
                     results = rev.decompile_lean_file(src, level="exposition", roundtrip=False)
                 except Exception as exc:
@@ -428,7 +436,7 @@ def run_pilot() -> dict[str, Any]:
             src = Path(td) / f"{it['id']}_B_rt.lean"
             src.write_text(it["lean"], encoding="utf-8")
             try:
-                r = rev_core.decompile_lean_file(src, level="exposition", roundtrip=True)[0]
+                r = rev_math.decompile_lean_file(src, level="exposition", roundtrip=True)[0]
                 e_rows.append(
                     {
                         "id": it["id"],

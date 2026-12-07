@@ -1,0 +1,8 @@
+```discourse
+Theorem conj_comm:
+Let P, Q in Prop.
+Assume h1: P and Q.
+Goal: Q and P.
+Therefore Q and P.
+QED.
+```

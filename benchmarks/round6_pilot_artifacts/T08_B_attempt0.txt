@@ -1,0 +1,18 @@
+Looking at this theorem, I need to prove that for all real numbers $a$ and $b$, $2ab \leq a^2 + b^2$.
+
+**Key insight:** This follows from the fact that $(a-b)^2 \geq 0$, since expanding gives $a^2 - 2ab + b^2 \geq 0$, which rearranges to $2ab \leq a^2 + b^2$.
+
+```python
+def t08_thm(a: Real, b: Real) -> Prop:
+    h1 = have((a - b)**2 >= 0)
+    h2 = have((a - b)**2 == a**2 - 2*a*b + b**2)
+    h3 = have(a**2 - 2*a*b + b**2 >= 0, using=[h1, h2])
+    h4 = have(2*a*b <= a**2 + b**2, using=[h3])
+    return h4
+```
+
+**Proof structure:**
+1. **`h1`**: The square of any real number is non-negative, so $(a-b)^2 \geq 0$.
+2. **`h2`**: Algebraic expansion: $(a-b)^2 = a^2 - 2ab + b^2$.
+3. **`h3`**: Combining `h1` and `h2` via substitution: $a^2 - 2ab + b^2 \geq 0$.
+4. **`h4`**: Rearranging `h3` by adding $2ab$ to both sides: $2ab \leq a^2 + b^2$.

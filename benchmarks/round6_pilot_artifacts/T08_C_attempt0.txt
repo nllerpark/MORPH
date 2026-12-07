@@ -1,0 +1,9 @@
+```discourse
+Theorem two_var_AM_GM:
+Let a, b in Real.
+Goal: 2*a*b <= a^2 + b^2.
+Therefore Since (a - b)^2 >= 0, s1: a^2 - 2*a*b + b^2 >= 0.
+Since s1, s2: a^2 + b^2 >= 2*a*b.
+Therefore 2*a*b <= a^2 + b^2.
+QED.
+```

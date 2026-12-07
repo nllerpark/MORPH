@@ -1,0 +1,13 @@
+```discourse
+Theorem diff_squares_of_sums:
+Let a, b in Real.
+Goal: (a + b)^2 - (a - b)^2 = 4 * a * b.
+Therefore (a + b)^2 - (a - b)^2 = 4 * a * b.
+Since s1: (a + b)^2 = a^2 + 2 * a * b + b^2.
+Since s2: (a - b)^2 = a^2 - 2 * a * b + b^2.
+Since s3: (a + b)^2 - (a - b)^2 = (a^2 + 2 * a * b + b^2) - (a^2 - 2 * a * b + b^2).
+Since s4: (a^2 + 2 * a * b + b^2) - (a^2 - 2 * a * b + b^2) = 4 * a * b.
+Since s5: (a + b)^2 - (a - b)^2 = 4 * a * b.
+Certify c1: (a + b)^2 - (a - b)^2 = 4 * a * b.
+QED.
+```

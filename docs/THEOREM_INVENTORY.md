@@ -48,8 +48,18 @@ This inventory catalogs the machine-checked Lean 4 metatheory in `src/lean/` (bu
 
 ---
 
+## 3b. Round 6 Justification-Preserving Round-Trip (Module 17, 3 Declarations)
+
+| Module | Key Declarations | Axioms | Semantic Fragment | Implementation Correspondence | Status |
+|--------|-----------------|--------|-------------------|-------------------------------|--------|
+| `src/lean/MorphJustification.lean` | `sos_chain_inference_preserving` (**J1**), `chain_premises_kernel_discharged` (**J2**), `loose_fragment_not_inferential` (**J3**) | `[propext, Classical.choice, Quot.sound]` | The emitted SOS AM-GM discourse-chain fragment over any ordered field (premise-driven `sub_nonneg` rearrangement; premises discharged by `MorphRuntime`); Int counterexample (x=5, y=z=1) proving the structural fragment gate necessary | Formal basis for `discourse_generation.py` explicit chains, `certificate_decoder.py` structural AM-GM gate, and `proof_term_decoder.py` wrapper suppression | `KERNEL-VERIFIED THEOREM` (`CONCRETE FRAGMENT GUARANTEE`) |
+
+---
+
 ## 4. Explicit Remaining Trusted Computing Base (TCB)
 1. **Lean 4 Kernel & Standard Library**: Trusted foundation for all proof checking and `#print axioms`.
 2. **Surface Character Lexing / Parsing (`OPEN OBLIGATION`)**: Python's `ast.parse`, TeX tokenizer, and discourse sentence segmentation are implemented in Python (bounded by `FrontendTransducerCertificate` De Bruijn hashing and `independent_oracle.py`).
 3. **Non-Scalar Mathlib Fragment (`OPEN OBLIGATION`)**: Theorems involving Hilbert spaces, matrices, measures, and filters outside `MorphCertValidator.lean`'s scalar fragment rely on `independent_oracle.py`'s kernel-checked `P_oracle ↔ Q_emitted` theorem and `#check` elaborated-type auditing.
 4. **Python Reverse-Compiler Orchestration**: `MorphReverseSemantics.lean` and `MorphProofDecompilation.lean` prove soundness of the formal algorithms; executable fidelity of the Python reverse pipeline is additionally checked per-theorem via De Bruijn re-parsing (`EXPOSITION_SEMANTICALLY_CERTIFIED`) and optional Lean-kernel round-trip compilation (`ROUND_TRIP_VERIFIED`).
+5. **Tactic-Family Detection Heuristics (`OPEN OBLIGATION`, Round 6)**: certificate-family detection (kernel `proof_deps` evidence), the wrapper-plumbing head set (`le_of_not_gt`, `of_eq_true`, `id`, `congrArg`), and the structural AM-GM fragment gate are Python heuristics; every reconstructed step is labeled with its `ReconstructionKind`, and emitted chains are kernel-adjudicated on round-trip (J1–J3 mechanize the AM-GM fragment they govern).
+6. **Live-Resolution Import Candidates (`OPEN OBLIGATION`, Round 6 — OB-R6-03)**: `lean-mathlib` exact-name resolution tries a small domain-mapped candidate import set; names reachable only through other imports fail honestly (`UNKNOWN_THEOREM`) and are never fabricated.

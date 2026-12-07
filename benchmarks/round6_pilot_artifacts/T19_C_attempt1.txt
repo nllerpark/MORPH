@@ -1,0 +1,11 @@
+```discourse
+Theorem odd_vs_even_separation:
+Let n in Int.
+Goal: 2*n + 1 != 2*n.
+Therefore Suppose for contradiction that 2*n + 1 = 2*n.
+Since 2*n + 1 = 2*n, s1: 1 = 0.
+Certify c1: 1 != 0.
+Since c1, s1: contradiction.
+Therefore 2*n + 1 != 2*n.
+QED.
+```

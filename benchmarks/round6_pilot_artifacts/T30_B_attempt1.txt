@@ -1,0 +1,8 @@
+```python
+def t30_thm(P: Prop, Q: Prop) -> Prop:
+    h = assume(and(P, Q))
+    h1 = have(Q, using=[h])
+    h2 = have(P, using=[h])
+    h3 = have(and(Q, P), using=[h2, h1])
+    return h3
+```

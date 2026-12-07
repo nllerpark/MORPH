@@ -1,0 +1,6 @@
+```lean 4
+theorem pythagorean_triple_3_4_5 : 3^2 + 4^2 = 5^2 := by
+  norm_num
+```
+
+This proof works because `norm_num` can automatically evaluate numerical expressions and verify that `9 + 16 = 25`.

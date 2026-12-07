@@ -3,6 +3,27 @@
 All notable research and engineering milestones of MORPH are documented in this file.
 Versioning tracks private research milestones and does not imply production readiness or complete mathematical coverage.
 
+## [v0.6.0] — 2026-12-07 (Round 6: Justification-Preserving Round-Trip, Trust-Boundary Closure & Local-Model Self-Hosting Pilot)
+
+### Fixed
+- **OB-R5-02 discharged**: the last two open true-round-trip targets (`elem_07_am_gm_2`, `elem_11_rat_div_cancel`) now reach `ROUND_TRIP_VERIFIED` with explicit kernel-checkable justification chains (10/10 targets verified against the actual Lean 4 kernel).
+- **Vacuous-QED exposition eliminated**: a bare `Therefore <goal>. QED.` without reconstructible steps is never emitted; incomplete justifications produce explicit `# [MORPH] derivation note` lines and `DERIVATION_NOT_EXPRESSED_IN_DISCOURSE` trust-ledger obligations.
+- **Opaque tactic-certificate wrapper suppression**: traces whose only non-intro step is a wrapper (`le_of_not_gt`, `of_eq_true`, `id`, `congrArg`) with kernel `proof_deps` family evidence are replaced by honestly labeled family reconstruction instead of an unjustified `VERIFIED_THEOREM_REFERENCE`.
+- **`lean-mathlib` profile separation**: MORPH-local `Morph.*` names are never emitted into a Mathlib-workspace target (previously produced `sorryAx`-dependent artifacts); theorem references resolve against the live environment or fail honestly (`UNKNOWN_THEOREM`); resolved reference modules are imported by the generated file.
+- **Emitter tactic sequencing**: `field_simp; ring` → `field_simp <;> ring` (`field_simp` may already close the goal).
+- **Fabrication vector closed**: the substring-style AM-GM fragment gate is replaced by a structural (association/commutativity-aware) match; its necessity is proven by kernel-checked counterexample J3.
+
+### Added
+- **`src/lean/MorphJustification.lean`** (17th module; 36 build jobs; 0 errors/warnings; axioms `[propext, Classical.choice, Quot.sound]`): J1 `sos_chain_inference_preserving` (premise-driven emitted-chain soundness), J2 `chain_premises_kernel_discharged` (emitted premises are `MorphRuntime` theorems), J3 `loose_fragment_not_inferential` (Int counterexample x=5, y=z=1).
+- **Explicit-justification controlled discourse**: `By theorem sq_nonneg(a - b), h_sos / Have h_expand / Since h_sos, h_expand, h_final` chains and `Since <nonzero>, h_field` field steps; `GeneratedDiscourse.justification_complete` / `discourse_notes`; TeX/Markdown derivation-note rendering.
+- **Shared-grammar parity**: `Have <h>: <prop>.` marker added to the Lambek grammar and the rich re-parser (with DRS fact registration).
+- **9 Round 6 tests** (`tests/test_round6_justification_roundtrip.py`); suite **89/89**.
+- **Verification artifacts**: `benchmarks/round6_roundtrip_verification.py` + `round6_roundtrip_results.json` (10/10); `benchmarks/round6_local_model_pilot.py` + `round6_local_model_pilot_results.json` + 52 raw artifacts in `round6_pilot_artifacts/`.
+- **9 Round 6 reports** (`docs/ROUND6_*.md`): baseline audit, trust-boundary map, bidirectional theorems, compiler improvements, local-model experiment, counterexamples, verification, remaining obligations, final verdict.
+
+### Measured (local-model self-hosting pilot, `qwen4:35b-a3b-nvfp4`, N=10)
+- Direct Lean 5/10 (50%); MORPH Python 6/10 (60%, **100% statement-certified**); MORPH Discourse 5/10 (50%, **100% certified**, best first-pass 4/10); deterministic reverse interpretation 27/27 clean-axiom extractions; true round-trip of compiled output **6/6**. Live integrity catches: 2 statement-drift attempts and 2 `sorry` attempts detected and never counted as success. Effective context inspected at 131,072 tokens (the reported 1M window was not assumed).
+
 ## [v0.5.0] — 2026-12-07 (Round 5: Certified Proof Decompilation, Bidirectional Semantics & Consolidation)
 
 ### Added

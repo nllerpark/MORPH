@@ -1,0 +1,21 @@
+```python
+def t30_thm(P: Prop, Q: Prop) -> Prop:
+    h = assume(implies(P, Q))
+    h1 = have(implies(Q, P), using=[h])
+    return h1
+```
+
+Wait — the theorem statement is about conjunction commutativity: $(P \land Q) \implies (Q \land P)$. Let me re-read.
+
+The theorem is: $\forall P, Q : \mathrm{Prop}, (P \land Q) \implies (Q \land P)$
+
+In MORPH, `and` is the conjunction operator. The function signature should take P and Q as Prop parameters, and the return type should be the Prop statement to prove.
+
+```python
+def t30_thm(P: Prop, Q: Prop) -> Prop:
+    h = assume(and(P, Q))
+    h1 = have(Q, using=[h])
+    h2 = have(P, using=[h])
+    h3 = have(and(Q, P), using=[h2, h1])
+    return h3
+```

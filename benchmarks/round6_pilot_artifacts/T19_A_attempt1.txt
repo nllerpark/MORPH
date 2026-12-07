@@ -1,0 +1,6 @@
+```lean
+theorem odd_even_separation (n : ℤ) : 2 * n + 1 ≠ 2 * n := by
+  intro h
+  have : (1 : ℤ) = 0 := by linarith
+  norm_num at this
+```

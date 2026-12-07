@@ -1,0 +1,6 @@
+```python
+def t14_thm(a: Rat, b: Rat) -> Prop:
+    h = assume(b != 0)
+    h1 = have(a / b * b == a, using=[h])
+    return implies(h, h1)
+```

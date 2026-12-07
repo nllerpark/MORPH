@@ -1,0 +1,11 @@
+```lean
+theorem odd_even_separation (n : ℤ) : 2 * n + 1 ≠ 2 * n := by
+  intro h
+  have : (1 : ℤ) = 0 := by linarith
+  norm_num at this
+```
+
+This proof works by:
+1. Assuming for contradiction that `2 * n + 1 = 2 * n` (via `intro h`).
+2. Using `linarith` to derive `1 = 0` from the assumption (subtracting `2 * n` from both sides).
+3. Discharging the contradiction with `norm_num`, which recognizes that `(1 : ℤ) = 0` is false.

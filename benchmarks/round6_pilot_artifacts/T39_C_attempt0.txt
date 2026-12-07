@@ -1,0 +1,13 @@
+```discourse
+Theorem cube_sum_identity:
+Certify c1: 3^3 = 27.
+Certify c2: 4^3 = 64.
+Certify c3: 5^3 = 125.
+Certify c4: 27 + 64 = 91.
+Certify c5: 91 + 125 = 216.
+Certify c6: 6^3 = 216.
+Since c1, c2, c3, c4, c5, s1: 3^3 + 4^3 + 5^3 = 216.
+Since c6, s1, s2: 3^3 + 4^3 + 5^3 = 6^3.
+Therefore 3^3 + 4^3 + 5^3 = 6^3.
+QED.
+```

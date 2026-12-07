@@ -1,0 +1,7 @@
+```discourse
+Theorem additive_inverse_existence:
+Let x in Int.
+Goal: exists(y, Int, x + y = 0).
+Therefore exists(y, Int, x + y = 0).
+QED.
+```
