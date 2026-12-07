@@ -196,3 +196,34 @@ MORPH compiler, its Semantic Integrity Layer, and Implementation Round 1.
   * Extracted **102/104** real Lean/Mathlib declarations (102/102 clean axioms & proof terms), fully decoded **93/102 (91.2%)** with **9/102 (8.8%)** honestly preserved as `PARTIAL_EXPOSITION` opaque terms, achieved **8/10** full kernel `ROUND_TRIP_VERIFIED`, compressed Level 4 vs Level 3 steps by **-44.57%** (`341 → 189`) and TeX bytes by **-20.00%** with **0.0000** PRISM sufficiency loss (`0.9979`), and generated Level 6 project artifacts in `benchmarks/round5_artifacts/`.
   * Strictly separated optional Arm F (`qwen3.5:9b`, 12 theorems): **0/12 certified**, missed classical-axiom disclosure on **3/12** declarations (`4,447` tokens).
 * **24 Round 5 Technical Reports**: All 24 `docs/ROUND5_*.md` deliverables completed and verified.
+
+## Implementation Round 6 — Justification-Preserving Round-Trip, Trust-Boundary Closure, and Local-Model Self-Hosting Pilot
+
+* **Baseline audit** (`docs/ROUND6_BASELINE_AUDIT.md`): Round 5 consolidation and
+  private GitHub update confirmed complete (`origin/main` == local `main` @ `6f40590`,
+  visibility PRIVATE); 80/80 baseline tests and clean incremental build re-verified;
+  both OB-R5-02 round-trip failures reproduced exactly, plus three previously
+  undocumented defects (vacuous-QED exposition, broken `field_simp; ring` sequencing,
+  `lean-mathlib` profile-mixing `sorryAx` artifact path).
+* **M1 — Justification-preserving round-trip (OB-R5-02 discharged, commit `f0ee844`)**:
+  opaque tactic-certificate wrapper suppression with family-driven reconstruction;
+  structural (not substring) AM-GM fragment gate; explicit `By theorem sq_nonneg(...) /
+  Have / Since` discourse chains; vacuous-QED elimination with derivation notes and
+  `DERIVATION_NOT_EXPRESSED_IN_DISCOURSE` ledger obligations; `Have` marker added to
+  the Lambek grammar + rich re-parser (shared-grammar parity); live-environment-first
+  theorem resolution under `lean-mathlib` (never emits `Morph.*` names into a Mathlib
+  target); `field_simp <;> ring` sequencing repair; resolved-theorem import closure.
+* **M2 — `MorphJustification.lean` metatheory (commit `cee7cc2`)**: 17th Lean module
+  (36 build jobs, 0 errors/warnings): J1 `sos_chain_inference_preserving`
+  (premise-driven chain soundness), J2 `chain_premises_kernel_discharged`
+  (premises are `MorphRuntime` theorems), J3 `loose_fragment_not_inferential`
+  (kernel-checked Int counterexample x=5,y=z=1 proving the structural gate
+  necessary). Axioms: `[propext, Classical.choice, Quot.sound]`.
+* **Round 6 verification**: full suite **89/89 OK** (9 new tests); true-round-trip
+  re-run **10/10 verified** against the actual Lean 4 kernel
+  (`benchmarks/round6_roundtrip_results.json`, astop-registered job
+  `MORPH_R6_RTVERIFY`, exit 0); `elem_07`/`elem_11` now carry explicit
+  justification chains.
+* **Local-model self-hosting pilot** (`benchmarks/round6_local_model_pilot.py`):
+  results recorded in `docs/ROUND6_LOCAL_MODEL_EXPERIMENT.md` and
+  `benchmarks/round6_local_model_pilot_results.json`.

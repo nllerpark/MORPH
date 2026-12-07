@@ -129,3 +129,38 @@ All 11 Lean modules (`lake build Morphed`, 24 jobs) contain zero `sorry`, zero `
 | `src/lean/MorphBidirectional.lean` (`Morph.Bidirectional`) | `reverse_forward_verification`, `roundTripProp_semEquiv`, `quotient_roundtrip_id`, `forward_non_injective_info_loss`, `prism_det_exposition_sufficiency`, `statistical_sufficiency_not_proof_validity` | PROVED | None / Standard Lean |
 
 All 16 Lean modules (`lake build Morphed`, 34 jobs) contain zero `sorry`, zero `admit`, zero `sorryAx`, and zero custom axioms.
+
+
+---
+
+## Round 6 Machine-Checked Lean 4 Justification Declarations (3 Declarations, 1 New Module)
+
+| Theorem | Location | Status | Kernel Axioms |
+|---|---|---|---|
+| `Morph.Just.sos_chain_inference_preserving` (J1) | `src/lean/MorphJustification.lean` | PROVED | `[propext, Classical.choice, Quot.sound]` |
+| `Morph.Just.chain_premises_kernel_discharged` (J2) | `src/lean/MorphJustification.lean` | PROVED | `[propext, Classical.choice, Quot.sound]` |
+| `Morph.Just.loose_fragment_not_inferential` (J3) | `src/lean/MorphJustification.lean` | PROVED | `[propext, Classical.choice, Quot.sound]` |
+
+All 17 Lean modules (`lake build Morphed`, 36 jobs) contain zero `sorry`, zero
+`admit`, zero `sorryAx`, and zero custom axioms.
+
+## Round 6 True Round-Trip Verification (actual Lean 4 kernel, 2026-12-07)
+
+| Target | Profile | Highest Status | Round-Trip | Explicit Justification |
+|---|---|---|---|---|
+| `elem_01_sq_sum` | lean-mathlib | ROUND_TRIP_VERIFIED | PROVED | note (OB-R6-01) |
+| `elem_07_am_gm_2` | lean-mathlib | ROUND_TRIP_VERIFIED | PROVED | yes (`By theorem sq_nonneg` chain) |
+| `elem_11_rat_div_cancel` | lean-mathlib | ROUND_TRIP_VERIFIED | PROVED | yes (`Since hb, h_field`) |
+| `elem_14_int_succ_lt` | lean-mathlib | ROUND_TRIP_VERIFIED | PROVED | note (OB-R6-01) |
+| `elem_17_int_trans` | lean-mathlib | ROUND_TRIP_VERIFIED | PROVED | yes (`Since h1, h2`) |
+| `elem_27_pythag_345` | lean-mathlib | ROUND_TRIP_VERIFIED | PROVED | yes (`Certify`) |
+| `struct_01_lemma_a` | lean-core | ROUND_TRIP_VERIFIED | PROVED | yes |
+| `struct_03_chain_3` | lean-core | ROUND_TRIP_VERIFIED | PROVED | yes |
+| `struct_08_eq_chain` | lean-core | ROUND_TRIP_VERIFIED | PROVED | yes |
+| `struct_18_comp_cert_large` | lean-core | ROUND_TRIP_VERIFIED | PROVED | yes |
+
+Raw results: `benchmarks/round6_roundtrip_results.json`. Test suite: 89/89 OK
+(80 baseline + 9 Round 6). Note: `elem_01`/`elem_14` pass as kernel-checked
+alternative derivations with `DERIVATION_NOT_EXPRESSED_IN_DISCOURSE` recorded
+(obligation OB-R6-01) — statement re-establishment and derivation fidelity are
+reported independently.

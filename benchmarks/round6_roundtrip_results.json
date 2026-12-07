@@ -1,0 +1,167 @@
+{
+  "targets": 10,
+  "roundtrip_verified": 10,
+  "all_verified": true,
+  "rows": [
+    {
+      "tier": "lean-mathlib",
+      "name": "elem_01_sq_sum",
+      "extracted_ok": true,
+      "clean_axioms": true,
+      "highest_status": "ROUND_TRIP_VERIFIED",
+      "roundtrip_status": "PROVED",
+      "roundtrip_verified": true,
+      "derivation_certified": true,
+      "justification_complete": false,
+      "discourse_notes": [
+        "explicit derivation steps could not be reconstructed for this proof term; the goal line is a kernel-checkable obligation, not a reconstructed derivation trace"
+      ],
+      "unresolved_obligations": [
+        "DERIVATION_NOT_EXPRESSED_IN_DISCOURSE",
+        "DERIVATION_NOTE: explicit derivation steps could not be reconstructed for this proof term; the goal line is a kernel-checkable obligation, not a reconstructed derivation trace"
+      ],
+      "debruijn_hash": "c0035e9de0f2c87756be3062",
+      "elapsed_s": 16.492
+    },
+    {
+      "tier": "lean-mathlib",
+      "name": "elem_07_am_gm_2",
+      "extracted_ok": true,
+      "clean_axioms": true,
+      "highest_status": "ROUND_TRIP_VERIFIED",
+      "roundtrip_status": "PROVED",
+      "roundtrip_verified": true,
+      "derivation_certified": true,
+      "justification_complete": true,
+      "discourse_notes": [],
+      "unresolved_obligations": [],
+      "debruijn_hash": "6638d4e5df3f42596aa062cd",
+      "elapsed_s": 5.246
+    },
+    {
+      "tier": "lean-mathlib",
+      "name": "elem_11_rat_div_cancel",
+      "extracted_ok": true,
+      "clean_axioms": true,
+      "highest_status": "ROUND_TRIP_VERIFIED",
+      "roundtrip_status": "PROVED",
+      "roundtrip_verified": true,
+      "derivation_certified": true,
+      "justification_complete": true,
+      "discourse_notes": [],
+      "unresolved_obligations": [],
+      "debruijn_hash": "e6100e49e9f04f005fb82583",
+      "elapsed_s": 5.194
+    },
+    {
+      "tier": "lean-mathlib",
+      "name": "elem_14_int_succ_lt",
+      "extracted_ok": true,
+      "clean_axioms": true,
+      "highest_status": "ROUND_TRIP_VERIFIED",
+      "roundtrip_status": "PROVED",
+      "roundtrip_verified": true,
+      "derivation_certified": false,
+      "justification_complete": false,
+      "discourse_notes": [
+        "explicit derivation steps could not be reconstructed for this proof term; the goal line is a kernel-checkable obligation, not a reconstructed derivation trace"
+      ],
+      "unresolved_obligations": [
+        "DERIVATION_NOT_EXPRESSED_IN_DISCOURSE",
+        "DERIVATION_NOTE: explicit derivation steps could not be reconstructed for this proof term; the goal line is a kernel-checkable obligation, not a reconstructed derivation trace"
+      ],
+      "debruijn_hash": "b514150e4010f3ee6ced92db",
+      "elapsed_s": 5.156
+    },
+    {
+      "tier": "lean-mathlib",
+      "name": "elem_17_int_trans",
+      "extracted_ok": true,
+      "clean_axioms": true,
+      "highest_status": "ROUND_TRIP_VERIFIED",
+      "roundtrip_status": "PROVED",
+      "roundtrip_verified": true,
+      "derivation_certified": false,
+      "justification_complete": true,
+      "discourse_notes": [],
+      "unresolved_obligations": [],
+      "debruijn_hash": "3d475304d34c7a2cdb84eff2",
+      "elapsed_s": 6.54
+    },
+    {
+      "tier": "lean-mathlib",
+      "name": "elem_27_pythag_345",
+      "extracted_ok": true,
+      "clean_axioms": true,
+      "highest_status": "ROUND_TRIP_VERIFIED",
+      "roundtrip_status": "PROVED",
+      "roundtrip_verified": true,
+      "derivation_certified": true,
+      "justification_complete": true,
+      "discourse_notes": [],
+      "unresolved_obligations": [],
+      "debruijn_hash": "adae5226a93bfa02fcc5fa08",
+      "elapsed_s": 5.032
+    },
+    {
+      "tier": "lean-core",
+      "name": "struct_01_lemma_a",
+      "extracted_ok": true,
+      "clean_axioms": true,
+      "highest_status": "ROUND_TRIP_VERIFIED",
+      "roundtrip_status": "PROVED",
+      "roundtrip_verified": true,
+      "derivation_certified": false,
+      "justification_complete": true,
+      "discourse_notes": [],
+      "unresolved_obligations": [],
+      "debruijn_hash": "0fd7a595b925bc096426bb44",
+      "elapsed_s": 6.894
+    },
+    {
+      "tier": "lean-core",
+      "name": "struct_03_chain_3",
+      "extracted_ok": true,
+      "clean_axioms": true,
+      "highest_status": "ROUND_TRIP_VERIFIED",
+      "roundtrip_status": "PROVED",
+      "roundtrip_verified": true,
+      "derivation_certified": false,
+      "justification_complete": true,
+      "discourse_notes": [],
+      "unresolved_obligations": [],
+      "debruijn_hash": "718b540d716cd9b6a2874cb8",
+      "elapsed_s": 2.497
+    },
+    {
+      "tier": "lean-core",
+      "name": "struct_08_eq_chain",
+      "extracted_ok": true,
+      "clean_axioms": true,
+      "highest_status": "ROUND_TRIP_VERIFIED",
+      "roundtrip_status": "PROVED",
+      "roundtrip_verified": true,
+      "derivation_certified": true,
+      "justification_complete": true,
+      "discourse_notes": [],
+      "unresolved_obligations": [],
+      "debruijn_hash": "38b1fba2419ea180145f4330",
+      "elapsed_s": 2.414
+    },
+    {
+      "tier": "lean-core",
+      "name": "struct_18_comp_cert_large",
+      "extracted_ok": true,
+      "clean_axioms": true,
+      "highest_status": "ROUND_TRIP_VERIFIED",
+      "roundtrip_status": "PROVED",
+      "roundtrip_verified": true,
+      "derivation_certified": true,
+      "justification_complete": true,
+      "discourse_notes": [],
+      "unresolved_obligations": [],
+      "debruijn_hash": "daba81ee3f08150791a99349",
+      "elapsed_s": 2.241
+    }
+  ]
+}
