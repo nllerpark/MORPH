@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "purpose": "Durable execution state for the Round 7 frozen small-model baseline. Read this first after any session interruption; do not repeat completed phases.",
+  "updated_utc": "2026-12-08",
+  "phase": "launched",
+  "astop_job": {
+    "job_id": "morph-r7-baseline",
+    "pid": 71527,
+    "log": "benchmarks/results/round07/baseline/chain_job.log",
+    "started_via": "astop job start --name morph-r7-baseline --log <chain_job.log> -- sh benchmarks/scripts/run_round7_baseline_chain.sh",
+    "wait_command": "/usr/local/bin/astop job wait morph-r7-baseline --timeout 30m"
+  },
+  "chain": [
+    {"step": "preflight", "command": "python3 benchmarks/scripts/preflight_baseline.py", "status": "pending", "note": "Lean-side only (frozen statements + checker unit tests + morph smoke); no inference"},
+    {"step": "pilot", "command": "python3 benchmarks/scripts/run_frozen_baseline.py --stage pilot", "status": "pending", "note": "10 problems x 3 models x arms A/B/C/E; run_id baseline_pilot; gate checked by chain"},
+    {"step": "full", "command": "python3 benchmarks/scripts/run_frozen_baseline.py --stage full", "status": "pending", "note": "40 problems x 3 models x arms A/B/C/E; only if pilot gate passed=true; run_id baseline_full"}
+  ],
+  "completed_before_this_state_file": [
+    "M0 policy infrastructure (1527c98)",
+    "M0b frozen statement reference + baseline runner + preflight script (cdd3647)",
+    "M0c harness fixes + qwen3.5 load blocker record + crashed pilot evidence (90f5979)",
+    "M0d qwen3.5 same-tag re-pull provenance + chain launcher (ce61932)"
+  ],
+  "models": {
+    "llama3.1:8b": {"digest": "sha256:46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e", "status": "verified operational"},
+    "qwen3.5:9b": {"digest": "sha256:d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911", "status": "re-pulled 2026-12-08, operational (mlx, context 32768)"},
+    "qwen3.5:4b": {"digest": "sha256:7f3251fa6878a78a606bcb3c074283306e5ad2ea411a7774a9dd98a4bc7f2d13", "status": "re-pulled 2026-12-08, operational (mlx, context 32768)"}
+  },
+  "frozen_constraints": {
+    "compiler_commit": "1527c98a062f5a0e0c4c822db331eab72e0f5945",
+    "compiler_paths_asserted_unmodified": ["src/", "src/lean/", "tests/"],
+    "do_not_modify_during_run": true,
+    "resident_35b_dev_model": "qwen4:35b-a3b-mlx-bf16 must never be unloaded or interrupted"
+  },
+  "after_completion": [
+    "Regenerate benchmark tables/charts: python3 benchmarks/scripts/report_benchmarks.py (ingests round07 runs)",
+    "Update benchmarks/results/round07/manifest.json via runner (automatic) and report script",
+    "Write docs/DEVELOPMENT_MODEL_PROVENANCE.md + benchmarks/development_models.json + README section 'Built by Local LLMs. Designed to Empower Small LLMs.'",
+    "Commit all raw results; do not push (private)"
+  ],
+  "do_not_repeat": [
+    "model downloads / pulls (both qwen tags repaired and verified)",
+    "manifest inspection (digests recorded in benchmarks/models.json)",
+    "harness fixes (M0c)",
+    "provenance updates (M0d)"
+  ]
+}

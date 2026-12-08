@@ -9,6 +9,30 @@ A mathematically grounded, model-independent infrastructure for compiling human 
 
 ---
 
+## Built by Local LLMs. Designed to Empower Small LLMs.
+
+MORPH is developed by **locally hosted language models** under explicit human
+mathematical direction, and every mathematical claim it produces is checked by
+the **Lean 4 kernel** — not by the development model's self-assessment.
+
+The development models (AGY-assisted sessions for Rounds 1–5; locally hosted
+Qwen from Round 6 onward) are **separate from the benchmark subjects**. The
+central experimental question is not whether a large model can write Lean, but
+whether **small, general-purpose, untrained local models** (`llama3.1:8b`,
+`qwen3.5:9b`, `qwen3.5:4b`) can perform substantially more formal mathematics
+when equipped with MORPH's reusable compiler infrastructure — **without any
+weight updates**. Large models may appear only as labeled supplementary
+subjects, never as replacements for the small-model reference suite.
+
+This is explicitly **not** a claim of autonomous recursive self-improvement:
+human mathematical direction and independent Lean verification remain the
+governing controls in every round.
+
+Full records: `docs/DEVELOPMENT_MODEL_PROVENANCE.md` (development models),
+`docs/MODEL_PROVENANCE.md` + `benchmarks/models.json` (benchmark models).
+
+---
+
 ## 1. Research Motivation
 
 Formal proof assistants such as Lean 4 and Mathlib provide machine-checked certainty, yet create a steep bidirectional language barrier:

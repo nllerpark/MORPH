@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "purpose": "Machine-readable development-model provenance for MORPH (author addendum: Local LLM Development Provenance). Companion to docs/DEVELOPMENT_MODEL_PROVENANCE.md.",
+  "role_distinction": "Development agent models produce MORPH; benchmark inference models are evaluated by MORPH. The development model is never a substitute for the small-model reference suite.",
+  "hypothesis": "Local language models can participate in developing reusable mathematical compiler infrastructure that subsequently improves the formal mathematical capabilities of local language models, without changing their weights.",
+  "not_claimed": "Autonomous recursive self-improvement. Human mathematical direction and independent Lean verification remain explicit in every round.",
+  "rounds": [
+    {
+      "rounds": "1-5",
+      "development_model": "AGY-assisted sessions (per author addendum)",
+      "locally_hosted": false,
+      "identity_recorded_in_repo": false,
+      "note": "Not locally hosted Qwen development; exact model identity, digest, quantization, and backend were not independently recorded. No retroactive exclusive-local claim is made.",
+      "commits": [
+        "6f40590 (consolidated Rounds 1-5 history)"
+      ],
+      "compiler_improvements": [
+        "Bidirectional Python/TeX/discourse -> Lean 4 compilation over a shared scoped typed proof IR",
+        "Certified semantic statement certification",
+        "Reverse compilation from verified Lean declarations to human-readable exposition",
+        "Round 3 controlled multi-model experiments; Round 4 certified tree transformations, attribute grammar, Lambek/DRT discourse layer; Round 5 dependent-type and deeper-tactic work"
+      ],
+      "verification_status": "Recorded in PROOF_LEDGER.md, docs/RELEASE_VERIFICATION.md, Round 4/5 verdict documents"
+    },
+    {
+      "rounds": "6",
+      "development_model": {
+        "tag": "qwen4:35b-a3b-nvfp4",
+        "locally_hosted": true,
+        "inference_backend": "Ollama local, mlx runner",
+        "quantization": "NVFP4 (per tag)",
+        "parameters_total_b": null,
+        "parameters_active_b": null,
+        "parameters_note": "Tag suggests 35B-total/3B-active; neither count independently measured at the time",
+        "effective_context_measured": 131072,
+        "installed_now": false,
+        "dual_role_disclosure": "This tag was also the Round 6 pilot's supplementary benchmark subject; pilot results are labeled supplementary, never reference-suite results"
+      },
+      "commits": [
+        "f0ee844 (M1: justification-preserving round-trip, closes OB-R5-02)",
+        "cee7cc2 (M2: MorphJustification metatheory - kernel-checked SOS chain soundness)",
+        "debb9cd (docs: baseline audit, trust-boundary map, obligations, counterexamples)",
+        "83e0674 (M3: local-model pilot results, verification record, final verdict)"
+      ],
+      "compiler_improvements": [
+        "Justification-preserving round-trip (Lean -> discourse -> Lean) with kernel-verified justification chains",
+        "MorphJustification metatheory with kernel-checked sum-of-squares chain soundness",
+        "Local-model pilot harness"
+      ],
+      "verification_status": "Reported at 83e0674: 17 Lean metatheory modules, 36 Lean build jobs, 89/89 regression tests, 10/10 kernel-verified round trips, zero unauthorized axioms; raw records under benchmarks/results/round06/ and research/"
+    },
+    {
+      "rounds": "7",
+      "status": "in_progress",
+      "development_model": {
+        "tag": "qwen4:35b-a3b-mlx-bf16",
+        "locally_hosted": true,
+        "inference_backend": "Ollama local, mlx runner",
+        "manifest_digest": "sha256:f422421aa3b815e142b27ff46c8645093f197b3299d8c02d7260b3738da8b35c",
+        "config_digest": "sha256:4f0ea8aabd8f412bb6077c3115b5f46e2e195b25b6047f7ed2327b1611792ad4",
+        "architecture": "qwen4_moe",
+        "parameters_total_b": 56.8,
+        "parameters_total_note": "ollama show reports 56.8B; tag says 35b-a3b; active count not independently measured",
+        "parameters_active_b": null,
+        "quantization": "BF16",
+        "disk_size_gb": 113,
+        "resident_vram_gb_observed": 144,
+        "configured_context_window": 1048576,
+        "effective_context_note": "ollama ps reports the configured window; effective context must be re-inspected via /api/ps at experiment runtime",
+        "agent_interface": "Agentic coding CLI session (shell, file editing, Lean toolchain, astop observation layer)",
+        "hardware": "Apple M3 Ultra, 274877906944 bytes (256 GiB) unified memory, macOS 27.2.1 arm64"
+      },
+      "commits": [
+        "1527c98 (M0: permanent small-model benchmark policy and infrastructure)",
+        "cdd3647 (M0b: frozen statement reference, baseline runner, preflight)",
+        "90f5979 (M0c: harness fixes, qwen3.5 load-blocker record, crashed-pilot evidence)",
+        "ce61932 (M0d: qwen3.5 same-tag re-pull provenance, chain launcher)"
+      ],
+      "compiler_improvements": [
+        "Benchmark policy suites A (frozen longitudinal) / B (expanding coverage) / C (held-out)",
+        "Frozen reference suite v1 with independent statement reference and equivalence checker",
+        "Fail-fast baseline harness: independent statement-equivalence checks and axiom audits applied to all arms",
+        "Model-provenance repair infrastructure (same-tag re-pull with preserved superseded records)"
+      ],
+      "planned_milestones": [
+        "M1 arithmetic certificate reconstruction",
+        "M2 structured case analysis and induction",
+        "M3 non-scalar certified fragment",
+        "M4 Mathlib semantic linker",
+        "M5 TeX frontend parity + parser certificate slice"
+      ],
+      "verification_status": "Pending: frozen pre-Round-7 small-model baseline (detached job morph-r7-baseline) is the first Round 7 verification artifact; results under benchmarks/results/round07/baseline/",
+      "frozen_compiler_commit": "1527c98a062f5a0e0c4c822db331eab72e0f5945"
+    }
+  ],
+  "receipts_preserved": [
+    "astop job logs: benchmarks/results/round07/baseline/{chain_job.log,pilot_job.log,repull_job.log}",
+    "Raw model responses, kernel logs, gate records, provenance JSON under benchmarks/results/"
+  ],
+  "not_preserved": "Sanitized development prompts for Rounds 1-6; preserved from Round 7 onward where available",
+  "never_committed": [
+    "model weights",
+    "credentials",
+    "unrelated private research"
+  ]
+}
