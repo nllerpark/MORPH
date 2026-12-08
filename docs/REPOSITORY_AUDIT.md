@@ -5,6 +5,11 @@
 
 ---
 
+> **Update (2026-12-08)**: This document is a point-in-time historical audit record (`v0.5.0`).
+> Its findings below are preserved verbatim. Subsequent author-authorized changes — flipping
+> repository visibility to **public** and selecting the **BSD 3-Clause License** — are recorded
+> in the addendum at the end of this file and in `docs/RELEASE_PREVIEW.md`.
+
 ## 1. Repository Hygiene Audit
 - **Files Staged for Tracking**: ~244 clean source, proof, test, benchmark, example, and documentation files (zero local build caches).
 - **Explicitly Excluded via `.gitignore`**:
@@ -27,3 +32,23 @@
 - **Author**: Park Junhu (no coauthors invented).
 - **License**: No open-source license file added; licensing remains undecided pending explicit author authorization (`README.md`, `CITATION.cff`).
 - **Citation Metadata**: `CITATION.cff` created with verified author/title/version only (no invented DOI, ORCID, venue, or affiliation).
+
+---
+
+## Addendum — 2026-12-08 (post-audit, author-authorized changes)
+
+This addendum records changes that occurred after the `v0.5.0` audit above. The
+original audit findings are preserved unchanged as a historical record.
+
+- **Visibility**: On explicit author authorization, repository `nllerpark/MORPH`
+  was flipped from **private** to **public** as an independent public research
+  preview. The earlier "must remain PRIVATE" policy (§2) reflected the
+  pre-authorization state and is superseded by this authorization.
+- **License**: The author selected the **BSD 3-Clause License**. A `LICENSE`
+  file (© 2026 Park Junhu) was added, and README/documentation licensing
+  statements were updated from "licensing undecided / all rights reserved".
+- **Positioning**: MORPH is positioned as an independent mathematical compiler
+  research project ("Toward an LLVM for Mathematics"); it is not a companion to
+  any RH/GRH manuscript.
+- Full positioning, GitHub metadata, and publication receipt:
+  `docs/RELEASE_PREVIEW.md`.

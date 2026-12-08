@@ -23,7 +23,8 @@ discourse, LaTeX, and Markdown).
 - Reproducible small-model benchmark results
 
 **Author**: Park Junhu  
-**Development Status**: Public research preview `v0.6.0` (Rounds 1–6 consolidated; Round 7 frozen small-model baseline completed at `869ec68`; active research software, not production-ready; licensing undecided).
+**License**: BSD 3-Clause (see [LICENSE](LICENSE))  
+**Development Status**: Public research preview `v0.6.0` (Rounds 1–6 consolidated; Round 7 frozen small-model baseline completed at `869ec68`; active research software, not production-ready).
 
 ---
 
@@ -293,4 +294,5 @@ Full navigation guide: [docs/DOCUMENTATION_INDEX.md](docs/DOCUMENTATION_INDEX.md
 ## 11. Author & Licensing
 
 - **Author**: Park Junhu
-- **Visibility & License**: This repository is published as a **public** research preview. No open-source license has been selected yet; all rights remain reserved pending an explicit licensing decision by the author.
+- **Visibility**: This repository is published as a **public** research preview.
+- **License**: Released under the **BSD 3-Clause License** (see [LICENSE](LICENSE)). © 2026 Park Junhu. All rights not expressly granted are reserved.

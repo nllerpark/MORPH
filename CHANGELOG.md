@@ -24,6 +24,11 @@ Versioning tracks private research milestones and does not imply production read
 ### Measured (local-model self-hosting pilot, `qwen4:35b-a3b-nvfp4`, N=10)
 - Direct Lean 5/10 (50%); MORPH Python 6/10 (60%, **100% statement-certified**); MORPH Discourse 5/10 (50%, **100% certified**, best first-pass 4/10); deterministic reverse interpretation 27/27 clean-axiom extractions; true round-trip of compiled output **6/6**. Live integrity catches: 2 statement-drift attempts and 2 `sorry` attempts detected and never counted as success. Effective context inspected at 131,072 tokens (the reported 1M window was not assumed).
 
+### License & Public Preview (2026-12-08)
+- **LICENSE**: BSD 3-Clause License added (© 2026 Park Junhu), selected by the author.
+- **Visibility**: repository `nllerpark/MORPH` flipped from private to **public** on explicit author authorization (independent public research preview; sole target).
+- **Docs**: README/`docs` licensing statements updated from "licensing undecided" to BSD 3-Clause; `docs/RELEASE_PREVIEW.md` publication record added; historical audit preserved with addendum (`docs/REPOSITORY_AUDIT.md`).
+
 ## [v0.5.0] — 2026-12-07 (Round 5: Certified Proof Decompilation, Bidirectional Semantics & Consolidation)
 
 ### Added
