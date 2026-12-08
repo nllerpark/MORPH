@@ -28,6 +28,8 @@ dist/
 *.fdb_latexmk
 *.fls
 *.log
+# Round 7 frozen-baseline execution receipts (referenced by blocker record and chain log)
+!benchmarks/results/round07/baseline/*.log
 *.out
 *.synctex.gz
 *.toc

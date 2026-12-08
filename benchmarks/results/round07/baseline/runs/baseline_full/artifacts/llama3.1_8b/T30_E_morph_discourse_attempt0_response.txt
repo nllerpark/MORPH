@@ -1,0 +1,6 @@
+Theorem ConjunctionCommutativity:
+Let P, Q in Prop.
+Assume h1: P ∧ Q.
+Goal: Q ∧ P.
+Therefore Q ∧ P.
+QED.

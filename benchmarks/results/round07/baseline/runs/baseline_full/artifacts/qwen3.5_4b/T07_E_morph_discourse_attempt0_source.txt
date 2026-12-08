@@ -1,0 +1,6 @@
+Theorem nonneg_square:
+Let x : Real in Prop.
+Assume h1: False.
+Goal: 0 <= x^2.
+Therefore Since h1, s1: 0 <= x^2.
+QED.

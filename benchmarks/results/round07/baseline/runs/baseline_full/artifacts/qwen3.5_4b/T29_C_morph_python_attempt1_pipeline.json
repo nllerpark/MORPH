@@ -1,0 +1,122 @@
+{
+  "status": "OPEN",
+  "theorem_name": "T29_thm",
+  "frontend": "python",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": false,
+    "TARGET_ELABORATED": false,
+    "KERNEL_VERIFIED": false,
+    "SEMANTICALLY_CERTIFIED": false,
+    "highest_stage": "SOURCE_VALIDATED"
+  },
+  "translation_certificate": null,
+  "frontend_cert": null,
+  "discourse_report": null,
+  "attribute_eval": null,
+  "dag_compression": null,
+  "context_scheduling": null,
+  "complexity_profile": null,
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "T29_thm",
+    "frontend": "python",
+    "uses_real": true,
+    "statement_hash": "374f7cd0e4d7d238a50071319fa025cc88e9e2c3d17763adc2ea69bc69570551",
+    "binders": [],
+    "assumptions": [
+      {
+        "name": "h",
+        "prop": "forall x : Real, exists y : Real, (x + y) = 0"
+      }
+    ],
+    "conclusion": "forall x : Real, exists y : Real, (x + y) = 0",
+    "nodes": [],
+    "typeclass_constraints": [],
+    "schedule_order": [],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @T29_thm(%h : Proof[forall x : Real, exists y : Real, (x + y) = 0]) -> Proof[forall x : Real, exists y : Real, (x + y) = 0] {\n}",
+  "lean_code": "",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": false,
+    "statement_hash": "1c2316497348e3c28ed60fd70ad6eda531d90060f996624df09efed879b36f0f",
+    "proof_hash": "374f7cd0e4d7d238a50071319fa025cc88e9e2c3d17763adc2ea69bc69570551",
+    "discrepancies": [
+      "Binder count mismatch: statement declares 1, proof declares 0.",
+      "Assumption count mismatch: statement has 0, proof has 1 (hidden or dropped assumptions forbidden).",
+      "Canonical statement mismatch:\n  statement: forall x : Real, exists y : Real, (x + y) = 0\n  proof:     (forall x : Real, exists y : Real, (x + y) = 0 => forall x : Real, exists y : Real, (x + y) = 0)"
+    ],
+    "semantic_note": "",
+    "elaborated_lean_type": null,
+    "independent_audit_passed": false,
+    "equivalence_certified": false,
+    "hazards": []
+  },
+  "axiom_audit": null,
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Binder count mismatch: statement declares 1, proof declares 0.",
+      "span": {
+        "file": "T29_1.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 3,
+        "end_col": 13,
+        "frontend": "python",
+        "snippet": "def T29_thm() -> Prop:"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    },
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Assumption count mismatch: statement has 0, proof has 1 (hidden or dropped assumptions forbidden).",
+      "span": {
+        "file": "T29_1.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 3,
+        "end_col": 13,
+        "frontend": "python",
+        "snippet": "def T29_thm() -> Prop:"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    },
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Canonical statement mismatch:\n  statement: forall x : Real, exists y : Real, (x + y) = 0\n  proof:     (forall x : Real, exists y : Real, (x + y) = 0 => forall x : Real, exists y : Real, (x + y) = 0)",
+      "span": {
+        "file": "T29_1.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 3,
+        "end_col": 13,
+        "frontend": "python",
+        "snippet": "def T29_thm() -> Prop:"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    }
+  ],
+  "source_map": []
+}

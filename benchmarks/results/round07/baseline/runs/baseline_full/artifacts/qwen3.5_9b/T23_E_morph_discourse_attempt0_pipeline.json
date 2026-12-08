@@ -1,0 +1,343 @@
+{
+  "status": "PROVED",
+  "theorem_name": "nat_monotonicity_inequality",
+  "frontend": "discourse",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": true,
+    "TARGET_ELABORATED": true,
+    "KERNEL_VERIFIED": true,
+    "SEMANTICALLY_CERTIFIED": true,
+    "highest_stage": "SEMANTICALLY_CERTIFIED"
+  },
+  "translation_certificate": {
+    "supported": true,
+    "reason": "Certified within Morph.Cert arithmetic/quantifier fragment.",
+    "binder_map": [],
+    "src_lean": "(.forallP \"a\" .nat (.forallP \"b\" .nat (.impP (.rel .le (.var \"a\") (.var \"b\")) (.rel .le (.add (.mul (.natLit 3) (.var \"a\")) (.natLit 2)) (.add (.mul (.natLit 3) (.var \"b\")) (.natLit 5))))))",
+    "tgt_lean": "(.forallP \"a\" .nat (.forallP \"b\" .nat (.impP (.rel .le (.var \"a\") (.var \"b\")) (.rel .le (.add (.mul (.ratVal (3 : Rat)) (.var \"a\")) (.ratVal (2 : Rat))) (.add (.mul (.ratVal (3 : Rat)) (.var \"b\")) (.ratVal (5 : Rat)))))))",
+    "cert_lean": "{ initialBinders := [], propCert := (.forallP .natToNat (.forallP .natToNat (.impP (.relDirect .var .var) (.relDirect (.add (.mul .natLit .var) .natLit) (.add (.mul .natLit .var) .natLit))))) }"
+  },
+  "frontend_cert": {
+    "frontend": "discourse",
+    "source_sha256": "1f6d44b32f11c87b2edd66ca",
+    "ast_debruijn_hash": "d15f62de921d0f522970c939",
+    "ir_debruijn_hash": "d15f62de921d0f522970c939",
+    "transducer_preserves_statement": true,
+    "binder_count": 2,
+    "assumption_count": 1,
+    "tcb_boundary_note": "AST->DeBruijn->IR statement correspondence is hash-verified and backed by `MorphDiscourse.transduceProp_preserves_denotation`; character lexing in the surface frontend remains in the minimal trusted parser boundary."
+  },
+  "discourse_report": {
+    "ok": true,
+    "theorem_name": "nat_monotonicity_inequality",
+    "drs": {
+      "U": [
+        {
+          "name": "a",
+          "type": "Nat",
+          "scope_id": 0,
+          "role": "binder"
+        },
+        {
+          "name": "b",
+          "type": "Nat",
+          "scope_id": 0,
+          "role": "binder"
+        }
+      ],
+      "C": [],
+      "H": [
+        {
+          "name": "h1",
+          "prop": "a <= b",
+          "scope_id": 0,
+          "discharged": false
+        }
+      ],
+      "B": [
+        {
+          "scope_id": 0,
+          "kind": "root",
+          "parent_id": null,
+          "active": true
+        }
+      ],
+      "E": [
+        {
+          "name": "s1",
+          "prop": "((3 * a) + 2) <= ((3 * b) + 2)",
+          "scope_id": 0,
+          "rule": "auto",
+          "discharged": false
+        },
+        {
+          "name": "h_therefore_1",
+          "prop": "((3 * a) + 2) <= ((3 * b) + 5)",
+          "scope_id": 0,
+          "rule": "auto",
+          "discharged": false
+        }
+      ],
+      "O": []
+    },
+    "num_derivations": 7,
+    "anaphora": [],
+    "ambiguities": [],
+    "diagnostics": []
+  },
+  "attribute_eval": {
+    "ok": true,
+    "num_nodes": 3,
+    "constraints": [],
+    "obligations": [],
+    "diagnostics": []
+  },
+  "dag_compression": {
+    "nodes_before": 2,
+    "nodes_after": 2,
+    "duplicates_removed": 0,
+    "rewritten_refs": 0,
+    "reduction_ratio": 0.0,
+    "ir_bytes_before": 311,
+    "ir_bytes_after": 311
+  },
+  "context_scheduling": {
+    "peak_live_before": 0,
+    "peak_live_after": 0,
+    "peak_reduction": 0,
+    "avg_live_before": 0.0,
+    "avg_live_after": 0.0,
+    "nodes_reordered": 0,
+    "admissibility_preserved": true
+  },
+  "complexity_profile": {
+    "theorem_name": "nat_monotonicity_inequality",
+    "math_cost": 6,
+    "source_admin_cost": 2,
+    "target_lean_admin_cost": 13,
+    "admin_transfer_ratio": 6.5,
+    "dep_depth": 1,
+    "dep_width": 2,
+    "peak_live_context": 0,
+    "avg_live_context": 0.0,
+    "total_ir_nodes": 2,
+    "have_nodes": 2,
+    "unique_subproofs": 2,
+    "source_bytes": 167,
+    "ir_bytes": 311,
+    "lean_bytes": 1060,
+    "compression_ratio_bytes": 0.158,
+    "source_shannon_bits": 789.803,
+    "lean_shannon_bits": 5242.187,
+    "prism_chain": {
+      "X_source_bytes": 167,
+      "Y_canonical_ir_bytes": 311,
+      "L_lambda_lean_bytes": 1060,
+      "T_tau_est_source_tokens": 39,
+      "T_tau_est_lean_tokens": 161,
+      "P_ir_nodes": 2,
+      "C_peak_live_context": 0
+    }
+  },
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "nat_monotonicity_inequality",
+    "frontend": "discourse",
+    "uses_real": false,
+    "statement_hash": "ed9500b4a70771a745e9cbd2910c278eab31ec9d33b5f8160c83060aaf6ef87a",
+    "binders": [
+      {
+        "name": "a",
+        "ty": "Nat"
+      },
+      {
+        "name": "b",
+        "ty": "Nat"
+      }
+    ],
+    "assumptions": [
+      {
+        "name": "h1",
+        "prop": "a <= b"
+      }
+    ],
+    "conclusion": "((3 * a) + 2) <= ((3 * b) + 5)",
+    "nodes": [
+      {
+        "op": "morph.have",
+        "node_id": "have1",
+        "scope_id": 0,
+        "proof_name": "s1",
+        "prop": "((3 * a) + 2) <= ((3 * b) + 2)",
+        "rule": "auto",
+        "goal_class": "linear_nat_int",
+        "theorem_ref": null,
+        "theorem_args": [],
+        "witness": null,
+        "deps": [
+          "h1"
+        ]
+      },
+      {
+        "op": "morph.have",
+        "node_id": "have2",
+        "scope_id": 0,
+        "proof_name": "h_therefore_1",
+        "prop": "((3 * a) + 2) <= ((3 * b) + 5)",
+        "rule": "auto",
+        "goal_class": "linear_nat_int",
+        "theorem_ref": null,
+        "theorem_args": [],
+        "witness": null,
+        "deps": []
+      }
+    ],
+    "typeclass_constraints": [],
+    "schedule_order": [
+      "have1",
+      "have2"
+    ],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @nat_monotonicity_inequality(%a : Nat, %b : Nat, %h1 : Proof[a <= b]) -> Proof[((3 * a) + 2) <= ((3 * b) + 5)] {\n  %s1 : Proof[((3 * a) + 2) <= ((3 * b) + 2)] = morph.have<auto:linear_nat_int> using [%h1]\n  %h_therefore_1 : Proof[((3 * a) + 2) <= ((3 * b) + 5)] = morph.have<auto:linear_nat_int>\n}",
+  "lean_code": "-- source fingerprint: 1f6d44b32f11c87b2edd66ca39526987322b70a13356750ba42f1c0ced7ec4a4\n-- morph statement hash: ed9500b4a70771a745e9cbd2910c278eab31ec9d33b5f8160c83060aaf6ef87a\n-- morph profile: lean-mathlib\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Positivity\nimport Mathlib.Tactic.FieldSimp\nimport Mathlib.Tactic.NormNum\n\nnamespace MorphGenerated\n\ntheorem nat_monotonicity_inequality (a : Nat) (b : Nat) (h1 : (a \u2264 b)) : (((3 * a) + 2) \u2264 ((3 * b) + 5)) := by\n  have s1 : (((3 * a) + 2) \u2264 ((3 * b) + 2)) := by\n    omega\n  have h_therefore_1 : (((3 * a) + 2) \u2264 ((3 * b) + 5)) := by\n    omega\n  exact h_therefore_1\n\n#check @nat_monotonicity_inequality\n#print axioms nat_monotonicity_inequality\n\ntheorem nat_monotonicity_inequality_stmt_iff : ((\u2200 (a : Nat), (\u2200 (b : Nat), ((a \u2264 b) \u2192 (((3 * a) + 2) \u2264 ((3 * b) + 5)))))) \u2194 ((\u2200 (a : Nat), (\u2200 (b : Nat), ((a \u2264 b) \u2192 (((3 * a) + 2) \u2264 ((3 * b) + 5)))))) := by\n  first | exact Iff.rfl | rfl | (constructor <;> intro h <;> exact h)\n\nend MorphGenerated\n",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": true,
+    "statement_hash": "ed9500b4a70771a745e9cbd2910c278eab31ec9d33b5f8160c83060aaf6ef87a",
+    "proof_hash": "ed9500b4a70771a745e9cbd2910c278eab31ec9d33b5f8160c83060aaf6ef87a",
+    "discrepancies": [],
+    "semantic_note": "Exact alpha-canonical AST equivalence verified.",
+    "elaborated_lean_type": "\u2200 (a b : \u2115), a \u2264 b \u2192 3 * a + 2 \u2264 3 * b + 5",
+    "independent_audit_passed": true,
+    "equivalence_certified": true,
+    "hazards": []
+  },
+  "axiom_audit": {
+    "theorem_name": "nat_monotonicity_inequality",
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "forbidden_axioms": [],
+    "forbidden_tokens": [],
+    "clean": true
+  },
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: Unused tactic linter: `rfl` does nothing",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 23,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: Unused tactic linter: `(constructor <;> intro h <;> exact h)` does nothing",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 23,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: this tactic is never executed",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 23,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: this tactic is never executed",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 23,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    }
+  ],
+  "source_map": [
+    {
+      "lean_start_line": 12,
+      "lean_end_line": 12,
+      "ir_node_id": "theorem_signature",
+      "role": "signature",
+      "source_span": {
+        "file": "T23_0.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "description": "theorem nat_monotonicity_inequality"
+    },
+    {
+      "lean_start_line": 13,
+      "lean_end_line": 14,
+      "ir_node_id": "have1",
+      "role": "have",
+      "source_span": {
+        "file": "T23_0.txt",
+        "line": 5,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": "Since h1, s1: 3*a + 2 <= 3*b + 2."
+      },
+      "description": "have s1 : ((3 * a) + 2) <= ((3 * b) + 2)"
+    },
+    {
+      "lean_start_line": 15,
+      "lean_end_line": 16,
+      "ir_node_id": "have2",
+      "role": "have",
+      "source_span": {
+        "file": "T23_0.txt",
+        "line": 6,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": "Therefore 3*a + 2 <= 3*b + 5."
+      },
+      "description": "have h_therefore_1 : ((3 * a) + 2) <= ((3 * b) + 5)"
+    },
+    {
+      "lean_start_line": 17,
+      "lean_end_line": 17,
+      "ir_node_id": "conclusion",
+      "role": "conclusion",
+      "source_span": {
+        "file": "T23_0.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "description": "close theorem goal from final proof value"
+    }
+  ]
+}

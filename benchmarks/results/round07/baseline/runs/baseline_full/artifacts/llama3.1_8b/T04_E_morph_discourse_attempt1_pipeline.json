@@ -1,0 +1,201 @@
+{
+  "status": "OPEN",
+  "theorem_name": "SumOfSquaresIdentity",
+  "frontend": "discourse",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": false,
+    "TARGET_ELABORATED": false,
+    "KERNEL_VERIFIED": false,
+    "SEMANTICALLY_CERTIFIED": false,
+    "highest_stage": "SOURCE_VALIDATED"
+  },
+  "translation_certificate": null,
+  "frontend_cert": null,
+  "discourse_report": null,
+  "attribute_eval": null,
+  "dag_compression": null,
+  "context_scheduling": null,
+  "complexity_profile": null,
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "SumOfSquaresIdentity",
+    "frontend": "discourse",
+    "uses_real": true,
+    "statement_hash": "8c0433a1e73c8400d4c671107d07d93baa1dcbe58419a11cae7a80b683c8dde9",
+    "binders": [
+      {
+        "name": "a",
+        "ty": "Real"
+      },
+      {
+        "name": "b",
+        "ty": "Real"
+      }
+    ],
+    "assumptions": [
+      {
+        "name": "h1",
+        "prop": "(a in Real and b in Real)"
+      }
+    ],
+    "conclusion": "(((a + b) ^ 2) + ((a - b) ^ 2)) = (((a + b) ^ 2) + ((a - b) ^ 2))",
+    "nodes": [
+      {
+        "op": "morph.have",
+        "node_id": "have1",
+        "scope_id": 0,
+        "proof_name": "h_therefore_1",
+        "prop": "(((a + b) ^ 2) + ((a - b) ^ 2)) = (((a + b) ^ 2) + ((a - b) ^ 2))",
+        "rule": "auto",
+        "goal_class": "general",
+        "theorem_ref": null,
+        "theorem_args": [],
+        "witness": null,
+        "deps": []
+      }
+    ],
+    "typeclass_constraints": [],
+    "schedule_order": [],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @SumOfSquaresIdentity(%a : Real, %b : Real, %h1 : Proof[(a in Real and b in Real)]) -> Proof[(((a + b) ^ 2) + ((a - b) ^ 2)) = (((a + b) ^ 2) + ((a - b) ^ 2))] {\n  %h_therefore_1 : Proof[(((a + b) ^ 2) + ((a - b) ^ 2)) = (((a + b) ^ 2) + ((a - b) ^ 2))] = morph.have<auto:general>\n}",
+  "lean_code": "",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": false,
+    "statement_hash": "5a81a85104583cb036dea038760dc55d4245672c90e9a59c1060cc8d7e744e05",
+    "proof_hash": "8c0433a1e73c8400d4c671107d07d93baa1dcbe58419a11cae7a80b683c8dde9",
+    "discrepancies": [
+      "Assumption count mismatch: statement has 0, proof has 1 (hidden or dropped assumptions forbidden).",
+      "Canonical statement mismatch:\n  statement: forall a : Real, forall b : Real, (((a + b) ^ 2) + ((a - b) ^ 2)) = ((2 * (a ^ 2)) + (2 * (b ^ 2)))\n  proof:     forall a : Real, forall b : Real, ((a in Real and b in Real) => (((a + b) ^ 2) + ((a - b) ^ 2)) = (((a + b) ^ 2) + ((a - b) ^ 2)))"
+    ],
+    "semantic_note": "",
+    "elaborated_lean_type": null,
+    "independent_audit_passed": false,
+    "equivalence_certified": false,
+    "hazards": []
+  },
+  "axiom_audit": null,
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "DISCOURSE_PROP_SYNTAX",
+      "severity": "error",
+      "message": "Could not parse proposition `(a + b)^2 + (a - b)^2 = 2a^2 + 2b^2`: invalid decimal literal",
+      "span": {
+        "file": "T04_1.txt",
+        "line": 4,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": "(a + b)^2 + (a - b)^2 = 2a^2 + 2b^2"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "DISCOURSE_PROP_SYNTAX",
+      "severity": "error",
+      "message": "Could not parse proposition `((a + b)^2 + (a - b)^2) = (a^2 + 2ab + b^2) + (a^2 - 2ab + b^2)`: invalid decimal literal",
+      "span": {
+        "file": "T04_1.txt",
+        "line": 6,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": "((a + b)^2 + (a - b)^2) = (a^2 + 2ab + b^2) + (a^2 - 2ab + b^2)"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "DISCOURSE_PROP_SYNTAX",
+      "severity": "error",
+      "message": "Could not parse proposition `(a^2 + 2ab + b^2) + (a^2 - 2ab + b^2) = 2a^2 + 2b^2`: invalid decimal literal",
+      "span": {
+        "file": "T04_1.txt",
+        "line": 7,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": "(a^2 + 2ab + b^2) + (a^2 - 2ab + b^2) = 2a^2 + 2b^2"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "DISCOURSE_PROP_SYNTAX",
+      "severity": "error",
+      "message": "Could not parse proposition `2a^2 + 2b^2 = 2a^2 + 2b^2`: invalid decimal literal",
+      "span": {
+        "file": "T04_1.txt",
+        "line": 8,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": "2a^2 + 2b^2 = 2a^2 + 2b^2"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Assumption count mismatch: statement has 0, proof has 1 (hidden or dropped assumptions forbidden).",
+      "span": {
+        "file": "T04_1.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    },
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Canonical statement mismatch:\n  statement: forall a : Real, forall b : Real, (((a + b) ^ 2) + ((a - b) ^ 2)) = ((2 * (a ^ 2)) + (2 * (b ^ 2)))\n  proof:     forall a : Real, forall b : Real, ((a in Real and b in Real) => (((a + b) ^ 2) + ((a - b) ^ 2)) = (((a + b) ^ 2) + ((a - b) ^ 2)))",
+      "span": {
+        "file": "T04_1.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    }
+  ],
+  "source_map": []
+}

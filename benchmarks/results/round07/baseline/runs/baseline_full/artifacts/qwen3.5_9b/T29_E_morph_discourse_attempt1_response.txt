@@ -1,0 +1,8 @@
+```discourse
+Theorem RealAdditiveInverseExistence:
+Let x in Real.
+Assume h1: True.
+Goal: exists(y, Real, x + y = 0).
+Since h1, let y := -x. Then x + (-x) = 0 by field axioms. Thus exists(y, Real, x + y = 0).
+QED.
+```

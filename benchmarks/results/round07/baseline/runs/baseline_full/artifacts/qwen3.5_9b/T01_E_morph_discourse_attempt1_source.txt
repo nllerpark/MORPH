@@ -1,0 +1,5 @@
+Theorem square_of_sum:
+Let a, b in Real.
+Goal: (a + b)^2 = a^2 + 2*a*b + b^2.
+Therefore (a + b)^2 = a^2 + 2*a*b + b^2.
+QED.

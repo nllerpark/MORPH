@@ -1,0 +1,227 @@
+{
+  "status": "PROVED",
+  "theorem_name": "T21_thm",
+  "frontend": "python",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": true,
+    "TARGET_ELABORATED": true,
+    "KERNEL_VERIFIED": true,
+    "SEMANTICALLY_CERTIFIED": true,
+    "highest_stage": "SEMANTICALLY_CERTIFIED"
+  },
+  "translation_certificate": {
+    "supported": true,
+    "reason": "Certified within Morph.Cert arithmetic/quantifier fragment.",
+    "binder_map": [],
+    "src_lean": "(.forallP \"a\" .int (.forallP \"b\" .int (.forallP \"c\" .int (.impP (.rel .le (.var \"a\") (.var \"b\")) (.rel .le (.add (.var \"a\") (.var \"c\")) (.add (.var \"b\") (.var \"c\")))))))",
+    "tgt_lean": "(.forallP \"a\" .int (.forallP \"b\" .int (.forallP \"c\" .int (.impP (.rel .le (.var \"a\") (.var \"b\")) (.rel .le (.add (.var \"a\") (.var \"c\")) (.add (.var \"b\") (.var \"c\")))))))",
+    "cert_lean": "{ initialBinders := [], propCert := (.forallP .intToInt (.forallP .intToInt (.forallP .intToInt (.impP (.relDirect .var .var) (.relDirect (.add .var .var) (.add .var .var)))))) }"
+  },
+  "frontend_cert": {
+    "frontend": "python",
+    "source_sha256": "b8df999fa63c8d8bca95d2b8",
+    "ast_debruijn_hash": "f4c536b2be69ce606e1d656c",
+    "ir_debruijn_hash": "f4c536b2be69ce606e1d656c",
+    "transducer_preserves_statement": true,
+    "binder_count": 3,
+    "assumption_count": 1,
+    "tcb_boundary_note": "AST->DeBruijn->IR statement correspondence is hash-verified and backed by `MorphDiscourse.transduceProp_preserves_denotation`; character lexing in the surface frontend remains in the minimal trusted parser boundary."
+  },
+  "discourse_report": null,
+  "attribute_eval": {
+    "ok": true,
+    "num_nodes": 1,
+    "constraints": [],
+    "obligations": [],
+    "diagnostics": []
+  },
+  "dag_compression": {
+    "nodes_before": 0,
+    "nodes_after": 0,
+    "duplicates_removed": 0,
+    "rewritten_refs": 0,
+    "reduction_ratio": 0.0,
+    "ir_bytes_before": 105,
+    "ir_bytes_after": 105
+  },
+  "context_scheduling": {
+    "peak_live_before": 0,
+    "peak_live_after": 0,
+    "peak_reduction": 0,
+    "avg_live_before": 0.0,
+    "avg_live_after": 0.0,
+    "nodes_reordered": 0,
+    "admissibility_preserved": true
+  },
+  "complexity_profile": {
+    "theorem_name": "T21_thm",
+    "math_cost": 5,
+    "source_admin_cost": 2,
+    "target_lean_admin_cost": 11,
+    "admin_transfer_ratio": 5.5,
+    "dep_depth": 0,
+    "dep_width": 0,
+    "peak_live_context": 0,
+    "avg_live_context": 0.0,
+    "total_ir_nodes": 0,
+    "have_nodes": 0,
+    "unique_subproofs": 0,
+    "source_bytes": 93,
+    "ir_bytes": 105,
+    "lean_bytes": 842,
+    "compression_ratio_bytes": 0.11,
+    "source_shannon_bits": 395.621,
+    "lean_shannon_bits": 4143.489,
+    "prism_chain": {
+      "X_source_bytes": 93,
+      "Y_canonical_ir_bytes": 105,
+      "L_lambda_lean_bytes": 842,
+      "T_tau_est_source_tokens": 22,
+      "T_tau_est_lean_tokens": 125,
+      "P_ir_nodes": 0,
+      "C_peak_live_context": 0
+    }
+  },
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "T21_thm",
+    "frontend": "python",
+    "uses_real": false,
+    "statement_hash": "8b0e5ce37ba547a9b1c5599c6da439fd17fb5cbbfeb0cccb2dfc5d3e4ca78077",
+    "binders": [
+      {
+        "name": "a",
+        "ty": "Int"
+      },
+      {
+        "name": "b",
+        "ty": "Int"
+      },
+      {
+        "name": "c",
+        "ty": "Int"
+      }
+    ],
+    "assumptions": [
+      {
+        "name": "h",
+        "prop": "a <= b"
+      }
+    ],
+    "conclusion": "(a + c) <= (b + c)",
+    "nodes": [],
+    "typeclass_constraints": [],
+    "schedule_order": [],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @T21_thm(%a : Int, %b : Int, %c : Int, %h : Proof[a <= b]) -> Proof[(a + c) <= (b + c)] {\n}",
+  "lean_code": "-- source fingerprint: b8df999fa63c8d8bca95d2b80f2a6cb7d758f89a0fb159c4a225b71f9a9892c1\n-- morph statement hash: 8b0e5ce37ba547a9b1c5599c6da439fd17fb5cbbfeb0cccb2dfc5d3e4ca78077\n-- morph profile: lean-mathlib\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Positivity\nimport Mathlib.Tactic.FieldSimp\nimport Mathlib.Tactic.NormNum\n\nnamespace MorphGenerated\n\ntheorem T21_thm (a : Int) (b : Int) (c : Int) (h : (a \u2264 b)) : ((a + c) \u2264 (b + c)) := by\n  nlinarith\n\n#check @T21_thm\n#print axioms T21_thm\n\ntheorem T21_thm_stmt_iff : ((\u2200 (a : Int), (\u2200 (b : Int), (\u2200 (c : Int), ((a \u2264 b) \u2192 ((a + c) \u2264 (b + c))))))) \u2194 ((\u2200 (a : Int), (\u2200 (b : Int), (\u2200 (c : Int), ((a \u2264 b) \u2192 ((a + c) \u2264 (b + c))))))) := by\n  first | exact Iff.rfl | rfl | (constructor <;> intro h <;> exact h)\n\nend MorphGenerated\n",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": true,
+    "statement_hash": "8b0e5ce37ba547a9b1c5599c6da439fd17fb5cbbfeb0cccb2dfc5d3e4ca78077",
+    "proof_hash": "8b0e5ce37ba547a9b1c5599c6da439fd17fb5cbbfeb0cccb2dfc5d3e4ca78077",
+    "discrepancies": [],
+    "semantic_note": "Exact alpha-canonical AST equivalence verified.",
+    "elaborated_lean_type": "\u2200 (a b c : \u2124), a \u2264 b \u2192 a + c \u2264 b + c",
+    "independent_audit_passed": true,
+    "equivalence_certified": true,
+    "hazards": []
+  },
+  "axiom_audit": {
+    "theorem_name": "T21_thm",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden_axioms": [],
+    "forbidden_tokens": [],
+    "clean": true
+  },
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: Unused tactic linter: `rfl` does nothing",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 19,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: Unused tactic linter: `(constructor <;> intro h <;> exact h)` does nothing",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 19,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: this tactic is never executed",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 19,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: this tactic is never executed",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 19,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    }
+  ],
+  "source_map": [
+    {
+      "lean_start_line": 12,
+      "lean_end_line": 12,
+      "ir_node_id": "theorem_signature",
+      "role": "signature",
+      "source_span": {
+        "file": "T21_1.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 3,
+        "end_col": 26,
+        "frontend": "python",
+        "snippet": "def T21_thm(a: Int, b: Int, c: Int) -> Prop:"
+      },
+      "description": "theorem T21_thm"
+    },
+    {
+      "lean_start_line": 13,
+      "lean_end_line": 13,
+      "ir_node_id": "conclusion",
+      "role": "conclusion",
+      "source_span": {
+        "file": "T21_1.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 3,
+        "end_col": 26,
+        "frontend": "python",
+        "snippet": "def T21_thm(a: Int, b: Int, c: Int) -> Prop:"
+      },
+      "description": "close theorem goal: (a + c) <= (b + c)"
+    }
+  ]
+}

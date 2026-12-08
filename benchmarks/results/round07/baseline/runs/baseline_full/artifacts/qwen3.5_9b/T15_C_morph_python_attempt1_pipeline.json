@@ -1,0 +1,294 @@
+{
+  "status": "PROVED",
+  "theorem_name": "T15_thm",
+  "frontend": "python",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": true,
+    "TARGET_ELABORATED": true,
+    "KERNEL_VERIFIED": true,
+    "SEMANTICALLY_CERTIFIED": true,
+    "highest_stage": "SEMANTICALLY_CERTIFIED"
+  },
+  "translation_certificate": {
+    "supported": true,
+    "reason": "Certified within Morph.Cert arithmetic/quantifier fragment.",
+    "binder_map": [],
+    "src_lean": "(.forallP \"a\" .rat (.impP (.rel .ne (.var \"a\") (.natLit 0)) (.rel .eq (.div (.var \"a\") (.var \"a\")) (.natLit 1))))",
+    "tgt_lean": "(.forallP \"a\" .rat (.impP (.rel .ne (.var \"a\") (.ratVal (0 : Rat))) (.rel .eq (.div (.var \"a\") (.var \"a\")) (.ratVal (1 : Rat)))))",
+    "cert_lean": "{ initialBinders := [], propCert := (.forallP .ratToRat (.impP (.relDirect .var .natLit) (.relDirect (.div .var .var) .natLit))) }"
+  },
+  "frontend_cert": {
+    "frontend": "python",
+    "source_sha256": "aefef99d59ea3f0c477607f1",
+    "ast_debruijn_hash": "66ed0b717bc72bb80a818590",
+    "ir_debruijn_hash": "66ed0b717bc72bb80a818590",
+    "transducer_preserves_statement": true,
+    "binder_count": 1,
+    "assumption_count": 1,
+    "tcb_boundary_note": "AST->DeBruijn->IR statement correspondence is hash-verified and backed by `MorphDiscourse.transduceProp_preserves_denotation`; character lexing in the surface frontend remains in the minimal trusted parser boundary."
+  },
+  "discourse_report": null,
+  "attribute_eval": {
+    "ok": true,
+    "num_nodes": 2,
+    "constraints": [
+      "partial_div_nonzero(a != 0)",
+      "partial_div_nonzero(a != 0)"
+    ],
+    "obligations": [],
+    "diagnostics": []
+  },
+  "dag_compression": {
+    "nodes_before": 1,
+    "nodes_after": 1,
+    "duplicates_removed": 0,
+    "rewritten_refs": 0,
+    "reduction_ratio": 0.0,
+    "ir_bytes_before": 164,
+    "ir_bytes_after": 164
+  },
+  "context_scheduling": {
+    "peak_live_before": 0,
+    "peak_live_after": 0,
+    "peak_reduction": 0,
+    "avg_live_before": 0.0,
+    "avg_live_after": 0.0,
+    "nodes_reordered": 0,
+    "admissibility_preserved": true
+  },
+  "complexity_profile": {
+    "theorem_name": "T15_thm",
+    "math_cost": 4,
+    "source_admin_cost": 2,
+    "target_lean_admin_cost": 12,
+    "admin_transfer_ratio": 6.0,
+    "dep_depth": 1,
+    "dep_width": 1,
+    "peak_live_context": 0,
+    "avg_live_context": 0.0,
+    "total_ir_nodes": 1,
+    "have_nodes": 1,
+    "unique_subproofs": 1,
+    "source_bytes": 266,
+    "ir_bytes": 164,
+    "lean_bytes": 799,
+    "compression_ratio_bytes": 0.333,
+    "source_shannon_bits": 1216.744,
+    "lean_shannon_bits": 4055.286,
+    "prism_chain": {
+      "X_source_bytes": 266,
+      "Y_canonical_ir_bytes": 164,
+      "L_lambda_lean_bytes": 799,
+      "T_tau_est_source_tokens": 52,
+      "T_tau_est_lean_tokens": 111,
+      "P_ir_nodes": 1,
+      "C_peak_live_context": 0
+    }
+  },
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "T15_thm",
+    "frontend": "python",
+    "uses_real": false,
+    "statement_hash": "e4a67b3a51c6e9380c46e44171f72e89515fa7b2cd5f02936327529106d4d426",
+    "binders": [
+      {
+        "name": "a",
+        "ty": "Rat"
+      }
+    ],
+    "assumptions": [
+      {
+        "name": "h_nonzero",
+        "prop": "a != 0"
+      }
+    ],
+    "conclusion": "(a / a) = 1",
+    "nodes": [
+      {
+        "op": "morph.have",
+        "node_id": "have1",
+        "scope_id": 0,
+        "proof_name": "h_one",
+        "prop": "(a / a) = 1",
+        "rule": "auto",
+        "goal_class": "field_div",
+        "theorem_ref": null,
+        "theorem_args": [],
+        "witness": null,
+        "deps": [
+          "h_nonzero"
+        ]
+      }
+    ],
+    "typeclass_constraints": [],
+    "schedule_order": [
+      "have1"
+    ],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @T15_thm(%a : Rat, %h_nonzero : Proof[a != 0]) -> Proof[(a / a) = 1] {\n  %h_one : Proof[(a / a) = 1] = morph.have<auto:field_div> using [%h_nonzero]\n}",
+  "lean_code": "-- source fingerprint: aefef99d59ea3f0c477607f1fb31c483c4b246a6a00b151c5d96d2392ea4baa5\n-- morph statement hash: e4a67b3a51c6e9380c46e44171f72e89515fa7b2cd5f02936327529106d4d426\n-- morph profile: lean-mathlib\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Positivity\nimport Mathlib.Tactic.FieldSimp\nimport Mathlib.Tactic.NormNum\n\nnamespace MorphGenerated\n\ntheorem T15_thm (a : Rat) (h_nonzero : (a \u2260 0)) : ((a / a) = 1) := by\n  have h_one : ((a / a) = 1) := by\n    field_simp <;> ring\n  exact h_one\n\n#check @T15_thm\n#print axioms T15_thm\n\ntheorem T15_thm_stmt_iff : ((\u2200 (a : Rat), ((a \u2260 0) \u2192 ((a / a) = 1)))) \u2194 ((\u2200 (a : Rat), ((a \u2260 0) \u2192 ((a / a) = 1)))) := by\n  first | exact Iff.rfl | rfl | (constructor <;> intro h <;> exact h)\n\nend MorphGenerated\n",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": true,
+    "statement_hash": "e4a67b3a51c6e9380c46e44171f72e89515fa7b2cd5f02936327529106d4d426",
+    "proof_hash": "e4a67b3a51c6e9380c46e44171f72e89515fa7b2cd5f02936327529106d4d426",
+    "discrepancies": [],
+    "semantic_note": "Exact alpha-canonical AST equivalence verified.",
+    "elaborated_lean_type": "\u2200 (a : \u211a), a \u2260 0 \u2192 a / a = 1",
+    "independent_audit_passed": true,
+    "equivalence_certified": true,
+    "hazards": []
+  },
+  "axiom_audit": {
+    "theorem_name": "T15_thm",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden_axioms": [],
+    "forbidden_tokens": [],
+    "clean": true
+  },
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `have h_one : (a / a) = 1`: Unused tactic linter: `ring` does nothing",
+      "span": {
+        "file": "T15_1.py",
+        "line": 5,
+        "col": 5,
+        "end_line": 5,
+        "end_col": 48,
+        "frontend": "python",
+        "snippet": "h_one = have(a / a == 1, using=[h_nonzero])"
+      },
+      "ir_node_id": "have1",
+      "lean_line": 14,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `have h_one : (a / a) = 1`: this tactic is never executed",
+      "span": {
+        "file": "T15_1.py",
+        "line": 5,
+        "col": 5,
+        "end_line": 5,
+        "end_col": 48,
+        "frontend": "python",
+        "snippet": "h_one = have(a / a == 1, using=[h_nonzero])"
+      },
+      "ir_node_id": "have1",
+      "lean_line": 14,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: Unused tactic linter: `rfl` does nothing",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 21,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: Unused tactic linter: `(constructor <;> intro h <;> exact h)` does nothing",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 21,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: this tactic is never executed",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 21,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: this tactic is never executed",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 21,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    }
+  ],
+  "source_map": [
+    {
+      "lean_start_line": 12,
+      "lean_end_line": 12,
+      "ir_node_id": "theorem_signature",
+      "role": "signature",
+      "source_span": {
+        "file": "T15_1.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 6,
+        "end_col": 17,
+        "frontend": "python",
+        "snippet": "def T15_thm(a: Rat) -> Prop:"
+      },
+      "description": "theorem T15_thm"
+    },
+    {
+      "lean_start_line": 13,
+      "lean_end_line": 14,
+      "ir_node_id": "have1",
+      "role": "have",
+      "source_span": {
+        "file": "T15_1.py",
+        "line": 5,
+        "col": 5,
+        "end_line": 5,
+        "end_col": 48,
+        "frontend": "python",
+        "snippet": "h_one = have(a / a == 1, using=[h_nonzero])"
+      },
+      "description": "have h_one : (a / a) = 1"
+    },
+    {
+      "lean_start_line": 15,
+      "lean_end_line": 15,
+      "ir_node_id": "conclusion",
+      "role": "conclusion",
+      "source_span": {
+        "file": "T15_1.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 6,
+        "end_col": 17,
+        "frontend": "python",
+        "snippet": "def T15_thm(a: Rat) -> Prop:"
+      },
+      "description": "close theorem goal from final proof value"
+    }
+  ]
+}

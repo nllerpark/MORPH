@@ -1,0 +1,8 @@
+```discourse
+Theorem IntegerMidpointInequality:
+Let a, b in Int. 
+Assume h1: a ≤ b. 
+Goal: 2 * a ≤ a + b. 
+Therefore h1 → 2 * a ≤ a + b.
+QED.
+```

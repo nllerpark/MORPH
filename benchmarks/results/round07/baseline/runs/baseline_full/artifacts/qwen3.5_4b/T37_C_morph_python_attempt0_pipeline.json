@@ -1,0 +1,89 @@
+{
+  "status": "OPEN",
+  "theorem_name": "unknown",
+  "frontend": "python",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": false,
+    "IR_VALIDATED": false,
+    "TARGET_ELABORATED": false,
+    "KERNEL_VERIFIED": false,
+    "SEMANTICALLY_CERTIFIED": false,
+    "highest_stage": "UNVALIDATED"
+  },
+  "translation_certificate": null,
+  "frontend_cert": null,
+  "discourse_report": null,
+  "attribute_eval": null,
+  "dag_compression": null,
+  "context_scheduling": null,
+  "complexity_profile": null,
+  "ir": null,
+  "ir_text": "",
+  "lean_code": "",
+  "lean_file": null,
+  "statement_check": null,
+  "axiom_audit": null,
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "UNSUPPORTED_PROP",
+      "severity": "error",
+      "message": "Expected a mathematical proposition, got `Constant`.",
+      "span": {
+        "file": "T37_0.py",
+        "line": 2,
+        "col": 18,
+        "end_line": 2,
+        "end_col": 20,
+        "frontend": "python",
+        "snippet": "h1 = certify(64)"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "UNSUPPORTED_PROP",
+      "severity": "error",
+      "message": "Expected a mathematical proposition, got `Constant`.",
+      "span": {
+        "file": "T37_0.py",
+        "line": 3,
+        "col": 18,
+        "end_line": 3,
+        "end_col": 21,
+        "frontend": "python",
+        "snippet": "h2 = certify(225)"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "UNSUPPORTED_PROP",
+      "severity": "error",
+      "message": "Expected a mathematical proposition, got `Constant`.",
+      "span": {
+        "file": "T37_0.py",
+        "line": 5,
+        "col": 18,
+        "end_line": 5,
+        "end_col": 21,
+        "frontend": "python",
+        "snippet": "h4 = certify(289)"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    }
+  ],
+  "source_map": []
+}

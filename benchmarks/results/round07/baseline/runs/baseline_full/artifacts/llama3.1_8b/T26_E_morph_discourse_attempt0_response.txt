@@ -1,0 +1,6 @@
+Theorem SuccessorWitnessExistence:
+Let x in Z.
+Assume h1: x in Z.
+Goal: ∃ y in Z, y = x + 1.
+Therefore ∃ y in Z, y = x + 1.
+QED.

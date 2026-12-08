@@ -1,0 +1,102 @@
+{
+  "status": "OPEN",
+  "theorem_name": "T36_thm",
+  "frontend": "python",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": false,
+    "TARGET_ELABORATED": false,
+    "KERNEL_VERIFIED": false,
+    "SEMANTICALLY_CERTIFIED": false,
+    "highest_stage": "SOURCE_VALIDATED"
+  },
+  "translation_certificate": null,
+  "frontend_cert": null,
+  "discourse_report": null,
+  "attribute_eval": null,
+  "dag_compression": null,
+  "context_scheduling": null,
+  "complexity_profile": null,
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "T36_thm",
+    "frontend": "python",
+    "uses_real": false,
+    "statement_hash": "0f7dc161cd008b4cfe3e5fb8338d61a91352e0653a046d1e6c7d9fdd35590d2c",
+    "binders": [],
+    "assumptions": [
+      {
+        "name": "h",
+        "prop": "((5 ^ 2) + (12 ^ 2)) = (13 ^ 2)"
+      }
+    ],
+    "conclusion": "((5 ^ 2) + (12 ^ 2)) = (13 ^ 2)",
+    "nodes": [],
+    "typeclass_constraints": [],
+    "schedule_order": [],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @T36_thm(%h : Proof[((5 ^ 2) + (12 ^ 2)) = (13 ^ 2)]) -> Proof[((5 ^ 2) + (12 ^ 2)) = (13 ^ 2)] {\n}",
+  "lean_code": "",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": false,
+    "statement_hash": "3baea6068ed119be7a8d3998e95291e86961e5664b04d26f376224e0228f7b17",
+    "proof_hash": "0f7dc161cd008b4cfe3e5fb8338d61a91352e0653a046d1e6c7d9fdd35590d2c",
+    "discrepancies": [
+      "Assumption count mismatch: statement has 0, proof has 1 (hidden or dropped assumptions forbidden).",
+      "Canonical statement mismatch:\n  statement: ((5 ^ 2) + (12 ^ 2)) = (13 ^ 2)\n  proof:     (((5 ^ 2) + (12 ^ 2)) = (13 ^ 2) => ((5 ^ 2) + (12 ^ 2)) = (13 ^ 2))"
+    ],
+    "semantic_note": "",
+    "elaborated_lean_type": null,
+    "independent_audit_passed": false,
+    "equivalence_certified": false,
+    "hazards": []
+  },
+  "axiom_audit": null,
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Assumption count mismatch: statement has 0, proof has 1 (hidden or dropped assumptions forbidden).",
+      "span": {
+        "file": "T36_0.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 3,
+        "end_col": 13,
+        "frontend": "python",
+        "snippet": "def T36_thm() -> Prop:"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    },
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Canonical statement mismatch:\n  statement: ((5 ^ 2) + (12 ^ 2)) = (13 ^ 2)\n  proof:     (((5 ^ 2) + (12 ^ 2)) = (13 ^ 2) => ((5 ^ 2) + (12 ^ 2)) = (13 ^ 2))",
+      "span": {
+        "file": "T36_0.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 3,
+        "end_col": 13,
+        "frontend": "python",
+        "snippet": "def T36_thm() -> Prop:"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    }
+  ],
+  "source_map": []
+}

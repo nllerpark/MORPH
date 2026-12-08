@@ -1,0 +1,7 @@
+Theorem RealLinearTransitivity:
+Let a, b, c in Real.
+Assume h1: a <= b.
+Assume h2: b <= c.
+Goal: a <= c.
+Therefore a <= c.
+QED.

@@ -1,0 +1,6 @@
+Theorem proj_left:
+Let P, Q : Prop in ().
+Assume h1: P and Q.
+Goal: P.
+Therefore P.
+QED.

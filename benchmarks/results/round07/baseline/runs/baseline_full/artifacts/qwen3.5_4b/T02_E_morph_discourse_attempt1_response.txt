@@ -1,0 +1,6 @@
+Theorem SquareOfDifference:
+Let a, b : Real in Prop.
+Assume h1: False.
+Goal: (a - b)^2 = a^2 - 2*a*b + b^2.
+Therefore Since h1, s1: (a - b)^2 = a^2 - 2*a*b + b^2.
+QED.

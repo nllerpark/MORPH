@@ -1,0 +1,9 @@
+```discourse
+Theorem AdditiveInverseExistence:
+
+Let x in Z.
+Assume h1: x in Z.
+Goal: ∃ y in Z, x + y = 0.
+Therefore ∃ y in Z, x + y = 0.
+QED.
+```

@@ -1,0 +1,304 @@
+{
+  "status": "PROVED",
+  "theorem_name": "NaturalNumberMonotonicity",
+  "frontend": "discourse",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": true,
+    "TARGET_ELABORATED": true,
+    "KERNEL_VERIFIED": true,
+    "SEMANTICALLY_CERTIFIED": true,
+    "highest_stage": "SEMANTICALLY_CERTIFIED"
+  },
+  "translation_certificate": {
+    "supported": true,
+    "reason": "Certified within Morph.Cert arithmetic/quantifier fragment.",
+    "binder_map": [],
+    "src_lean": "(.forallP \"a\" .nat (.forallP \"b\" .nat (.impP (.rel .le (.var \"a\") (.var \"b\")) (.rel .le (.add (.mul (.natLit 3) (.var \"a\")) (.natLit 2)) (.add (.mul (.natLit 3) (.var \"b\")) (.natLit 5))))))",
+    "tgt_lean": "(.forallP \"a\" .nat (.forallP \"b\" .nat (.impP (.rel .le (.var \"a\") (.var \"b\")) (.rel .le (.add (.mul (.ratVal (3 : Rat)) (.var \"a\")) (.ratVal (2 : Rat))) (.add (.mul (.ratVal (3 : Rat)) (.var \"b\")) (.ratVal (5 : Rat)))))))",
+    "cert_lean": "{ initialBinders := [], propCert := (.forallP .natToNat (.forallP .natToNat (.impP (.relDirect .var .var) (.relDirect (.add (.mul .natLit .var) .natLit) (.add (.mul .natLit .var) .natLit))))) }"
+  },
+  "frontend_cert": {
+    "frontend": "discourse",
+    "source_sha256": "21ac71cbfbb1f69352a4c011",
+    "ast_debruijn_hash": "d15f62de921d0f522970c939",
+    "ir_debruijn_hash": "d15f62de921d0f522970c939",
+    "transducer_preserves_statement": true,
+    "binder_count": 2,
+    "assumption_count": 1,
+    "tcb_boundary_note": "AST->DeBruijn->IR statement correspondence is hash-verified and backed by `MorphDiscourse.transduceProp_preserves_denotation`; character lexing in the surface frontend remains in the minimal trusted parser boundary."
+  },
+  "discourse_report": {
+    "ok": false,
+    "theorem_name": "NaturalNumberMonotonicity",
+    "drs": {
+      "U": [
+        {
+          "name": "a",
+          "type": "Nat",
+          "scope_id": 0,
+          "role": "binder"
+        },
+        {
+          "name": "b",
+          "type": "Nat",
+          "scope_id": 0,
+          "role": "binder"
+        }
+      ],
+      "C": [],
+      "H": [
+        {
+          "name": "h1",
+          "prop": "a <= b",
+          "scope_id": 0,
+          "discharged": false
+        }
+      ],
+      "B": [
+        {
+          "scope_id": 0,
+          "kind": "root",
+          "parent_id": null,
+          "active": true
+        }
+      ],
+      "E": [],
+      "O": []
+    },
+    "num_derivations": 6,
+    "anaphora": [],
+    "ambiguities": [],
+    "diagnostics": [
+      {
+        "code": "DISCOURSE_PROP_SYNTAX",
+        "severity": "error",
+        "message": "Could not parse proposition `h1 implies (3 * a + 2 <= 3 * b + 5)`: invalid syntax",
+        "span": {
+          "file": "T23_1.txt",
+          "line": 5,
+          "col": 1,
+          "end_line": 1,
+          "end_col": 1,
+          "frontend": "discourse",
+          "snippet": "h1 implies (3 * a + 2 <= 3 * b + 5)"
+        },
+        "ir_node_id": null,
+        "lean_line": null,
+        "lean_message": null,
+        "repair_hint": null,
+        "details": {}
+      }
+    ]
+  },
+  "attribute_eval": {
+    "ok": true,
+    "num_nodes": 1,
+    "constraints": [],
+    "obligations": [],
+    "diagnostics": []
+  },
+  "dag_compression": {
+    "nodes_before": 0,
+    "nodes_after": 0,
+    "duplicates_removed": 0,
+    "rewritten_refs": 0,
+    "reduction_ratio": 0.0,
+    "ir_bytes_before": 126,
+    "ir_bytes_after": 126
+  },
+  "context_scheduling": {
+    "peak_live_before": 0,
+    "peak_live_after": 0,
+    "peak_reduction": 0,
+    "avg_live_before": 0.0,
+    "avg_live_after": 0.0,
+    "nodes_reordered": 0,
+    "admissibility_preserved": true
+  },
+  "complexity_profile": {
+    "theorem_name": "NaturalNumberMonotonicity",
+    "math_cost": 4,
+    "source_admin_cost": 2,
+    "target_lean_admin_cost": 11,
+    "admin_transfer_ratio": 5.5,
+    "dep_depth": 0,
+    "dep_width": 0,
+    "peak_live_context": 0,
+    "avg_live_context": 0.0,
+    "total_ir_nodes": 0,
+    "have_nodes": 0,
+    "unique_subproofs": 0,
+    "source_bytes": 152,
+    "ir_bytes": 126,
+    "lean_bytes": 907,
+    "compression_ratio_bytes": 0.168,
+    "source_shannon_bits": 711.484,
+    "lean_shannon_bits": 4515.987,
+    "prism_chain": {
+      "X_source_bytes": 152,
+      "Y_canonical_ir_bytes": 126,
+      "L_lambda_lean_bytes": 907,
+      "T_tau_est_source_tokens": 39,
+      "T_tau_est_lean_tokens": 126,
+      "P_ir_nodes": 0,
+      "C_peak_live_context": 0
+    }
+  },
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "NaturalNumberMonotonicity",
+    "frontend": "discourse",
+    "uses_real": false,
+    "statement_hash": "ed9500b4a70771a745e9cbd2910c278eab31ec9d33b5f8160c83060aaf6ef87a",
+    "binders": [
+      {
+        "name": "a",
+        "ty": "Nat"
+      },
+      {
+        "name": "b",
+        "ty": "Nat"
+      }
+    ],
+    "assumptions": [
+      {
+        "name": "h1",
+        "prop": "a <= b"
+      }
+    ],
+    "conclusion": "((3 * a) + 2) <= ((3 * b) + 5)",
+    "nodes": [],
+    "typeclass_constraints": [],
+    "schedule_order": [],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @NaturalNumberMonotonicity(%a : Nat, %b : Nat, %h1 : Proof[a <= b]) -> Proof[((3 * a) + 2) <= ((3 * b) + 5)] {\n}",
+  "lean_code": "-- source fingerprint: 21ac71cbfbb1f69352a4c0115bf03ea5ae57b2977c4846f1e10472e956ae2499\n-- morph statement hash: ed9500b4a70771a745e9cbd2910c278eab31ec9d33b5f8160c83060aaf6ef87a\n-- morph profile: lean-mathlib\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Positivity\nimport Mathlib.Tactic.FieldSimp\nimport Mathlib.Tactic.NormNum\n\nnamespace MorphGenerated\n\ntheorem NaturalNumberMonotonicity (a : Nat) (b : Nat) (h1 : (a \u2264 b)) : (((3 * a) + 2) \u2264 ((3 * b) + 5)) := by\n  nlinarith\n\n#check @NaturalNumberMonotonicity\n#print axioms NaturalNumberMonotonicity\n\ntheorem NaturalNumberMonotonicity_stmt_iff : ((\u2200 (a : Nat), (\u2200 (b : Nat), ((a \u2264 b) \u2192 (((3 * a) + 2) \u2264 ((3 * b) + 5)))))) \u2194 ((\u2200 (a : Nat), (\u2200 (b : Nat), ((a \u2264 b) \u2192 (((3 * a) + 2) \u2264 ((3 * b) + 5)))))) := by\n  first | exact Iff.rfl | rfl | (constructor <;> intro h <;> exact h)\n\nend MorphGenerated\n",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": true,
+    "statement_hash": "ed9500b4a70771a745e9cbd2910c278eab31ec9d33b5f8160c83060aaf6ef87a",
+    "proof_hash": "ed9500b4a70771a745e9cbd2910c278eab31ec9d33b5f8160c83060aaf6ef87a",
+    "discrepancies": [],
+    "semantic_note": "Exact alpha-canonical AST equivalence verified.",
+    "elaborated_lean_type": "\u2200 (a b : \u2115), a \u2264 b \u2192 3 * a + 2 \u2264 3 * b + 5",
+    "independent_audit_passed": true,
+    "equivalence_certified": true,
+    "hazards": []
+  },
+  "axiom_audit": {
+    "theorem_name": "NaturalNumberMonotonicity",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden_axioms": [],
+    "forbidden_tokens": [],
+    "clean": true
+  },
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "DISCOURSE_PROP_SYNTAX",
+      "severity": "error",
+      "message": "Could not parse proposition `h1 implies (3 * a + 2 <= 3 * b + 5)`: invalid syntax",
+      "span": {
+        "file": "T23_1.txt",
+        "line": 5,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": "h1 implies (3 * a + 2 <= 3 * b + 5)"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: Unused tactic linter: `rfl` does nothing",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 19,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: Unused tactic linter: `(constructor <;> intro h <;> exact h)` does nothing",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 19,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: this tactic is never executed",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 19,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: this tactic is never executed",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 19,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    }
+  ],
+  "source_map": [
+    {
+      "lean_start_line": 12,
+      "lean_end_line": 12,
+      "ir_node_id": "theorem_signature",
+      "role": "signature",
+      "source_span": {
+        "file": "T23_1.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "description": "theorem NaturalNumberMonotonicity"
+    },
+    {
+      "lean_start_line": 13,
+      "lean_end_line": 13,
+      "ir_node_id": "conclusion",
+      "role": "conclusion",
+      "source_span": {
+        "file": "T23_1.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "description": "close theorem goal: ((3 * a) + 2) <= ((3 * b) + 5)"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "status": "OPEN",
+  "theorem_name": "T30_thm",
+  "frontend": "python",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": false,
+    "TARGET_ELABORATED": false,
+    "KERNEL_VERIFIED": false,
+    "SEMANTICALLY_CERTIFIED": false,
+    "highest_stage": "SOURCE_VALIDATED"
+  },
+  "translation_certificate": null,
+  "frontend_cert": null,
+  "discourse_report": null,
+  "attribute_eval": null,
+  "dag_compression": null,
+  "context_scheduling": null,
+  "complexity_profile": null,
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "T30_thm",
+    "frontend": "python",
+    "uses_real": false,
+    "statement_hash": "a9b72e93c87cc7e61a445c1969b14f1915cbeb76fc4c1f3b7e5b8efdd7f41891",
+    "binders": [
+      {
+        "name": "P",
+        "ty": "Prop"
+      },
+      {
+        "name": "Q",
+        "ty": "Prop"
+      }
+    ],
+    "assumptions": [
+      {
+        "name": "h",
+        "prop": "(P and Q)"
+      }
+    ],
+    "conclusion": "(h => (h1 and h2))",
+    "nodes": [
+      {
+        "op": "morph.have",
+        "node_id": "have1",
+        "scope_id": 0,
+        "proof_name": "h1",
+        "prop": "Q",
+        "rule": "auto",
+        "goal_class": "general",
+        "theorem_ref": null,
+        "theorem_args": [],
+        "witness": null,
+        "deps": [
+          "h"
+        ]
+      },
+      {
+        "op": "morph.have",
+        "node_id": "have2",
+        "scope_id": 0,
+        "proof_name": "h2",
+        "prop": "P",
+        "rule": "auto",
+        "goal_class": "general",
+        "theorem_ref": null,
+        "theorem_args": [],
+        "witness": null,
+        "deps": [
+          "h"
+        ]
+      }
+    ],
+    "typeclass_constraints": [],
+    "schedule_order": [],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @T30_thm(%P : Prop, %Q : Prop, %h : Proof[(P and Q)]) -> Proof[(h => (h1 and h2))] {\n  %h1 : Proof[Q] = morph.have<auto:general> using [%h]\n  %h2 : Proof[P] = morph.have<auto:general> using [%h]\n}",
+  "lean_code": "",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": false,
+    "statement_hash": "d6694b77045ac3ca94c060bc159f078fb53d4aeeba6e7a7d8d5b410f0d39c789",
+    "proof_hash": "a9b72e93c87cc7e61a445c1969b14f1915cbeb76fc4c1f3b7e5b8efdd7f41891",
+    "discrepancies": [
+      "Canonical statement mismatch:\n  statement: forall P : Prop, forall Q : Prop, ((P and Q) => (Q and P))\n  proof:     forall P : Prop, forall Q : Prop, ((P and Q) => (h => (h1 and h2)))"
+    ],
+    "semantic_note": "",
+    "elaborated_lean_type": null,
+    "independent_audit_passed": false,
+    "equivalence_certified": false,
+    "hazards": []
+  },
+  "axiom_audit": null,
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Canonical statement mismatch:\n  statement: forall P : Prop, forall Q : Prop, ((P and Q) => (Q and P))\n  proof:     forall P : Prop, forall Q : Prop, ((P and Q) => (h => (h1 and h2)))",
+      "span": {
+        "file": "T30_1.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 5,
+        "end_col": 33,
+        "frontend": "python",
+        "snippet": "def T30_thm(P: Prop, Q: Prop) -> Prop:"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    }
+  ],
+  "source_map": []
+}

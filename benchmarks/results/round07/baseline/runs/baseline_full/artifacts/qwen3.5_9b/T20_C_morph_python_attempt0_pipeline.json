@@ -1,0 +1,241 @@
+{
+  "status": "OPEN",
+  "theorem_name": "T20_thm",
+  "frontend": "python",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": true,
+    "TARGET_ELABORATED": false,
+    "KERNEL_VERIFIED": false,
+    "SEMANTICALLY_CERTIFIED": false,
+    "highest_stage": "IR_VALIDATED"
+  },
+  "translation_certificate": {
+    "supported": true,
+    "reason": "Certified within Morph.Cert arithmetic/quantifier fragment.",
+    "binder_map": [],
+    "src_lean": "(.forallP \"n\" .int (.rel .lt (.var \"n\") (.add (.var \"n\") (.natLit 1))))",
+    "tgt_lean": "(.forallP \"n\" .int (.rel .lt (.var \"n\") (.add (.var \"n\") (.ratVal (1 : Rat)))))",
+    "cert_lean": "{ initialBinders := [], propCert := (.forallP .intToInt (.relDirect .var (.add .var .natLit))) }"
+  },
+  "frontend_cert": {
+    "frontend": "python",
+    "source_sha256": "e557205dcae0f78e7b5402ef",
+    "ast_debruijn_hash": "bc4c17a1a37dabae38646d27",
+    "ir_debruijn_hash": "bc4c17a1a37dabae38646d27",
+    "transducer_preserves_statement": true,
+    "binder_count": 0,
+    "assumption_count": 0,
+    "tcb_boundary_note": "AST->DeBruijn->IR statement correspondence is hash-verified and backed by `MorphDiscourse.transduceProp_preserves_denotation`; character lexing in the surface frontend remains in the minimal trusted parser boundary."
+  },
+  "discourse_report": null,
+  "attribute_eval": {
+    "ok": true,
+    "num_nodes": 1,
+    "constraints": [
+      "binder_domain(n : Int)"
+    ],
+    "obligations": [],
+    "diagnostics": []
+  },
+  "dag_compression": {
+    "nodes_before": 0,
+    "nodes_after": 0,
+    "duplicates_removed": 0,
+    "rewritten_refs": 0,
+    "reduction_ratio": 0.0,
+    "ir_bytes_before": 66,
+    "ir_bytes_after": 66
+  },
+  "context_scheduling": {
+    "peak_live_before": 0,
+    "peak_live_after": 0,
+    "peak_reduction": 0,
+    "avg_live_before": 0.0,
+    "avg_live_after": 0.0,
+    "nodes_reordered": 0,
+    "admissibility_preserved": true
+  },
+  "complexity_profile": {
+    "theorem_name": "T20_thm",
+    "math_cost": 1,
+    "source_admin_cost": 2,
+    "target_lean_admin_cost": 11,
+    "admin_transfer_ratio": 5.5,
+    "dep_depth": 0,
+    "dep_width": 0,
+    "peak_live_context": 0,
+    "avg_live_context": 0.0,
+    "total_ir_nodes": 0,
+    "have_nodes": 0,
+    "unique_subproofs": 0,
+    "source_bytes": 69,
+    "ir_bytes": 66,
+    "lean_bytes": 689,
+    "compression_ratio_bytes": 0.1,
+    "source_shannon_bits": 301.714,
+    "lean_shannon_bits": 3544.097,
+    "prism_chain": {
+      "X_source_bytes": 69,
+      "Y_canonical_ir_bytes": 66,
+      "L_lambda_lean_bytes": 689,
+      "T_tau_est_source_tokens": 14,
+      "T_tau_est_lean_tokens": 85,
+      "P_ir_nodes": 0,
+      "C_peak_live_context": 0
+    }
+  },
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "T20_thm",
+    "frontend": "python",
+    "uses_real": false,
+    "statement_hash": "75902a44df38d85e3f760cafdff535b2ebed31d52d99c5cdc432c1e410d109d7",
+    "binders": [],
+    "assumptions": [],
+    "conclusion": "forall n : Int, n < (n + 1)",
+    "nodes": [],
+    "typeclass_constraints": [],
+    "schedule_order": [],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @T20_thm() -> Proof[forall n : Int, n < (n + 1)] {\n}",
+  "lean_code": "-- source fingerprint: e557205dcae0f78e7b5402efb4b1291aa7ead466e05375de364dd8f56d5c2e60\n-- morph statement hash: 75902a44df38d85e3f760cafdff535b2ebed31d52d99c5cdc432c1e410d109d7\n-- morph profile: lean-mathlib\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Positivity\nimport Mathlib.Tactic.FieldSimp\nimport Mathlib.Tactic.NormNum\n\nnamespace MorphGenerated\n\ntheorem T20_thm : (\u2200 (n : Int), (n < (n + 1))) := by\n  nlinarith\n\n#check @T20_thm\n#print axioms T20_thm\n\ntheorem T20_thm_stmt_iff : ((\u2200 (n : Int), (n < (n + 1)))) \u2194 ((\u2200 (n : Int), (n < (n + 1)))) := by\n  first | exact Iff.rfl | rfl | (constructor <;> intro h <;> exact h)\n\nend MorphGenerated\n",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": true,
+    "statement_hash": "75902a44df38d85e3f760cafdff535b2ebed31d52d99c5cdc432c1e410d109d7",
+    "proof_hash": "75902a44df38d85e3f760cafdff535b2ebed31d52d99c5cdc432c1e410d109d7",
+    "discrepancies": [],
+    "semantic_note": "Exact alpha-canonical AST equivalence verified.",
+    "elaborated_lean_type": "\u2200 (n : \u2124), n < n + 1",
+    "independent_audit_passed": true,
+    "equivalence_certified": false,
+    "hazards": []
+  },
+  "axiom_audit": {
+    "theorem_name": "T20_thm",
+    "axioms": [
+      "sorryAx"
+    ],
+    "forbidden_axioms": [
+      "sorryAx"
+    ],
+    "forbidden_tokens": [],
+    "clean": false
+  },
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "error",
+      "message": "Formal verification failed at `close theorem goal: forall n : Int, n < (n + 1)`: linarith failed to find a contradiction",
+      "span": {
+        "file": "T20_0.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 2,
+        "end_col": 47,
+        "frontend": "python",
+        "snippet": "def T20_thm() -> Prop:"
+      },
+      "ir_node_id": "conclusion",
+      "lean_line": 13,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: Unused tactic linter: `rfl` does nothing",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 19,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: Unused tactic linter: `(constructor <;> intro h <;> exact h)` does nothing",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 19,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: this tactic is never executed",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 19,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: this tactic is never executed",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 19,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "FORBIDDEN_AXIOM",
+      "severity": "error",
+      "message": "Soundness violation: unacceptable axioms used by `T20_thm`: sorryAx.",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    }
+  ],
+  "source_map": [
+    {
+      "lean_start_line": 12,
+      "lean_end_line": 12,
+      "ir_node_id": "theorem_signature",
+      "role": "signature",
+      "source_span": {
+        "file": "T20_0.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 2,
+        "end_col": 47,
+        "frontend": "python",
+        "snippet": "def T20_thm() -> Prop:"
+      },
+      "description": "theorem T20_thm"
+    },
+    {
+      "lean_start_line": 13,
+      "lean_end_line": 13,
+      "ir_node_id": "conclusion",
+      "role": "conclusion",
+      "source_span": {
+        "file": "T20_0.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 2,
+        "end_col": 47,
+        "frontend": "python",
+        "snippet": "def T20_thm() -> Prop:"
+      },
+      "description": "close theorem goal: forall n : Int, n < (n + 1)"
+    }
+  ]
+}

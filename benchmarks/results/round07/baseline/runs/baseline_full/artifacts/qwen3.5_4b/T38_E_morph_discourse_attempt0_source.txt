@@ -1,0 +1,6 @@
+Theorem PythagTriple_17_144_145:
+Let a, b, c : Nat.         # Types: Nat
+Assume h1: a = 17 and b = 144.            # ONLY hypotheses stated in the theorem
+Goal: a^2 + b^2 = 145^2.                 # Use ^ for power, = for equality
+Therefore Since h1, s1: 17^2 + 144^2 = 289 + 20736 = 21025 and 145^2 = 21025. / Certify c1: 289 + 20736 = 21025 and 21025 = 21025.
+QED.

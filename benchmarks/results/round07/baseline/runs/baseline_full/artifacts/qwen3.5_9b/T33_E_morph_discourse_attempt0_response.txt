@@ -1,0 +1,9 @@
+```discourse
+Theorem ImplicationTransitivity:
+Let P, Q, R in Prop.
+Assume h1: P implies Q.
+Assume h2: Q implies R.
+Goal: P implies R.
+Therefore P implies R.
+QED.
+```

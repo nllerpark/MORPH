@@ -1,0 +1,91 @@
+{
+  "status": "OPEN",
+  "theorem_name": "T38_thm",
+  "frontend": "python",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": false,
+    "TARGET_ELABORATED": false,
+    "KERNEL_VERIFIED": false,
+    "SEMANTICALLY_CERTIFIED": false,
+    "highest_stage": "SOURCE_VALIDATED"
+  },
+  "translation_certificate": null,
+  "frontend_cert": null,
+  "discourse_report": null,
+  "attribute_eval": null,
+  "dag_compression": null,
+  "context_scheduling": null,
+  "complexity_profile": null,
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "T38_thm",
+    "frontend": "python",
+    "uses_real": false,
+    "statement_hash": "9556092ae231ea33af8fd1b5c1f2299a0791245f11d3ae426f162a250d5f14dd",
+    "binders": [],
+    "assumptions": [],
+    "conclusion": "(289 + 20736) = 21025",
+    "nodes": [
+      {
+        "op": "morph.have",
+        "node_id": "have1",
+        "scope_id": 0,
+        "proof_name": "h1",
+        "prop": "(289 + 20736) = 21025",
+        "rule": "auto",
+        "goal_class": "general",
+        "theorem_ref": null,
+        "theorem_args": [],
+        "witness": null,
+        "deps": []
+      }
+    ],
+    "typeclass_constraints": [],
+    "schedule_order": [],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @T38_thm() -> Proof[(289 + 20736) = 21025] {\n  %h1 : Proof[(289 + 20736) = 21025] = morph.have<auto:general>\n}",
+  "lean_code": "",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": false,
+    "statement_hash": "9d7f3368c6d1c5fa6c01027e7a61f5d5f5c158c14bc91364863a8079d2e0dd68",
+    "proof_hash": "9556092ae231ea33af8fd1b5c1f2299a0791245f11d3ae426f162a250d5f14dd",
+    "discrepancies": [
+      "Canonical statement mismatch:\n  statement: ((17 ^ 2) + (144 ^ 2)) = (145 ^ 2)\n  proof:     (289 + 20736) = 21025"
+    ],
+    "semantic_note": "",
+    "elaborated_lean_type": null,
+    "independent_audit_passed": false,
+    "equivalence_certified": false,
+    "hazards": []
+  },
+  "axiom_audit": null,
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Canonical statement mismatch:\n  statement: ((17 ^ 2) + (144 ^ 2)) = (145 ^ 2)\n  proof:     (289 + 20736) = 21025",
+      "span": {
+        "file": "T38_1.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 3,
+        "end_col": 14,
+        "frontend": "python",
+        "snippet": "def T38_thm() -> Prop:"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    }
+  ],
+  "source_map": []
+}

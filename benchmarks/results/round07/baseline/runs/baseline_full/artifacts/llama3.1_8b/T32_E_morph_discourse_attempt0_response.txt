@@ -1,0 +1,6 @@
+Theorem DisjunctionLeftIntroduction:
+Let P, Q in Prop.
+Assume h1: P.
+Goal: P ∨ Q.
+Therefore P ∨ Q.
+QED.

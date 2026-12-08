@@ -1,0 +1,6 @@
+Theorem rational_linear_inequality_preservation:
+Let a, b : Rat in Prop.
+Assume h1: a <= b.
+Goal: 2*a + 1 <= 2*b + 1.
+Therefore Since h1, s1: 2*a + 1 <= 2*b + 1.
+QED.

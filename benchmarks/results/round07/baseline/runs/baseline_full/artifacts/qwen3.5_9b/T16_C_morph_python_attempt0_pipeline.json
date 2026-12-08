@@ -1,0 +1,264 @@
+{
+  "status": "OPEN",
+  "theorem_name": "T16_thm",
+  "frontend": "python",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": true,
+    "TARGET_ELABORATED": false,
+    "KERNEL_VERIFIED": false,
+    "SEMANTICALLY_CERTIFIED": false,
+    "highest_stage": "IR_VALIDATED"
+  },
+  "translation_certificate": {
+    "supported": true,
+    "reason": "Certified within Morph.Cert arithmetic/quantifier fragment.",
+    "binder_map": [],
+    "src_lean": "(.forallP \"a\" .rat (.forallP \"b\" .rat (.forallP \"c\" .rat (.impP (.rel .ne (.var \"c\") (.natLit 0)) (.rel .eq (.add (.div (.var \"a\") (.var \"c\")) (.div (.var \"b\") (.var \"c\"))) (.div (.add (.var \"a\") (.var \"b\")) (.var \"c\")))))))",
+    "tgt_lean": "(.forallP \"a\" .rat (.forallP \"b\" .rat (.forallP \"c\" .rat (.impP (.rel .ne (.var \"c\") (.ratVal (0 : Rat))) (.rel .eq (.add (.div (.var \"a\") (.var \"c\")) (.div (.var \"b\") (.var \"c\"))) (.div (.add (.var \"a\") (.var \"b\")) (.var \"c\")))))))",
+    "cert_lean": "{ initialBinders := [], propCert := (.forallP .ratToRat (.forallP .ratToRat (.forallP .ratToRat (.impP (.relDirect .var .natLit) (.relDirect (.add (.div .var .var) (.div .var .var)) (.div (.add .var .var) .var)))))) }"
+  },
+  "frontend_cert": {
+    "frontend": "python",
+    "source_sha256": "bf8ada1630aa6e076fdc89de",
+    "ast_debruijn_hash": "6766038bed4a1ffde7d1274a",
+    "ir_debruijn_hash": "6766038bed4a1ffde7d1274a",
+    "transducer_preserves_statement": true,
+    "binder_count": 3,
+    "assumption_count": 1,
+    "tcb_boundary_note": "AST->DeBruijn->IR statement correspondence is hash-verified and backed by `MorphDiscourse.transduceProp_preserves_denotation`; character lexing in the surface frontend remains in the minimal trusted parser boundary."
+  },
+  "discourse_report": null,
+  "attribute_eval": {
+    "ok": true,
+    "num_nodes": 1,
+    "constraints": [
+      "partial_div_nonzero(c != 0)",
+      "partial_div_nonzero(c != 0)",
+      "partial_div_nonzero(c != 0)"
+    ],
+    "obligations": [],
+    "diagnostics": []
+  },
+  "dag_compression": {
+    "nodes_before": 0,
+    "nodes_after": 0,
+    "duplicates_removed": 0,
+    "rewritten_refs": 0,
+    "reduction_ratio": 0.0,
+    "ir_bytes_before": 128,
+    "ir_bytes_after": 128
+  },
+  "context_scheduling": {
+    "peak_live_before": 0,
+    "peak_live_after": 0,
+    "peak_reduction": 0,
+    "avg_live_before": 0.0,
+    "avg_live_after": 0.0,
+    "nodes_reordered": 0,
+    "admissibility_preserved": true
+  },
+  "complexity_profile": {
+    "theorem_name": "T16_thm",
+    "math_cost": 5,
+    "source_admin_cost": 2,
+    "target_lean_admin_cost": 11,
+    "admin_transfer_ratio": 5.5,
+    "dep_depth": 0,
+    "dep_width": 0,
+    "peak_live_context": 0,
+    "avg_live_context": 0.0,
+    "total_ir_nodes": 0,
+    "have_nodes": 0,
+    "unique_subproofs": 0,
+    "source_bytes": 117,
+    "ir_bytes": 128,
+    "lean_bytes": 896,
+    "compression_ratio_bytes": 0.131,
+    "source_shannon_bits": 503.603,
+    "lean_shannon_bits": 4442.056,
+    "prism_chain": {
+      "X_source_bytes": 117,
+      "Y_canonical_ir_bytes": 128,
+      "L_lambda_lean_bytes": 896,
+      "T_tau_est_source_tokens": 28,
+      "T_tau_est_lean_tokens": 143,
+      "P_ir_nodes": 0,
+      "C_peak_live_context": 0
+    }
+  },
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "T16_thm",
+    "frontend": "python",
+    "uses_real": false,
+    "statement_hash": "497d6c97ba55eccd0d423eb50a8fadab785a515580ace6537b5a8aff463b94f3",
+    "binders": [
+      {
+        "name": "a",
+        "ty": "Rat"
+      },
+      {
+        "name": "b",
+        "ty": "Rat"
+      },
+      {
+        "name": "c",
+        "ty": "Rat"
+      }
+    ],
+    "assumptions": [
+      {
+        "name": "h_c_neq",
+        "prop": "c != 0"
+      }
+    ],
+    "conclusion": "((a / c) + (b / c)) = ((a + b) / c)",
+    "nodes": [],
+    "typeclass_constraints": [],
+    "schedule_order": [],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @T16_thm(%a : Rat, %b : Rat, %c : Rat, %h_c_neq : Proof[c != 0]) -> Proof[((a / c) + (b / c)) = ((a + b) / c)] {\n}",
+  "lean_code": "-- source fingerprint: bf8ada1630aa6e076fdc89ded5a42d9f0fe107140ae34286d2f8244545b61f62\n-- morph statement hash: 497d6c97ba55eccd0d423eb50a8fadab785a515580ace6537b5a8aff463b94f3\n-- morph profile: lean-mathlib\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Positivity\nimport Mathlib.Tactic.FieldSimp\nimport Mathlib.Tactic.NormNum\n\nnamespace MorphGenerated\n\ntheorem T16_thm (a : Rat) (b : Rat) (c : Rat) (h_c_neq : (c \u2260 0)) : (((a / c) + (b / c)) = ((a + b) / c)) := by\n  nlinarith\n\n#check @T16_thm\n#print axioms T16_thm\n\ntheorem T16_thm_stmt_iff : ((\u2200 (a : Rat), (\u2200 (b : Rat), (\u2200 (c : Rat), ((c \u2260 0) \u2192 (((a / c) + (b / c)) = ((a + b) / c))))))) \u2194 ((\u2200 (a : Rat), (\u2200 (b : Rat), (\u2200 (c : Rat), ((c \u2260 0) \u2192 (((a / c) + (b / c)) = ((a + b) / c))))))) := by\n  first | exact Iff.rfl | rfl | (constructor <;> intro h <;> exact h)\n\nend MorphGenerated\n",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": true,
+    "statement_hash": "497d6c97ba55eccd0d423eb50a8fadab785a515580ace6537b5a8aff463b94f3",
+    "proof_hash": "497d6c97ba55eccd0d423eb50a8fadab785a515580ace6537b5a8aff463b94f3",
+    "discrepancies": [],
+    "semantic_note": "Exact alpha-canonical AST equivalence verified.",
+    "elaborated_lean_type": "\u2200 (a b c : \u211a), c \u2260 0 \u2192 a / c + b / c = (a + b) / c",
+    "independent_audit_passed": true,
+    "equivalence_certified": false,
+    "hazards": []
+  },
+  "axiom_audit": {
+    "theorem_name": "T16_thm",
+    "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden_axioms": [
+      "sorryAx"
+    ],
+    "forbidden_tokens": [],
+    "clean": false
+  },
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "error",
+      "message": "Formal verification failed at `close theorem goal: ((a / c) + (b / c)) = ((a + b) / c)`: linarith failed to find a contradiction",
+      "span": {
+        "file": "T16_0.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 3,
+        "end_col": 44,
+        "frontend": "python",
+        "snippet": "def T16_thm(a: Rat, b: Rat, c: Rat) -> Prop:"
+      },
+      "ir_node_id": "conclusion",
+      "lean_line": 13,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: Unused tactic linter: `rfl` does nothing",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 19,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: Unused tactic linter: `(constructor <;> intro h <;> exact h)` does nothing",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 19,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: this tactic is never executed",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 19,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: this tactic is never executed",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 19,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "FORBIDDEN_AXIOM",
+      "severity": "error",
+      "message": "Soundness violation: unacceptable axioms used by `T16_thm`: sorryAx.",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    }
+  ],
+  "source_map": [
+    {
+      "lean_start_line": 12,
+      "lean_end_line": 12,
+      "ir_node_id": "theorem_signature",
+      "role": "signature",
+      "source_span": {
+        "file": "T16_0.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 3,
+        "end_col": 44,
+        "frontend": "python",
+        "snippet": "def T16_thm(a: Rat, b: Rat, c: Rat) -> Prop:"
+      },
+      "description": "theorem T16_thm"
+    },
+    {
+      "lean_start_line": 13,
+      "lean_end_line": 13,
+      "ir_node_id": "conclusion",
+      "role": "conclusion",
+      "source_span": {
+        "file": "T16_0.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 3,
+        "end_col": 44,
+        "frontend": "python",
+        "snippet": "def T16_thm(a: Rat, b: Rat, c: Rat) -> Prop:"
+      },
+      "description": "close theorem goal: ((a / c) + (b / c)) = ((a + b) / c)"
+    }
+  ]
+}

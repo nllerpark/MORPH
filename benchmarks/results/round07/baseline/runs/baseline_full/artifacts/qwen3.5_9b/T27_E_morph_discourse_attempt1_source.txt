@@ -1,0 +1,7 @@
+Theorem even_double_existence:
+Let n in Nat.
+Assume h1: True.
+Goal: exists(m, Nat, m = 2 * n).
+Since h1, s1: let m := 2 * n; then m = 2 * n by definition of multiplication and equality.
+Therefore exists(m, Nat, m = 2 * n) by exhibiting m = 2 * n.
+QED.

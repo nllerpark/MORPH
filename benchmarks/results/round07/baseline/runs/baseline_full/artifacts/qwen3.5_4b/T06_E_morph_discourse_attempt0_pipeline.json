@@ -1,0 +1,245 @@
+{
+  "status": "OPEN",
+  "theorem_name": "unknown",
+  "frontend": "discourse",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": false,
+    "IR_VALIDATED": false,
+    "TARGET_ELABORATED": false,
+    "KERNEL_VERIFIED": false,
+    "SEMANTICALLY_CERTIFIED": false,
+    "highest_stage": "UNVALIDATED"
+  },
+  "translation_certificate": null,
+  "frontend_cert": null,
+  "discourse_report": {
+    "ok": false,
+    "theorem_name": null,
+    "drs": {
+      "U": [],
+      "C": [],
+      "H": [],
+      "B": [
+        {
+          "scope_id": 0,
+          "kind": "root",
+          "parent_id": null,
+          "active": true
+        }
+      ],
+      "E": [],
+      "O": []
+    },
+    "num_derivations": 5,
+    "anaphora": [],
+    "ambiguities": [],
+    "diagnostics": [
+      {
+        "code": "LAMBEK_PARSE_ERROR",
+        "severity": "error",
+        "message": "No Lambek lexical segmentation matched sentence: `Let $a, b \\in \\mathbb{R}$.`",
+        "span": {
+          "file": "T06_0.txt",
+          "line": 2,
+          "col": 1,
+          "end_line": 1,
+          "end_col": 1,
+          "frontend": "discourse",
+          "snippet": "Let $a, b \\in \\mathbb{R}$."
+        },
+        "ir_node_id": null,
+        "lean_line": null,
+        "lean_message": null,
+        "repair_hint": null,
+        "details": {}
+      },
+      {
+        "code": "UNSUPPORTED_PROP",
+        "severity": "error",
+        "message": "Expected a mathematical proposition, got `Constant`.",
+        "span": {
+          "file": "T06_0.txt",
+          "line": 3,
+          "col": 1,
+          "end_line": 1,
+          "end_col": 1,
+          "frontend": "discourse",
+          "snippet": "None"
+        },
+        "ir_node_id": null,
+        "lean_line": null,
+        "lean_message": null,
+        "repair_hint": null,
+        "details": {}
+      },
+      {
+        "code": "DISCOURSE_PROP_SYNTAX",
+        "severity": "error",
+        "message": "Could not parse proposition `$(a + b)^3 = a^3 + 3a^2b + 3ab^2 + b^3$`: invalid decimal literal",
+        "span": {
+          "file": "T06_0.txt",
+          "line": 4,
+          "col": 1,
+          "end_line": 1,
+          "end_col": 1,
+          "frontend": "discourse",
+          "snippet": "$(a + b)^3 = a^3 + 3a^2b + 3ab^2 + b^3$"
+        },
+        "ir_node_id": null,
+        "lean_line": null,
+        "lean_message": null,
+        "repair_hint": null,
+        "details": {}
+      },
+      {
+        "code": "DISCOURSE_PROP_SYNTAX",
+        "severity": "error",
+        "message": "Could not parse proposition `Since h1, s1: $(a+b)(a+b)(a+b) = (a^2+2ab+b^2)(a+b) = a^3+a^2b+2a^2b+ab^2+a^2b+b^3 = a^3+3a^2b+3ab^2+b^3$`: invalid decimal literal",
+        "span": {
+          "file": "T06_0.txt",
+          "line": 5,
+          "col": 1,
+          "end_line": 1,
+          "end_col": 1,
+          "frontend": "discourse",
+          "snippet": "Since h1, s1: $(a+b)(a+b)(a+b) = (a^2+2ab+b^2)(a+b) = a^3+a^2b+2a^2b+ab^2+a^2b+b^3 = a^3+3a^2b+3ab^2+b^3$"
+        },
+        "ir_node_id": null,
+        "lean_line": null,
+        "lean_message": null,
+        "repair_hint": null,
+        "details": {}
+      },
+      {
+        "code": "MISSING_CONCLUSION",
+        "severity": "error",
+        "message": "Discourse proof has no `Goal:` or `Therefore` conclusion.",
+        "span": {
+          "file": "T06_0.txt",
+          "line": 1,
+          "col": 1,
+          "end_line": 1,
+          "end_col": 1,
+          "frontend": "discourse",
+          "snippet": ""
+        },
+        "ir_node_id": null,
+        "lean_line": null,
+        "lean_message": null,
+        "repair_hint": null,
+        "details": {}
+      }
+    ]
+  },
+  "attribute_eval": null,
+  "dag_compression": null,
+  "context_scheduling": null,
+  "complexity_profile": null,
+  "ir": null,
+  "ir_text": "",
+  "lean_code": "",
+  "lean_file": null,
+  "statement_check": null,
+  "axiom_audit": null,
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "LAMBEK_PARSE_ERROR",
+      "severity": "error",
+      "message": "No Lambek lexical segmentation matched sentence: `Let $a, b \\in \\mathbb{R}$.`",
+      "span": {
+        "file": "T06_0.txt",
+        "line": 2,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": "Let $a, b \\in \\mathbb{R}$."
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "UNSUPPORTED_PROP",
+      "severity": "error",
+      "message": "Expected a mathematical proposition, got `Constant`.",
+      "span": {
+        "file": "T06_0.txt",
+        "line": 3,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": "None"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "DISCOURSE_PROP_SYNTAX",
+      "severity": "error",
+      "message": "Could not parse proposition `$(a + b)^3 = a^3 + 3a^2b + 3ab^2 + b^3$`: invalid decimal literal",
+      "span": {
+        "file": "T06_0.txt",
+        "line": 4,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": "$(a + b)^3 = a^3 + 3a^2b + 3ab^2 + b^3$"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "DISCOURSE_PROP_SYNTAX",
+      "severity": "error",
+      "message": "Could not parse proposition `Since h1, s1: $(a+b)(a+b)(a+b) = (a^2+2ab+b^2)(a+b) = a^3+a^2b+2a^2b+ab^2+a^2b+b^3 = a^3+3a^2b+3ab^2+b^3$`: invalid decimal literal",
+      "span": {
+        "file": "T06_0.txt",
+        "line": 5,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": "Since h1, s1: $(a+b)(a+b)(a+b) = (a^2+2ab+b^2)(a+b) = a^3+a^2b+2a^2b+ab^2+a^2b+b^3 = a^3+3a^2b+3ab^2+b^3$"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "MISSING_CONCLUSION",
+      "severity": "error",
+      "message": "Discourse proof has no `Goal:` or `Therefore` conclusion.",
+      "span": {
+        "file": "T06_0.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    }
+  ],
+  "source_map": []
+}

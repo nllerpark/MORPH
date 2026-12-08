@@ -1,0 +1,2 @@
+Theorem MonNat:
+Let $a, b \in \mathbb{N}$. Assume $h1: a \le b$. Since $3 + 2 = 5$ and $3b - 3a \ge 0$, we have $3a + 2 \le 3b + 5$. Therefore $3a + 2 \le 3b + 5$. QED.

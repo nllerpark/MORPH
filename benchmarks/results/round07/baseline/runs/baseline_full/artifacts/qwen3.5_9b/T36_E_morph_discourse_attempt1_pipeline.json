@@ -1,0 +1,154 @@
+{
+  "status": "OPEN",
+  "theorem_name": "pythagorean_5_12_13",
+  "frontend": "discourse",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": false,
+    "TARGET_ELABORATED": false,
+    "KERNEL_VERIFIED": false,
+    "SEMANTICALLY_CERTIFIED": false,
+    "highest_stage": "SOURCE_VALIDATED"
+  },
+  "translation_certificate": null,
+  "frontend_cert": null,
+  "discourse_report": null,
+  "attribute_eval": null,
+  "dag_compression": null,
+  "context_scheduling": null,
+  "complexity_profile": null,
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "pythagorean_5_12_13",
+    "frontend": "discourse",
+    "uses_real": false,
+    "statement_hash": "6893dc336805428eb17de923a90335db6cff27ad6f10768b58d520fd29992952",
+    "binders": [
+      {
+        "name": "a",
+        "ty": "Nat"
+      },
+      {
+        "name": "b",
+        "ty": "Nat"
+      },
+      {
+        "name": "c",
+        "ty": "Nat"
+      }
+    ],
+    "assumptions": [
+      {
+        "name": "h1",
+        "prop": "((a = 5 and b = 12) and c = 13)"
+      }
+    ],
+    "conclusion": "((a ^ 2) + (b ^ 2)) = (c ^ 2)",
+    "nodes": [],
+    "typeclass_constraints": [],
+    "schedule_order": [],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @pythagorean_5_12_13(%a : Nat, %b : Nat, %c : Nat, %h1 : Proof[((a = 5 and b = 12) and c = 13)]) -> Proof[((a ^ 2) + (b ^ 2)) = (c ^ 2)] {\n}",
+  "lean_code": "",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": false,
+    "statement_hash": "3baea6068ed119be7a8d3998e95291e86961e5664b04d26f376224e0228f7b17",
+    "proof_hash": "6893dc336805428eb17de923a90335db6cff27ad6f10768b58d520fd29992952",
+    "discrepancies": [
+      "Binder count mismatch: statement declares 0, proof declares 3.",
+      "Assumption count mismatch: statement has 0, proof has 1 (hidden or dropped assumptions forbidden).",
+      "Canonical statement mismatch:\n  statement: ((5 ^ 2) + (12 ^ 2)) = (13 ^ 2)\n  proof:     forall a : Nat, forall b : Nat, forall c : Nat, (((a = 5 and b = 12) and c = 13) => ((a ^ 2) + (b ^ 2)) = (c ^ 2))"
+    ],
+    "semantic_note": "",
+    "elaborated_lean_type": null,
+    "independent_audit_passed": false,
+    "equivalence_certified": false,
+    "hazards": []
+  },
+  "axiom_audit": null,
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "DISCOURSE_PROP_SYNTAX",
+      "severity": "error",
+      "message": "Could not parse proposition `since h1, (5)^2 + (12)^2 = 25 + 144 = 169 and (13)^2 = 169, thus a^2 + b^2 = c^2`: invalid syntax",
+      "span": {
+        "file": "T36_1.txt",
+        "line": 5,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": "since h1, (5)^2 + (12)^2 = 25 + 144 = 169 and (13)^2 = 169, thus a^2 + b^2 = c^2"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Binder count mismatch: statement declares 0, proof declares 3.",
+      "span": {
+        "file": "T36_1.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    },
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Assumption count mismatch: statement has 0, proof has 1 (hidden or dropped assumptions forbidden).",
+      "span": {
+        "file": "T36_1.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    },
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Canonical statement mismatch:\n  statement: ((5 ^ 2) + (12 ^ 2)) = (13 ^ 2)\n  proof:     forall a : Nat, forall b : Nat, forall c : Nat, (((a = 5 and b = 12) and c = 13) => ((a ^ 2) + (b ^ 2)) = (c ^ 2))",
+      "span": {
+        "file": "T36_1.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    }
+  ],
+  "source_map": []
+}

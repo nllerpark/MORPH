@@ -1,0 +1,234 @@
+{
+  "status": "PROVED",
+  "theorem_name": "T38_thm",
+  "frontend": "python",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": true,
+    "TARGET_ELABORATED": true,
+    "KERNEL_VERIFIED": true,
+    "SEMANTICALLY_CERTIFIED": true,
+    "highest_stage": "SEMANTICALLY_CERTIFIED"
+  },
+  "translation_certificate": {
+    "supported": true,
+    "reason": "Certified within Morph.Cert arithmetic/quantifier fragment.",
+    "binder_map": [],
+    "src_lean": "(.rel .eq (.add (.sq (.natLit 17)) (.sq (.natLit 144))) (.sq (.natLit 145)))",
+    "tgt_lean": "(.rel .eq (.add (.pow2 (.ratVal (17 : Rat))) (.pow2 (.ratVal (144 : Rat)))) (.pow2 (.ratVal (145 : Rat))))",
+    "cert_lean": "{ initialBinders := [], propCert := (.relDirect (.add (.sqToPow2 .natLit) (.sqToPow2 .natLit)) (.sqToPow2 .natLit)) }"
+  },
+  "frontend_cert": {
+    "frontend": "python",
+    "source_sha256": "c8c46f36cc0c3e3fbcffc96c",
+    "ast_debruijn_hash": "3e8c68d9ebd3d4c46547bd4c",
+    "ir_debruijn_hash": "3e8c68d9ebd3d4c46547bd4c",
+    "transducer_preserves_statement": true,
+    "binder_count": 0,
+    "assumption_count": 0,
+    "tcb_boundary_note": "AST->DeBruijn->IR statement correspondence is hash-verified and backed by `MorphDiscourse.transduceProp_preserves_denotation`; character lexing in the surface frontend remains in the minimal trusted parser boundary."
+  },
+  "discourse_report": null,
+  "attribute_eval": {
+    "ok": true,
+    "num_nodes": 2,
+    "constraints": [],
+    "obligations": [],
+    "diagnostics": []
+  },
+  "dag_compression": {
+    "nodes_before": 1,
+    "nodes_after": 1,
+    "duplicates_removed": 0,
+    "rewritten_refs": 0,
+    "reduction_ratio": 0.0,
+    "ir_bytes_before": 145,
+    "ir_bytes_after": 145
+  },
+  "context_scheduling": {
+    "peak_live_before": 0,
+    "peak_live_after": 0,
+    "peak_reduction": 0,
+    "avg_live_before": 0.0,
+    "avg_live_after": 0.0,
+    "nodes_reordered": 0,
+    "admissibility_preserved": true
+  },
+  "complexity_profile": {
+    "theorem_name": "T38_thm",
+    "math_cost": 1,
+    "source_admin_cost": 2,
+    "target_lean_admin_cost": 11,
+    "admin_transfer_ratio": 5.5,
+    "dep_depth": 1,
+    "dep_width": 1,
+    "peak_live_context": 0,
+    "avg_live_context": 0.0,
+    "total_ir_nodes": 1,
+    "have_nodes": 0,
+    "unique_subproofs": 0,
+    "source_bytes": 77,
+    "ir_bytes": 145,
+    "lean_bytes": 770,
+    "compression_ratio_bytes": 0.1,
+    "source_shannon_bits": 342.69,
+    "lean_shannon_bits": 3978.02,
+    "prism_chain": {
+      "X_source_bytes": 77,
+      "Y_canonical_ir_bytes": 145,
+      "L_lambda_lean_bytes": 770,
+      "T_tau_est_source_tokens": 13,
+      "T_tau_est_lean_tokens": 109,
+      "P_ir_nodes": 1,
+      "C_peak_live_context": 0
+    }
+  },
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "T38_thm",
+    "frontend": "python",
+    "uses_real": false,
+    "statement_hash": "9d7f3368c6d1c5fa6c01027e7a61f5d5f5c158c14bc91364863a8079d2e0dd68",
+    "binders": [],
+    "assumptions": [],
+    "conclusion": "((17 ^ 2) + (144 ^ 2)) = (145 ^ 2)",
+    "nodes": [
+      {
+        "op": "morph.certify",
+        "node_id": "cert1",
+        "scope_id": 0,
+        "proof_name": "h",
+        "prop": "((17 ^ 2) + (144 ^ 2)) = (145 ^ 2)",
+        "deps": []
+      }
+    ],
+    "typeclass_constraints": [],
+    "schedule_order": [
+      "cert1"
+    ],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @T38_thm() -> Proof[((17 ^ 2) + (144 ^ 2)) = (145 ^ 2)] {\n  %h : Proof[((17 ^ 2) + (144 ^ 2)) = (145 ^ 2)] = morph.certify<exact>\n}",
+  "lean_code": "-- source fingerprint: c8c46f36cc0c3e3fbcffc96c29b6adad7cd7055882c8b6d35d6baf825b9fbdf5\n-- morph statement hash: 9d7f3368c6d1c5fa6c01027e7a61f5d5f5c158c14bc91364863a8079d2e0dd68\n-- morph profile: lean-mathlib\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Positivity\nimport Mathlib.Tactic.FieldSimp\nimport Mathlib.Tactic.NormNum\n\nnamespace MorphGenerated\n\ntheorem T38_thm : (((17 ^ 2) + (144 ^ 2)) = (145 ^ 2)) := by\n  have h : (((17 ^ 2) + (144 ^ 2)) = (145 ^ 2)) := by\n    decide\n  exact h\n\n#check @T38_thm\n#print axioms T38_thm\n\ntheorem T38_thm_stmt_iff : ((((17 ^ 2) + (144 ^ 2)) = (145 ^ 2))) \u2194 ((((17 ^ 2) + (144 ^ 2)) = (145 ^ 2))) := by\n  first | exact Iff.rfl | rfl | (constructor <;> intro h <;> exact h)\n\nend MorphGenerated\n",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": true,
+    "statement_hash": "9d7f3368c6d1c5fa6c01027e7a61f5d5f5c158c14bc91364863a8079d2e0dd68",
+    "proof_hash": "9d7f3368c6d1c5fa6c01027e7a61f5d5f5c158c14bc91364863a8079d2e0dd68",
+    "discrepancies": [],
+    "semantic_note": "Exact alpha-canonical AST equivalence verified.",
+    "elaborated_lean_type": "17 ^ 2 + 144 ^ 2 = 145 ^ 2",
+    "independent_audit_passed": true,
+    "equivalence_certified": true,
+    "hazards": []
+  },
+  "axiom_audit": {
+    "theorem_name": "T38_thm",
+    "axioms": [
+      "propext"
+    ],
+    "forbidden_axioms": [],
+    "forbidden_tokens": [],
+    "clean": true
+  },
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: Unused tactic linter: `rfl` does nothing",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 21,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: Unused tactic linter: `(constructor <;> intro h <;> exact h)` does nothing",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 21,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: this tactic is never executed",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 21,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: this tactic is never executed",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 21,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    }
+  ],
+  "source_map": [
+    {
+      "lean_start_line": 12,
+      "lean_end_line": 12,
+      "ir_node_id": "theorem_signature",
+      "role": "signature",
+      "source_span": {
+        "file": "T38_0.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 3,
+        "end_col": 13,
+        "frontend": "python",
+        "snippet": "def T38_thm() -> Prop:"
+      },
+      "description": "theorem T38_thm"
+    },
+    {
+      "lean_start_line": 13,
+      "lean_end_line": 14,
+      "ir_node_id": "cert1",
+      "role": "certify",
+      "source_span": {
+        "file": "T38_0.py",
+        "line": 2,
+        "col": 5,
+        "end_line": 2,
+        "end_col": 42,
+        "frontend": "python",
+        "snippet": "h = certify(17**2 + 144**2 == 145**2)"
+      },
+      "description": "exact computational certificate: ((17 ^ 2) + (144 ^ 2)) = (145 ^ 2)"
+    },
+    {
+      "lean_start_line": 15,
+      "lean_end_line": 15,
+      "ir_node_id": "conclusion",
+      "role": "conclusion",
+      "source_span": {
+        "file": "T38_0.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 3,
+        "end_col": 13,
+        "frontend": "python",
+        "snippet": "def T38_thm() -> Prop:"
+      },
+      "description": "close theorem goal from final proof value"
+    }
+  ]
+}

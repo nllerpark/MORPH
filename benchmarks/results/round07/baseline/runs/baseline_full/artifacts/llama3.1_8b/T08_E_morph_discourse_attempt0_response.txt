@@ -1,0 +1,6 @@
+Theorem Two-variable AM-GM:
+Let a, b in Real.
+Assume h1: a != 0 and b != 0.
+Goal: a^2 + b^2 >= 2ab.
+Therefore a^2 + b^2 - 2ab >= 0.
+QED.

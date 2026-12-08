@@ -1,0 +1,10 @@
+```discourse
+Theorem four_times_product_bound:
+Let a, b in Real.
+Goal: 4 * a * b <= (a + b) ^ 2.
+Since (a - b) ^ 2 >= 0, we have a ^ 2 - 2 * a * b + b ^ 2 >= 0.
+Adding 4 * a * b to both sides yields a ^ 2 + 2 * a * b + b ^ 2 >= 4 * a * b.
+Since (a + b) ^ 2 = a ^ 2 + 2 * a * b + b ^ 2, we have (a + b) ^ 2 >= 4 * a * b.
+Therefore 4 * a * b <= (a + b) ^ 2.
+QED.
+```

@@ -1,0 +1,8 @@
+```discourse
+Theorem TwoVariableAMGM:
+Let a, b in Real.
+Goal: 2 * a * b <= a^2 + b^2.
+Since (a - b)^2 >= 0 and (a - b)^2 = a^2 - 2 * a * b + b^2, we have a^2 + b^2 - 2 * a * b >= 0.
+Therefore 2 * a * b <= a^2 + b^2.
+QED.
+```

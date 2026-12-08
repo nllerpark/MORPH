@@ -1,0 +1,8 @@
+```discourse
+Theorem CauchySumBound:
+Let a, b in Real.
+Assume h1: forall a, b in Real, (a + b)^2 <= 2*a^2 + 2*b^2.
+Goal: (a + b)^2 <= 2*a^2 + 2*b^2.
+Therefore (a + b)^2 <= 2*a^2 + 2*b^2.
+QED.
+```

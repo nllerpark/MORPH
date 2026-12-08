@@ -1,0 +1,271 @@
+{
+  "status": "OPEN",
+  "theorem_name": "T19_thm",
+  "frontend": "python",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": true,
+    "TARGET_ELABORATED": false,
+    "KERNEL_VERIFIED": false,
+    "SEMANTICALLY_CERTIFIED": false,
+    "highest_stage": "IR_VALIDATED"
+  },
+  "translation_certificate": {
+    "supported": true,
+    "reason": "Certified within Morph.Cert arithmetic/quantifier fragment.",
+    "binder_map": [],
+    "src_lean": "(.forallP \"n\" .int (.rel .ne (.add (.mul (.natLit 2) (.var \"n\")) (.natLit 1)) (.mul (.natLit 2) (.var \"n\"))))",
+    "tgt_lean": "(.forallP \"n\" .int (.rel .ne (.add (.mul (.ratVal (2 : Rat)) (.var \"n\")) (.ratVal (1 : Rat))) (.mul (.ratVal (2 : Rat)) (.var \"n\"))))",
+    "cert_lean": "{ initialBinders := [], propCert := (.forallP .intToInt (.relDirect (.add (.mul .natLit .var) .natLit) (.mul .natLit .var))) }"
+  },
+  "frontend_cert": {
+    "frontend": "python",
+    "source_sha256": "91854710011567f1e35d7a34",
+    "ast_debruijn_hash": "778fcb7f1bca59c9e81ff0d6",
+    "ir_debruijn_hash": "778fcb7f1bca59c9e81ff0d6",
+    "transducer_preserves_statement": true,
+    "binder_count": 1,
+    "assumption_count": 0,
+    "tcb_boundary_note": "AST->DeBruijn->IR statement correspondence is hash-verified and backed by `MorphDiscourse.transduceProp_preserves_denotation`; character lexing in the surface frontend remains in the minimal trusted parser boundary."
+  },
+  "discourse_report": null,
+  "attribute_eval": {
+    "ok": true,
+    "num_nodes": 2,
+    "constraints": [],
+    "obligations": [],
+    "diagnostics": []
+  },
+  "dag_compression": {
+    "nodes_before": 1,
+    "nodes_after": 1,
+    "duplicates_removed": 0,
+    "rewritten_refs": 0,
+    "reduction_ratio": 0.0,
+    "ir_bytes_before": 133,
+    "ir_bytes_after": 133
+  },
+  "context_scheduling": {
+    "peak_live_before": 0,
+    "peak_live_after": 0,
+    "peak_reduction": 0,
+    "avg_live_before": 0.0,
+    "avg_live_after": 0.0,
+    "nodes_reordered": 0,
+    "admissibility_preserved": true
+  },
+  "complexity_profile": {
+    "theorem_name": "T19_thm",
+    "math_cost": 2,
+    "source_admin_cost": 2,
+    "target_lean_admin_cost": 11,
+    "admin_transfer_ratio": 5.5,
+    "dep_depth": 1,
+    "dep_width": 1,
+    "peak_live_context": 0,
+    "avg_live_context": 0.0,
+    "total_ir_nodes": 1,
+    "have_nodes": 0,
+    "unique_subproofs": 0,
+    "source_bytes": 77,
+    "ir_bytes": 133,
+    "lean_bytes": 778,
+    "compression_ratio_bytes": 0.099,
+    "source_shannon_bits": 323.381,
+    "lean_shannon_bits": 3970.49,
+    "prism_chain": {
+      "X_source_bytes": 77,
+      "Y_canonical_ir_bytes": 133,
+      "L_lambda_lean_bytes": 778,
+      "T_tau_est_source_tokens": 18,
+      "T_tau_est_lean_tokens": 112,
+      "P_ir_nodes": 1,
+      "C_peak_live_context": 0
+    }
+  },
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "T19_thm",
+    "frontend": "python",
+    "uses_real": false,
+    "statement_hash": "8926654c5a9480a61ab930e80a752ebc17d4d6685f7750cfd2536a06f493e806",
+    "binders": [
+      {
+        "name": "n",
+        "ty": "Int"
+      }
+    ],
+    "assumptions": [],
+    "conclusion": "((2 * n) + 1) != (2 * n)",
+    "nodes": [
+      {
+        "op": "morph.certify",
+        "node_id": "cert1",
+        "scope_id": 0,
+        "proof_name": "h",
+        "prop": "((2 * n) + 1) != (2 * n)",
+        "deps": []
+      }
+    ],
+    "typeclass_constraints": [],
+    "schedule_order": [
+      "cert1"
+    ],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @T19_thm(%n : Int) -> Proof[((2 * n) + 1) != (2 * n)] {\n  %h : Proof[((2 * n) + 1) != (2 * n)] = morph.certify<exact>\n}",
+  "lean_code": "-- source fingerprint: 91854710011567f1e35d7a34b5037ee2d2d2548c205c715f3ab92830a917e8c1\n-- morph statement hash: 8926654c5a9480a61ab930e80a752ebc17d4d6685f7750cfd2536a06f493e806\n-- morph profile: lean-mathlib\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Positivity\nimport Mathlib.Tactic.FieldSimp\nimport Mathlib.Tactic.NormNum\n\nnamespace MorphGenerated\n\ntheorem T19_thm (n : Int) : (((2 * n) + 1) \u2260 (2 * n)) := by\n  have h : (((2 * n) + 1) \u2260 (2 * n)) := by\n    decide\n  exact h\n\n#check @T19_thm\n#print axioms T19_thm\n\ntheorem T19_thm_stmt_iff : ((\u2200 (n : Int), (((2 * n) + 1) \u2260 (2 * n)))) \u2194 ((\u2200 (n : Int), (((2 * n) + 1) \u2260 (2 * n)))) := by\n  first | exact Iff.rfl | rfl | (constructor <;> intro h <;> exact h)\n\nend MorphGenerated\n",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": true,
+    "statement_hash": "8926654c5a9480a61ab930e80a752ebc17d4d6685f7750cfd2536a06f493e806",
+    "proof_hash": "8926654c5a9480a61ab930e80a752ebc17d4d6685f7750cfd2536a06f493e806",
+    "discrepancies": [],
+    "semantic_note": "Exact alpha-canonical AST equivalence verified.",
+    "elaborated_lean_type": "\u2200 (n : \u2124), 2 * n + 1 \u2260 2 * n",
+    "independent_audit_passed": true,
+    "equivalence_certified": false,
+    "hazards": []
+  },
+  "axiom_audit": {
+    "theorem_name": "T19_thm",
+    "axioms": [
+      "sorryAx"
+    ],
+    "forbidden_axioms": [
+      "sorryAx"
+    ],
+    "forbidden_tokens": [],
+    "clean": false
+  },
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "error",
+      "message": "Formal verification failed at `exact computational certificate: ((2 * n) + 1) != (2 * n)`: Expected type must not contain free variables",
+      "span": {
+        "file": "T19_0.py",
+        "line": 2,
+        "col": 5,
+        "end_line": 2,
+        "end_col": 36,
+        "frontend": "python",
+        "snippet": "h = certify(2 * n + 1 != 2 * n)"
+      },
+      "ir_node_id": "cert1",
+      "lean_line": 14,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: Unused tactic linter: `rfl` does nothing",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 21,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: Unused tactic linter: `(constructor <;> intro h <;> exact h)` does nothing",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 21,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: this tactic is never executed",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 21,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: this tactic is never executed",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 21,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "FORBIDDEN_AXIOM",
+      "severity": "error",
+      "message": "Soundness violation: unacceptable axioms used by `T19_thm`: sorryAx.",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    }
+  ],
+  "source_map": [
+    {
+      "lean_start_line": 12,
+      "lean_end_line": 12,
+      "ir_node_id": "theorem_signature",
+      "role": "signature",
+      "source_span": {
+        "file": "T19_0.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 3,
+        "end_col": 13,
+        "frontend": "python",
+        "snippet": "def T19_thm(n: Int) -> Prop:"
+      },
+      "description": "theorem T19_thm"
+    },
+    {
+      "lean_start_line": 13,
+      "lean_end_line": 14,
+      "ir_node_id": "cert1",
+      "role": "certify",
+      "source_span": {
+        "file": "T19_0.py",
+        "line": 2,
+        "col": 5,
+        "end_line": 2,
+        "end_col": 36,
+        "frontend": "python",
+        "snippet": "h = certify(2 * n + 1 != 2 * n)"
+      },
+      "description": "exact computational certificate: ((2 * n) + 1) != (2 * n)"
+    },
+    {
+      "lean_start_line": 15,
+      "lean_end_line": 15,
+      "ir_node_id": "conclusion",
+      "role": "conclusion",
+      "source_span": {
+        "file": "T19_0.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 3,
+        "end_col": 13,
+        "frontend": "python",
+        "snippet": "def T19_thm(n: Int) -> Prop:"
+      },
+      "description": "close theorem goal from final proof value"
+    }
+  ]
+}

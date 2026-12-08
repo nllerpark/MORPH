@@ -1,0 +1,51 @@
+{
+  "status": "OPEN",
+  "theorem_name": "unknown",
+  "frontend": "discourse",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": false,
+    "IR_VALIDATED": false,
+    "TARGET_ELABORATED": false,
+    "KERNEL_VERIFIED": false,
+    "SEMANTICALLY_CERTIFIED": false,
+    "highest_stage": "UNVALIDATED"
+  },
+  "translation_certificate": null,
+  "frontend_cert": null,
+  "discourse_report": null,
+  "attribute_eval": null,
+  "dag_compression": null,
+  "context_scheduling": null,
+  "complexity_profile": null,
+  "ir": null,
+  "ir_text": "",
+  "lean_code": "",
+  "lean_file": null,
+  "statement_check": null,
+  "axiom_audit": null,
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "RAW_LEAN_INJECTION",
+      "severity": "error",
+      "message": "Security policy rejected raw Lean construct (`raw Lean `:= by` tactic injection`) in discourse source.",
+      "span": {
+        "file": "T27_1.txt",
+        "line": 4,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Express mathematical steps in MORPH source syntax; raw Lean code, `sorry`, `admit`, and `axiom` are forbidden.",
+      "details": {}
+    }
+  ],
+  "source_map": []
+}

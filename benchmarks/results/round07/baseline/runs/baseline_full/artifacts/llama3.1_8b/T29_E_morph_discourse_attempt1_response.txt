@@ -1,0 +1,8 @@
+```discourse
+Theorem RealAdditiveInverseExistence:
+Let x in Real.
+Assume h1: x in Real.
+Goal: ∃ y in Real, x + y = 0.
+Therefore ∃ y, x + y = 0.
+QED.
+```

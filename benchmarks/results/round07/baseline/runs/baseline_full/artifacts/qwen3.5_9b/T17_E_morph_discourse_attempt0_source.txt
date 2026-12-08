@@ -1,0 +1,6 @@
+Theorem rational_scaling_cancellation:
+Let a, b in Rat.
+Assume h1: b != 0.
+Goal: (2 * a) / b * b = 2 * a.
+Therefore (2 * a) / b * b = 2 * a.
+QED.

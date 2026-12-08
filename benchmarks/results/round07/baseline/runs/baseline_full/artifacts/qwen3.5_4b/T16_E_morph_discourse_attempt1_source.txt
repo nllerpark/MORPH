@@ -1,0 +1,6 @@
+Theorem sum_rational_common_denom:
+Let a, b : Rat in Prop.
+Assume h1: c : Rat and c != 0.
+Goal: a/c + b/c = (a + b)/c.
+Therefore Since h1, the definition of addition in Rational numbers implies the equality holds.
+QED.

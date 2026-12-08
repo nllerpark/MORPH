@@ -1,0 +1,2 @@
+Theorem RightDivCanc:
+Let a, b : Rat in Prop. Assume h1: b != 0. Goal: (a / b) * b = a. Therefore Since h1, s1: definition_of_div(a, b) implies ((a / b) * b = a). QED.

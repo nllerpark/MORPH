@@ -1,0 +1,5 @@
+Theorem successor_witness_existence:
+Let x in Int.
+Goal: exists(y, Int, y = x + 1).
+Therefore exists(y, Int, y = x + 1) by taking y := x + 1.
+QED.

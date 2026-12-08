@@ -1,0 +1,7 @@
+Theorem Nonnegativity_of_square:
+Let x in Real.
+Assume h1: x in Real.
+Goal: 0 <= x^2.
+Therefore x^2 >= 0.
+Since h1, s1: x in Real.
+QED.

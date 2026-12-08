@@ -1,0 +1,256 @@
+{
+  "status": "PROVED",
+  "theorem_name": "T24_thm",
+  "frontend": "python",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": true,
+    "TARGET_ELABORATED": true,
+    "KERNEL_VERIFIED": true,
+    "SEMANTICALLY_CERTIFIED": true,
+    "highest_stage": "SEMANTICALLY_CERTIFIED"
+  },
+  "translation_certificate": {
+    "supported": true,
+    "reason": "Certified within Morph.Cert arithmetic/quantifier fragment.",
+    "binder_map": [],
+    "src_lean": "(.forallP \"a\" .int (.forallP \"b\" .int (.impP (.rel .le (.var \"a\") (.var \"b\")) (.rel .le (.mul (.natLit 2) (.var \"a\")) (.add (.var \"a\") (.var \"b\"))))))",
+    "tgt_lean": "(.forallP \"a\" .int (.forallP \"b\" .int (.impP (.rel .le (.var \"a\") (.var \"b\")) (.rel .le (.mul (.ratVal (2 : Rat)) (.var \"a\")) (.add (.var \"a\") (.var \"b\"))))))",
+    "cert_lean": "{ initialBinders := [], propCert := (.forallP .intToInt (.forallP .intToInt (.impP (.relDirect .var .var) (.relDirect (.mul .natLit .var) (.add .var .var))))) }"
+  },
+  "frontend_cert": {
+    "frontend": "python",
+    "source_sha256": "c175ca79ff36182f3f967b80",
+    "ast_debruijn_hash": "d57f39978e01f0bc4d7c6d21",
+    "ir_debruijn_hash": "d57f39978e01f0bc4d7c6d21",
+    "transducer_preserves_statement": true,
+    "binder_count": 2,
+    "assumption_count": 1,
+    "tcb_boundary_note": "AST->DeBruijn->IR statement correspondence is hash-verified and backed by `MorphDiscourse.transduceProp_preserves_denotation`; character lexing in the surface frontend remains in the minimal trusted parser boundary."
+  },
+  "discourse_report": null,
+  "attribute_eval": {
+    "ok": true,
+    "num_nodes": 2,
+    "constraints": [],
+    "obligations": [],
+    "diagnostics": []
+  },
+  "dag_compression": {
+    "nodes_before": 1,
+    "nodes_after": 1,
+    "duplicates_removed": 0,
+    "rewritten_refs": 0,
+    "reduction_ratio": 0.0,
+    "ir_bytes_before": 175,
+    "ir_bytes_after": 175
+  },
+  "context_scheduling": {
+    "peak_live_before": 0,
+    "peak_live_after": 0,
+    "peak_reduction": 0,
+    "avg_live_before": 0.0,
+    "avg_live_after": 0.0,
+    "nodes_reordered": 0,
+    "admissibility_preserved": true
+  },
+  "complexity_profile": {
+    "theorem_name": "T24_thm",
+    "math_cost": 5,
+    "source_admin_cost": 2,
+    "target_lean_admin_cost": 12,
+    "admin_transfer_ratio": 6.0,
+    "dep_depth": 1,
+    "dep_width": 1,
+    "peak_live_context": 0,
+    "avg_live_context": 0.0,
+    "total_ir_nodes": 1,
+    "have_nodes": 1,
+    "unique_subproofs": 1,
+    "source_bytes": 121,
+    "ir_bytes": 175,
+    "lean_bytes": 849,
+    "compression_ratio_bytes": 0.143,
+    "source_shannon_bits": 522.662,
+    "lean_shannon_bits": 4223.241,
+    "prism_chain": {
+      "X_source_bytes": 121,
+      "Y_canonical_ir_bytes": 175,
+      "L_lambda_lean_bytes": 849,
+      "T_tau_est_source_tokens": 28,
+      "T_tau_est_lean_tokens": 128,
+      "P_ir_nodes": 1,
+      "C_peak_live_context": 0
+    }
+  },
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "T24_thm",
+    "frontend": "python",
+    "uses_real": false,
+    "statement_hash": "1838c9706161b868cbefb1f3d72d5b756eb0fc3b7f66bdbd5100e32be1c0e0d3",
+    "binders": [
+      {
+        "name": "a",
+        "ty": "Int"
+      },
+      {
+        "name": "b",
+        "ty": "Int"
+      }
+    ],
+    "assumptions": [
+      {
+        "name": "h",
+        "prop": "a <= b"
+      }
+    ],
+    "conclusion": "(2 * a) <= (a + b)",
+    "nodes": [
+      {
+        "op": "morph.have",
+        "node_id": "have1",
+        "scope_id": 0,
+        "proof_name": "h_1",
+        "prop": "(2 * a) <= (a + b)",
+        "rule": "auto",
+        "goal_class": "linear_nat_int",
+        "theorem_ref": null,
+        "theorem_args": [],
+        "witness": null,
+        "deps": [
+          "h"
+        ]
+      }
+    ],
+    "typeclass_constraints": [],
+    "schedule_order": [
+      "have1"
+    ],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @T24_thm(%a : Int, %b : Int, %h : Proof[a <= b]) -> Proof[(2 * a) <= (a + b)] {\n  %h_1 : Proof[(2 * a) <= (a + b)] = morph.have<auto:linear_nat_int> using [%h]\n}",
+  "lean_code": "-- source fingerprint: c175ca79ff36182f3f967b8070b63bb59195dfdeabb20b71ae4d97e2d3cc95c1\n-- morph statement hash: 1838c9706161b868cbefb1f3d72d5b756eb0fc3b7f66bdbd5100e32be1c0e0d3\n-- morph profile: lean-mathlib\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Positivity\nimport Mathlib.Tactic.FieldSimp\nimport Mathlib.Tactic.NormNum\n\nnamespace MorphGenerated\n\ntheorem T24_thm (a : Int) (b : Int) (h : (a \u2264 b)) : ((2 * a) \u2264 (a + b)) := by\n  have h_1 : ((2 * a) \u2264 (a + b)) := by\n    omega\n  exact h_1\n\n#check @T24_thm\n#print axioms T24_thm\n\ntheorem T24_thm_stmt_iff : ((\u2200 (a : Int), (\u2200 (b : Int), ((a \u2264 b) \u2192 ((2 * a) \u2264 (a + b)))))) \u2194 ((\u2200 (a : Int), (\u2200 (b : Int), ((a \u2264 b) \u2192 ((2 * a) \u2264 (a + b)))))) := by\n  first | exact Iff.rfl | rfl | (constructor <;> intro h <;> exact h)\n\nend MorphGenerated\n",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": true,
+    "statement_hash": "1838c9706161b868cbefb1f3d72d5b756eb0fc3b7f66bdbd5100e32be1c0e0d3",
+    "proof_hash": "1838c9706161b868cbefb1f3d72d5b756eb0fc3b7f66bdbd5100e32be1c0e0d3",
+    "discrepancies": [],
+    "semantic_note": "Exact alpha-canonical AST equivalence verified.",
+    "elaborated_lean_type": "\u2200 (a b : \u2124), a \u2264 b \u2192 2 * a \u2264 a + b",
+    "independent_audit_passed": true,
+    "equivalence_certified": true,
+    "hazards": []
+  },
+  "axiom_audit": {
+    "theorem_name": "T24_thm",
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "forbidden_axioms": [],
+    "forbidden_tokens": [],
+    "clean": true
+  },
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: Unused tactic linter: `rfl` does nothing",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 21,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: Unused tactic linter: `(constructor <;> intro h <;> exact h)` does nothing",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 21,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: this tactic is never executed",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 21,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: this tactic is never executed",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 21,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    }
+  ],
+  "source_map": [
+    {
+      "lean_start_line": 12,
+      "lean_end_line": 12,
+      "ir_node_id": "theorem_signature",
+      "role": "signature",
+      "source_span": {
+        "file": "T24_0.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 4,
+        "end_col": 26,
+        "frontend": "python",
+        "snippet": "def T24_thm(a: Int, b: Int) -> Prop:"
+      },
+      "description": "theorem T24_thm"
+    },
+    {
+      "lean_start_line": 13,
+      "lean_end_line": 14,
+      "ir_node_id": "have1",
+      "role": "have",
+      "source_span": {
+        "file": "T24_0.py",
+        "line": 3,
+        "col": 5,
+        "end_line": 3,
+        "end_col": 36,
+        "frontend": "python",
+        "snippet": "have(2 * a <= a + b, using=[h])"
+      },
+      "description": "have h_1 : (2 * a) <= (a + b)"
+    },
+    {
+      "lean_start_line": 15,
+      "lean_end_line": 15,
+      "ir_node_id": "conclusion",
+      "role": "conclusion",
+      "source_span": {
+        "file": "T24_0.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 4,
+        "end_col": 26,
+        "frontend": "python",
+        "snippet": "def T24_thm(a: Int, b: Int) -> Prop:"
+      },
+      "description": "close theorem goal from final proof value"
+    }
+  ]
+}

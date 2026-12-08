@@ -1,0 +1,5 @@
+Theorem double_negation_identity:
+Let x in Int.
+Goal: -(-x) = x.
+Therefore -(-x) = x.
+QED.

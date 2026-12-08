@@ -1,0 +1,6 @@
+Theorem cyclic_inequality:
+Let a, b, c in Real.
+Assume h1: True.
+Goal: ab + bc + ca <= a^2 + b^2 + c^2.
+Therefore (a - b)^2 + (b - c)^2 + (c - a)^2 >= 0 implies a^2 - 2ab + b^2 + b^2 - 2bc + c^2 + c^2 - 2ca + a^2 >= 0 implies 2(a^2 + b^2 + c^2) - 2(ab + bc + ca) >= 0 implies ab + bc + ca <= a^2 + b^2 + c^2.
+QED.

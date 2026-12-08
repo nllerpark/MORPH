@@ -1,0 +1,7 @@
+Theorem SelfDivisionEqualsOne:
+
+Let a in Rat. 
+Assume h1: a != 0.
+Goal: (a/a) = 1.
+Therefore (a/a) = 1.
+QED.

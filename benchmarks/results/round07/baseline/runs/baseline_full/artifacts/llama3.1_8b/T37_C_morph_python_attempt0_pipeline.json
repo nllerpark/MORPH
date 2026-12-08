@@ -1,0 +1,94 @@
+{
+  "status": "OPEN",
+  "theorem_name": "T37_thm",
+  "frontend": "python",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": false,
+    "TARGET_ELABORATED": false,
+    "KERNEL_VERIFIED": false,
+    "SEMANTICALLY_CERTIFIED": false,
+    "highest_stage": "SOURCE_VALIDATED"
+  },
+  "translation_certificate": null,
+  "frontend_cert": null,
+  "discourse_report": null,
+  "attribute_eval": null,
+  "dag_compression": null,
+  "context_scheduling": null,
+  "complexity_profile": null,
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "T37_thm",
+    "frontend": "python",
+    "uses_real": false,
+    "statement_hash": "54c9ba924fe5b3223668f52948facfe834861a74b7375c109180e0a290c9fb80",
+    "binders": [],
+    "assumptions": [],
+    "conclusion": "(((8 ^ 2) + (15 ^ 2)) = 289 and (17 ^ 2) = 289)",
+    "nodes": [
+      {
+        "op": "morph.certify",
+        "node_id": "cert1",
+        "scope_id": 0,
+        "proof_name": "h1",
+        "prop": "((8 ^ 2) + (15 ^ 2)) = 289",
+        "deps": []
+      },
+      {
+        "op": "morph.certify",
+        "node_id": "cert2",
+        "scope_id": 0,
+        "proof_name": "h2",
+        "prop": "(17 ^ 2) = 289",
+        "deps": []
+      }
+    ],
+    "typeclass_constraints": [],
+    "schedule_order": [],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @T37_thm() -> Proof[(((8 ^ 2) + (15 ^ 2)) = 289 and (17 ^ 2) = 289)] {\n  %h1 : Proof[((8 ^ 2) + (15 ^ 2)) = 289] = morph.certify<exact>\n  %h2 : Proof[(17 ^ 2) = 289] = morph.certify<exact>\n}",
+  "lean_code": "",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": false,
+    "statement_hash": "f10d2b22f6e4f1247b95cab23ed6520e77613d07c9aa1e263c6803cf2677f0fa",
+    "proof_hash": "54c9ba924fe5b3223668f52948facfe834861a74b7375c109180e0a290c9fb80",
+    "discrepancies": [
+      "Canonical statement mismatch:\n  statement: ((8 ^ 2) + (15 ^ 2)) = (17 ^ 2)\n  proof:     (((8 ^ 2) + (15 ^ 2)) = 289 and (17 ^ 2) = 289)"
+    ],
+    "semantic_note": "",
+    "elaborated_lean_type": null,
+    "independent_audit_passed": false,
+    "equivalence_certified": false,
+    "hazards": []
+  },
+  "axiom_audit": null,
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Canonical statement mismatch:\n  statement: ((8 ^ 2) + (15 ^ 2)) = (17 ^ 2)\n  proof:     (((8 ^ 2) + (15 ^ 2)) = 289 and (17 ^ 2) = 289)",
+      "span": {
+        "file": "T37_0.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 4,
+        "end_col": 21,
+        "frontend": "python",
+        "snippet": "def T37_thm() -> Prop:"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    }
+  ],
+  "source_map": []
+}

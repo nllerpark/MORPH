@@ -1,0 +1,239 @@
+{
+  "status": "PROVED",
+  "theorem_name": "T36_thm",
+  "frontend": "python",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": true,
+    "TARGET_ELABORATED": true,
+    "KERNEL_VERIFIED": true,
+    "SEMANTICALLY_CERTIFIED": true,
+    "highest_stage": "SEMANTICALLY_CERTIFIED"
+  },
+  "translation_certificate": {
+    "supported": true,
+    "reason": "Certified within Morph.Cert arithmetic/quantifier fragment.",
+    "binder_map": [],
+    "src_lean": "(.rel .eq (.add (.sq (.natLit 5)) (.sq (.natLit 12))) (.sq (.natLit 13)))",
+    "tgt_lean": "(.rel .eq (.add (.pow2 (.ratVal (5 : Rat))) (.pow2 (.ratVal (12 : Rat)))) (.pow2 (.ratVal (13 : Rat))))",
+    "cert_lean": "{ initialBinders := [], propCert := (.relDirect (.add (.sqToPow2 .natLit) (.sqToPow2 .natLit)) (.sqToPow2 .natLit)) }"
+  },
+  "frontend_cert": {
+    "frontend": "python",
+    "source_sha256": "d6154fc8f3af03467974051e",
+    "ast_debruijn_hash": "e2cb08ee7a93d8bb0f93a634",
+    "ir_debruijn_hash": "e2cb08ee7a93d8bb0f93a634",
+    "transducer_preserves_statement": true,
+    "binder_count": 0,
+    "assumption_count": 0,
+    "tcb_boundary_note": "AST->DeBruijn->IR statement correspondence is hash-verified and backed by `MorphDiscourse.transduceProp_preserves_denotation`; character lexing in the surface frontend remains in the minimal trusted parser boundary."
+  },
+  "discourse_report": null,
+  "attribute_eval": {
+    "ok": true,
+    "num_nodes": 2,
+    "constraints": [],
+    "obligations": [],
+    "diagnostics": []
+  },
+  "dag_compression": {
+    "nodes_before": 1,
+    "nodes_after": 1,
+    "duplicates_removed": 0,
+    "rewritten_refs": 0,
+    "reduction_ratio": 0.0,
+    "ir_bytes_before": 143,
+    "ir_bytes_after": 143
+  },
+  "context_scheduling": {
+    "peak_live_before": 0,
+    "peak_live_after": 0,
+    "peak_reduction": 0,
+    "avg_live_before": 0.0,
+    "avg_live_after": 0.0,
+    "nodes_reordered": 0,
+    "admissibility_preserved": true
+  },
+  "complexity_profile": {
+    "theorem_name": "T36_thm",
+    "math_cost": 2,
+    "source_admin_cost": 2,
+    "target_lean_admin_cost": 12,
+    "admin_transfer_ratio": 6.0,
+    "dep_depth": 1,
+    "dep_width": 1,
+    "peak_live_context": 0,
+    "avg_live_context": 0.0,
+    "total_ir_nodes": 1,
+    "have_nodes": 1,
+    "unique_subproofs": 1,
+    "source_bytes": 71,
+    "ir_bytes": 143,
+    "lean_bytes": 756,
+    "compression_ratio_bytes": 0.094,
+    "source_shannon_bits": 303.799,
+    "lean_shannon_bits": 3893.992,
+    "prism_chain": {
+      "X_source_bytes": 71,
+      "Y_canonical_ir_bytes": 143,
+      "L_lambda_lean_bytes": 756,
+      "T_tau_est_source_tokens": 13,
+      "T_tau_est_lean_tokens": 109,
+      "P_ir_nodes": 1,
+      "C_peak_live_context": 0
+    }
+  },
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "T36_thm",
+    "frontend": "python",
+    "uses_real": false,
+    "statement_hash": "3baea6068ed119be7a8d3998e95291e86961e5664b04d26f376224e0228f7b17",
+    "binders": [],
+    "assumptions": [],
+    "conclusion": "((5 ^ 2) + (12 ^ 2)) = (13 ^ 2)",
+    "nodes": [
+      {
+        "op": "morph.have",
+        "node_id": "have1",
+        "scope_id": 0,
+        "proof_name": "h",
+        "prop": "((5 ^ 2) + (12 ^ 2)) = (13 ^ 2)",
+        "rule": "auto",
+        "goal_class": "poly_eq",
+        "theorem_ref": null,
+        "theorem_args": [],
+        "witness": null,
+        "deps": []
+      }
+    ],
+    "typeclass_constraints": [],
+    "schedule_order": [
+      "have1"
+    ],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @T36_thm() -> Proof[((5 ^ 2) + (12 ^ 2)) = (13 ^ 2)] {\n  %h : Proof[((5 ^ 2) + (12 ^ 2)) = (13 ^ 2)] = morph.have<auto:poly_eq>\n}",
+  "lean_code": "-- source fingerprint: d6154fc8f3af03467974051ee6ec7da875659ef4b66ec5e10fedf1082ebe985e\n-- morph statement hash: 3baea6068ed119be7a8d3998e95291e86961e5664b04d26f376224e0228f7b17\n-- morph profile: lean-mathlib\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Positivity\nimport Mathlib.Tactic.FieldSimp\nimport Mathlib.Tactic.NormNum\n\nnamespace MorphGenerated\n\ntheorem T36_thm : (((5 ^ 2) + (12 ^ 2)) = (13 ^ 2)) := by\n  have h : (((5 ^ 2) + (12 ^ 2)) = (13 ^ 2)) := by\n    ring\n  exact h\n\n#check @T36_thm\n#print axioms T36_thm\n\ntheorem T36_thm_stmt_iff : ((((5 ^ 2) + (12 ^ 2)) = (13 ^ 2))) \u2194 ((((5 ^ 2) + (12 ^ 2)) = (13 ^ 2))) := by\n  first | exact Iff.rfl | rfl | (constructor <;> intro h <;> exact h)\n\nend MorphGenerated\n",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": true,
+    "statement_hash": "3baea6068ed119be7a8d3998e95291e86961e5664b04d26f376224e0228f7b17",
+    "proof_hash": "3baea6068ed119be7a8d3998e95291e86961e5664b04d26f376224e0228f7b17",
+    "discrepancies": [],
+    "semantic_note": "Exact alpha-canonical AST equivalence verified.",
+    "elaborated_lean_type": "5 ^ 2 + 12 ^ 2 = 13 ^ 2",
+    "independent_audit_passed": true,
+    "equivalence_certified": true,
+    "hazards": []
+  },
+  "axiom_audit": {
+    "theorem_name": "T36_thm",
+    "axioms": [
+      "propext"
+    ],
+    "forbidden_axioms": [],
+    "forbidden_tokens": [],
+    "clean": true
+  },
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: Unused tactic linter: `rfl` does nothing",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 21,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: Unused tactic linter: `(constructor <;> intro h <;> exact h)` does nothing",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 21,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: this tactic is never executed",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 21,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: this tactic is never executed",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 21,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    }
+  ],
+  "source_map": [
+    {
+      "lean_start_line": 12,
+      "lean_end_line": 12,
+      "ir_node_id": "theorem_signature",
+      "role": "signature",
+      "source_span": {
+        "file": "T36_1.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 3,
+        "end_col": 13,
+        "frontend": "python",
+        "snippet": "def T36_thm() -> Prop:"
+      },
+      "description": "theorem T36_thm"
+    },
+    {
+      "lean_start_line": 13,
+      "lean_end_line": 14,
+      "ir_node_id": "have1",
+      "role": "have",
+      "source_span": {
+        "file": "T36_1.py",
+        "line": 2,
+        "col": 5,
+        "end_line": 2,
+        "end_col": 36,
+        "frontend": "python",
+        "snippet": "h = have(5**2 + 12**2 == 13**2)"
+      },
+      "description": "have h : ((5 ^ 2) + (12 ^ 2)) = (13 ^ 2)"
+    },
+    {
+      "lean_start_line": 15,
+      "lean_end_line": 15,
+      "ir_node_id": "conclusion",
+      "role": "conclusion",
+      "source_span": {
+        "file": "T36_1.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 3,
+        "end_col": 13,
+        "frontend": "python",
+        "snippet": "def T36_thm() -> Prop:"
+      },
+      "description": "close theorem goal from final proof value"
+    }
+  ]
+}

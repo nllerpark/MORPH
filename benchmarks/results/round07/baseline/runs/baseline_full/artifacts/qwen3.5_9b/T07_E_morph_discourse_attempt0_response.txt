@@ -1,0 +1,8 @@
+```discourse
+Theorem NonnegativityOfSquare:
+Let x in Real.
+Goal: 0 <= x^2.
+Since x = y * z implies y * z = x, and specifically x = x * 1, we have x^2 = x * x. By definition of multiplication on Reals, the product of any real number with itself is nonnegative.
+Therefore 0 <= x^2.
+QED.
+```

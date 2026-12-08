@@ -1,0 +1,127 @@
+{
+  "status": "OPEN",
+  "theorem_name": "unknown",
+  "frontend": "python",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": false,
+    "IR_VALIDATED": false,
+    "TARGET_ELABORATED": false,
+    "KERNEL_VERIFIED": false,
+    "SEMANTICALLY_CERTIFIED": false,
+    "highest_stage": "UNVALIDATED"
+  },
+  "translation_certificate": null,
+  "frontend_cert": null,
+  "discourse_report": null,
+  "attribute_eval": null,
+  "dag_compression": null,
+  "context_scheduling": null,
+  "complexity_profile": null,
+  "ir": null,
+  "ir_text": "",
+  "lean_code": "",
+  "lean_file": null,
+  "statement_check": null,
+  "axiom_audit": null,
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "INVALID_QUANTIFIER",
+      "severity": "error",
+      "message": "`forall(var, Type, body)` expects exactly 3 arguments.",
+      "span": {
+        "file": "T30_0.py",
+        "line": 2,
+        "col": 16,
+        "end_line": 2,
+        "end_col": 42,
+        "frontend": "python",
+        "snippet": "h = assume(forall(P,Prop,Q,(P and Q)))"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "UNSUPPORTED_STATEMENT",
+      "severity": "error",
+      "message": "Unsupported Python statement `Return` in proof body.",
+      "span": {
+        "file": "T30_0.py",
+        "line": 5,
+        "col": 13,
+        "end_line": 5,
+        "end_col": 46,
+        "frontend": "python",
+        "snippet": "return have((Q and P), using=[h])"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "UNSUPPORTED_STATEMENT",
+      "severity": "error",
+      "message": "Unsupported Python statement `Return` in proof body.",
+      "span": {
+        "file": "T30_0.py",
+        "line": 7,
+        "col": 13,
+        "end_line": 7,
+        "end_col": 46,
+        "frontend": "python",
+        "snippet": "return have((Q and P), using=[h])"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "UNSUPPORTED_PROP_CALL",
+      "severity": "error",
+      "message": "Unsupported proposition constructor `certify`.",
+      "span": {
+        "file": "T30_0.py",
+        "line": 8,
+        "col": 12,
+        "end_line": 8,
+        "end_col": 25,
+        "frontend": "python",
+        "snippet": "return certify(True)"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "MISSING_CONCLUSION",
+      "severity": "error",
+      "message": "Theorem `T30_thm` has no conclusion (`return <proposition>` or `prove(<proposition>)`).",
+      "span": {
+        "file": "T30_0.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 8,
+        "end_col": 25,
+        "frontend": "python",
+        "snippet": "def T30_thm() -> Prop:"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    }
+  ],
+  "source_map": []
+}

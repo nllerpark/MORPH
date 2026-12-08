@@ -1,0 +1,6 @@
+Theorem ConjunctionAssociativity:
+Let P, Q, R : Prop.
+Assume h1: ((P and Q) and R).
+Goal: P and (Q and R).
+Therefore P and (Q and R).
+QED.

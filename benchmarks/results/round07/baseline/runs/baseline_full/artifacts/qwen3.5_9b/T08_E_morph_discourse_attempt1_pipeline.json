@@ -1,0 +1,389 @@
+{
+  "status": "OPEN",
+  "theorem_name": "TwoVariableAMGM",
+  "frontend": "discourse",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": true,
+    "TARGET_ELABORATED": false,
+    "KERNEL_VERIFIED": false,
+    "SEMANTICALLY_CERTIFIED": false,
+    "highest_stage": "IR_VALIDATED"
+  },
+  "translation_certificate": {
+    "supported": true,
+    "reason": "Certified within Morph.Cert arithmetic/quantifier fragment.",
+    "binder_map": [],
+    "src_lean": "(.forallP \"a\" .rat (.forallP \"b\" .rat (.rel .le (.mul (.mul (.natLit 2) (.var \"a\")) (.var \"b\")) (.add (.sq (.var \"a\")) (.sq (.var \"b\"))))))",
+    "tgt_lean": "(.forallP \"a\" .rat (.forallP \"b\" .rat (.rel .le (.mul (.mul (.ratVal (2 : Rat)) (.var \"a\")) (.var \"b\")) (.add (.pow2 (.var \"a\")) (.pow2 (.var \"b\"))))))",
+    "cert_lean": "{ initialBinders := [], propCert := (.forallP .ratToRat (.forallP .ratToRat (.relDirect (.mul (.mul .natLit .var) .var) (.add (.sqToPow2 .var) (.sqToPow2 .var))))) }"
+  },
+  "frontend_cert": {
+    "frontend": "discourse",
+    "source_sha256": "d3c0fef94422359e8c53db0a",
+    "ast_debruijn_hash": "0a0c533ecbc2d7c7671a3ca6",
+    "ir_debruijn_hash": "0a0c533ecbc2d7c7671a3ca6",
+    "transducer_preserves_statement": true,
+    "binder_count": 2,
+    "assumption_count": 0,
+    "tcb_boundary_note": "AST->DeBruijn->IR statement correspondence is hash-verified and backed by `MorphDiscourse.transduceProp_preserves_denotation`; character lexing in the surface frontend remains in the minimal trusted parser boundary."
+  },
+  "discourse_report": {
+    "ok": false,
+    "theorem_name": "TwoVariableAMGM",
+    "drs": {
+      "U": [
+        {
+          "name": "a",
+          "type": "Real",
+          "scope_id": 0,
+          "role": "binder"
+        },
+        {
+          "name": "b",
+          "type": "Real",
+          "scope_id": 0,
+          "role": "binder"
+        }
+      ],
+      "C": [],
+      "H": [],
+      "B": [
+        {
+          "scope_id": 0,
+          "kind": "root",
+          "parent_id": null,
+          "active": true
+        }
+      ],
+      "E": [
+        {
+          "name": "h_therefore_1",
+          "prop": "((2 * a) * b) <= ((a ^ 2) + (b ^ 2))",
+          "scope_id": 0,
+          "rule": "auto",
+          "discharged": false
+        }
+      ],
+      "O": []
+    },
+    "num_derivations": 5,
+    "anaphora": [],
+    "ambiguities": [],
+    "diagnostics": [
+      {
+        "code": "LAMBEK_PARSE_ERROR",
+        "severity": "error",
+        "message": "No Lambek lexical segmentation matched sentence: `Since (a - b)^2 >= 0 and (a - b)^2 = a^2 - 2 * a * b + b^2, we have a^2 + b^2 - 2 * a * b >= 0.`",
+        "span": {
+          "file": "T08_1.txt",
+          "line": 4,
+          "col": 1,
+          "end_line": 1,
+          "end_col": 1,
+          "frontend": "discourse",
+          "snippet": "Since (a - b)^2 >= 0 and (a - b)^2 = a^2 - 2 * a * b + b^2, we have a^2 + b^2 - 2 * a * b >= 0."
+        },
+        "ir_node_id": null,
+        "lean_line": null,
+        "lean_message": null,
+        "repair_hint": null,
+        "details": {}
+      }
+    ]
+  },
+  "attribute_eval": {
+    "ok": true,
+    "num_nodes": 2,
+    "constraints": [],
+    "obligations": [],
+    "diagnostics": []
+  },
+  "dag_compression": {
+    "nodes_before": 1,
+    "nodes_after": 1,
+    "duplicates_removed": 0,
+    "rewritten_refs": 0,
+    "reduction_ratio": 0.0,
+    "ir_bytes_before": 203,
+    "ir_bytes_after": 203
+  },
+  "context_scheduling": {
+    "peak_live_before": 0,
+    "peak_live_after": 0,
+    "peak_reduction": 0,
+    "avg_live_before": 0.0,
+    "avg_live_after": 0.0,
+    "nodes_reordered": 0,
+    "admissibility_preserved": true
+  },
+  "complexity_profile": {
+    "theorem_name": "TwoVariableAMGM",
+    "math_cost": 4,
+    "source_admin_cost": 2,
+    "target_lean_admin_cost": 13,
+    "admin_transfer_ratio": 6.5,
+    "dep_depth": 1,
+    "dep_width": 1,
+    "peak_live_context": 0,
+    "avg_live_context": 0.0,
+    "total_ir_nodes": 1,
+    "have_nodes": 1,
+    "unique_subproofs": 1,
+    "source_bytes": 207,
+    "ir_bytes": 208,
+    "lean_bytes": 960,
+    "compression_ratio_bytes": 0.216,
+    "source_shannon_bits": 902.891,
+    "lean_shannon_bits": 4817.965,
+    "prism_chain": {
+      "X_source_bytes": 207,
+      "Y_canonical_ir_bytes": 208,
+      "L_lambda_lean_bytes": 960,
+      "T_tau_est_source_tokens": 61,
+      "T_tau_est_lean_tokens": 141,
+      "P_ir_nodes": 1,
+      "C_peak_live_context": 0
+    }
+  },
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "TwoVariableAMGM",
+    "frontend": "discourse",
+    "uses_real": true,
+    "statement_hash": "eb6acf12040572afeb955351e95bda28ef85a5d4279c214e7327c66f0c0d6ee5",
+    "binders": [
+      {
+        "name": "a",
+        "ty": "Real"
+      },
+      {
+        "name": "b",
+        "ty": "Real"
+      }
+    ],
+    "assumptions": [],
+    "conclusion": "((2 * a) * b) <= ((a ^ 2) + (b ^ 2))",
+    "nodes": [
+      {
+        "op": "morph.have",
+        "node_id": "have1",
+        "scope_id": 0,
+        "proof_name": "h_therefore_1",
+        "prop": "((2 * a) * b) <= ((a ^ 2) + (b ^ 2))",
+        "rule": "nlinarith",
+        "goal_class": "ordered_ring_ineq",
+        "theorem_ref": null,
+        "theorem_args": [],
+        "witness": null,
+        "deps": []
+      }
+    ],
+    "typeclass_constraints": [],
+    "schedule_order": [
+      "have1"
+    ],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @TwoVariableAMGM(%a : Real, %b : Real) -> Proof[((2 * a) * b) <= ((a ^ 2) + (b ^ 2))] {\n  %h_therefore_1 : Proof[((2 * a) * b) <= ((a ^ 2) + (b ^ 2))] = morph.have<nlinarith:ordered_ring_ineq>\n}",
+  "lean_code": "-- source fingerprint: d3c0fef94422359e8c53db0a5099225ad2527035259f8571a9923aa957b7b0b2\n-- morph statement hash: eb6acf12040572afeb955351e95bda28ef85a5d4279c214e7327c66f0c0d6ee5\n-- morph profile: lean-mathlib\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Positivity\nimport Mathlib.Tactic.FieldSimp\nimport Mathlib.Tactic.NormNum\nimport Mathlib.Data.Real.Basic\n\nnamespace MorphGenerated\n\ntheorem TwoVariableAMGM (a : \u211d) (b : \u211d) : (((2 * a) * b) \u2264 ((a ^ 2) + (b ^ 2))) := by\n  have h_therefore_1 : (((2 * a) * b) \u2264 ((a ^ 2) + (b ^ 2))) := by\n    nlinarith\n  exact h_therefore_1\n\n#check @TwoVariableAMGM\n#print axioms TwoVariableAMGM\n\ntheorem TwoVariableAMGM_stmt_iff : ((\u2200 (a : \u211d), (\u2200 (b : \u211d), (((2 * a) * b) \u2264 ((a ^ 2) + (b ^ 2)))))) \u2194 ((\u2200 (a : \u211d), (\u2200 (b : \u211d), (((2 * a) * b) \u2264 ((a ^ 2) + (b ^ 2)))))) := by\n  first | exact Iff.rfl | rfl | (constructor <;> intro h <;> exact h)\n\nend MorphGenerated\n",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": true,
+    "statement_hash": "eb6acf12040572afeb955351e95bda28ef85a5d4279c214e7327c66f0c0d6ee5",
+    "proof_hash": "eb6acf12040572afeb955351e95bda28ef85a5d4279c214e7327c66f0c0d6ee5",
+    "discrepancies": [],
+    "semantic_note": "Exact alpha-canonical AST equivalence verified.",
+    "elaborated_lean_type": "\u2200 (a b : \u211d), 2 * a * b \u2264 a ^ 2 + b ^ 2",
+    "independent_audit_passed": true,
+    "equivalence_certified": false,
+    "hazards": []
+  },
+  "axiom_audit": {
+    "theorem_name": "TwoVariableAMGM",
+    "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden_axioms": [
+      "sorryAx"
+    ],
+    "forbidden_tokens": [],
+    "clean": false
+  },
+  "repairs_applied": [
+    {
+      "ir_node_id": "have1",
+      "previous_rule": "auto",
+      "new_rule": "simp",
+      "reason": "Local repair after Lean error: LEAN_VERIFICATION_ERROR"
+    },
+    {
+      "ir_node_id": "have1",
+      "previous_rule": "simp",
+      "new_rule": "nlinarith",
+      "reason": "Local repair after Lean error: LEAN_VERIFICATION_ERROR"
+    }
+  ],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "LAMBEK_PARSE_ERROR",
+      "severity": "error",
+      "message": "No Lambek lexical segmentation matched sentence: `Since (a - b)^2 >= 0 and (a - b)^2 = a^2 - 2 * a * b + b^2, we have a^2 + b^2 - 2 * a * b >= 0.`",
+      "span": {
+        "file": "T08_1.txt",
+        "line": 4,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": "Since (a - b)^2 >= 0 and (a - b)^2 = a^2 - 2 * a * b + b^2, we have a^2 + b^2 - 2 * a * b >= 0."
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: ",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 9,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "error",
+      "message": "Formal verification failed at `have h_therefore_1 : ((2 * a) * b) <= ((a ^ 2) + (b ^ 2))`: linarith failed to find a contradiction",
+      "span": {
+        "file": "T08_1.txt",
+        "line": 5,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": "Therefore 2 * a * b <= a^2 + b^2."
+      },
+      "ir_node_id": "have1",
+      "lean_line": 15,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: Unused tactic linter: `rfl` does nothing",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 22,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: Unused tactic linter: `(constructor <;> intro h <;> exact h)` does nothing",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 22,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: this tactic is never executed",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 22,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: this tactic is never executed",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 22,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "FORBIDDEN_AXIOM",
+      "severity": "error",
+      "message": "Soundness violation: unacceptable axioms used by `TwoVariableAMGM`: sorryAx.",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    }
+  ],
+  "source_map": [
+    {
+      "lean_start_line": 13,
+      "lean_end_line": 13,
+      "ir_node_id": "theorem_signature",
+      "role": "signature",
+      "source_span": {
+        "file": "T08_1.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "description": "theorem TwoVariableAMGM"
+    },
+    {
+      "lean_start_line": 14,
+      "lean_end_line": 15,
+      "ir_node_id": "have1",
+      "role": "have",
+      "source_span": {
+        "file": "T08_1.txt",
+        "line": 5,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": "Therefore 2 * a * b <= a^2 + b^2."
+      },
+      "description": "have h_therefore_1 : ((2 * a) * b) <= ((a ^ 2) + (b ^ 2))"
+    },
+    {
+      "lean_start_line": 16,
+      "lean_end_line": 16,
+      "ir_node_id": "conclusion",
+      "role": "conclusion",
+      "source_span": {
+        "file": "T08_1.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "description": "close theorem goal from final proof value"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+Theorem sum_rational_common_denom:
+Let a, b, c : Rat in Prop.         # Types: Nat, Int, Rat, Real, Prop (omit if no variables)
+Assume h1: c != 0 and a, b : Rat.    # ONLY hypotheses stated in the theorem
+Goal: a/c + b/c = (a + b)/c.          # Use ^ for power, = for equality, <=, >=, !=, and, or, implies(P,Q), exists(y,T,P)
+Therefore h1.                        # Or: Since h1, s1: <prop>.  /  Certify c1: <prop>.
+QED.

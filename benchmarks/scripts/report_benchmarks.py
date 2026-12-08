@@ -238,6 +238,24 @@ def recompute_suite_v1_run(entry: dict) -> dict:
             "E_minus_B": delta(pv("E_morph_discourse"), pv("B_assisted_lean")),
         }
     gate = load_json(REPO / entry["gate"]) if entry.get("gate") else None
+    if gate is None:
+        # The full stage does not write gate.json (the runner's integrity gate
+        # is pilot-only). Recompute the same criteria from the raw cells so a
+        # missing pilot gate is never mislabeled as FAILED.
+        api_err = sum(1 for c in cells.values() if c["api_error"])
+        unclassified = sum(
+            1 for c in cells.values() if not c["verified"] and not c["final_failure_category"]
+        )
+        expected = int(entry.get("problems_n", 0)) * len(entry.get("models", [])) * len(entry.get("arms", []))
+        gate = {
+            "passed": api_err == 0 and unclassified == 0 and expected == len(cells),
+            "derived_from_raw_rows": True,
+            "api_errors": api_err,
+            "unclassified_failures": unclassified,
+            "expected_cells": expected,
+            "present_cells": len(cells),
+            "criteria": "pilot-gate criteria recomputed from raw rows (full stage writes no gate.json)",
+        }
     return {
         "run_id": rid,
         "stage": entry.get("stage"),
@@ -717,7 +735,7 @@ def generate_small_model_results(recomputed: dict, manifests: dict, models: dict
                     f"### Run `{rid}` (stage: {run.get('stage')})",
                     "",
                     f"- Executed {run.get('utc')} · compiler `{(run.get('compiler_commit') or '?')[:7]}` · harness `{(run.get('harness_commit') or '?')[:7]}` · {run['n_cells']} cells · wall {wall_str}",
-                    f"- Integrity gate: {gate_str} · api-error cells: {run['api_errors']} · statement-check disagreements: {run['disagreements']}",
+                    f"- Integrity gate: {gate_str}{'' if gate.get('derived_from_raw_rows') else ' (pilot gate.json)'} · api-error cells: {run['api_errors']} · statement-check disagreements: {run['disagreements']}",
                     "- Arms D/F remain pending implementation; they are recorded as blockers in the frozen suite, never as passes.",
                     "- Full provenance (model digests, controls, host): `runs/" + str(rid) + "/provenance.json`.",
                     "",
@@ -826,6 +844,8 @@ def generate_readme_section(recomputed: dict, manifests: dict, models: dict, sui
     for rid, run in r7_runs.items():
         gate = run.get("gate") or {}
         gate_str = "gate PASSED" if gate.get("passed") else "**gate FAILED**"
+        if gate.get("derived_from_raw_rows"):
+            gate_str += " (derived from raw rows)"
         seg = []
         for tag in ("llama3.1:8b", "qwen3.5:9b", "qwen3.5:4b"):
             m = run["models"].get(tag)

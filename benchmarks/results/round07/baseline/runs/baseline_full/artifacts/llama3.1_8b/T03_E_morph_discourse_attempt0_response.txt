@@ -1,0 +1,6 @@
+Theorem Difference_of_Squares:
+Let a, b in Real.
+Assume h1: a, b in Real.
+Goal: (a + b)(a - b) = a^2 - b^2.
+Therefore (a + b)(a - b) = a^2 - b^2.
+QED.

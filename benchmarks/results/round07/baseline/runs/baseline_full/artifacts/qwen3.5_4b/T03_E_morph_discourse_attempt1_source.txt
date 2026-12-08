@@ -1,0 +1,6 @@
+Theorem diff_sq:
+Let a, b : Real in ().
+Assume h1: False.
+Goal: (a + b) * (a - b) = a ^ 2 - b ^ 2.
+Therefore Since h1: False, s1: (a + b) * (a - b) = a ^ 2 - b ^ 2.
+QED.

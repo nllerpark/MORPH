@@ -1,0 +1,6 @@
+Theorem Difference_of_Squares_of_Sums:
+Let a, b in Real.
+Assume h1: a, b in Real.
+Goal: (a + b)^2 - (a - b)^2 = 4ab.
+Therefore (a + b)^2 - (a - b)^2 = (a + b + a - b)(a + b - (a - b)) = (2a)(2b) = 4ab.
+QED.

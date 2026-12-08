@@ -1,0 +1,148 @@
+{
+  "status": "OPEN",
+  "theorem_name": "pythagorean_8_15_17",
+  "frontend": "discourse",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": false,
+    "TARGET_ELABORATED": false,
+    "KERNEL_VERIFIED": false,
+    "SEMANTICALLY_CERTIFIED": false,
+    "highest_stage": "SOURCE_VALIDATED"
+  },
+  "translation_certificate": null,
+  "frontend_cert": null,
+  "discourse_report": null,
+  "attribute_eval": null,
+  "dag_compression": null,
+  "context_scheduling": null,
+  "complexity_profile": null,
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "pythagorean_8_15_17",
+    "frontend": "discourse",
+    "uses_real": false,
+    "statement_hash": "da50c7d7ecb31c9fd514c0d9bc77c36c8a17ef0a52837eaf361b3f13207f3317",
+    "binders": [
+      {
+        "name": "a",
+        "ty": "Nat"
+      },
+      {
+        "name": "b",
+        "ty": "Nat"
+      },
+      {
+        "name": "c",
+        "ty": "Nat"
+      }
+    ],
+    "assumptions": [],
+    "conclusion": "((a ^ 2) + (b ^ 2)) = (c ^ 2)",
+    "nodes": [],
+    "typeclass_constraints": [],
+    "schedule_order": [],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @pythagorean_8_15_17(%a : Nat, %b : Nat, %c : Nat) -> Proof[((a ^ 2) + (b ^ 2)) = (c ^ 2)] {\n}",
+  "lean_code": "",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": false,
+    "statement_hash": "f10d2b22f6e4f1247b95cab23ed6520e77613d07c9aa1e263c6803cf2677f0fa",
+    "proof_hash": "da50c7d7ecb31c9fd514c0d9bc77c36c8a17ef0a52837eaf361b3f13207f3317",
+    "discrepancies": [
+      "Binder count mismatch: statement declares 0, proof declares 3.",
+      "Canonical statement mismatch:\n  statement: ((8 ^ 2) + (15 ^ 2)) = (17 ^ 2)\n  proof:     forall a : Nat, forall b : Nat, forall c : Nat, ((a ^ 2) + (b ^ 2)) = (c ^ 2)"
+    ],
+    "semantic_note": "",
+    "elaborated_lean_type": null,
+    "independent_audit_passed": false,
+    "equivalence_certified": false,
+    "hazards": []
+  },
+  "axiom_audit": null,
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "DISCOURSE_PROP_SYNTAX",
+      "severity": "error",
+      "message": "Could not parse proposition `a = 8 \u2227 b = 15 \u2227 c = 17`: invalid character '\u2227' (U+2227)",
+      "span": {
+        "file": "T37_1.txt",
+        "line": 3,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": "a = 8 \u2227 b = 15 \u2227 c = 17"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "DISCOURSE_PROP_SYNTAX",
+      "severity": "error",
+      "message": "Could not parse proposition `(8^2 + 15^2) = (64 + 225) = 289, and 17^2 = 289, so 8^2 + 15^2 = 17^2`: invalid syntax",
+      "span": {
+        "file": "T37_1.txt",
+        "line": 5,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": "(8^2 + 15^2) = (64 + 225) = 289, and 17^2 = 289, so 8^2 + 15^2 = 17^2"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Binder count mismatch: statement declares 0, proof declares 3.",
+      "span": {
+        "file": "T37_1.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    },
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Canonical statement mismatch:\n  statement: ((8 ^ 2) + (15 ^ 2)) = (17 ^ 2)\n  proof:     forall a : Nat, forall b : Nat, forall c : Nat, ((a ^ 2) + (b ^ 2)) = (c ^ 2)",
+      "span": {
+        "file": "T37_1.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    }
+  ],
+  "source_map": []
+}

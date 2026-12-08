@@ -1,0 +1,111 @@
+{
+  "status": "OPEN",
+  "theorem_name": "T21_thm",
+  "frontend": "python",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": false,
+    "TARGET_ELABORATED": false,
+    "KERNEL_VERIFIED": false,
+    "SEMANTICALLY_CERTIFIED": false,
+    "highest_stage": "SOURCE_VALIDATED"
+  },
+  "translation_certificate": null,
+  "frontend_cert": null,
+  "discourse_report": null,
+  "attribute_eval": null,
+  "dag_compression": null,
+  "context_scheduling": null,
+  "complexity_profile": null,
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "T21_thm",
+    "frontend": "python",
+    "uses_real": false,
+    "statement_hash": "2371e7cee4dece3767b8da7b18d93676e427f464e3706389f516dfd5e2aa1e38",
+    "binders": [
+      {
+        "name": "a",
+        "ty": "Int"
+      },
+      {
+        "name": "b",
+        "ty": "Int"
+      },
+      {
+        "name": "c",
+        "ty": "Int"
+      }
+    ],
+    "assumptions": [
+      {
+        "name": "h",
+        "prop": "a <= b"
+      }
+    ],
+    "conclusion": "(h + c) <= (b + c)",
+    "nodes": [
+      {
+        "op": "morph.have",
+        "node_id": "have1",
+        "scope_id": 0,
+        "proof_name": "h1",
+        "prop": "(h + c) <= (b + c)",
+        "rule": "auto",
+        "goal_class": "general",
+        "theorem_ref": null,
+        "theorem_args": [],
+        "witness": null,
+        "deps": [
+          "h"
+        ]
+      }
+    ],
+    "typeclass_constraints": [],
+    "schedule_order": [],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @T21_thm(%a : Int, %b : Int, %c : Int, %h : Proof[a <= b]) -> Proof[(h + c) <= (b + c)] {\n  %h1 : Proof[(h + c) <= (b + c)] = morph.have<auto:general> using [%h]\n}",
+  "lean_code": "",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": false,
+    "statement_hash": "8b0e5ce37ba547a9b1c5599c6da439fd17fb5cbbfeb0cccb2dfc5d3e4ca78077",
+    "proof_hash": "2371e7cee4dece3767b8da7b18d93676e427f464e3706389f516dfd5e2aa1e38",
+    "discrepancies": [
+      "Canonical statement mismatch:\n  statement: forall a : Int, forall b : Int, forall c : Int, (a <= b => (a + c) <= (b + c))\n  proof:     forall a : Int, forall b : Int, forall c : Int, (a <= b => (h + c) <= (b + c))"
+    ],
+    "semantic_note": "",
+    "elaborated_lean_type": null,
+    "independent_audit_passed": false,
+    "equivalence_certified": false,
+    "hazards": []
+  },
+  "axiom_audit": null,
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Canonical statement mismatch:\n  statement: forall a : Int, forall b : Int, forall c : Int, (a <= b => (a + c) <= (b + c))\n  proof:     forall a : Int, forall b : Int, forall c : Int, (a <= b => (h + c) <= (b + c))",
+      "span": {
+        "file": "T21_1.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 4,
+        "end_col": 14,
+        "frontend": "python",
+        "snippet": "def T21_thm(a: Int, b: Int, c: Int) -> Prop:"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    }
+  ],
+  "source_map": []
+}

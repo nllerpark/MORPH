@@ -1,0 +1,158 @@
+{
+  "status": "OPEN",
+  "theorem_name": "cube_sum_identity",
+  "frontend": "discourse",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": false,
+    "TARGET_ELABORATED": false,
+    "KERNEL_VERIFIED": false,
+    "SEMANTICALLY_CERTIFIED": false,
+    "highest_stage": "SOURCE_VALIDATED"
+  },
+  "translation_certificate": null,
+  "frontend_cert": null,
+  "discourse_report": null,
+  "attribute_eval": null,
+  "dag_compression": null,
+  "context_scheduling": null,
+  "complexity_profile": null,
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "cube_sum_identity",
+    "frontend": "discourse",
+    "uses_real": false,
+    "statement_hash": "6fa1c323d6c20c97432d15fa847495ad8d654e35abf1d3abf79af73abaec07f8",
+    "binders": [
+      {
+        "name": "a",
+        "ty": "Nat"
+      },
+      {
+        "name": "b",
+        "ty": "Nat"
+      },
+      {
+        "name": "c",
+        "ty": "Nat"
+      },
+      {
+        "name": "d",
+        "ty": "Nat"
+      }
+    ],
+    "assumptions": [
+      {
+        "name": "h1",
+        "prop": "(((a = 3 and b = 4) and c = 5) and d = 6)"
+      }
+    ],
+    "conclusion": "(((a ^ 3) + (b ^ 3)) + (c ^ 3)) = (d ^ 3)",
+    "nodes": [],
+    "typeclass_constraints": [],
+    "schedule_order": [],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @cube_sum_identity(%a : Nat, %b : Nat, %c : Nat, %d : Nat, %h1 : Proof[(((a = 3 and b = 4) and c = 5) and d = 6)]) -> Proof[(((a ^ 3) + (b ^ 3)) + (c ^ 3)) = (d ^ 3)] {\n}",
+  "lean_code": "",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": false,
+    "statement_hash": "e042a4ccc731c9162810c4b5d0d8e8536b910f79e6ec0bdbc930b092f2caac47",
+    "proof_hash": "6fa1c323d6c20c97432d15fa847495ad8d654e35abf1d3abf79af73abaec07f8",
+    "discrepancies": [
+      "Binder count mismatch: statement declares 0, proof declares 4.",
+      "Assumption count mismatch: statement has 0, proof has 1 (hidden or dropped assumptions forbidden).",
+      "Canonical statement mismatch:\n  statement: (((3 ^ 3) + (4 ^ 3)) + (5 ^ 3)) = (6 ^ 3)\n  proof:     forall a : Nat, forall b : Nat, forall c : Nat, forall d : Nat, ((((a = 3 and b = 4) and c = 5) and d = 6) => (((a ^ 3) + (b ^ 3)) + (c ^ 3)) = (d ^ 3))"
+    ],
+    "semantic_note": "",
+    "elaborated_lean_type": null,
+    "independent_audit_passed": false,
+    "equivalence_certified": false,
+    "hazards": []
+  },
+  "axiom_audit": null,
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "DISCOURSE_PROP_SYNTAX",
+      "severity": "error",
+      "message": "Could not parse proposition `(3)^3 + (4)^3 + (5)^3 = 27 + 64 + 125 = 216 and (6)^3 = 216, so 27 + 64 + 125 = 216 implies a^3 + b^3 + c^3 = d^3`: invalid syntax",
+      "span": {
+        "file": "T39_0.txt",
+        "line": 5,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": "(3)^3 + (4)^3 + (5)^3 = 27 + 64 + 125 = 216 and (6)^3 = 216, so 27 + 64 + 125 = 216 implies a^3 + b^3 + c^3 = d^3"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Binder count mismatch: statement declares 0, proof declares 4.",
+      "span": {
+        "file": "T39_0.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    },
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Assumption count mismatch: statement has 0, proof has 1 (hidden or dropped assumptions forbidden).",
+      "span": {
+        "file": "T39_0.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    },
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Canonical statement mismatch:\n  statement: (((3 ^ 3) + (4 ^ 3)) + (5 ^ 3)) = (6 ^ 3)\n  proof:     forall a : Nat, forall b : Nat, forall c : Nat, forall d : Nat, ((((a = 3 and b = 4) and c = 5) and d = 6) => (((a ^ 3) + (b ^ 3)) + (c ^ 3)) = (d ^ 3))",
+      "span": {
+        "file": "T39_0.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    }
+  ],
+  "source_map": []
+}

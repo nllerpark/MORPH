@@ -1,0 +1,304 @@
+{
+  "status": "PROVED",
+  "theorem_name": "difference_of_squares",
+  "frontend": "discourse",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": true,
+    "TARGET_ELABORATED": true,
+    "KERNEL_VERIFIED": true,
+    "SEMANTICALLY_CERTIFIED": true,
+    "highest_stage": "SEMANTICALLY_CERTIFIED"
+  },
+  "translation_certificate": {
+    "supported": true,
+    "reason": "Certified within Morph.Cert arithmetic/quantifier fragment.",
+    "binder_map": [],
+    "src_lean": "(.forallP \"a\" .rat (.forallP \"b\" .rat (.rel .eq (.mul (.add (.var \"a\") (.var \"b\")) (.sub (.var \"a\") (.var \"b\"))) (.sub (.sq (.var \"a\")) (.sq (.var \"b\"))))))",
+    "tgt_lean": "(.forallP \"a\" .rat (.forallP \"b\" .rat (.rel .eq (.mul (.add (.var \"a\") (.var \"b\")) (.sub (.var \"a\") (.var \"b\"))) (.sub (.pow2 (.var \"a\")) (.pow2 (.var \"b\"))))))",
+    "cert_lean": "{ initialBinders := [], propCert := (.forallP .ratToRat (.forallP .ratToRat (.relDirect (.mul (.add .var .var) (.sub .var .var)) (.sub (.sqToPow2 .var) (.sqToPow2 .var))))) }"
+  },
+  "frontend_cert": {
+    "frontend": "discourse",
+    "source_sha256": "527ad8213a19eff2d75fa175",
+    "ast_debruijn_hash": "5584912e701209cafdd47c53",
+    "ir_debruijn_hash": "5584912e701209cafdd47c53",
+    "transducer_preserves_statement": true,
+    "binder_count": 2,
+    "assumption_count": 0,
+    "tcb_boundary_note": "AST->DeBruijn->IR statement correspondence is hash-verified and backed by `MorphDiscourse.transduceProp_preserves_denotation`; character lexing in the surface frontend remains in the minimal trusted parser boundary."
+  },
+  "discourse_report": {
+    "ok": true,
+    "theorem_name": "difference_of_squares",
+    "drs": {
+      "U": [
+        {
+          "name": "a",
+          "type": "Real",
+          "scope_id": 0,
+          "role": "binder"
+        },
+        {
+          "name": "b",
+          "type": "Real",
+          "scope_id": 0,
+          "role": "binder"
+        }
+      ],
+      "C": [],
+      "H": [],
+      "B": [
+        {
+          "scope_id": 0,
+          "kind": "root",
+          "parent_id": null,
+          "active": true
+        }
+      ],
+      "E": [
+        {
+          "name": "h_therefore_1",
+          "prop": "((a + b) * (a - b)) = ((a ^ 2) - (b ^ 2))",
+          "scope_id": 0,
+          "rule": "auto",
+          "discharged": false
+        }
+      ],
+      "O": []
+    },
+    "num_derivations": 5,
+    "anaphora": [],
+    "ambiguities": [],
+    "diagnostics": []
+  },
+  "attribute_eval": {
+    "ok": true,
+    "num_nodes": 2,
+    "constraints": [],
+    "obligations": [],
+    "diagnostics": []
+  },
+  "dag_compression": {
+    "nodes_before": 1,
+    "nodes_after": 1,
+    "duplicates_removed": 0,
+    "rewritten_refs": 0,
+    "reduction_ratio": 0.0,
+    "ir_bytes_before": 209,
+    "ir_bytes_after": 209
+  },
+  "context_scheduling": {
+    "peak_live_before": 0,
+    "peak_live_after": 0,
+    "peak_reduction": 0,
+    "avg_live_before": 0.0,
+    "avg_live_after": 0.0,
+    "nodes_reordered": 0,
+    "admissibility_preserved": true
+  },
+  "complexity_profile": {
+    "theorem_name": "difference_of_squares",
+    "math_cost": 4,
+    "source_admin_cost": 2,
+    "target_lean_admin_cost": 13,
+    "admin_transfer_ratio": 6.5,
+    "dep_depth": 1,
+    "dep_width": 1,
+    "peak_live_context": 0,
+    "avg_live_context": 0.0,
+    "total_ir_nodes": 1,
+    "have_nodes": 1,
+    "unique_subproofs": 1,
+    "source_bytes": 131,
+    "ir_bytes": 209,
+    "lean_bytes": 995,
+    "compression_ratio_bytes": 0.132,
+    "source_shannon_bits": 596.462,
+    "lean_shannon_bits": 4978.11,
+    "prism_chain": {
+      "X_source_bytes": 131,
+      "Y_canonical_ir_bytes": 209,
+      "L_lambda_lean_bytes": 995,
+      "T_tau_est_source_tokens": 32,
+      "T_tau_est_lean_tokens": 149,
+      "P_ir_nodes": 1,
+      "C_peak_live_context": 0
+    }
+  },
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "difference_of_squares",
+    "frontend": "discourse",
+    "uses_real": true,
+    "statement_hash": "2388243cd15990248dba73b9cccbc5bc20cc7ee564b03cdf6096839c94e8d407",
+    "binders": [
+      {
+        "name": "a",
+        "ty": "Real"
+      },
+      {
+        "name": "b",
+        "ty": "Real"
+      }
+    ],
+    "assumptions": [],
+    "conclusion": "((a + b) * (a - b)) = ((a ^ 2) - (b ^ 2))",
+    "nodes": [
+      {
+        "op": "morph.have",
+        "node_id": "have1",
+        "scope_id": 0,
+        "proof_name": "h_therefore_1",
+        "prop": "((a + b) * (a - b)) = ((a ^ 2) - (b ^ 2))",
+        "rule": "auto",
+        "goal_class": "poly_eq",
+        "theorem_ref": null,
+        "theorem_args": [],
+        "witness": null,
+        "deps": []
+      }
+    ],
+    "typeclass_constraints": [],
+    "schedule_order": [
+      "have1"
+    ],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @difference_of_squares(%a : Real, %b : Real) -> Proof[((a + b) * (a - b)) = ((a ^ 2) - (b ^ 2))] {\n  %h_therefore_1 : Proof[((a + b) * (a - b)) = ((a ^ 2) - (b ^ 2))] = morph.have<auto:poly_eq>\n}",
+  "lean_code": "-- source fingerprint: 527ad8213a19eff2d75fa175b24b093406e6f41bdecc8015cdf25e9efadfc1ac\n-- morph statement hash: 2388243cd15990248dba73b9cccbc5bc20cc7ee564b03cdf6096839c94e8d407\n-- morph profile: lean-mathlib\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Positivity\nimport Mathlib.Tactic.FieldSimp\nimport Mathlib.Tactic.NormNum\nimport Mathlib.Data.Real.Basic\n\nnamespace MorphGenerated\n\ntheorem difference_of_squares (a : \u211d) (b : \u211d) : (((a + b) * (a - b)) = ((a ^ 2) - (b ^ 2))) := by\n  have h_therefore_1 : (((a + b) * (a - b)) = ((a ^ 2) - (b ^ 2))) := by\n    ring\n  exact h_therefore_1\n\n#check @difference_of_squares\n#print axioms difference_of_squares\n\ntheorem difference_of_squares_stmt_iff : ((\u2200 (a : \u211d), (\u2200 (b : \u211d), (((a + b) * (a - b)) = ((a ^ 2) - (b ^ 2)))))) \u2194 ((\u2200 (a : \u211d), (\u2200 (b : \u211d), (((a + b) * (a - b)) = ((a ^ 2) - (b ^ 2)))))) := by\n  first | exact Iff.rfl | rfl | (constructor <;> intro h <;> exact h)\n\nend MorphGenerated\n",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": true,
+    "statement_hash": "2388243cd15990248dba73b9cccbc5bc20cc7ee564b03cdf6096839c94e8d407",
+    "proof_hash": "2388243cd15990248dba73b9cccbc5bc20cc7ee564b03cdf6096839c94e8d407",
+    "discrepancies": [],
+    "semantic_note": "Exact alpha-canonical AST equivalence verified.",
+    "elaborated_lean_type": "\u2200 (a b : \u211d), (a + b) * (a - b) = a ^ 2 - b ^ 2",
+    "independent_audit_passed": true,
+    "equivalence_certified": true,
+    "hazards": []
+  },
+  "axiom_audit": {
+    "theorem_name": "difference_of_squares",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden_axioms": [],
+    "forbidden_tokens": [],
+    "clean": true
+  },
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: ",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 9,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: Unused tactic linter: `rfl` does nothing",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 22,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: Unused tactic linter: `(constructor <;> intro h <;> exact h)` does nothing",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 22,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: this tactic is never executed",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 22,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: this tactic is never executed",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 22,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    }
+  ],
+  "source_map": [
+    {
+      "lean_start_line": 13,
+      "lean_end_line": 13,
+      "ir_node_id": "theorem_signature",
+      "role": "signature",
+      "source_span": {
+        "file": "T03_1.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "description": "theorem difference_of_squares"
+    },
+    {
+      "lean_start_line": 14,
+      "lean_end_line": 15,
+      "ir_node_id": "have1",
+      "role": "have",
+      "source_span": {
+        "file": "T03_1.txt",
+        "line": 4,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": "Therefore (a + b) * (a - b) = a^2 - b^2."
+      },
+      "description": "have h_therefore_1 : ((a + b) * (a - b)) = ((a ^ 2) - (b ^ 2))"
+    },
+    {
+      "lean_start_line": 16,
+      "lean_end_line": 16,
+      "ir_node_id": "conclusion",
+      "role": "conclusion",
+      "source_span": {
+        "file": "T03_1.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "description": "close theorem goal from final proof value"
+    }
+  ]
+}

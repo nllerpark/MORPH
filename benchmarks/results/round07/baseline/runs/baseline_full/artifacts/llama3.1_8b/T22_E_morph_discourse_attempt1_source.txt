@@ -1,0 +1,6 @@
+Theorem DoubleNegationIdentity:
+Let x in Z.
+Assume h1: x in Z.
+Goal: -(-x) = x.
+Therefore -(-x) = x.
+QED.

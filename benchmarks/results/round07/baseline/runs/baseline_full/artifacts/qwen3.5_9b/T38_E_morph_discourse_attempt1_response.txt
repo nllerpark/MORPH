@@ -1,0 +1,10 @@
+```discourse
+Theorem pythagorean_17_144_145:
+Let a, b, c in Nat.
+Assume h1: a = 17 and b = 144 and c = 145.
+Goal: a^2 + b^2 = c^2.
+Therefore (17)^2 + (144)^2 = (145)^2.
+Since 17^2 = 289, 144^2 = 20736, and 145^2 = 21025, we have 289 + 20736 = 21025.
+Certify c1: 289 + 20736 = 21025.
+QED.
+```

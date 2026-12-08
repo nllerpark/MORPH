@@ -1,0 +1,8 @@
+Theorem ThreeVariableCyclicInequality:
+Let a, b, c in Real.
+Assume h1: a^2 >= 0 and b^2 >= 0 and c^2 >= 0.
+Goal: ab + bc + ca <= a^2 + b^2 + c^2.
+Therefore (a^2 + b^2 + c^2) - (ab + bc + ca) >= 0.
+Since h1, s1: (a - b)^2 + (b - c)^2 + (c - a)^2 >= 0.
+Certify c1: ab + bc + ca <= a^2 + b^2 + c^2.
+QED.

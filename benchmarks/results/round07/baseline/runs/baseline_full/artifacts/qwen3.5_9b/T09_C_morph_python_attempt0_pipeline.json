@@ -1,0 +1,190 @@
+{
+  "status": "OPEN",
+  "theorem_name": "T09_thm",
+  "frontend": "python",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": false,
+    "TARGET_ELABORATED": false,
+    "KERNEL_VERIFIED": false,
+    "SEMANTICALLY_CERTIFIED": false,
+    "highest_stage": "SOURCE_VALIDATED"
+  },
+  "translation_certificate": null,
+  "frontend_cert": null,
+  "discourse_report": null,
+  "attribute_eval": null,
+  "dag_compression": null,
+  "context_scheduling": null,
+  "complexity_profile": null,
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "T09_thm",
+    "frontend": "python",
+    "uses_real": true,
+    "statement_hash": "a9ed1dd7cd435daa58083aea35017d6636447ee7fccd4e58b054154c812026ff",
+    "binders": [
+      {
+        "name": "a",
+        "ty": "Real"
+      },
+      {
+        "name": "b",
+        "ty": "Real"
+      }
+    ],
+    "assumptions": [
+      {
+        "name": "h",
+        "prop": "((4 * a) * b) <= ((a + b) ^ 2)"
+      }
+    ],
+    "conclusion": "True",
+    "nodes": [
+      {
+        "op": "morph.case_split",
+        "node_id": "cases1",
+        "scope_id": 0,
+        "proof_name": "h_cases_1",
+        "condition": "0 <= (a + b)",
+        "pos_name": "hp",
+        "neg_name": "h_neg",
+        "then_scope_id": 1,
+        "else_scope_id": 2,
+        "then_nodes": [
+          {
+            "op": "morph.have",
+            "node_id": "have2",
+            "scope_id": 1,
+            "proof_name": "h1",
+            "prop": "0 <= ((a - b) ^ 2)",
+            "rule": "auto",
+            "goal_class": "general",
+            "theorem_ref": null,
+            "theorem_args": [],
+            "witness": null,
+            "deps": [
+              "hp"
+            ]
+          },
+          {
+            "op": "morph.certify",
+            "node_id": "cert3",
+            "scope_id": 1,
+            "proof_name": "h2",
+            "prop": "((4 * a) * b) <= ((a + b) ^ 2)",
+            "deps": []
+          }
+        ],
+        "else_nodes": [],
+        "goal": null,
+        "deps": []
+      },
+      {
+        "op": "morph.case_split",
+        "node_id": "cases4",
+        "scope_id": 0,
+        "proof_name": "h_cases_2",
+        "condition": "(a + b) < 0",
+        "pos_name": "h_pos",
+        "neg_name": "hn",
+        "then_scope_id": 3,
+        "else_scope_id": 4,
+        "then_nodes": [],
+        "else_nodes": [
+          {
+            "op": "morph.have",
+            "node_id": "have5",
+            "scope_id": 4,
+            "proof_name": "h1",
+            "prop": "0 <= ((a - b) ^ 2)",
+            "rule": "auto",
+            "goal_class": "general",
+            "theorem_ref": null,
+            "theorem_args": [],
+            "witness": null,
+            "deps": [
+              "hn"
+            ]
+          },
+          {
+            "op": "morph.certify",
+            "node_id": "cert6",
+            "scope_id": 4,
+            "proof_name": "h2",
+            "prop": "((4 * a) * b) <= ((a + b) ^ 2)",
+            "deps": []
+          }
+        ],
+        "goal": null,
+        "deps": []
+      }
+    ],
+    "typeclass_constraints": [],
+    "schedule_order": [],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @T09_thm(%a : Real, %b : Real, %h : Proof[((4 * a) * b) <= ((a + b) ^ 2)]) -> Proof[True] {\n  %h_cases_1 = morph.case_split (0 <= (a + b)) {\n    ^pos(%hp):\n      %h1 : Proof[0 <= ((a - b) ^ 2)] = morph.have<auto:general> using [%hp]\n      %h2 : Proof[((4 * a) * b) <= ((a + b) ^ 2)] = morph.certify<exact>\n    ^neg(%h_neg):\n  }\n  %h_cases_2 = morph.case_split ((a + b) < 0) {\n    ^pos(%h_pos):\n    ^neg(%hn):\n      %h1 : Proof[0 <= ((a - b) ^ 2)] = morph.have<auto:general> using [%hn]\n      %h2 : Proof[((4 * a) * b) <= ((a + b) ^ 2)] = morph.certify<exact>\n  }\n}",
+  "lean_code": "",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": false,
+    "statement_hash": "f1a0c4c71ef62e56e8d2c3272ed022520de06a658ba8ddf17d84f492e522e233",
+    "proof_hash": "a9ed1dd7cd435daa58083aea35017d6636447ee7fccd4e58b054154c812026ff",
+    "discrepancies": [
+      "Assumption count mismatch: statement has 0, proof has 1 (hidden or dropped assumptions forbidden).",
+      "Canonical statement mismatch:\n  statement: forall a : Real, forall b : Real, ((4 * a) * b) <= ((a + b) ^ 2)\n  proof:     forall a : Real, forall b : Real, (((4 * a) * b) <= ((a + b) ^ 2) => True)"
+    ],
+    "semantic_note": "",
+    "elaborated_lean_type": null,
+    "independent_audit_passed": false,
+    "equivalence_certified": false,
+    "hazards": []
+  },
+  "axiom_audit": null,
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Assumption count mismatch: statement has 0, proof has 1 (hidden or dropped assumptions forbidden).",
+      "span": {
+        "file": "T09_0.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 11,
+        "end_col": 16,
+        "frontend": "python",
+        "snippet": "def T09_thm(a: Real, b: Real) -> Prop:"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    },
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Canonical statement mismatch:\n  statement: forall a : Real, forall b : Real, ((4 * a) * b) <= ((a + b) ^ 2)\n  proof:     forall a : Real, forall b : Real, (((4 * a) * b) <= ((a + b) ^ 2) => True)",
+      "span": {
+        "file": "T09_0.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 11,
+        "end_col": 16,
+        "frontend": "python",
+        "snippet": "def T09_thm(a: Real, b: Real) -> Prop:"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    }
+  ],
+  "source_map": []
+}

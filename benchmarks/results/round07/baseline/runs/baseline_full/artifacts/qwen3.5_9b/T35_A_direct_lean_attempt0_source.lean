@@ -1,0 +1,2 @@
+theorem pythagorean_triple_3_4_5 : 3^2 + 4^2 = 5^2 := by
+  norm_num

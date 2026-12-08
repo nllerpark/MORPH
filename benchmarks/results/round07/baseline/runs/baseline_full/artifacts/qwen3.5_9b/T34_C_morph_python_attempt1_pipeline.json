@@ -1,0 +1,355 @@
+{
+  "status": "OPEN",
+  "theorem_name": "T34_thm",
+  "frontend": "python",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": true,
+    "TARGET_ELABORATED": false,
+    "KERNEL_VERIFIED": false,
+    "SEMANTICALLY_CERTIFIED": false,
+    "highest_stage": "IR_VALIDATED"
+  },
+  "translation_certificate": {
+    "supported": false,
+    "reason": "Theorem uses constructs outside the certified arithmetic/first-order fragment (e.g., Mathlib spaces, matrices, finite sums, or abstract Prop variables).",
+    "binder_map": [],
+    "src_lean": "",
+    "tgt_lean": "",
+    "cert_lean": ""
+  },
+  "frontend_cert": {
+    "frontend": "python",
+    "source_sha256": "8d7a1a36950bf200bc0f3c1d",
+    "ast_debruijn_hash": "cec9181f4b0b39d760b562c9",
+    "ir_debruijn_hash": "cec9181f4b0b39d760b562c9",
+    "transducer_preserves_statement": true,
+    "binder_count": 3,
+    "assumption_count": 1,
+    "tcb_boundary_note": "AST->DeBruijn->IR statement correspondence is hash-verified and backed by `MorphDiscourse.transduceProp_preserves_denotation`; character lexing in the surface frontend remains in the minimal trusted parser boundary."
+  },
+  "discourse_report": null,
+  "attribute_eval": {
+    "ok": true,
+    "num_nodes": 4,
+    "constraints": [],
+    "obligations": [],
+    "diagnostics": []
+  },
+  "dag_compression": {
+    "nodes_before": 3,
+    "nodes_after": 3,
+    "duplicates_removed": 0,
+    "rewritten_refs": 0,
+    "reduction_ratio": 0.0,
+    "ir_bytes_before": 292,
+    "ir_bytes_after": 292
+  },
+  "context_scheduling": {
+    "peak_live_before": 0,
+    "peak_live_after": 0,
+    "peak_reduction": 0,
+    "avg_live_before": 0.0,
+    "avg_live_after": 0.0,
+    "nodes_reordered": 0,
+    "admissibility_preserved": true
+  },
+  "complexity_profile": {
+    "theorem_name": "T34_thm",
+    "math_cost": 8,
+    "source_admin_cost": 2,
+    "target_lean_admin_cost": 11,
+    "admin_transfer_ratio": 5.5,
+    "dep_depth": 1,
+    "dep_width": 3,
+    "peak_live_context": 0,
+    "avg_live_context": 0.0,
+    "total_ir_nodes": 3,
+    "have_nodes": 3,
+    "unique_subproofs": 3,
+    "source_bytes": 193,
+    "ir_bytes": 292,
+    "lean_bytes": 953,
+    "compression_ratio_bytes": 0.203,
+    "source_shannon_bits": 858.25,
+    "lean_shannon_bits": 4682.159,
+    "prism_chain": {
+      "X_source_bytes": 193,
+      "Y_canonical_ir_bytes": 292,
+      "L_lambda_lean_bytes": 953,
+      "T_tau_est_source_tokens": 34,
+      "T_tau_est_lean_tokens": 146,
+      "P_ir_nodes": 3,
+      "C_peak_live_context": 0
+    }
+  },
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "T34_thm",
+    "frontend": "python",
+    "uses_real": false,
+    "statement_hash": "6e20fd58b6ed5435628bd4dcb65c738ea6be0e659c5e9733f778e7232ab010e6",
+    "binders": [
+      {
+        "name": "P",
+        "ty": "Prop"
+      },
+      {
+        "name": "Q",
+        "ty": "Prop"
+      },
+      {
+        "name": "R",
+        "ty": "Prop"
+      }
+    ],
+    "assumptions": [
+      {
+        "name": "h",
+        "prop": "((P and Q) and R)"
+      }
+    ],
+    "conclusion": "(P and (Q and R))",
+    "nodes": [
+      {
+        "op": "morph.have",
+        "node_id": "have1",
+        "scope_id": 0,
+        "proof_name": "h1",
+        "prop": "P",
+        "rule": "auto",
+        "goal_class": "logic_prop",
+        "theorem_ref": null,
+        "theorem_args": [],
+        "witness": null,
+        "deps": [
+          "h"
+        ]
+      },
+      {
+        "op": "morph.have",
+        "node_id": "have2",
+        "scope_id": 0,
+        "proof_name": "h2",
+        "prop": "Q",
+        "rule": "auto",
+        "goal_class": "logic_prop",
+        "theorem_ref": null,
+        "theorem_args": [],
+        "witness": null,
+        "deps": [
+          "h"
+        ]
+      },
+      {
+        "op": "morph.have",
+        "node_id": "have3",
+        "scope_id": 0,
+        "proof_name": "h3",
+        "prop": "R",
+        "rule": "auto",
+        "goal_class": "logic_prop",
+        "theorem_ref": null,
+        "theorem_args": [],
+        "witness": null,
+        "deps": [
+          "h"
+        ]
+      }
+    ],
+    "typeclass_constraints": [],
+    "schedule_order": [
+      "have1",
+      "have2",
+      "have3"
+    ],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @T34_thm(%P : Prop, %Q : Prop, %R : Prop, %h : Proof[((P and Q) and R)]) -> Proof[(P and (Q and R))] {\n  %h1 : Proof[P] = morph.have<auto:logic_prop> using [%h]\n  %h2 : Proof[Q] = morph.have<auto:logic_prop> using [%h]\n  %h3 : Proof[R] = morph.have<auto:logic_prop> using [%h]\n}",
+  "lean_code": "-- source fingerprint: 8d7a1a36950bf200bc0f3c1d69ae0e6f8214cdd77986c2260a8ebc53bae7350d\n-- morph statement hash: 6e20fd58b6ed5435628bd4dcb65c738ea6be0e659c5e9733f778e7232ab010e6\n-- morph profile: lean-mathlib\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Positivity\nimport Mathlib.Tactic.FieldSimp\nimport Mathlib.Tactic.NormNum\n\nnamespace MorphGenerated\n\ntheorem T34_thm (P : Prop) (Q : Prop) (R : Prop) (h : ((P \u2227 Q) \u2227 R)) : (P \u2227 (Q \u2227 R)) := by\n  have h1 : P := by\n    tauto\n  have h2 : Q := by\n    tauto\n  have h3 : R := by\n    tauto\n  nlinarith\n\n#check @T34_thm\n#print axioms T34_thm\n\ntheorem T34_thm_stmt_iff : ((\u2200 (P : Prop), (\u2200 (Q : Prop), (\u2200 (R : Prop), (((P \u2227 Q) \u2227 R) \u2192 (P \u2227 (Q \u2227 R))))))) \u2194 ((\u2200 (P : Prop), (\u2200 (Q : Prop), (\u2200 (R : Prop), (((P \u2227 Q) \u2227 R) \u2192 (P \u2227 (Q \u2227 R))))))) := by\n  first | exact Iff.rfl | rfl | (constructor <;> intro h <;> exact h)\n\nend MorphGenerated\n",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": true,
+    "statement_hash": "6e20fd58b6ed5435628bd4dcb65c738ea6be0e659c5e9733f778e7232ab010e6",
+    "proof_hash": "6e20fd58b6ed5435628bd4dcb65c738ea6be0e659c5e9733f778e7232ab010e6",
+    "discrepancies": [],
+    "semantic_note": "Exact alpha-canonical AST equivalence verified.",
+    "elaborated_lean_type": "\u2200 (P Q R : Prop), (P \u2227 Q) \u2227 R \u2192 P \u2227 Q \u2227 R",
+    "independent_audit_passed": true,
+    "equivalence_certified": false,
+    "hazards": []
+  },
+  "axiom_audit": {
+    "theorem_name": "T34_thm",
+    "axioms": [
+      "sorryAx"
+    ],
+    "forbidden_axioms": [
+      "sorryAx"
+    ],
+    "forbidden_tokens": [],
+    "clean": false
+  },
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "error",
+      "message": "Formal verification failed at `close theorem goal: (P and (Q and R))`: linarith failed to find a contradiction",
+      "span": {
+        "file": "T34_1.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 6,
+        "end_col": 30,
+        "frontend": "python",
+        "snippet": "def T34_thm(P: Prop, Q: Prop, R: Prop) -> Prop:"
+      },
+      "ir_node_id": "conclusion",
+      "lean_line": 19,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: Unused tactic linter: `rfl` does nothing",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 25,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: Unused tactic linter: `(constructor <;> intro h <;> exact h)` does nothing",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 25,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: this tactic is never executed",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 25,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: this tactic is never executed",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 25,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "FORBIDDEN_AXIOM",
+      "severity": "error",
+      "message": "Soundness violation: unacceptable axioms used by `T34_thm`: sorryAx.",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    }
+  ],
+  "source_map": [
+    {
+      "lean_start_line": 12,
+      "lean_end_line": 12,
+      "ir_node_id": "theorem_signature",
+      "role": "signature",
+      "source_span": {
+        "file": "T34_1.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 6,
+        "end_col": 30,
+        "frontend": "python",
+        "snippet": "def T34_thm(P: Prop, Q: Prop, R: Prop) -> Prop:"
+      },
+      "description": "theorem T34_thm"
+    },
+    {
+      "lean_start_line": 13,
+      "lean_end_line": 14,
+      "ir_node_id": "have1",
+      "role": "have",
+      "source_span": {
+        "file": "T34_1.py",
+        "line": 3,
+        "col": 5,
+        "end_line": 3,
+        "end_col": 28,
+        "frontend": "python",
+        "snippet": "h1 = have(P, using=[h])"
+      },
+      "description": "have h1 : P"
+    },
+    {
+      "lean_start_line": 15,
+      "lean_end_line": 16,
+      "ir_node_id": "have2",
+      "role": "have",
+      "source_span": {
+        "file": "T34_1.py",
+        "line": 4,
+        "col": 5,
+        "end_line": 4,
+        "end_col": 28,
+        "frontend": "python",
+        "snippet": "h2 = have(Q, using=[h])"
+      },
+      "description": "have h2 : Q"
+    },
+    {
+      "lean_start_line": 17,
+      "lean_end_line": 18,
+      "ir_node_id": "have3",
+      "role": "have",
+      "source_span": {
+        "file": "T34_1.py",
+        "line": 5,
+        "col": 5,
+        "end_line": 5,
+        "end_col": 28,
+        "frontend": "python",
+        "snippet": "h3 = have(R, using=[h])"
+      },
+      "description": "have h3 : R"
+    },
+    {
+      "lean_start_line": 19,
+      "lean_end_line": 19,
+      "ir_node_id": "conclusion",
+      "role": "conclusion",
+      "source_span": {
+        "file": "T34_1.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 6,
+        "end_col": 30,
+        "frontend": "python",
+        "snippet": "def T34_thm(P: Prop, Q: Prop, R: Prop) -> Prop:"
+      },
+      "description": "close theorem goal: (P and (Q and R))"
+    }
+  ]
+}

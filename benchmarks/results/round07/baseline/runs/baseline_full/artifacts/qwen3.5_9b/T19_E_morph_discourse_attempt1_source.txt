@@ -1,0 +1,5 @@
+Theorem odd_ne_even:
+Let n in Int.
+Goal: 2*n + 1 != 2*n.
+Therefore 2*n + 1 != 2*n.
+QED.

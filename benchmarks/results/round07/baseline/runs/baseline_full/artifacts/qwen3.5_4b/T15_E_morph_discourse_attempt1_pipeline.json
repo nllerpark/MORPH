@@ -1,0 +1,140 @@
+{
+  "status": "OPEN",
+  "theorem_name": "self_division_equals_one",
+  "frontend": "discourse",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": false,
+    "TARGET_ELABORATED": false,
+    "KERNEL_VERIFIED": false,
+    "SEMANTICALLY_CERTIFIED": false,
+    "highest_stage": "SOURCE_VALIDATED"
+  },
+  "translation_certificate": null,
+  "frontend_cert": null,
+  "discourse_report": null,
+  "attribute_eval": null,
+  "dag_compression": null,
+  "context_scheduling": null,
+  "complexity_profile": null,
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "self_division_equals_one",
+    "frontend": "discourse",
+    "uses_real": false,
+    "statement_hash": "186517c3c13bdf785c8896ac7aab858697c38cfe85125f274edaf6f4b8a67b21",
+    "binders": [],
+    "assumptions": [
+      {
+        "name": "h1",
+        "prop": "a != 0"
+      }
+    ],
+    "conclusion": "(a / a) = 1",
+    "nodes": [],
+    "typeclass_constraints": [],
+    "schedule_order": [],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @self_division_equals_one(%h1 : Proof[a != 0]) -> Proof[(a / a) = 1] {\n}",
+  "lean_code": "",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": false,
+    "statement_hash": "e4a67b3a51c6e9380c46e44171f72e89515fa7b2cd5f02936327529106d4d426",
+    "proof_hash": "186517c3c13bdf785c8896ac7aab858697c38cfe85125f274edaf6f4b8a67b21",
+    "discrepancies": [
+      "Binder count mismatch: statement declares 1, proof declares 0.",
+      "Canonical statement mismatch:\n  statement: forall a : Rat, (a != 0 => (a / a) = 1)\n  proof:     (a != 0 => (a / a) = 1)"
+    ],
+    "semantic_note": "",
+    "elaborated_lean_type": null,
+    "independent_audit_passed": false,
+    "equivalence_certified": false,
+    "hazards": []
+  },
+  "axiom_audit": null,
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "UNKNOWN_TYPE",
+      "severity": "error",
+      "message": "Unknown mathematical type `Rat in Prop := a != 0`.",
+      "span": {
+        "file": "T15_1.txt",
+        "line": 2,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": "Let a : Rat in Prop := a != 0."
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "DISCOURSE_PROP_SYNTAX",
+      "severity": "error",
+      "message": "Could not parse proposition `Since h1, division by itself is defined as the multiplicative inverse of one, which equals 1`: invalid syntax",
+      "span": {
+        "file": "T15_1.txt",
+        "line": 5,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": "Since h1, division by itself is defined as the multiplicative inverse of one, which equals 1"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Binder count mismatch: statement declares 1, proof declares 0.",
+      "span": {
+        "file": "T15_1.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    },
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Canonical statement mismatch:\n  statement: forall a : Rat, (a != 0 => (a / a) = 1)\n  proof:     (a != 0 => (a / a) = 1)",
+      "span": {
+        "file": "T15_1.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    }
+  ],
+  "source_map": []
+}

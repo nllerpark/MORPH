@@ -1,0 +1,122 @@
+{
+  "status": "OPEN",
+  "theorem_name": "T26_thm",
+  "frontend": "python",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": false,
+    "TARGET_ELABORATED": false,
+    "KERNEL_VERIFIED": false,
+    "SEMANTICALLY_CERTIFIED": false,
+    "highest_stage": "SOURCE_VALIDATED"
+  },
+  "translation_certificate": null,
+  "frontend_cert": null,
+  "discourse_report": null,
+  "attribute_eval": null,
+  "dag_compression": null,
+  "context_scheduling": null,
+  "complexity_profile": null,
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "T26_thm",
+    "frontend": "python",
+    "uses_real": false,
+    "statement_hash": "9f6edbe33dc156a6381451c2af217270c5c1bd3032f8663e4dc275ce875f7501",
+    "binders": [],
+    "assumptions": [
+      {
+        "name": "x",
+        "prop": "forall x : Int, exists y : Int, y = (x + 1)"
+      }
+    ],
+    "conclusion": "True",
+    "nodes": [],
+    "typeclass_constraints": [],
+    "schedule_order": [],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @T26_thm(%x : Proof[forall x : Int, exists y : Int, y = (x + 1)]) -> Proof[True] {\n}",
+  "lean_code": "",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": false,
+    "statement_hash": "554146692203b6f4c8394a3deb12e62576425bb60e3478812080ef3cf44d6b62",
+    "proof_hash": "9f6edbe33dc156a6381451c2af217270c5c1bd3032f8663e4dc275ce875f7501",
+    "discrepancies": [
+      "Binder count mismatch: statement declares 1, proof declares 0.",
+      "Assumption count mismatch: statement has 0, proof has 1 (hidden or dropped assumptions forbidden).",
+      "Canonical statement mismatch:\n  statement: forall x : Int, exists y : Int, y = (x + 1)\n  proof:     (forall x : Int, exists y : Int, y = (x + 1) => True)"
+    ],
+    "semantic_note": "",
+    "elaborated_lean_type": null,
+    "independent_audit_passed": false,
+    "equivalence_certified": false,
+    "hazards": []
+  },
+  "axiom_audit": null,
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Binder count mismatch: statement declares 1, proof declares 0.",
+      "span": {
+        "file": "T26_1.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 3,
+        "end_col": 16,
+        "frontend": "python",
+        "snippet": "def T26_thm() -> Prop:"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    },
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Assumption count mismatch: statement has 0, proof has 1 (hidden or dropped assumptions forbidden).",
+      "span": {
+        "file": "T26_1.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 3,
+        "end_col": 16,
+        "frontend": "python",
+        "snippet": "def T26_thm() -> Prop:"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    },
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Canonical statement mismatch:\n  statement: forall x : Int, exists y : Int, y = (x + 1)\n  proof:     (forall x : Int, exists y : Int, y = (x + 1) => True)",
+      "span": {
+        "file": "T26_1.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 3,
+        "end_col": 16,
+        "frontend": "python",
+        "snippet": "def T26_thm() -> Prop:"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    }
+  ],
+  "source_map": []
+}

@@ -1,0 +1,282 @@
+{
+  "status": "PROVED",
+  "theorem_name": "odd_ne_even",
+  "frontend": "discourse",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": true,
+    "TARGET_ELABORATED": true,
+    "KERNEL_VERIFIED": true,
+    "SEMANTICALLY_CERTIFIED": true,
+    "highest_stage": "SEMANTICALLY_CERTIFIED"
+  },
+  "translation_certificate": {
+    "supported": true,
+    "reason": "Certified within Morph.Cert arithmetic/quantifier fragment.",
+    "binder_map": [],
+    "src_lean": "(.forallP \"n\" .int (.rel .ne (.add (.mul (.natLit 2) (.var \"n\")) (.natLit 1)) (.mul (.natLit 2) (.var \"n\"))))",
+    "tgt_lean": "(.forallP \"n\" .int (.rel .ne (.add (.mul (.ratVal (2 : Rat)) (.var \"n\")) (.ratVal (1 : Rat))) (.mul (.ratVal (2 : Rat)) (.var \"n\"))))",
+    "cert_lean": "{ initialBinders := [], propCert := (.forallP .intToInt (.relDirect (.add (.mul .natLit .var) .natLit) (.mul .natLit .var))) }"
+  },
+  "frontend_cert": {
+    "frontend": "discourse",
+    "source_sha256": "7858c3ad73eb0585564711b2",
+    "ast_debruijn_hash": "778fcb7f1bca59c9e81ff0d6",
+    "ir_debruijn_hash": "778fcb7f1bca59c9e81ff0d6",
+    "transducer_preserves_statement": true,
+    "binder_count": 1,
+    "assumption_count": 0,
+    "tcb_boundary_note": "AST->DeBruijn->IR statement correspondence is hash-verified and backed by `MorphDiscourse.transduceProp_preserves_denotation`; character lexing in the surface frontend remains in the minimal trusted parser boundary."
+  },
+  "discourse_report": {
+    "ok": true,
+    "theorem_name": "odd_ne_even",
+    "drs": {
+      "U": [
+        {
+          "name": "n",
+          "type": "Int",
+          "scope_id": 0,
+          "role": "binder"
+        }
+      ],
+      "C": [],
+      "H": [],
+      "B": [
+        {
+          "scope_id": 0,
+          "kind": "root",
+          "parent_id": null,
+          "active": true
+        }
+      ],
+      "E": [
+        {
+          "name": "h_therefore_1",
+          "prop": "((2 * n) + 1) != (2 * n)",
+          "scope_id": 0,
+          "rule": "auto",
+          "discharged": false
+        }
+      ],
+      "O": []
+    },
+    "num_derivations": 5,
+    "anaphora": [],
+    "ambiguities": [],
+    "diagnostics": []
+  },
+  "attribute_eval": {
+    "ok": true,
+    "num_nodes": 2,
+    "constraints": [],
+    "obligations": [],
+    "diagnostics": []
+  },
+  "dag_compression": {
+    "nodes_before": 1,
+    "nodes_after": 1,
+    "duplicates_removed": 0,
+    "rewritten_refs": 0,
+    "reduction_ratio": 0.0,
+    "ir_bytes_before": 160,
+    "ir_bytes_after": 160
+  },
+  "context_scheduling": {
+    "peak_live_before": 0,
+    "peak_live_after": 0,
+    "peak_reduction": 0,
+    "avg_live_before": 0.0,
+    "avg_live_after": 0.0,
+    "nodes_reordered": 0,
+    "admissibility_preserved": true
+  },
+  "complexity_profile": {
+    "theorem_name": "odd_ne_even",
+    "math_cost": 3,
+    "source_admin_cost": 2,
+    "target_lean_admin_cost": 12,
+    "admin_transfer_ratio": 6.0,
+    "dep_depth": 1,
+    "dep_width": 1,
+    "peak_live_context": 0,
+    "avg_live_context": 0.0,
+    "total_ir_nodes": 1,
+    "have_nodes": 1,
+    "unique_subproofs": 1,
+    "source_bytes": 87,
+    "ir_bytes": 160,
+    "lean_bytes": 817,
+    "compression_ratio_bytes": 0.106,
+    "source_shannon_bits": 385.42,
+    "lean_shannon_bits": 4159.068,
+    "prism_chain": {
+      "X_source_bytes": 87,
+      "Y_canonical_ir_bytes": 160,
+      "L_lambda_lean_bytes": 817,
+      "T_tau_est_source_tokens": 19,
+      "T_tau_est_lean_tokens": 112,
+      "P_ir_nodes": 1,
+      "C_peak_live_context": 0
+    }
+  },
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "odd_ne_even",
+    "frontend": "discourse",
+    "uses_real": false,
+    "statement_hash": "8926654c5a9480a61ab930e80a752ebc17d4d6685f7750cfd2536a06f493e806",
+    "binders": [
+      {
+        "name": "n",
+        "ty": "Int"
+      }
+    ],
+    "assumptions": [],
+    "conclusion": "((2 * n) + 1) != (2 * n)",
+    "nodes": [
+      {
+        "op": "morph.have",
+        "node_id": "have1",
+        "scope_id": 0,
+        "proof_name": "h_therefore_1",
+        "prop": "((2 * n) + 1) != (2 * n)",
+        "rule": "auto",
+        "goal_class": "linear_nat_int",
+        "theorem_ref": null,
+        "theorem_args": [],
+        "witness": null,
+        "deps": []
+      }
+    ],
+    "typeclass_constraints": [],
+    "schedule_order": [
+      "have1"
+    ],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @odd_ne_even(%n : Int) -> Proof[((2 * n) + 1) != (2 * n)] {\n  %h_therefore_1 : Proof[((2 * n) + 1) != (2 * n)] = morph.have<auto:linear_nat_int>\n}",
+  "lean_code": "-- source fingerprint: 7858c3ad73eb0585564711b2eac64ef11cec63a3f859a63473a805003ede430c\n-- morph statement hash: 8926654c5a9480a61ab930e80a752ebc17d4d6685f7750cfd2536a06f493e806\n-- morph profile: lean-mathlib\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Positivity\nimport Mathlib.Tactic.FieldSimp\nimport Mathlib.Tactic.NormNum\n\nnamespace MorphGenerated\n\ntheorem odd_ne_even (n : Int) : (((2 * n) + 1) \u2260 (2 * n)) := by\n  have h_therefore_1 : (((2 * n) + 1) \u2260 (2 * n)) := by\n    omega\n  exact h_therefore_1\n\n#check @odd_ne_even\n#print axioms odd_ne_even\n\ntheorem odd_ne_even_stmt_iff : ((\u2200 (n : Int), (((2 * n) + 1) \u2260 (2 * n)))) \u2194 ((\u2200 (n : Int), (((2 * n) + 1) \u2260 (2 * n)))) := by\n  first | exact Iff.rfl | rfl | (constructor <;> intro h <;> exact h)\n\nend MorphGenerated\n",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": true,
+    "statement_hash": "8926654c5a9480a61ab930e80a752ebc17d4d6685f7750cfd2536a06f493e806",
+    "proof_hash": "8926654c5a9480a61ab930e80a752ebc17d4d6685f7750cfd2536a06f493e806",
+    "discrepancies": [],
+    "semantic_note": "Exact alpha-canonical AST equivalence verified.",
+    "elaborated_lean_type": "\u2200 (n : \u2124), 2 * n + 1 \u2260 2 * n",
+    "independent_audit_passed": true,
+    "equivalence_certified": true,
+    "hazards": []
+  },
+  "axiom_audit": {
+    "theorem_name": "odd_ne_even",
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "forbidden_axioms": [],
+    "forbidden_tokens": [],
+    "clean": true
+  },
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: Unused tactic linter: `rfl` does nothing",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 21,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: Unused tactic linter: `(constructor <;> intro h <;> exact h)` does nothing",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 21,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: this tactic is never executed",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 21,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: this tactic is never executed",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 21,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    }
+  ],
+  "source_map": [
+    {
+      "lean_start_line": 12,
+      "lean_end_line": 12,
+      "ir_node_id": "theorem_signature",
+      "role": "signature",
+      "source_span": {
+        "file": "T19_1.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "description": "theorem odd_ne_even"
+    },
+    {
+      "lean_start_line": 13,
+      "lean_end_line": 14,
+      "ir_node_id": "have1",
+      "role": "have",
+      "source_span": {
+        "file": "T19_1.txt",
+        "line": 4,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": "Therefore 2*n + 1 != 2*n."
+      },
+      "description": "have h_therefore_1 : ((2 * n) + 1) != (2 * n)"
+    },
+    {
+      "lean_start_line": 15,
+      "lean_end_line": 15,
+      "ir_node_id": "conclusion",
+      "role": "conclusion",
+      "source_span": {
+        "file": "T19_1.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "description": "close theorem goal from final proof value"
+    }
+  ]
+}

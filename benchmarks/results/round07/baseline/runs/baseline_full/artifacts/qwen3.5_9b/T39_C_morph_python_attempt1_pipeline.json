@@ -1,0 +1,77 @@
+{
+  "status": "OPEN",
+  "theorem_name": "T39_thm",
+  "frontend": "python",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": false,
+    "TARGET_ELABORATED": false,
+    "KERNEL_VERIFIED": false,
+    "SEMANTICALLY_CERTIFIED": false,
+    "highest_stage": "SOURCE_VALIDATED"
+  },
+  "translation_certificate": null,
+  "frontend_cert": null,
+  "discourse_report": null,
+  "attribute_eval": null,
+  "dag_compression": null,
+  "context_scheduling": null,
+  "complexity_profile": null,
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "T39_thm",
+    "frontend": "python",
+    "uses_real": false,
+    "statement_hash": "5966f07deeaf078c382627fc96e96cf5ad58ff08a4111a1565330200befe5ac0",
+    "binders": [],
+    "assumptions": [],
+    "conclusion": "((27 + 64) + 125) = 216",
+    "nodes": [],
+    "typeclass_constraints": [],
+    "schedule_order": [],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @T39_thm() -> Proof[((27 + 64) + 125) = 216] {\n}",
+  "lean_code": "",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": false,
+    "statement_hash": "e042a4ccc731c9162810c4b5d0d8e8536b910f79e6ec0bdbc930b092f2caac47",
+    "proof_hash": "5966f07deeaf078c382627fc96e96cf5ad58ff08a4111a1565330200befe5ac0",
+    "discrepancies": [
+      "Canonical statement mismatch:\n  statement: (((3 ^ 3) + (4 ^ 3)) + (5 ^ 3)) = (6 ^ 3)\n  proof:     ((27 + 64) + 125) = 216"
+    ],
+    "semantic_note": "",
+    "elaborated_lean_type": null,
+    "independent_audit_passed": false,
+    "equivalence_certified": false,
+    "hazards": []
+  },
+  "axiom_audit": null,
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Canonical statement mismatch:\n  statement: (((3 ^ 3) + (4 ^ 3)) + (5 ^ 3)) = (6 ^ 3)\n  proof:     ((27 + 64) + 125) = 216",
+      "span": {
+        "file": "T39_1.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 2,
+        "end_col": 32,
+        "frontend": "python",
+        "snippet": "def T39_thm() -> Prop:"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    }
+  ],
+  "source_map": []
+}

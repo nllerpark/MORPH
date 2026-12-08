@@ -1,0 +1,8 @@
+```discourse
+Theorem sum_squares_nonneg:
+Let a, b in Real.
+Assume h1: True.
+Goal: 0 <= a^2 + b^2.
+Therefore 0 <= a^2 + b^2.
+QED.
+```

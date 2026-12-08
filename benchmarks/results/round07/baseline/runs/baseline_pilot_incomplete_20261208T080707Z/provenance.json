@@ -1,0 +1,119 @@
+{
+  "run_id": "baseline_pilot",
+  "stage": "pilot",
+  "started_utc": "2026-12-08T06:12:24Z",
+  "suite": {
+    "path": "benchmarks/frozen/reference_suite_v1.json",
+    "digest": "sha256:594dc86e9d73bd53f0921ad162111563314d5d6d95da1e14cb876283132bfff9",
+    "suite_id": "morph-reference-v1"
+  },
+  "statements": {
+    "path": "benchmarks/frozen/reference_statements_v1.json",
+    "digest": "sha256:bebf4a64ca00f2d8475224d98e1256c8f0a6bb177c68e09920d757ddf385cdea"
+  },
+  "compiler_commit": "1527c98a062f5a0e0c4c822db331eab72e0f5945",
+  "harness_commit": "cdd3647f6accd9e4815aec2b6aec5e70794b30ff",
+  "compiler_frozen_assertion": "src/, src/lean/, tests/ identical to frozen commit at startup",
+  "host": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "python": "3.15.2",
+    "memory_at_start": {
+      "free_bytes": 0,
+      "inactive_bytes": 0,
+      "wired_bytes": 0,
+      "speculative_bytes": 0
+    },
+    "ollama_ps_at_start": [
+      {
+        "name": "qwen4:35b-a3b-mlx-bf16",
+        "size_vram": 127927359844,
+        "processor": null,
+        "context_length": 1048576,
+        "expires_at": "2319-03-20T14:45:17.856043807+09:00"
+      }
+    ]
+  },
+  "models": [
+    {
+      "tag": "llama3.1:8b",
+      "role": "reference_small",
+      "digest": "sha256:46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+      "config_digest": "sha256:455f34728c9b5dd3376378bfb809ee166c145b0b4c1f1a6feca069055066ef9a",
+      "architecture": "llama",
+      "parameters_total_b": 8.0,
+      "quantization": "Q4_K_M",
+      "declared_context_length": 131072,
+      "inference_backend": "Ollama local",
+      "effective_context_length": 32768,
+      "ollama_list_id": "46e0c10c039e"
+    },
+    {
+      "tag": "qwen3.5:9b",
+      "role": "reference_small",
+      "digest": "sha256:6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+      "config_digest": "sha256:be595b49fe22012bd1f5605ec14c7ffa58331783a88a4fd8c22e5fc8ec42cf9f",
+      "architecture": "qwen35",
+      "parameters_total_b": 9.7,
+      "quantization": "Q4_K_M",
+      "declared_context_length": 262144,
+      "inference_backend": "Ollama local",
+      "effective_context_length": null,
+      "ollama_list_id": "6488c96fa5fa"
+    },
+    {
+      "tag": "qwen3.5:4b",
+      "role": "available_small",
+      "digest": "sha256:2a654d98e6fba55d452b7043684e9b57a947e393bbffa62485a7aac05ee4eefd",
+      "config_digest": "sha256:de9fed2251b37295b763727a59ca35cf5cfe5c7379bc3e2104b2ce3c145aa887",
+      "architecture": "qwen35",
+      "parameters_total_b": null,
+      "quantization": "Q4_K_M",
+      "declared_context_length": null,
+      "inference_backend": "Ollama local",
+      "effective_context_length": null,
+      "ollama_list_id": "2a654d98e6fb"
+    }
+  ],
+  "controls": {
+    "temperature": 0.1,
+    "seed": 42,
+    "num_predict": 384,
+    "max_repairs": 1,
+    "think": false,
+    "think_fallback": "If the renderer rejects the think knob, retry once without it (Round 6 protocol).",
+    "request_timeout_s": 120,
+    "compile_timeout_s": 45,
+    "theorem_order": "suite problem order (frozen)",
+    "hidden_reference_proofs": false,
+    "leak_guard": {
+      "forbidden_tokens": [
+        "Mathlib",
+        "linarith",
+        "nlinarith",
+        "ring_nf",
+        "field_simp",
+        "omega",
+        "grind",
+        ":= by",
+        "#print axioms",
+        "MorphRuntime"
+      ],
+      "enforcement": "assert every generated prompt (system+user) and every spec text is free of FORBIDDEN_PROMPT_LEAKS before any request"
+    },
+    "determinism_note": "seed=42 fixes Ollama sampling per (model, prompt); identical prompts across MORPH versions are required for longitudinal comparison."
+  },
+  "pending_arms": {
+    "D_morph_tex": "TeX proof frontend not yet implemented (Round 7 milestone M5). TeX is supported as statement frontend only. Arm must not be run or reported until implemented; no placeholder numbers.",
+    "F_combined_frontends": "Requires arm D (TeX frontend); definition finalized when D lands. Until then, not run."
+  },
+  "protocol_interpretations": [
+    "Leak guard (zero-Lean-knowledge) is enforced on MORPH frontend arms C/E; direct arms A/B contain Lean/Mathlib content BY DEFINITION (arm B's frozen retrieval hints include Mathlib names). Recorded per arm, never hidden.",
+    "Direct-arm repair feedback uses the frozen suite template verbatim (no hint reminder), which differs from the ad-hoc Round 3/6 harnesses; Suite v1 is self-consistent.",
+    "Independent statement-equivalence checker (reference_statements_v1.json) applied to ALL arms; frozen-suite certified_statement criterion retained unchanged for comparability; comparable_certified is the uniform cross-arm criterion.",
+    "Anonymous examples are checked in two stages: reconstruct the example under a name (re-running its proof), then kernel defeq-check the reconstruction against each frozen canonical/variant.",
+    "T35-T40 TeX statements are untyped; Nat/Int/Rat/Real canonicalizations are enumerated as frozen variants and the matched variant is recorded."
+  ],
+  "resource_policy": "Models run sequentially; the resident 35B development model is never unloaded or interrupted; memory and ollama ps snapshots recorded per attempt.",
+  "finished_utc": "2026-12-08T06:18:43Z",
+  "wall_total_s": 378.5
+}

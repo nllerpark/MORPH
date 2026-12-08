@@ -1,0 +1,8 @@
+```discourse
+Theorem integer_successor_strict_inequality:
+Let n in Int.
+Assume h1: False.
+Goal: n < n + 1.
+Therefore True implies (n < n + 1).
+QED.
+```

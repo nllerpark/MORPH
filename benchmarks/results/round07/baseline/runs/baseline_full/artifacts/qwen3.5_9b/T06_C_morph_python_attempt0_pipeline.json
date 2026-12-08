@@ -1,0 +1,229 @@
+{
+  "status": "PROVED",
+  "theorem_name": "T06_thm",
+  "frontend": "python",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": true,
+    "TARGET_ELABORATED": true,
+    "KERNEL_VERIFIED": true,
+    "SEMANTICALLY_CERTIFIED": true,
+    "highest_stage": "SEMANTICALLY_CERTIFIED"
+  },
+  "translation_certificate": {
+    "supported": false,
+    "reason": "Theorem uses constructs outside the certified arithmetic/first-order fragment (e.g., Mathlib spaces, matrices, finite sums, or abstract Prop variables).",
+    "binder_map": [],
+    "src_lean": "",
+    "tgt_lean": "",
+    "cert_lean": ""
+  },
+  "frontend_cert": {
+    "frontend": "python",
+    "source_sha256": "ac3e791803e43b9f7f65090c",
+    "ast_debruijn_hash": "0c55d6c7cc1cb69ffb68eeff",
+    "ir_debruijn_hash": "0c55d6c7cc1cb69ffb68eeff",
+    "transducer_preserves_statement": true,
+    "binder_count": 2,
+    "assumption_count": 0,
+    "tcb_boundary_note": "AST->DeBruijn->IR statement correspondence is hash-verified and backed by `MorphDiscourse.transduceProp_preserves_denotation`; character lexing in the surface frontend remains in the minimal trusted parser boundary."
+  },
+  "discourse_report": null,
+  "attribute_eval": {
+    "ok": true,
+    "num_nodes": 1,
+    "constraints": [],
+    "obligations": [],
+    "diagnostics": []
+  },
+  "dag_compression": {
+    "nodes_before": 0,
+    "nodes_after": 0,
+    "duplicates_removed": 0,
+    "rewritten_refs": 0,
+    "reduction_ratio": 0.0,
+    "ir_bytes_before": 142,
+    "ir_bytes_after": 142
+  },
+  "context_scheduling": {
+    "peak_live_before": 0,
+    "peak_live_after": 0,
+    "peak_reduction": 0,
+    "avg_live_before": 0.0,
+    "avg_live_after": 0.0,
+    "nodes_reordered": 0,
+    "admissibility_preserved": true
+  },
+  "complexity_profile": {
+    "theorem_name": "T06_thm",
+    "math_cost": 3,
+    "source_admin_cost": 2,
+    "target_lean_admin_cost": 12,
+    "admin_transfer_ratio": 6.0,
+    "dep_depth": 0,
+    "dep_width": 0,
+    "peak_live_context": 0,
+    "avg_live_context": 0.0,
+    "total_ir_nodes": 0,
+    "have_nodes": 0,
+    "unique_subproofs": 0,
+    "source_bytes": 97,
+    "ir_bytes": 142,
+    "lean_bytes": 973,
+    "compression_ratio_bytes": 0.1,
+    "source_shannon_bits": 412.269,
+    "lean_shannon_bits": 4811.664,
+    "prism_chain": {
+      "X_source_bytes": 97,
+      "Y_canonical_ir_bytes": 142,
+      "L_lambda_lean_bytes": 973,
+      "T_tau_est_source_tokens": 19,
+      "T_tau_est_lean_tokens": 169,
+      "P_ir_nodes": 0,
+      "C_peak_live_context": 0
+    }
+  },
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "T06_thm",
+    "frontend": "python",
+    "uses_real": true,
+    "statement_hash": "ff406747f00504a3069dbaecfeed5fea29f0d9961e992d209b352e8d1eb15fd6",
+    "binders": [
+      {
+        "name": "a",
+        "ty": "Real"
+      },
+      {
+        "name": "b",
+        "ty": "Real"
+      }
+    ],
+    "assumptions": [],
+    "conclusion": "((a + b) ^ 3) = ((((a ^ 3) + ((3 * (a ^ 2)) * b)) + ((3 * a) * (b ^ 2))) + (b ^ 3))",
+    "nodes": [],
+    "typeclass_constraints": [],
+    "schedule_order": [],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @T06_thm(%a : Real, %b : Real) -> Proof[((a + b) ^ 3) = ((((a ^ 3) + ((3 * (a ^ 2)) * b)) + ((3 * a) * (b ^ 2))) + (b ^ 3))] {\n}",
+  "lean_code": "-- source fingerprint: ac3e791803e43b9f7f65090c5829050e6a8b294a0699c3be5fc5f968e5d13fb6\n-- morph statement hash: ff406747f00504a3069dbaecfeed5fea29f0d9961e992d209b352e8d1eb15fd6\n-- morph profile: lean-mathlib\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Positivity\nimport Mathlib.Tactic.FieldSimp\nimport Mathlib.Tactic.NormNum\nimport Mathlib.Data.Real.Basic\n\nnamespace MorphGenerated\n\ntheorem T06_thm (a : \u211d) (b : \u211d) : (((a + b) ^ 3) = ((((a ^ 3) + ((3 * (a ^ 2)) * b)) + ((3 * a) * (b ^ 2))) + (b ^ 3))) := by\n  nlinarith\n\n#check @T06_thm\n#print axioms T06_thm\n\ntheorem T06_thm_stmt_iff : ((\u2200 (a : \u211d), (\u2200 (b : \u211d), (((a + b) ^ 3) = ((((a ^ 3) + ((3 * (a ^ 2)) * b)) + ((3 * a) * (b ^ 2))) + (b ^ 3)))))) \u2194 ((\u2200 (a : \u211d), (\u2200 (b : \u211d), (((a + b) ^ 3) = ((((a ^ 3) + ((3 * (a ^ 2)) * b)) + ((3 * a) * (b ^ 2))) + (b ^ 3)))))) := by\n  first | exact Iff.rfl | rfl | (constructor <;> intro h <;> exact h)\n\nend MorphGenerated\n",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": true,
+    "statement_hash": "ff406747f00504a3069dbaecfeed5fea29f0d9961e992d209b352e8d1eb15fd6",
+    "proof_hash": "ff406747f00504a3069dbaecfeed5fea29f0d9961e992d209b352e8d1eb15fd6",
+    "discrepancies": [],
+    "semantic_note": "Exact alpha-canonical AST equivalence verified.",
+    "elaborated_lean_type": "\u2200 (a b : \u211d), (a + b) ^ 3 = a ^ 3 + 3 * a ^ 2 * b + 3 * a * b ^ 2 + b ^ 3",
+    "independent_audit_passed": true,
+    "equivalence_certified": true,
+    "hazards": []
+  },
+  "axiom_audit": {
+    "theorem_name": "T06_thm",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden_axioms": [],
+    "forbidden_tokens": [],
+    "clean": true
+  },
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: ",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 9,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: Unused tactic linter: `rfl` does nothing",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 20,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: Unused tactic linter: `(constructor <;> intro h <;> exact h)` does nothing",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 20,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: this tactic is never executed",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 20,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: this tactic is never executed",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 20,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    }
+  ],
+  "source_map": [
+    {
+      "lean_start_line": 13,
+      "lean_end_line": 13,
+      "ir_node_id": "theorem_signature",
+      "role": "signature",
+      "source_span": {
+        "file": "T06_0.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 2,
+        "end_col": 59,
+        "frontend": "python",
+        "snippet": "def T06_thm(a: Real, b: Real) -> Prop:"
+      },
+      "description": "theorem T06_thm"
+    },
+    {
+      "lean_start_line": 14,
+      "lean_end_line": 14,
+      "ir_node_id": "conclusion",
+      "role": "conclusion",
+      "source_span": {
+        "file": "T06_0.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 2,
+        "end_col": 59,
+        "frontend": "python",
+        "snippet": "def T06_thm(a: Real, b: Real) -> Prop:"
+      },
+      "description": "close theorem goal: ((a + b) ^ 3) = ((((a ^ 3) + ((3 * (a ^ 2)) * b)) + ((3 * a) * (b ^ 2))) + (b ^ 3))"
+    }
+  ]
+}

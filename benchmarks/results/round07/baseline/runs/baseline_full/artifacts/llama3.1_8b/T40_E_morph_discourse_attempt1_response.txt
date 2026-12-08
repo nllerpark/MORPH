@@ -1,0 +1,9 @@
+```discourse
+Theorem ConcreteStrictPowerInequality:
+Let n: Nat.
+Assume h1: n = 10.
+Goal: 2 ^ n < 1025.
+Since h1, n = 10, Goal: 2 ^ 10 < 1025.
+Therefore 2 ^ 10 < 1025.
+QED.
+```

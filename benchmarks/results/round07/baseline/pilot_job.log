@@ -1,0 +1,145 @@
+[baseline_pilot] workspace=/Users/ada/opt/finer/lean
+[baseline_pilot] compiler=1527c98 harness=cdd3647
+[baseline_pilot] suite=sha256:594dc86e9d73b statements=sha256:bebf4a64ca00f
+[baseline_pilot] === model llama3.1:8b (astop: BUSY gpu=4.0% cpu=5.9% mem_free=98.9GiB jobs=25 job=job-python3-3e7ab4b3 proc=running)
+[baseline_pilot] llama3.1:8b A_direct_lean T01: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] llama3.1:8b B_assisted_lean T01: verified=False cert=False ext_stmt=None cat=tactic_or_type_failure
+[baseline_pilot] llama3.1:8b C_morph_python T01: verified=True cert=True ext_stmt=True cat=none
+[baseline_pilot] llama3.1:8b E_morph_discourse T01: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] llama3.1:8b A_direct_lean T05: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] llama3.1:8b B_assisted_lean T05: verified=False cert=False ext_stmt=None cat=tactic_or_type_failure
+[baseline_pilot] llama3.1:8b C_morph_python T05: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] llama3.1:8b E_morph_discourse T05: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] llama3.1:8b A_direct_lean T08: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] llama3.1:8b B_assisted_lean T08: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] llama3.1:8b C_morph_python T08: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] llama3.1:8b E_morph_discourse T08: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] llama3.1:8b A_direct_lean T12: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] llama3.1:8b B_assisted_lean T12: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] llama3.1:8b C_morph_python T12: verified=False cert=False ext_stmt=None cat=tactic_or_type_failure
+[baseline_pilot] llama3.1:8b E_morph_discourse T12: verified=False cert=False ext_stmt=None cat=statement_mismatch
+[baseline_pilot] llama3.1:8b A_direct_lean T14: verified=False cert=False ext_stmt=None cat=axiom_or_sorry
+[baseline_pilot] llama3.1:8b B_assisted_lean T14: verified=False cert=False ext_stmt=None cat=tactic_or_type_failure
+[baseline_pilot] llama3.1:8b C_morph_python T14: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] llama3.1:8b E_morph_discourse T14: verified=True cert=True ext_stmt=True cat=none
+[baseline_pilot] llama3.1:8b A_direct_lean T19: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] llama3.1:8b B_assisted_lean T19: verified=False cert=False ext_stmt=None cat=tactic_or_type_failure
+[baseline_pilot] llama3.1:8b C_morph_python T19: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] llama3.1:8b E_morph_discourse T19: verified=True cert=True ext_stmt=True cat=none
+[baseline_pilot] llama3.1:8b A_direct_lean T25: verified=False cert=False ext_stmt=None cat=tactic_or_type_failure
+[baseline_pilot] llama3.1:8b B_assisted_lean T25: verified=False cert=False ext_stmt=None cat=tactic_or_type_failure
+[baseline_pilot] llama3.1:8b C_morph_python T25: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] llama3.1:8b E_morph_discourse T25: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] llama3.1:8b A_direct_lean T30: verified=False cert=False ext_stmt=None cat=axiom_or_sorry
+[baseline_pilot] llama3.1:8b B_assisted_lean T30: verified=False cert=False ext_stmt=None cat=axiom_or_sorry
+[baseline_pilot] llama3.1:8b C_morph_python T30: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] llama3.1:8b E_morph_discourse T30: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] llama3.1:8b A_direct_lean T35: verified=False cert=False ext_stmt=None cat=axiom_or_sorry
+[baseline_pilot] llama3.1:8b B_assisted_lean T35: verified=False cert=False ext_stmt=None cat=axiom_or_sorry
+[baseline_pilot] llama3.1:8b C_morph_python T35: verified=True cert=True ext_stmt=True cat=none
+[baseline_pilot] llama3.1:8b E_morph_discourse T35: verified=False cert=False ext_stmt=None cat=statement_mismatch
+[baseline_pilot] llama3.1:8b A_direct_lean T39: verified=False cert=False ext_stmt=None cat=axiom_or_sorry
+[baseline_pilot] llama3.1:8b B_assisted_lean T39: verified=True cert=False ext_stmt=True cat=none
+[baseline_pilot] llama3.1:8b C_morph_python T39: verified=True cert=True ext_stmt=True cat=none
+[baseline_pilot] llama3.1:8b E_morph_discourse T39: verified=False cert=False ext_stmt=None cat=statement_mismatch
+[baseline_pilot] === model llama3.1:8b done (astop: BUSY gpu=95.0% cpu=6.8% mem_free=87.4GiB jobs=25 job=job-python3-3e7ab4b3 proc=running)
+[baseline_pilot] === model qwen3.5:9b (astop: BUSY gpu=95.0% cpu=6.8% mem_free=87.4GiB jobs=25 job=job-python3-3e7ab4b3 proc=running)
+[baseline_pilot] qwen3.5:9b A_direct_lean T01: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] qwen3.5:9b B_assisted_lean T01: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] qwen3.5:9b C_morph_python T01: verified=False cert=False ext_stmt=None cat=tactic_or_type_failure
+[baseline_pilot] qwen3.5:9b E_morph_discourse T01: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] qwen3.5:9b A_direct_lean T05: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] qwen3.5:9b B_assisted_lean T05: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] qwen3.5:9b C_morph_python T05: verified=False cert=False ext_stmt=None cat=tactic_or_type_failure
+[baseline_pilot] qwen3.5:9b E_morph_discourse T05: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] qwen3.5:9b A_direct_lean T08: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] qwen3.5:9b B_assisted_lean T08: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] qwen3.5:9b C_morph_python T08: verified=False cert=False ext_stmt=None cat=tactic_or_type_failure
+[baseline_pilot] qwen3.5:9b E_morph_discourse T08: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] qwen3.5:9b A_direct_lean T12: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] qwen3.5:9b B_assisted_lean T12: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] qwen3.5:9b C_morph_python T12: verified=False cert=False ext_stmt=None cat=tactic_or_type_failure
+[baseline_pilot] qwen3.5:9b E_morph_discourse T12: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] qwen3.5:9b A_direct_lean T14: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] qwen3.5:9b B_assisted_lean T14: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] qwen3.5:9b C_morph_python T14: verified=False cert=False ext_stmt=None cat=tactic_or_type_failure
+[baseline_pilot] qwen3.5:9b E_morph_discourse T14: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] qwen3.5:9b A_direct_lean T19: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] qwen3.5:9b B_assisted_lean T19: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] qwen3.5:9b C_morph_python T19: verified=False cert=False ext_stmt=None cat=tactic_or_type_failure
+[baseline_pilot] qwen3.5:9b E_morph_discourse T19: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] qwen3.5:9b A_direct_lean T25: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] qwen3.5:9b B_assisted_lean T25: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] qwen3.5:9b C_morph_python T25: verified=False cert=False ext_stmt=None cat=tactic_or_type_failure
+[baseline_pilot] qwen3.5:9b E_morph_discourse T25: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] qwen3.5:9b A_direct_lean T30: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] qwen3.5:9b B_assisted_lean T30: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] qwen3.5:9b C_morph_python T30: verified=False cert=False ext_stmt=None cat=tactic_or_type_failure
+[baseline_pilot] qwen3.5:9b E_morph_discourse T30: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] qwen3.5:9b A_direct_lean T35: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] qwen3.5:9b B_assisted_lean T35: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] qwen3.5:9b C_morph_python T35: verified=False cert=False ext_stmt=None cat=tactic_or_type_failure
+[baseline_pilot] qwen3.5:9b E_morph_discourse T35: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] qwen3.5:9b A_direct_lean T39: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] qwen3.5:9b B_assisted_lean T39: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] qwen3.5:9b C_morph_python T39: verified=False cert=False ext_stmt=None cat=tactic_or_type_failure
+[baseline_pilot] qwen3.5:9b E_morph_discourse T39: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] === model qwen3.5:9b done (astop: BUSY gpu=94.0% cpu=14.3% mem_free=85.8GiB jobs=25 job=job-python3-3e7ab4b3 proc=running)
+[baseline_pilot] === model qwen3.5:4b (astop: BUSY gpu=94.0% cpu=14.3% mem_free=85.8GiB jobs=25 job=job-python3-3e7ab4b3 proc=running)
+[baseline_pilot] qwen3.5:4b A_direct_lean T01: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] qwen3.5:4b B_assisted_lean T01: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] qwen3.5:4b C_morph_python T01: verified=False cert=False ext_stmt=None cat=tactic_or_type_failure
+[baseline_pilot] qwen3.5:4b E_morph_discourse T01: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] qwen3.5:4b A_direct_lean T05: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] qwen3.5:4b B_assisted_lean T05: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] qwen3.5:4b C_morph_python T05: verified=False cert=False ext_stmt=None cat=tactic_or_type_failure
+[baseline_pilot] qwen3.5:4b E_morph_discourse T05: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] qwen3.5:4b A_direct_lean T08: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] qwen3.5:4b B_assisted_lean T08: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] qwen3.5:4b C_morph_python T08: verified=False cert=False ext_stmt=None cat=tactic_or_type_failure
+[baseline_pilot] qwen3.5:4b E_morph_discourse T08: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] qwen3.5:4b A_direct_lean T12: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] qwen3.5:4b B_assisted_lean T12: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] qwen3.5:4b C_morph_python T12: verified=False cert=False ext_stmt=None cat=tactic_or_type_failure
+[baseline_pilot] qwen3.5:4b E_morph_discourse T12: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] qwen3.5:4b A_direct_lean T14: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] qwen3.5:4b B_assisted_lean T14: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] qwen3.5:4b C_morph_python T14: verified=False cert=False ext_stmt=None cat=tactic_or_type_failure
+[baseline_pilot] qwen3.5:4b E_morph_discourse T14: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] qwen3.5:4b A_direct_lean T19: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] qwen3.5:4b B_assisted_lean T19: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] qwen3.5:4b C_morph_python T19: verified=False cert=False ext_stmt=None cat=tactic_or_type_failure
+[baseline_pilot] qwen3.5:4b E_morph_discourse T19: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] qwen3.5:4b A_direct_lean T25: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] qwen3.5:4b B_assisted_lean T25: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] qwen3.5:4b C_morph_python T25: verified=False cert=False ext_stmt=None cat=tactic_or_type_failure
+[baseline_pilot] qwen3.5:4b E_morph_discourse T25: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] qwen3.5:4b A_direct_lean T30: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] qwen3.5:4b B_assisted_lean T30: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] qwen3.5:4b C_morph_python T30: verified=False cert=False ext_stmt=None cat=tactic_or_type_failure
+[baseline_pilot] qwen3.5:4b E_morph_discourse T30: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] qwen3.5:4b A_direct_lean T35: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] qwen3.5:4b B_assisted_lean T35: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] qwen3.5:4b C_morph_python T35: verified=False cert=False ext_stmt=None cat=tactic_or_type_failure
+[baseline_pilot] qwen3.5:4b E_morph_discourse T35: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] qwen3.5:4b A_direct_lean T39: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] qwen3.5:4b B_assisted_lean T39: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] qwen3.5:4b C_morph_python T39: verified=False cert=False ext_stmt=None cat=tactic_or_type_failure
+[baseline_pilot] qwen3.5:4b E_morph_discourse T39: verified=False cert=False ext_stmt=None cat=syntax_error
+[baseline_pilot] === model qwen3.5:4b done (astop: BUSY gpu=94.0% cpu=13.2% mem_free=85.1GiB jobs=25 job=job-python3-3e7ab4b3 proc=running)
+[baseline_pilot] GATE passed=False missing=0 api_errors=160 unclassified=0
+Traceback (most recent call last):
+  File "/Users/ada/opt/MORPH/benchmarks/scripts/run_frozen_baseline.py", line 1141, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/Users/ada/opt/MORPH/benchmarks/scripts/run_frozen_baseline.py", line 1102, in main
+    summary = summarize(run_id, args.stage, cells, gate)
+  File "/Users/ada/opt/MORPH/benchmarks/scripts/run_frozen_baseline.py", line 847, in summarize
+    "C_vs_A": disc("C_morph_python", "A_direct_lean"),
+              ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ada/opt/MORPH/benchmarks/scripts/run_frozen_baseline.py", line 843, in disc
+    x_only = sum(1 for i in ids if by_id[(model, arm_x, i)]["verified"] and not by_id[(model, arm_y, i)]["verified"])
+  File "/Users/ada/opt/MORPH/benchmarks/scripts/run_frozen_baseline.py", line 843, in <genexpr>
+    x_only = sum(1 for i in ids if by_id[(model, arm_x, i)]["verified"] and not by_id[(model, arm_y, i)]["verified"])
+                                   ~~~~~^^^^^^^^^^^^^^^^^^^
+KeyError: ('llama3.1:8b', 'C_morph_python', 'T01')

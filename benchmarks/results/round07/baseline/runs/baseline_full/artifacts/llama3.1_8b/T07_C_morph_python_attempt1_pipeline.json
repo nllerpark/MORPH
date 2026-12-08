@@ -1,0 +1,138 @@
+{
+  "status": "OPEN",
+  "theorem_name": "T07_thm",
+  "frontend": "python",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": false,
+    "TARGET_ELABORATED": false,
+    "KERNEL_VERIFIED": false,
+    "SEMANTICALLY_CERTIFIED": false,
+    "highest_stage": "SOURCE_VALIDATED"
+  },
+  "translation_certificate": null,
+  "frontend_cert": null,
+  "discourse_report": null,
+  "attribute_eval": null,
+  "dag_compression": null,
+  "context_scheduling": null,
+  "complexity_profile": null,
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "T07_thm",
+    "frontend": "python",
+    "uses_real": true,
+    "statement_hash": "8bf02aaa293481cdf5f04384e84246921d9dc1d9ede3355664fa895123500efd",
+    "binders": [
+      {
+        "name": "x",
+        "ty": "Real"
+      }
+    ],
+    "assumptions": [],
+    "conclusion": "h",
+    "nodes": [
+      {
+        "op": "morph.induction",
+        "node_id": "ind1",
+        "scope_id": 0,
+        "proof_name": "h_ind_1",
+        "target_var": "x",
+        "ind_var": "k",
+        "ih_name": "ih",
+        "base_scope_id": 1,
+        "step_scope_id": 2,
+        "base_nodes": [
+          {
+            "op": "morph.certify",
+            "node_id": "cert2",
+            "scope_id": 1,
+            "proof_name": "h",
+            "prop": "0 <= 0",
+            "deps": []
+          }
+        ],
+        "step_nodes": [
+          {
+            "op": "morph.have",
+            "node_id": "have3",
+            "scope_id": 2,
+            "proof_name": "h",
+            "prop": "0 <= k",
+            "rule": "auto",
+            "goal_class": "general",
+            "theorem_ref": null,
+            "theorem_args": [],
+            "witness": null,
+            "deps": [
+              "ih"
+            ]
+          },
+          {
+            "op": "morph.have",
+            "node_id": "have4",
+            "scope_id": 2,
+            "proof_name": "h",
+            "prop": "0 <= (k * k)",
+            "rule": "auto",
+            "goal_class": "general",
+            "theorem_ref": null,
+            "theorem_args": [],
+            "witness": null,
+            "deps": [
+              "h"
+            ]
+          }
+        ],
+        "goal": null,
+        "deps": []
+      }
+    ],
+    "typeclass_constraints": [],
+    "schedule_order": [],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @T07_thm(%x : Real) -> Proof[h] {\n  %h_ind_1 = morph.induction %x {\n    ^zero:\n      %h : Proof[0 <= 0] = morph.certify<exact>\n    ^succ(%k, %ih):\n      %h : Proof[0 <= k] = morph.have<auto:general> using [%ih]\n      %h : Proof[0 <= (k * k)] = morph.have<auto:general> using [%h]\n  }\n}",
+  "lean_code": "",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": false,
+    "statement_hash": "3b452fa0e7b6add624e23323380f416836c0c21b1e7eed807c7978d7c59da2da",
+    "proof_hash": "8bf02aaa293481cdf5f04384e84246921d9dc1d9ede3355664fa895123500efd",
+    "discrepancies": [
+      "Canonical statement mismatch:\n  statement: forall x : Real, 0 <= (x ^ 2)\n  proof:     forall x : Real, h"
+    ],
+    "semantic_note": "",
+    "elaborated_lean_type": null,
+    "independent_audit_passed": false,
+    "equivalence_certified": false,
+    "hazards": []
+  },
+  "axiom_audit": null,
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Canonical statement mismatch:\n  statement: forall x : Real, 0 <= (x ^ 2)\n  proof:     forall x : Real, h",
+      "span": {
+        "file": "T07_1.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 8,
+        "end_col": 13,
+        "frontend": "python",
+        "snippet": "def T07_thm(x: Real) -> Prop:"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    }
+  ],
+  "source_map": []
+}

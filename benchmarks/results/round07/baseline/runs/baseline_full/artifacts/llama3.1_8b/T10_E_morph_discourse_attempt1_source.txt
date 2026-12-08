@@ -1,0 +1,9 @@
+Theorem Sum_of_Squares_Nonneg:
+Let a, b in Real.
+Assume h1: a in Real.
+Assume h2: b in Real.
+Goal: 0 <= a^2 + b^2.
+Therefore 0 <= a^2 by h1.
+Therefore 0 <= b^2 by h2.
+Therefore 0 <= a^2 + b^2.
+QED.

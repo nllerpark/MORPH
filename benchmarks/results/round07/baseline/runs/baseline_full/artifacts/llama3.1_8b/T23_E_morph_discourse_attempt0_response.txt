@@ -1,0 +1,6 @@
+Theorem NaturalNumberMonotonicity:
+Let a, b in Nat.
+Assume h1: a <= b.
+Goal: 3a + 2 <= 3b + 5.
+Therefore 3a + 2 <= 3b + 5.
+QED.

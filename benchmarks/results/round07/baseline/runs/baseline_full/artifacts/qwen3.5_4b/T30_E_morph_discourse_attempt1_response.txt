@@ -1,0 +1,6 @@
+Theorem ConjunctionCommutativity:
+Let P, Q : Prop.
+Assume h1: P and Q.
+Goal: Q and P.
+Therefore Since h1, exists(y, {P, Q}, y = Q and y = P).
+QED.

@@ -1,0 +1,8 @@
+Theorem Sum_of_Squares_Nonneg:
+Let a, b in Real.
+Assume h1: a in Real.
+Assume h2: b in Real.
+Goal: 0 <= a^2 + b^2.
+Therefore a^2 >= 0 and b^2 >= 0 by h1 and h2.
+Therefore a^2 + b^2 >= 0.
+QED.

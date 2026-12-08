@@ -1,0 +1,6 @@
+Theorem ShiftedSumExistence:
+Let x, y : Int.
+Assume h1: x ∈ Int.
+Goal: ∃ y : Int, x + y = 5.
+Therefore Since h1, let y := 5 - x; then x + (5 - x) = 5 by definition of integer subtraction and additive inverse properties.
+QED.

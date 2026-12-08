@@ -1,0 +1,11 @@
+```discourse
+Theorem right_div_cancel:
+Let a, b in Rat.
+Assume h1: b != 0.
+Goal: (a / b) * b = a.
+Since h1, s1: (a / b) * b = a * (b / b).
+Certify c1: b / b = 1.
+Therefore (a / b) * b = a * 1.
+Since a * 1 = a, Therefore (a / b) * b = a.
+QED.
+```

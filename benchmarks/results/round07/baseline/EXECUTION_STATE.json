@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "purpose": "Durable execution state for the Round 7 frozen small-model baseline. Read this first after any session interruption; do not repeat completed phases.",
-  "updated_utc": "2026-12-08T08:16Z (pilot gate passed; full stage started automatically)",
-  "phase": "full_running",
+  "updated_utc": "2026-12-08T08:47Z",
+  "phase": "completed",
   "astop_job": {
     "job_id": "morph-r7-baseline",
     "pid": 71527,
@@ -61,21 +61,12 @@
     "resident_35b_dev_model": "qwen4:35b-a3b-mlx-bf16 must never be unloaded or interrupted"
   },
   "after_completion": [
-    "Regenerate benchmark tables/charts: python3 benchmarks/scripts/report_benchmarks.py (ingests round07 runs)",
-    "Update benchmarks/results/round07/manifest.json via runner (automatic) and report script",
-    "Write docs/DEVELOPMENT_MODEL_PROVENANCE.md + benchmarks/development_models.json + README section 'Built by Local LLMs. Designed to Empower Small LLMs.'",
-    "Commit all raw results; do not push (private)"
-  ],
-  "do_not_repeat": [
-    "model downloads / pulls (both qwen tags repaired and verified)",
-    "manifest inspection (digests recorded in benchmarks/models.json)",
-    "harness fixes (M0c)",
-    "provenance updates (M0d)"
+    "DONE: reports regenerated (README + SMALL_MODEL_RESULTS + 2 new SVG charts), drift check passes, results committed, pushed to private origin on explicit author authorization 2026-12-08"
   ],
   "progress_snapshot": {
     "preflight": "PASSED",
-    "pilot": "COMPLETED, gate passed=true (120/120 cells, 0 api errors, 0 unclassified); summary at runs/baseline_pilot/summary.json; committed",
-    "full": "running: runs/baseline_full/, 480 cells (40 problems x 3 models x 4 arms); ETA ~30-60 min from 08:15Z"
+    "pilot": "COMPLETED, gate passed=true (120/120 cells)",
+    "full": "COMPLETED 2026-12-08T08:43:59Z, wall 1711.9s, 480/480 cells, 908 rows, 0 api errors, 0 unclassified; integrity recomputed from raw rows PASSED (full stage writes no gate.json; report fix in 1cb5dcf+)"
   },
   "observation_gap": "astop job wait/jobs return 'operation failed (Other)' as of 2026-12-08 launch; the chain is a detached process (pid 71527) writing chain_job.log independently of astop observation. Monitor via chain_job.log at phase boundaries; do not restart the job.",
   "commits_since_launch": [
@@ -109,5 +100,42 @@
       "qwen3.5:4b": 20.0
     },
     "scaling_note": "C_minus_A by capacity order [4b, 8b, 9b] = [20, 30, -10]; hypothesis tested not assumed; small-n pilot, no superiority claim"
-  }
+  },
+  "full_headline": {
+    "verified_k_of_40": {
+      "llama3.1:8b": {
+        "A": 1,
+        "B": 5,
+        "C": 7,
+        "E": 9
+      },
+      "qwen3.5:9b": {
+        "A": 12,
+        "B": 20,
+        "C": 12,
+        "E": 20
+      },
+      "qwen3.5:4b": {
+        "A": 1,
+        "B": 0,
+        "C": 6,
+        "E": 3
+      }
+    },
+    "C_minus_A_pp": {
+      "llama3.1:8b": 15.0,
+      "qwen3.5:9b": 0.0,
+      "qwen3.5:4b": 12.5
+    },
+    "E_minus_A_pp": {
+      "llama3.1:8b": 20.0,
+      "qwen3.5:9b": 20.0,
+      "qwen3.5:4b": 5.0
+    },
+    "notes": "Unfavorable/mixed results included: qwen3.5:9b Arm B (assisted, uncertified direct) matches C at 20/40 and beats C; qwen3.5:4b Arm B is 0/40. No superiority claim; see docs/SMALL_MODEL_RESULTS.md."
+  },
+  "do_not_repeat": [
+    "the baseline chain itself (completed)",
+    "report regeneration (idempotent)"
+  ]
 }

@@ -1,0 +1,304 @@
+{
+  "status": "PROVED",
+  "theorem_name": "QLinIneq",
+  "frontend": "discourse",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": true,
+    "TARGET_ELABORATED": true,
+    "KERNEL_VERIFIED": true,
+    "SEMANTICALLY_CERTIFIED": true,
+    "highest_stage": "SEMANTICALLY_CERTIFIED"
+  },
+  "translation_certificate": {
+    "supported": true,
+    "reason": "Certified within Morph.Cert arithmetic/quantifier fragment.",
+    "binder_map": [],
+    "src_lean": "(.forallP \"a\" .rat (.forallP \"b\" .rat (.impP (.rel .le (.var \"a\") (.var \"b\")) (.rel .le (.add (.mul (.natLit 2) (.var \"a\")) (.natLit 1)) (.add (.mul (.natLit 2) (.var \"b\")) (.natLit 1))))))",
+    "tgt_lean": "(.forallP \"a\" .rat (.forallP \"b\" .rat (.impP (.rel .le (.var \"a\") (.var \"b\")) (.rel .le (.add (.mul (.ratVal (2 : Rat)) (.var \"a\")) (.ratVal (1 : Rat))) (.add (.mul (.ratVal (2 : Rat)) (.var \"b\")) (.ratVal (1 : Rat)))))))",
+    "cert_lean": "{ initialBinders := [], propCert := (.forallP .ratToRat (.forallP .ratToRat (.impP (.relDirect .var .var) (.relDirect (.add (.mul .natLit .var) .natLit) (.add (.mul .natLit .var) .natLit))))) }"
+  },
+  "frontend_cert": {
+    "frontend": "discourse",
+    "source_sha256": "3fab861f1b6ae45f083c0513",
+    "ast_debruijn_hash": "01655112495dd7e22c91bbd1",
+    "ir_debruijn_hash": "01655112495dd7e22c91bbd1",
+    "transducer_preserves_statement": true,
+    "binder_count": 2,
+    "assumption_count": 1,
+    "tcb_boundary_note": "AST->DeBruijn->IR statement correspondence is hash-verified and backed by `MorphDiscourse.transduceProp_preserves_denotation`; character lexing in the surface frontend remains in the minimal trusted parser boundary."
+  },
+  "discourse_report": {
+    "ok": false,
+    "theorem_name": "QLinIneq",
+    "drs": {
+      "U": [
+        {
+          "name": "a",
+          "type": "Rat",
+          "scope_id": 0,
+          "role": "binder"
+        },
+        {
+          "name": "b",
+          "type": "Rat",
+          "scope_id": 0,
+          "role": "binder"
+        }
+      ],
+      "C": [],
+      "H": [
+        {
+          "name": "h1",
+          "prop": "a <= b",
+          "scope_id": 0,
+          "discharged": false
+        }
+      ],
+      "B": [
+        {
+          "scope_id": 0,
+          "kind": "root",
+          "parent_id": null,
+          "active": true
+        }
+      ],
+      "E": [],
+      "O": []
+    },
+    "num_derivations": 6,
+    "anaphora": [],
+    "ambiguities": [],
+    "diagnostics": [
+      {
+        "code": "DISCOURSE_PROP_SYNTAX",
+        "severity": "error",
+        "message": "Could not parse proposition `2 * a + 1 <= 2 * b + 1 by h1`: invalid syntax",
+        "span": {
+          "file": "T18_1.txt",
+          "line": 5,
+          "col": 1,
+          "end_line": 1,
+          "end_col": 1,
+          "frontend": "discourse",
+          "snippet": "2 * a + 1 <= 2 * b + 1 by h1"
+        },
+        "ir_node_id": null,
+        "lean_line": null,
+        "lean_message": null,
+        "repair_hint": null,
+        "details": {}
+      }
+    ]
+  },
+  "attribute_eval": {
+    "ok": true,
+    "num_nodes": 1,
+    "constraints": [],
+    "obligations": [],
+    "diagnostics": []
+  },
+  "dag_compression": {
+    "nodes_before": 0,
+    "nodes_after": 0,
+    "duplicates_removed": 0,
+    "rewritten_refs": 0,
+    "reduction_ratio": 0.0,
+    "ir_bytes_before": 109,
+    "ir_bytes_after": 109
+  },
+  "context_scheduling": {
+    "peak_live_before": 0,
+    "peak_live_after": 0,
+    "peak_reduction": 0,
+    "avg_live_before": 0.0,
+    "avg_live_after": 0.0,
+    "nodes_reordered": 0,
+    "admissibility_preserved": true
+  },
+  "complexity_profile": {
+    "theorem_name": "QLinIneq",
+    "math_cost": 4,
+    "source_admin_cost": 2,
+    "target_lean_admin_cost": 11,
+    "admin_transfer_ratio": 5.5,
+    "dep_depth": 0,
+    "dep_width": 0,
+    "peak_live_context": 0,
+    "avg_live_context": 0.0,
+    "total_ir_nodes": 0,
+    "have_nodes": 0,
+    "unique_subproofs": 0,
+    "source_bytes": 128,
+    "ir_bytes": 109,
+    "lean_bytes": 839,
+    "compression_ratio_bytes": 0.153,
+    "source_shannon_bits": 565.157,
+    "lean_shannon_bits": 4207.745,
+    "prism_chain": {
+      "X_source_bytes": 128,
+      "Y_canonical_ir_bytes": 109,
+      "L_lambda_lean_bytes": 839,
+      "T_tau_est_source_tokens": 39,
+      "T_tau_est_lean_tokens": 126,
+      "P_ir_nodes": 0,
+      "C_peak_live_context": 0
+    }
+  },
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "QLinIneq",
+    "frontend": "discourse",
+    "uses_real": false,
+    "statement_hash": "693545c4ac5cd0f7b89ccb0828f550f320524ac194924a540daa3ba687a6a631",
+    "binders": [
+      {
+        "name": "a",
+        "ty": "Rat"
+      },
+      {
+        "name": "b",
+        "ty": "Rat"
+      }
+    ],
+    "assumptions": [
+      {
+        "name": "h1",
+        "prop": "a <= b"
+      }
+    ],
+    "conclusion": "((2 * a) + 1) <= ((2 * b) + 1)",
+    "nodes": [],
+    "typeclass_constraints": [],
+    "schedule_order": [],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @QLinIneq(%a : Rat, %b : Rat, %h1 : Proof[a <= b]) -> Proof[((2 * a) + 1) <= ((2 * b) + 1)] {\n}",
+  "lean_code": "-- source fingerprint: 3fab861f1b6ae45f083c051339bcca8bba97c1387ecbd025418c9ecae47c3fe9\n-- morph statement hash: 693545c4ac5cd0f7b89ccb0828f550f320524ac194924a540daa3ba687a6a631\n-- morph profile: lean-mathlib\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Positivity\nimport Mathlib.Tactic.FieldSimp\nimport Mathlib.Tactic.NormNum\n\nnamespace MorphGenerated\n\ntheorem QLinIneq (a : Rat) (b : Rat) (h1 : (a \u2264 b)) : (((2 * a) + 1) \u2264 ((2 * b) + 1)) := by\n  nlinarith\n\n#check @QLinIneq\n#print axioms QLinIneq\n\ntheorem QLinIneq_stmt_iff : ((\u2200 (a : Rat), (\u2200 (b : Rat), ((a \u2264 b) \u2192 (((2 * a) + 1) \u2264 ((2 * b) + 1)))))) \u2194 ((\u2200 (a : Rat), (\u2200 (b : Rat), ((a \u2264 b) \u2192 (((2 * a) + 1) \u2264 ((2 * b) + 1)))))) := by\n  first | exact Iff.rfl | rfl | (constructor <;> intro h <;> exact h)\n\nend MorphGenerated\n",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": true,
+    "statement_hash": "693545c4ac5cd0f7b89ccb0828f550f320524ac194924a540daa3ba687a6a631",
+    "proof_hash": "693545c4ac5cd0f7b89ccb0828f550f320524ac194924a540daa3ba687a6a631",
+    "discrepancies": [],
+    "semantic_note": "Exact alpha-canonical AST equivalence verified.",
+    "elaborated_lean_type": "\u2200 (a b : \u211a), a \u2264 b \u2192 2 * a + 1 \u2264 2 * b + 1",
+    "independent_audit_passed": true,
+    "equivalence_certified": true,
+    "hazards": []
+  },
+  "axiom_audit": {
+    "theorem_name": "QLinIneq",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden_axioms": [],
+    "forbidden_tokens": [],
+    "clean": true
+  },
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "DISCOURSE_PROP_SYNTAX",
+      "severity": "error",
+      "message": "Could not parse proposition `2 * a + 1 <= 2 * b + 1 by h1`: invalid syntax",
+      "span": {
+        "file": "T18_1.txt",
+        "line": 5,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": "2 * a + 1 <= 2 * b + 1 by h1"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: Unused tactic linter: `rfl` does nothing",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 19,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: Unused tactic linter: `(constructor <;> intro h <;> exact h)` does nothing",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 19,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: this tactic is never executed",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 19,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: this tactic is never executed",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 19,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    }
+  ],
+  "source_map": [
+    {
+      "lean_start_line": 12,
+      "lean_end_line": 12,
+      "ir_node_id": "theorem_signature",
+      "role": "signature",
+      "source_span": {
+        "file": "T18_1.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "description": "theorem QLinIneq"
+    },
+    {
+      "lean_start_line": 13,
+      "lean_end_line": 13,
+      "ir_node_id": "conclusion",
+      "role": "conclusion",
+      "source_span": {
+        "file": "T18_1.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "description": "close theorem goal: ((2 * a) + 1) <= ((2 * b) + 1)"
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "status": "OPEN",
+  "theorem_name": "cyclic_inequality",
+  "frontend": "discourse",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": false,
+    "TARGET_ELABORATED": false,
+    "KERNEL_VERIFIED": false,
+    "SEMANTICALLY_CERTIFIED": false,
+    "highest_stage": "SOURCE_VALIDATED"
+  },
+  "translation_certificate": null,
+  "frontend_cert": null,
+  "discourse_report": null,
+  "attribute_eval": null,
+  "dag_compression": null,
+  "context_scheduling": null,
+  "complexity_profile": null,
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "cyclic_inequality",
+    "frontend": "discourse",
+    "uses_real": false,
+    "statement_hash": "7952abc1804ab5b09db2cb3eb4617b8278089a91b3c78c36230036167083487a",
+    "binders": [],
+    "assumptions": [
+      {
+        "name": "h1",
+        "prop": "False"
+      }
+    ],
+    "conclusion": "((ab + bc) + ca) <= (((a ^ 2) + (b ^ 2)) + (c ^ 2))",
+    "nodes": [],
+    "typeclass_constraints": [],
+    "schedule_order": [],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @cyclic_inequality(%h1 : Proof[False]) -> Proof[((ab + bc) + ca) <= (((a ^ 2) + (b ^ 2)) + (c ^ 2))] {\n}",
+  "lean_code": "",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": false,
+    "statement_hash": "25e4f9694468fcc7b5047ee91955b10da227394c86cc501894d6ff6f276253c7",
+    "proof_hash": "7952abc1804ab5b09db2cb3eb4617b8278089a91b3c78c36230036167083487a",
+    "discrepancies": [
+      "Binder count mismatch: statement declares 3, proof declares 0.",
+      "Assumption count mismatch: statement has 0, proof has 1 (hidden or dropped assumptions forbidden).",
+      "Canonical statement mismatch:\n  statement: forall a : Real, forall b : Real, forall c : Real, (((a * b) + (b * c)) + (c * a)) <= (((a ^ 2) + (b ^ 2)) + (c ^ 2))\n  proof:     (False => ((ab + bc) + ca) <= (((a ^ 2) + (b ^ 2)) + (c ^ 2)))"
+    ],
+    "semantic_note": "",
+    "elaborated_lean_type": null,
+    "independent_audit_passed": false,
+    "equivalence_certified": false,
+    "hazards": []
+  },
+  "axiom_audit": null,
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "UNKNOWN_TYPE",
+      "severity": "error",
+      "message": "Unknown mathematical type `Real in True`.",
+      "span": {
+        "file": "T12_1.txt",
+        "line": 2,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": "Let a, b, c : Real in True."
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "DISCOURSE_PROP_SYNTAX",
+      "severity": "error",
+      "message": "Could not parse proposition `Since h1, s1: ab + bc + ca <= a^2 + b^2 + c^2`: invalid syntax",
+      "span": {
+        "file": "T12_1.txt",
+        "line": 5,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": "Since h1, s1: ab + bc + ca <= a^2 + b^2 + c^2"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Binder count mismatch: statement declares 3, proof declares 0.",
+      "span": {
+        "file": "T12_1.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    },
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Assumption count mismatch: statement has 0, proof has 1 (hidden or dropped assumptions forbidden).",
+      "span": {
+        "file": "T12_1.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    },
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Canonical statement mismatch:\n  statement: forall a : Real, forall b : Real, forall c : Real, (((a * b) + (b * c)) + (c * a)) <= (((a ^ 2) + (b ^ 2)) + (c ^ 2))\n  proof:     (False => ((ab + bc) + ca) <= (((a ^ 2) + (b ^ 2)) + (c ^ 2)))",
+      "span": {
+        "file": "T12_1.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    }
+  ],
+  "source_map": []
+}

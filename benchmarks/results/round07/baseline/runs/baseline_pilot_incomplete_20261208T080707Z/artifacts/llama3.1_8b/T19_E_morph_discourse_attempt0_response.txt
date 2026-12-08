@@ -1,0 +1,6 @@
+Theorem OddVsEvenSeparation:
+Let n in Z.
+Assume h1: n ∈ Z.
+Goal: 2n + 1 ≠ 2n.
+Therefore 2n + 1 ≠ 2n.
+QED.

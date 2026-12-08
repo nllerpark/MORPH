@@ -124,6 +124,12 @@ Subject model(s): `qwen4:35b-a3b-nvfp4`
 | round04 | llama3.1:8b | C_morph_r3_fullspec (25%) | A_direct_lean (10%) | +15 |
 | round04 | qwen3.5:9b | C_morph_r3_fullspec (45%) | A_direct_lean (30%) | +15 |
 | round06 | qwen4:35b-a3b-nvfp4 | B_morph_python (60%) | A_direct_lean (50%) | +10 |
+| baseline_full | llama3.1:8b | C_morph_python (17.5%) | A_direct_lean (2.5%) | +15 |
+| baseline_full | llama3.1:8b | E_morph_discourse (22.5%) | A_direct_lean (2.5%) | +20 |
+| baseline_full | qwen3.5:9b | C_morph_python (30%) | A_direct_lean (30%) | +0 |
+| baseline_full | qwen3.5:9b | E_morph_discourse (50%) | A_direct_lean (30%) | +20 |
+| baseline_full | qwen3.5:4b | C_morph_python (15%) | A_direct_lean (2.5%) | +12.5 |
+| baseline_full | qwen3.5:4b | E_morph_discourse (7.5%) | A_direct_lean (2.5%) | +5 |
 
 Deltas are computed from raw rows by the generator. Cross-round comparison is invalid where models/quantizations/sets differ (e.g. Round 6's `qwen4:35b-a3b-nvfp4` is uninstalled and BF16-vs-NVFP4 subjects differ from Round 7 plans).
 
@@ -140,7 +146,62 @@ Suite `morph-reference-v1 v1.0.0` frozen 2026-12-08: 40 problems, arms A–F.
 | E_morph_discourse | runnable |
 | F_combined_frontends | pending_implementation |
 
-**No suite-v1 model-inference run has been executed yet.** Round 7 results will appear here only after an actual run, with model digest and compiler commit SHA recorded per run. Arms D/F are pending the TeX proof frontend (Round 7 M5) and are reported as blockers, not passes.
+### Run `baseline_pilot` (stage: pilot)
+
+- Executed 2026-12-08T08:07:07Z · compiler `1527c98` · harness `ce61932` · 120 cells · wall 499.1 s
+- Integrity gate: **PASSED** (pilot gate.json) · api-error cells: 0 · statement-check disagreements: 0
+- Arms D/F remain pending implementation; they are recorded as blockers in the frozen suite, never as passes.
+- Full provenance (model digests, controls, host): `runs/baseline_pilot/provenance.json`.
+
+| Model | Arm | Verified [95% CI] | Comparable-certified | Certified-stmt | First-pass | Tokens | Failure categories |
+|---|---|---|---|---|---|---|---|
+| `llama3.1:8b` | A_direct_lean | 0/10 (0% [0–0]) | 0/10 | 0/10 | 0/10 | 7359 | syntax_error×5, axiom_or_sorry×4, tactic_or_type_failure×1 |
+| `llama3.1:8b` | B_assisted_lean | 1/10 (10% [0–0]) | 1/10 | 0/10 | 1/10 | 5542 | tactic_or_type_failure×5, axiom_or_sorry×2, syntax_error×2 |
+| `llama3.1:8b` | C_morph_python | 3/10 (30% [0–0]) | 3/10 | 3/10 | 1/10 | 12259 | syntax_error×6, tactic_or_type_failure×1 |
+| `llama3.1:8b` | E_morph_discourse | 2/10 (20% [0–0]) | 2/10 | 2/10 | 1/10 | 10269 | syntax_error×5, statement_mismatch×3 |
+| `qwen3.5:9b` | A_direct_lean | 3/10 (30% [0–0]) | 3/10 | 0/10 | 1/10 | 5794 | axiom_or_sorry×5, syntax_error×1, tactic_or_type_failure×1 |
+| `qwen3.5:9b` | B_assisted_lean | 4/10 (40% [0–0]) | 4/10 | 0/10 | 3/10 | 4882 | tactic_or_type_failure×4, axiom_or_sorry×2 |
+| `qwen3.5:9b` | C_morph_python | 2/10 (20% [0–0]) | 2/10 | 2/10 | 1/10 | 11488 | statement_mismatch×3, syntax_error×3, tactic_or_type_failure×2 |
+| `qwen3.5:9b` | E_morph_discourse | 4/10 (40% [0–0]) | 4/10 | 4/10 | 2/10 | 10979 | statement_mismatch×2, syntax_error×2, tactic_or_type_failure×2 |
+| `qwen3.5:4b` | A_direct_lean | 0/10 (0% [0–0]) | 0/10 | 0/10 | 0/10 | 5565 | syntax_error×7, axiom_or_sorry×3 |
+| `qwen3.5:4b` | B_assisted_lean | 0/10 (0% [0–0]) | 0/10 | 0/10 | 0/10 | 5756 | syntax_error×9, axiom_or_sorry×1 |
+| `qwen3.5:4b` | C_morph_python | 2/10 (20% [0–0]) | 2/10 | 2/10 | 0/10 | 13018 | syntax_error×5, statement_mismatch×3 |
+| `qwen3.5:4b` | E_morph_discourse | 0/10 (0% [0–0]) | 0/10 | 0/10 | 0/10 | 12492 | syntax_error×10 |
+
+Scaling check (capacity order qwen3.5:4b < llama3.1:8b < qwen3.5:9b), C−A verified-rate delta: qwen3.5:4b: +20 pp; llama3.1:8b: +30 pp; qwen3.5:9b: -10 pp.
+
+The scaling hypothesis (MORPH benefit increases as capacity decreases) is **tested, not assumed**; small-n run, no superiority claim.
+
+![baseline_pilot verified by arm](../benchmarks/plots/round07_baseline_pilot.svg)
+
+
+### Run `baseline_full` (stage: full)
+
+- Executed 2026-12-08T08:15:26Z · compiler `1527c98` · harness `1cb5dcf` · 480 cells · wall 1711.9 s
+- Integrity gate: **PASSED** · api-error cells: 0 · statement-check disagreements: 0
+- Arms D/F remain pending implementation; they are recorded as blockers in the frozen suite, never as passes.
+- Full provenance (model digests, controls, host): `runs/baseline_full/provenance.json`.
+
+| Model | Arm | Verified [95% CI] | Comparable-certified | Certified-stmt | First-pass | Tokens | Failure categories |
+|---|---|---|---|---|---|---|---|
+| `llama3.1:8b` | A_direct_lean | 1/40 (2% [0–0]) | 1/40 | 0/40 | 1/40 | 28688 | syntax_error×16, axiom_or_sorry×15, tactic_or_type_failure×8 |
+| `llama3.1:8b` | B_assisted_lean | 5/40 (12% [0–0]) | 5/40 | 0/40 | 3/40 | 22073 | tactic_or_type_failure×22, axiom_or_sorry×9, syntax_error×4 |
+| `llama3.1:8b` | C_morph_python | 7/40 (18% [0–0]) | 7/40 | 7/40 | 4/40 | 48580 | syntax_error×27, statement_mismatch×4, tactic_or_type_failure×2 |
+| `llama3.1:8b` | E_morph_discourse | 9/40 (22% [0–0]) | 9/40 | 9/40 | 5/40 | 39165 | syntax_error×20, statement_mismatch×11 |
+| `qwen3.5:9b` | A_direct_lean | 12/40 (30% [0–0]) | 11/40 | 0/40 | 6/40 | 21762 | axiom_or_sorry×14, syntax_error×8, unknown_identifier_or_tactic×4 |
+| `qwen3.5:9b` | B_assisted_lean | 20/40 (50% [0–0]) | 20/40 | 0/40 | 15/40 | 17750 | tactic_or_type_failure×12, axiom_or_sorry×6, syntax_error×1 |
+| `qwen3.5:9b` | C_morph_python | 12/40 (30% [0–0]) | 12/40 | 12/40 | 6/40 | 45854 | statement_mismatch×13, syntax_error×10, tactic_or_type_failure×5 |
+| `qwen3.5:9b` | E_morph_discourse | 20/40 (50% [0–0]) | 20/40 | 20/40 | 9/40 | 43015 | syntax_error×12, tactic_or_type_failure×5, statement_mismatch×3 |
+| `qwen3.5:4b` | A_direct_lean | 1/40 (2% [0–0]) | 1/40 | 0/40 | 1/40 | 21906 | syntax_error×31, axiom_or_sorry×8 |
+| `qwen3.5:4b` | B_assisted_lean | 0/40 (0% [0–0]) | 0/40 | 0/40 | 0/40 | 22178 | syntax_error×36, axiom_or_sorry×3, tactic_or_type_failure×1 |
+| `qwen3.5:4b` | C_morph_python | 6/40 (15% [0–0]) | 6/40 | 6/40 | 1/40 | 51224 | syntax_error×20, statement_mismatch×9, tactic_or_type_failure×5 |
+| `qwen3.5:4b` | E_morph_discourse | 3/40 (8% [0–0]) | 3/40 | 3/40 | 1/40 | 47235 | syntax_error×34, statement_mismatch×2, tactic_or_type_failure×1 |
+
+Scaling check (capacity order qwen3.5:4b < llama3.1:8b < qwen3.5:9b), C−A verified-rate delta: qwen3.5:4b: +12.5 pp; llama3.1:8b: +15 pp; qwen3.5:9b: +0 pp.
+
+The scaling hypothesis (MORPH benefit increases as capacity decreases) is **tested, not assumed**; small-n run, no superiority claim.
+
+![baseline_full verified by arm](../benchmarks/plots/round07_baseline_full.svg)
 
 ## 5. Reproduction
 

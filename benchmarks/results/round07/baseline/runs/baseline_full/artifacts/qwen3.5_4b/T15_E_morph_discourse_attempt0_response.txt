@@ -1,0 +1,6 @@
+Theorem self_division_equals_one:
+Let a : Rat in Prop := a != 0.
+Assume h1: a != 0.
+Goal: a / a = 1.
+Therefore Since h1, the definition of division on Rational numbers implies (a / a) = 1.
+QED.

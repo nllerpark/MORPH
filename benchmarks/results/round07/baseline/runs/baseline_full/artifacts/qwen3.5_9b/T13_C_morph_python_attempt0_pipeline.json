@@ -1,0 +1,70 @@
+{
+  "status": "OPEN",
+  "theorem_name": "unknown",
+  "frontend": "python",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": false,
+    "IR_VALIDATED": false,
+    "TARGET_ELABORATED": false,
+    "KERNEL_VERIFIED": false,
+    "SEMANTICALLY_CERTIFIED": false,
+    "highest_stage": "UNVALIDATED"
+  },
+  "translation_certificate": null,
+  "frontend_cert": null,
+  "discourse_report": null,
+  "attribute_eval": null,
+  "dag_compression": null,
+  "context_scheduling": null,
+  "complexity_profile": null,
+  "ir": null,
+  "ir_text": "",
+  "lean_code": "",
+  "lean_file": null,
+  "statement_check": null,
+  "axiom_audit": null,
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "MISSING_TYPE_ANNOTATION",
+      "severity": "error",
+      "message": "All mathematical variables must have explicit type annotations (e.g., `a: Real`, `n: Nat`).",
+      "span": {
+        "file": "T13_0.py",
+        "line": 1,
+        "col": 13,
+        "end_line": 1,
+        "end_col": 14,
+        "frontend": "python",
+        "snippet": "def T13_thm(a, b, c: Real) -> Prop:"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Add an explicit type annotation such as `: Nat`, `: Int`, `: Rat`, `: Real`, `: Prop`, or `: Mat2[Int]`.",
+      "details": {}
+    },
+    {
+      "code": "MISSING_TYPE_ANNOTATION",
+      "severity": "error",
+      "message": "All mathematical variables must have explicit type annotations (e.g., `a: Real`, `n: Nat`).",
+      "span": {
+        "file": "T13_0.py",
+        "line": 1,
+        "col": 16,
+        "end_line": 1,
+        "end_col": 17,
+        "frontend": "python",
+        "snippet": "def T13_thm(a, b, c: Real) -> Prop:"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Add an explicit type annotation such as `: Nat`, `: Int`, `: Rat`, `: Real`, `: Prop`, or `: Mat2[Int]`.",
+      "details": {}
+    }
+  ],
+  "source_map": []
+}

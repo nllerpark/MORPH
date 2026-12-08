@@ -1,0 +1,6 @@
+Theorem PythagoreanTriple:
+Let a, b, c : Nat.         # Types: Nat
+Assume h1: a = 3 and b = 4.            # ONLY hypotheses stated in the theorem
+Goal: a^2 + b^2 = 25.                 # Use ^ for power, = for equality
+Therefore a^2 + b^2 = 5^2.             # Or: Since h1, s1: <prop>.  /  Certify c1: <prop>.
+QED.

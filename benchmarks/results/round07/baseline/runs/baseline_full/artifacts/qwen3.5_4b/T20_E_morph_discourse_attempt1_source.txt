@@ -1,0 +1,6 @@
+Theorem integer_successor_strict_inequality:
+Let n : Int.
+Assume h1: False.
+Goal: n < n + 1.
+Therefore Since h1, s1: n < n + 1.
+QED.

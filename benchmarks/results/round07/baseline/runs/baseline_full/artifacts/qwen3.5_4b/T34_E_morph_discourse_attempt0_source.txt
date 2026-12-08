@@ -1,0 +1,5 @@
+Theorem ConjunctionAssociativity:
+Let P, Q, R : Prop.
+Assume h1: ((P ∧ Q) ∧ R).
+Therefore P ∧ (Q ∧ R).
+QED.

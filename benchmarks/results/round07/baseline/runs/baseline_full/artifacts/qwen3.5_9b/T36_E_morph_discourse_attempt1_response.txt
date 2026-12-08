@@ -1,0 +1,8 @@
+```discourse
+Theorem pythagorean_5_12_13:
+Let a, b, c in Nat.
+Assume h1: a = 5 and b = 12 and c = 13.
+Goal: a^2 + b^2 = c^2.
+Therefore since h1, (5)^2 + (12)^2 = 25 + 144 = 169 and (13)^2 = 169, thus a^2 + b^2 = c^2.
+QED.
+```

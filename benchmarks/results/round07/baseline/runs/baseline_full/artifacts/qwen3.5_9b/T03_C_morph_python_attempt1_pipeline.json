@@ -1,0 +1,111 @@
+{
+  "status": "OPEN",
+  "theorem_name": "T03_thm",
+  "frontend": "python",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": false,
+    "TARGET_ELABORATED": false,
+    "KERNEL_VERIFIED": false,
+    "SEMANTICALLY_CERTIFIED": false,
+    "highest_stage": "SOURCE_VALIDATED"
+  },
+  "translation_certificate": null,
+  "frontend_cert": null,
+  "discourse_report": null,
+  "attribute_eval": null,
+  "dag_compression": null,
+  "context_scheduling": null,
+  "complexity_profile": null,
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "T03_thm",
+    "frontend": "python",
+    "uses_real": true,
+    "statement_hash": "c3482c7fd3bb8035cbb9f8f99712e30c3bc9c3883c4d7f2f7628bea86f69e091",
+    "binders": [
+      {
+        "name": "a",
+        "ty": "Real"
+      },
+      {
+        "name": "b",
+        "ty": "Real"
+      }
+    ],
+    "assumptions": [
+      {
+        "name": "h",
+        "prop": "((a + b) * (a - b)) = ((a ^ 2) - (b ^ 2))"
+      }
+    ],
+    "conclusion": "((a + b) * (a - b)) = ((a ^ 2) - (b ^ 2))",
+    "nodes": [],
+    "typeclass_constraints": [],
+    "schedule_order": [],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @T03_thm(%a : Real, %b : Real, %h : Proof[((a + b) * (a - b)) = ((a ^ 2) - (b ^ 2))]) -> Proof[((a + b) * (a - b)) = ((a ^ 2) - (b ^ 2))] {\n}",
+  "lean_code": "",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": false,
+    "statement_hash": "2388243cd15990248dba73b9cccbc5bc20cc7ee564b03cdf6096839c94e8d407",
+    "proof_hash": "c3482c7fd3bb8035cbb9f8f99712e30c3bc9c3883c4d7f2f7628bea86f69e091",
+    "discrepancies": [
+      "Assumption count mismatch: statement has 0, proof has 1 (hidden or dropped assumptions forbidden).",
+      "Canonical statement mismatch:\n  statement: forall a : Real, forall b : Real, ((a + b) * (a - b)) = ((a ^ 2) - (b ^ 2))\n  proof:     forall a : Real, forall b : Real, (((a + b) * (a - b)) = ((a ^ 2) - (b ^ 2)) => ((a + b) * (a - b)) = ((a ^ 2) - (b ^ 2)))"
+    ],
+    "semantic_note": "",
+    "elaborated_lean_type": null,
+    "independent_audit_passed": false,
+    "equivalence_certified": false,
+    "hazards": []
+  },
+  "axiom_audit": null,
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Assumption count mismatch: statement has 0, proof has 1 (hidden or dropped assumptions forbidden).",
+      "span": {
+        "file": "T03_1.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 3,
+        "end_col": 13,
+        "frontend": "python",
+        "snippet": "def T03_thm(a: Real, b: Real) -> Prop:"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    },
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Canonical statement mismatch:\n  statement: forall a : Real, forall b : Real, ((a + b) * (a - b)) = ((a ^ 2) - (b ^ 2))\n  proof:     forall a : Real, forall b : Real, (((a + b) * (a - b)) = ((a ^ 2) - (b ^ 2)) => ((a + b) * (a - b)) = ((a ^ 2) - (b ^ 2)))",
+      "span": {
+        "file": "T03_1.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 3,
+        "end_col": 13,
+        "frontend": "python",
+        "snippet": "def T03_thm(a: Real, b: Real) -> Prop:"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    }
+  ],
+  "source_map": []
+}

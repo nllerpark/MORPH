@@ -1,0 +1,8 @@
+```discourse
+Theorem pythagorean_3_4_5:
+Let a, b, c in Nat.
+Assume h1: a = 3 and b = 4 and c = 5.
+Goal: a^2 + b^2 = c^2.
+Therefore a^2 + b^2 = c^2.
+QED.
+```

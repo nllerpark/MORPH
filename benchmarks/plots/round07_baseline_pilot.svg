@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="380" viewBox="0 0 980 380" font-family="Helvetica,Arial,sans-serif">
+<rect width="980" height="380" fill="white"/>
+<text x="490.0" y="24" text-anchor="middle" font-size="15" font-weight="bold">Round 7 baseline_pilot - kernel-verified by arm (stage pilot, 120 cells)</text>
+<line x1="52" y1="322.0" x2="960" y2="322.0" stroke="#ddd" stroke-width="1"/>
+<text x="44" y="326.0" text-anchor="end" font-size="11" fill="#555">0%</text>
+<line x1="52" y1="252.5" x2="960" y2="252.5" stroke="#ddd" stroke-width="1"/>
+<text x="44" y="256.5" text-anchor="end" font-size="11" fill="#555">25%</text>
+<line x1="52" y1="183.0" x2="960" y2="183.0" stroke="#ddd" stroke-width="1"/>
+<text x="44" y="187.0" text-anchor="end" font-size="11" fill="#555">50%</text>
+<line x1="52" y1="113.5" x2="960" y2="113.5" stroke="#ddd" stroke-width="1"/>
+<text x="44" y="117.5" text-anchor="end" font-size="11" fill="#555">75%</text>
+<line x1="52" y1="44.0" x2="960" y2="44.0" stroke="#ddd" stroke-width="1"/>
+<text x="44" y="48.0" text-anchor="end" font-size="11" fill="#555">100%</text>
+<rect x="83.8" y="322.0" width="46.0" height="0.5" fill="#4C78A8"/>
+<text x="106.8" y="318.0" text-anchor="middle" font-size="10" fill="#333">0%</text>
+<rect x="132.8" y="238.6" width="46.0" height="83.4" fill="#F58518"/>
+<text x="155.8" y="234.6" text-anchor="middle" font-size="10" fill="#333">30%</text>
+<rect x="181.8" y="322.0" width="46.0" height="0.5" fill="#54A24B"/>
+<text x="204.8" y="318.0" text-anchor="middle" font-size="10" fill="#333">0%</text>
+<text x="165.5" y="340" text-anchor="middle" font-size="11">A_direct_lean</text>
+<rect x="310.8" y="294.2" width="46.0" height="27.8" fill="#4C78A8"/>
+<text x="333.8" y="290.2" text-anchor="middle" font-size="10" fill="#333">10%</text>
+<rect x="359.8" y="210.8" width="46.0" height="111.2" fill="#F58518"/>
+<text x="382.8" y="206.8" text-anchor="middle" font-size="10" fill="#333">40%</text>
+<rect x="408.8" y="322.0" width="46.0" height="0.5" fill="#54A24B"/>
+<text x="431.8" y="318.0" text-anchor="middle" font-size="10" fill="#333">0%</text>
+<text x="392.5" y="340" text-anchor="middle" font-size="11">B_assisted_lean</text>
+<rect x="537.8" y="238.6" width="46.0" height="83.4" fill="#4C78A8"/>
+<text x="560.8" y="234.6" text-anchor="middle" font-size="10" fill="#333">30%</text>
+<rect x="586.8" y="266.4" width="46.0" height="55.6" fill="#F58518"/>
+<text x="609.8" y="262.4" text-anchor="middle" font-size="10" fill="#333">20%</text>
+<rect x="635.8" y="266.4" width="46.0" height="55.6" fill="#54A24B"/>
+<text x="658.8" y="262.4" text-anchor="middle" font-size="10" fill="#333">20%</text>
+<text x="619.5" y="340" text-anchor="middle" font-size="11">C_morph_python</text>
+<rect x="764.8" y="266.4" width="46.0" height="55.6" fill="#4C78A8"/>
+<text x="787.8" y="262.4" text-anchor="middle" font-size="10" fill="#333">20%</text>
+<rect x="813.8" y="210.8" width="46.0" height="111.2" fill="#F58518"/>
+<text x="836.8" y="206.8" text-anchor="middle" font-size="10" fill="#333">40%</text>
+<rect x="862.8" y="322.0" width="46.0" height="0.5" fill="#54A24B"/>
+<text x="885.8" y="318.0" text-anchor="middle" font-size="10" fill="#333">0%</text>
+<text x="846.5" y="340" text-anchor="middle" font-size="11">E_morph_discourse</text>
+<line x1="52" y1="322" x2="960" y2="322" stroke="#333" stroke-width="1.5"/>
+<rect x="52" y="358" width="12" height="12" fill="#4C78A8"/>
+<text x="68" y="368" font-size="11">llama3.1:8b</text>
+<rect x="155.2" y="358" width="12" height="12" fill="#F58518"/>
+<text x="171.2" y="368" font-size="11">qwen3.5:9b</text>
+<rect x="251.2" y="358" width="12" height="12" fill="#54A24B"/>
+<text x="267.2" y="368" font-size="11">qwen3.5:4b</text>
+</svg>
