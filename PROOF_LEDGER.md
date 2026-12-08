@@ -273,3 +273,44 @@ is axiom-free; `evalScal2_eq_denoteScal`/`mat2_ext` use `[propext]`. Zero
 Test suite: **158/158 OK** (136 established + 22 Round 8 M3). Report:
 `docs/ROUND8_NONSCALAR_CERTIFICATION.md`. **OB-R4-02 advanced (matrices
 instance); Hilbert spaces, filters, measures remain open.**
+
+
+## Round 8 M4 Environment-Backed Mathlib Semantic Linker — OB-R6-03 Discharge (2026-12-09)
+
+M4 adds **no new metatheorems and no new Lean modules**; it is an
+infrastructure discharge of OB-R6-03 with kernel-backed end-to-end evidence.
+
+| Mechanism | Location | Role |
+|---|---|---|
+| Persistent theorem index | `src/morph/passes/env_index.py` | Live-environment `.thmInfo` fold → version-keyed TSV/gzip cache; honest unsafe-name skip counting |
+| Version-keyed invalidation | `TheoremIndex.key_for`/`dir_for` | Toolchain/commit/schema changes force fresh state; pure functions, no silent stale reuse |
+| Exact-module verification | `linker.py` `_verify_indexed`/`_elab_find` | Index hit elaborated under its indexed declaring module; tri-state (found / authoritative not-found / check-failed, no negative caching of failures) |
+| Whole-environment search | `linker.py` `_search_via_index` | ≤48-name bounded batched enrichment; Round-2 scoring; empty hits not cached negative |
+| Retrieval-source honesty | `theorem_registry.py` | `static` / `env_index` / `live_lean` / `concept_linker` recorded per entry; `describe_theorem` reports retrieval vs construction explicitly + kernel axioms |
+| Fallback integrity | `get_index()` → `None` on core/no-mathlib/`MORPH_NO_ENV_INDEX=1`/build failure | Legacy path unchanged; the index only ever widens resolution |
+
+Index facts (pinned `leanprover/lean4:v4.35.0-rc2` + Mathlib `06535612`):
+783,048 constants scanned; **504,733 theorems indexed**; **37,769 unsafe names
+skipped and counted** (542,502 = exact live `.thmInfo` total, verified at
+build); 10,764 modules; build 82,990 ms once; load median 1,241 ms; lookup
+~0.0001 ms; full-index search ~80–83 ms. Schema **v1→v2** after the v1
+head-peeling defect (applied `.app` spines yielded `relation="?"`/empty
+typeclasses; fixed with a spine-walking head extractor; v1 cache deleted —
+stale content never reused).
+
+Kernel-verified closure evidence: Cauchy–Schwarz via
+`by_theorem("abs_real_inner_le_norm", x, y, proves=…)` compiles `PROVED` —
+all five trust stages `True`, axiom audit clean
+(`propext, Classical.choice, Quot.sound`), emitted import
+`Mathlib.Analysis.InnerProductSpace.Basic` chosen by the linker, goal closed
+by `exact abs_real_inner_le_norm x y`. With `MORPH_NO_ENV_INDEX=1` the same
+source fails honestly (`UNKNOWN_THEOREM`) — the closed gap, demonstrated from
+both sides. Fabricated names never resolve at lookup, verification, search,
+or description entry points.
+
+Test suite: **172/172 OK** (158 established + 14 Round 8 M4, 171.6 s).
+Measured costs: `benchmarks/results/round08/env_index_report.json`
+(`benchmarks/scripts/index_env_report.py`). Report:
+`docs/ROUND8_MATHLIB_SEMANTIC_LINKER.md`. **OB-R6-03 discharged**; residual
+limits (definitions/axioms not indexed, unsafe-name theorems legacy-only,
+bounded enrichment, statement-level retrieval only) recorded in the report.

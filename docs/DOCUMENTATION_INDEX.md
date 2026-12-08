@@ -51,6 +51,7 @@ This index organizes MORPH's documentation across six clearly separated categori
 - [ROUND8_CERTIFICATE_RECONSTRUCTION.md](ROUND8_CERTIFICATE_RECONSTRUCTION.md) — Round 8 M1: arithmetic certificate reconstruction (OB-R6-01 discharged; 112/112 tests, 38 jobs, 10/10 round-trips)
 - [ROUND8_STRUCTURED_DISCOURSE.md](ROUND8_STRUCTURED_DISCOURSE.md) — Round 8 M2: structured case analysis & induction (OB-R6-02 discharged; 136/136 tests; struct_04/06/07 kernel round-trips)
 - [ROUND8_NONSCALAR_CERTIFICATION.md](ROUND8_NONSCALAR_CERTIFICATION.md) — Round 8 M3: certified exact 2×2 matrix fragment (OB-R4-02 advanced; 158/158 tests; 19 modules/40 jobs; kernel adversarial controls)
+- [ROUND8_MATHLIB_SEMANTIC_LINKER.md](ROUND8_MATHLIB_SEMANTIC_LINKER.md) — Round 8 M4: environment-backed Mathlib semantic linker (OB-R6-03 discharged; 172/172 tests; 504,733-theorem version-keyed index; measured costs)
 - [ROUND5_EXPERIMENTAL_RESULTS.md](ROUND5_EXPERIMENTAL_RESULTS.md) — 104-declaration 6-arm reverse benchmark
 - [ROUND5_ABLATION_REPORT.md](ROUND5_ABLATION_REPORT.md) — Round 5 exposition compression & component ablations
 - [ROUND5_ADVERSARIAL_AUDIT.md](ROUND5_ADVERSARIAL_AUDIT.md) — 19/19 reverse-compilation adversarial mutation audit

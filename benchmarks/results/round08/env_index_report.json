@@ -1,0 +1,130 @@
+{
+  "generated_at_utc": "2026-12-08T18:21:39+00:00",
+  "compiler_commit": "b80e34c0569d57682f19c8c5009786e9b281921c",
+  "rebuilt_this_run": false,
+  "index": {
+    "key": "v2|lean-mathlib|leanprover/lean4:v4.35.0-rc2|06535612",
+    "schema_version": 2,
+    "profile": "lean-mathlib",
+    "lean_toolchain": "leanprover/lean4:v4.35.0-rc2",
+    "mathlib_commit": "06535612",
+    "built_at_utc": "2026-12-08T16:16:54+00:00",
+    "constants_scanned": 783048,
+    "theorems_indexed": 504733,
+    "rows_skipped_unsafe_name": 37769,
+    "rows_malformed": 0,
+    "modules": 10764,
+    "tsv_bytes": 60921863,
+    "gz_bytes": 15066823,
+    "tsv_sha256": "a880d9a0b9d5f26bc787f4a39371836564ee2b9d38096b7c77e39970d26335ed",
+    "lean_import_ms": 5358,
+    "structfold_ms": 71132,
+    "build_wall_ms": 82990
+  },
+  "measurements": {
+    "load_ms": {
+      "samples": [
+        1105.1,
+        1298.5,
+        1231.8
+      ],
+      "median": 1231.8,
+      "note": "fresh TheoremIndex.load() calls from the disk cache; the process-wide cache serves repeat loads without re-parsing"
+    },
+    "lookup_ms": {
+      "samples": [
+        0.0043,
+        0.0012,
+        0.0002,
+        0.0001,
+        0.0001,
+        0.0006,
+        0.0001,
+        0.0,
+        0.0001,
+        0.0001,
+        0.0007,
+        0.0001,
+        0.0001,
+        0.0001,
+        0.0001,
+        0.0008,
+        0.0001,
+        0.0001,
+        0.0,
+        0.0
+      ],
+      "median": 0.0001,
+      "mean": 0.0004,
+      "outcomes": {
+        "Matrix.det_mul": "found",
+        "abs_real_inner_le_norm": "found",
+        "Nat.add_comm": "found",
+        "Matrix.definitely_not_a_real_theorem": "absent"
+      }
+    },
+    "search_ms": [
+      {
+        "tokens": [
+          "det_mul"
+        ],
+        "relation": "=",
+        "namespaces": [
+          "Matrix"
+        ],
+        "hits": 10,
+        "top": "Matrix.det_mul",
+        "ms": 80.12
+      },
+      {
+        "tokens": [
+          "abs_real_inner_le_norm"
+        ],
+        "relation": "",
+        "namespaces": [],
+        "hits": 1,
+        "top": "abs_real_inner_le_norm",
+        "ms": 76.47
+      },
+      {
+        "tokens": [
+          "add_comm"
+        ],
+        "relation": "=",
+        "namespaces": [],
+        "hits": 10,
+        "top": "add_comm",
+        "ms": 79.98
+      },
+      {
+        "tokens": [
+          "continuous",
+          "comp"
+        ],
+        "relation": "",
+        "namespaces": [],
+        "hits": 10,
+        "top": "Continuous.comp",
+        "ms": 82.71
+      }
+    ],
+    "verify_ms": {
+      "cold_matrix_det_mul": 72672.1,
+      "warm_matrix_det_mul": 0.0,
+      "cold_legacy_import_rescue": 2458.9,
+      "outcomes": {
+        "cold_matrix_det_mul": true,
+        "cold_import_module_matrix_det_mul": "Mathlib.LinearAlgebra.Matrix.Determinant.Basic",
+        "warm_matrix_det_mul": true,
+        "cold_legacy_import_rescue": true,
+        "cold_import_module_rescue": "Mathlib.Analysis.InnerProductSpace.Basic"
+      },
+      "note": "cold measurements use a throwaway linker cache; the rescue case elaborates under the indexed declaring module"
+    },
+    "describe_ms": {
+      "abs_real_inner_le_norm": 3876.3,
+      "description_chars": 569,
+      "note": "includes on-demand Lean extraction and IR decoding"
+    }
+  }
+}

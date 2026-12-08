@@ -91,11 +91,30 @@ Round 6 additions are numbered OB-R6-*.
   report `docs/ROUND8_STRUCTURED_DISCOURSE.md`.
 
 - **OB-R6-03 — Live-resolution import-candidate coverage.**
-  `lean-mathlib` live resolution tries a small domain-mapped candidate import set
-  (`ordered_field`, `int`, `matrix`, `sum`). A genuine Mathlib name reachable only
-  through an import outside that set now fails honestly (`UNKNOWN_THEOREM`) —
-  correct, but coverage is narrow. Extending candidates must keep the
-  never-fabricate guarantee.
+  ~~Open.~~ **DISCHARGED in Round 8 (M4).** A persistent, version-keyed theorem
+  index over the live Mathlib environment (504,733 `.thmInfo` theorems; 37,769
+  unsafe names skipped and honestly counted; 10,764 modules; build ~83 s once,
+  load ~1.2 s, lookup ~0 ms, full-index search ~80 ms) now sits in front of the
+  legacy per-import-set scan (`src/morph/passes/env_index.py`,
+  `src/morph/passes/linker.py`). Exact-name verification elaborates under the
+  indexed declaring module, so genuine theorems outside the legacy domains
+  resolve: `abs_real_inner_le_norm` (module
+  `Mathlib.Analysis.InnerProductSpace.Basic`) resolves end-to-end —
+  Cauchy–Schwarz via `by_theorem` compiles to `PROVED`, all five trust stages,
+  clean kernel axioms, exact-module import emitted; with
+  `MORPH_NO_ENV_INDEX=1` the same source fails honestly (`UNKNOWN_THEOREM`),
+  preserving the legacy behavior as the fallback. The never-fabricate guarantee
+  is unchanged: every indexed row comes from the live `Lean.Environment`,
+  invented names never resolve at any entry point, and `None` never means
+  “goal false”. Schema v1→v2 after a conclusion-head peeling defect fix
+  (applied `.app` spines yielded `relation="?"`/empty typeclasses);
+  toolchain/commit/schema changes force fresh state via the version key.
+  14 Round 8 M4 regression tests; measured costs:
+  `benchmarks/results/round08/env_index_report.json`; report:
+  `docs/ROUND8_MATHLIB_SEMANTIC_LINKER.md`. Residual limits (definitions and
+  axioms not indexed; unsafe-name theorems legacy-only; bounded search
+  enrichment; statement-level retrieval, never proof reconstruction) are
+  documented there.
 
 - **OB-R6-04 — Lattice-shift disclosure in Round 5 comparison runs.**
   Round 6's honesty fixes change reported statuses for declarations that previously

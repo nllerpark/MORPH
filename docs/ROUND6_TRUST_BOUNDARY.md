@@ -201,4 +201,10 @@ facts are reported independently, never merged.
    `ReconstructionKind`, and round-trips are kernel-adjudicated).
 5. Import-candidate coverage for live resolution (B2): a live Mathlib name
    reachable only through an import outside the candidate set fails honestly
-   (`UNKNOWN_THEOREM`), never fabricates — OB-R6-03.
+   (`UNKNOWN_THEOREM`), never fabricates — OB-R6-03 (discharged in Round 8 M4:
+   a persistent version-keyed theorem index over the live environment —
+   504,733 theorems, unsafe names skipped and counted — now supplies the
+   declaring module for exact-name verification and whole-environment search;
+   every indexed name still comes from the live `Lean.Environment` and the
+   kernel remains the backstop; `MORPH_NO_ENV_INDEX=1` restores this
+   Round-6 behavior exactly; `docs/ROUND8_MATHLIB_SEMANTIC_LINKER.md`).
