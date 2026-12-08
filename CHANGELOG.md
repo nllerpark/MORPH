@@ -38,6 +38,11 @@ Versioning tracks private research milestones and does not imply production read
 - **Closure evidence**: Cauchy–Schwarz via `by_theorem("abs_real_inner_le_norm", x, y, proves=…)` compiles `PROVED` (all five trust stages; clean axioms `propext, Classical.choice, Quot.sound`; linker-chosen import `Mathlib.Analysis.InnerProductSpace.Basic`; `exact abs_real_inner_le_norm x y`). Same source with `MORPH_NO_ENV_INDEX=1` fails honestly (`UNKNOWN_THEOREM`) — the closed gap demonstrated from both sides. Fabricated names never resolve at any entry point.
 - **Verification**: 14 new regression tests (`tests/test_round8_mathlib_linker.py`); suite **172/172 OK** (171.6 s). Measured costs: `benchmarks/results/round08/env_index_report.json` via `benchmarks/scripts/index_env_report.py`. Report: `docs/ROUND8_MATHLIB_SEMANTIC_LINKER.md`. **OB-R6-03 discharged**; residual limits (definitions/axioms not indexed, unsafe-name theorems legacy-only, bounded enrichment, statement-level retrieval only) documented in the report.
 
+### Benchmark Reporting Erratum — Published (2026-12-09)
+- **Public correction**: the reporting-path repair of invalid `[0–0]` Wilson confidence intervals together with the verified Arm B vs. Arm E complementarity analysis (local `8036ec8`) was published to public `main` as **`f9b580a`** — a fast-forward cherry-pick onto the public baseline `c34d172`, prepared in an isolated worktree so no unfinished Round 8 or M5a compiler work could be included.
+- **Pre-push verification in the publish worktree**: benchmark-reporting tests **14/14 OK**; `benchmarks/scripts/report_benchmarks.py --check` **42/42** (exit 0); diff against the public baseline confined to exactly four reporting files (`README.md`, `docs/SMALL_MODEL_RESULTS.md`, `benchmarks/scripts/report_benchmarks.py`, `tests/test_benchmark_reporting.py`); no compiler, prompt, raw-record, frozen-manifest, or inference-result changes; no models rerun.
+- **Divergence note**: local `main` (`8036ec8`) and public `main` (`f9b580a`) now carry identical erratum content under different commit SHAs. This is recorded for the consolidated release gate; no force-push and no silent rebase will be performed.
+
 ## [v0.6.0] — 2026-12-07 (Round 6: Justification-Preserving Round-Trip, Trust-Boundary Closure & Local-Model Self-Hosting Pilot)
 
 ### Fixed
