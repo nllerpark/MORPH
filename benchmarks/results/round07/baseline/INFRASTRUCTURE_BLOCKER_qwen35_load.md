@@ -2,8 +2,19 @@
 
 - Discovered: 2026-12-08 (Asia/Seoul), during the frozen small-model baseline pilot
   (astop job `job-python3-3e7ab4b3`).
-- Status: **awaiting author authorization for a same-tag re-pull repair.**
-  No benchmark results are claimed for any qwen model.
+- Status: **REPAIRED 2026-12-08** — author approved option 1 (same-tag re-pull).
+  Both tags re-pulled; new manifests are MLX multi-tensor safetensors (NVFP4):
+  `qwen3.5:9b` = `sha256:d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911`
+  (config `sha256:5722a374e0a15d5fb862583dc2866284414447af80a518bd25eba2272695b7cb`,
+  788 layers, 7,639,445,063 bytes), `qwen3.5:4b` =
+  `sha256:7f3251fa6878a78a606bcb3c074283306e5ad2ea411a7774a9dd98a4bc7f2d13`
+  (config `sha256:2dacb491745bc7b2a481550d5b44d5737b0bde4ab1bd8f8d360d33e76a65fd3b`,
+  733 layers, 3,973,455,737 bytes). Both load and serve under Ollama 0.40.21
+  (mlx runner, configured context 32,768). Old blobs preserved on disk.
+  Provenance updated in `benchmarks/models.json` (`superseded_export`) and
+  `docs/MODEL_PROVENANCE.md` section 8. Quantization format changed
+  (Q4_K_M GGUF -> NVFP4 MLX), so Round 7 qwen3.5:9b results are not
+  longitudinally comparable with Rounds 3-5; both records are preserved.
 
 ## What happened
 

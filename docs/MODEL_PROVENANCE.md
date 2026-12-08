@@ -37,13 +37,13 @@ supplementary and never replace the reference suite.
 ### `qwen3.5:9b`
 | Field | Value |
 |---|---|
-| Model digest | `sha256:6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7` |
-| Config digest | `sha256:be595b49fe22012bd1f5605ec14c7ffa58331783a88a4fd8c22e5fc8ec42cf9f` |
+| Model digest | `sha256:d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911` (2026-12-08 re-pull) |
+| Config digest | `sha256:5722a374e0a15d5fb862583dc2866284414447af80a518bd25eba2272695b7cb` |
 | Architecture / params | `qwen35` / 9.7B total |
-| Quantization | Q4_K_M |
-| Disk size | 6.6 GB (`ollama list`, 2026-12-08) |
-| Declared context | 262,144 |
-| Backend | Ollama local |
+| Quantization | NVFP4 (MLX multi-tensor safetensors, 788 layers, 7,639,445,063 bytes; ollama >= 0.22.0) |
+| Disk size | 7.6 GB (`ollama list`, 2026-12-08) |
+| Context | configured window 32,768 (`ollama ps`, 2026-12-08); export declares none in manifest |
+| Backend | Ollama local, `mlx` runner |
 | Sampling used | R3: temp 0.1, seed 42, num_predict 384, max repairs 1 · R4: temp 0.1, seed 42, num_predict 320, max repairs 1, `think:false` · R5 Arm F: temp 0.1, seed 42, num_predict 240, timeout 45 s |
 | Rounds as subject | 3, 4, 5 (Arm F only, strictly separated) |
 
@@ -52,7 +52,7 @@ supplementary and never replace the reference suite.
 | Range | Status | Model | Notes |
 |---|---|---|---|
 | 1B–2B | **MISSING** | none installed | Only custom project fine-tunes (`evaluator*`, `generator*`, `size-probe`) exist below 3B; excluded (not general-purpose, pre-date MORPH benchmarking). Restoration requires an explicit author tag choice, a network pull, and ~2–15 GB disk. Not pulled automatically: silent substitution is forbidden. |
-| 3B–4B | installed, unused | `qwen3.5:4b` (`sha256:2a654d98e6fba55d452b7043684e9b57a947e393bbffa62485a7aac05ee4eefd`, config `sha256:de9fed2251b37295b763727a59ca35cf5cfe5c7379bc3e2104b2ce3c145aa887`, Q4_K_M, 3.4 GB) | Parameter count not independently measured. Never a benchmark subject. |
+| 3B–4B | installed | `qwen3.5:4b` (`sha256:7f3251fa6878a78a606bcb3c074283306e5ad2ea411a7774a9dd98a4bc7f2d13`, config `sha256:2dacb491745bc7b2a481550d5b44d5737b0bde4ab1bd8f8d360d33e76a65fd3b`, NVFP4 MLX safetensors 733 layers / 3,973,455,737 bytes, 4.0 GB, 2026-12-08 re-pull) | Parameter count not independently measured. First benchmark subject: Round 7. |
 | 7B–9B | installed | both reference models above | — |
 
 ## 4. Large models (supplementary only — never reference-suite replacements)
@@ -132,3 +132,20 @@ quantizations of the same family: Round 6 and Round 7 large-model numbers are
 2. Every run records: exact tag, model digest, quantization, effective context
    (measured), backend, sampling configuration, and compiler commit SHA.
 3. Model weights are never committed to the repository.
+
+## 8. 2026-12-08 same-tag re-pull repair (`qwen3.5:9b`, `qwen3.5:4b`)
+
+The GGUF exports pulled 2026-07-07 (9b) / 2026-07-10 (4b) failed to load under
+Ollama 0.40.21 (`qwen35.rope.dimension_sections` array-length error); see
+`benchmarks/results/round07/baseline/INFRASTRUCTURE_BLOCKER_qwen35_load.md`.
+The author approved a same-tag re-pull (option 1). The registry now serves
+MLX multi-tensor safetensors exports (NVFP4), so:
+
+- Both tags have new manifest and config digests (sections 2 and 3 above).
+- The quantization format changed (Q4_K_M GGUF -> NVFP4 MLX safetensors).
+  Per rule 1, **Round 7 `qwen3.5:9b` results are not longitudinally comparable
+  with Rounds 3-5 results**; both records are preserved and labeled.
+  `qwen3.5:4b` has no prior benchmark history, so no comparability is broken.
+- The superseded blobs are preserved on disk
+  (`sha256-dec52a44...` 9b, `sha256-81fb60c7...` 4b) and their digests are
+  recorded in `benchmarks/models.json` under `superseded_export`.

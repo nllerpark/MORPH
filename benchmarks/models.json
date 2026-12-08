@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-08",
+  "generated_utc": "2026-12-08 (updated: qwen3.5 same-tag re-pull repair)",
   "policy": "MORPH Permanent Small-Model Benchmark Policy (Round 7)",
   "host": {
     "cpu": "Apple M3 Ultra",
@@ -24,11 +24,30 @@
       "disk_size": "4.9 GB (ollama list, 2026-12-08)",
       "declared_context_length": 131072,
       "inference_backend": "Ollama local",
-      "used_in_rounds": [2, 3, 4],
+      "used_in_rounds": [
+        2,
+        3,
+        4
+      ],
       "sampling_used": {
-        "round2": {"temperature": 0.1, "seed": null, "num_predict": 512, "max_repair_turns": 2},
-        "round3": {"temperature": 0.1, "seed": 42, "num_predict": 384, "max_repairs": 1},
-        "round4": {"temperature": 0.1, "seed": 42, "num_predict": 320, "max_repairs": 1}
+        "round2": {
+          "temperature": 0.1,
+          "seed": null,
+          "num_predict": 512,
+          "max_repair_turns": 2
+        },
+        "round3": {
+          "temperature": 0.1,
+          "seed": 42,
+          "num_predict": 384,
+          "max_repairs": 1
+        },
+        "round4": {
+          "temperature": 0.1,
+          "seed": 42,
+          "num_predict": 320,
+          "max_repairs": 1
+        }
       },
       "notes": "Permanent reference model (policy section 2). Not used in Rounds 5-6."
     },
@@ -36,39 +55,96 @@
       "tag": "qwen3.5:9b",
       "role": "reference_small",
       "installed": true,
-      "digest": "sha256:6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
-      "config_digest": "sha256:be595b49fe22012bd1f5605ec14c7ffa58331783a88a4fd8c22e5fc8ec42cf9f",
+      "digest": "sha256:d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911",
+      "config_digest": "sha256:5722a374e0a15d5fb862583dc2866284414447af80a518bd25eba2272695b7cb",
       "architecture": "qwen35",
       "parameters_total_b": 9.7,
       "parameters_active_b": null,
-      "quantization": "Q4_K_M",
-      "disk_size": "6.6 GB (ollama list, 2026-12-08)",
-      "declared_context_length": 262144,
-      "inference_backend": "Ollama local",
-      "used_in_rounds": [3, 4, 5],
+      "quantization": "NVFP4 (MLX safetensors export; supersedes Q4_K_M GGUF)",
+      "disk_size": "7.6 GB (ollama list, 2026-12-08)",
+      "declared_context_length": null,
+      "inference_backend": "Ollama local, mlx runner (MLX safetensors export)",
+      "used_in_rounds": [
+        3,
+        4,
+        5,
+        7
+      ],
       "sampling_used": {
-        "round3": {"temperature": 0.1, "seed": 42, "num_predict": 384, "max_repairs": 1},
-        "round4": {"temperature": 0.1, "seed": 42, "num_predict": 320, "max_repairs": 1, "think": false},
-        "round5_armF": {"temperature": 0.1, "seed": 42, "num_predict": 240, "timeout_s": 45}
+        "round3": {
+          "temperature": 0.1,
+          "seed": 42,
+          "num_predict": 384,
+          "max_repairs": 1
+        },
+        "round4": {
+          "temperature": 0.1,
+          "seed": 42,
+          "num_predict": 320,
+          "max_repairs": 1,
+          "think": false
+        },
+        "round5_armF": {
+          "temperature": 0.1,
+          "seed": 42,
+          "num_predict": 240,
+          "timeout_s": 45
+        }
       },
-      "notes": "Permanent reference model (policy section 2). Round 5 usage is Arm F only (strictly separated narrative baseline)."
+      "notes": "Permanent reference model (policy section 2). Round 7 subject uses the 2026-12-08 same-tag re-pull (author-approved repair of the Ollama 0.40.21 load failure). The re-pull changed the underlying export (GGUF Q4_K_M -> MLX NVFP4 safetensors) and the digest, so Round 7 qwen3.5:9b numbers are NOT longitudinally comparable with Rounds 3-5 numbers; both records are preserved. Old blob kept on disk for provenance. Round 5 usage is Arm F only (strictly separated narrative baseline).",
+      "superseded_export": {
+        "replaced_on": "2026-12-08",
+        "reason": "Same-tag re-pull repair (author-approved): old GGUF export failed to load under Ollama 0.40.21 (qwen35.rope.dimension_sections array-length error). See benchmarks/results/round07/baseline/INFRASTRUCTURE_BLOCKER_qwen35_load.md.",
+        "format": "GGUF single-blob",
+        "quantization": "Q4_K_M",
+        "manifest_digest": "sha256:6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+        "config_digest": "sha256:be595b49fe22012bd1f5605ec14c7ffa58331783a88a4fd8c22e5fc8ec42cf9f",
+        "blob_digest": "sha256:dec52a44569a2a25341c4e4d3fee25846eed4f6f0b936278e3a3c900bb99d37c",
+        "blob_bytes": 6594462816,
+        "pulled": "2026-07-07",
+        "declared_context_length": 262144,
+        "used_in_rounds": [
+          3,
+          4
+        ],
+        "blob_preserved_on_disk": true
+      },
+      "export_format": "MLX multi-tensor safetensors (788 layers, 7,639,445,063 bytes); source export tag qwen35-validation-20260930:9b-modelopt-nvfp4-attention8-mse; ollama requires >= 0.22.0; capabilities: completion, vision, tools, thinking",
+      "configured_context_observed": 32768
     },
     {
       "tag": "qwen3.5:4b",
       "role": "available_small",
       "installed": true,
-      "digest": "sha256:2a654d98e6fba55d452b7043684e9b57a947e393bbffa62485a7aac05ee4eefd",
-      "config_digest": "sha256:de9fed2251b37295b763727a59ca35cf5cfe5c7379bc3e2104b2ce3c145aa887",
+      "digest": "sha256:7f3251fa6878a78a606bcb3c074283306e5ad2ea411a7774a9dd98a4bc7f2d13",
+      "config_digest": "sha256:2dacb491745bc7b2a481550d5b44d5737b0bde4ab1bd8f8d360d33e76a65fd3b",
       "architecture": "qwen35",
       "parameters_total_b": null,
       "parameters_active_b": null,
-      "quantization": "Q4_K_M",
-      "disk_size": "3.4 GB (ollama list, 2026-12-08)",
+      "quantization": "NVFP4 (config file_type=nvfp4; MLX safetensors export; supersedes Q4_K_M GGUF)",
+      "disk_size": "4.0 GB (ollama list, 2026-12-08)",
       "declared_context_length": null,
-      "inference_backend": "Ollama local",
-      "used_in_rounds": [],
+      "inference_backend": "Ollama local, mlx runner (MLX safetensors export)",
+      "used_in_rounds": [
+        7
+      ],
       "sampling_used": {},
-      "notes": "Fills the 3B-4B investigation range (policy section 2). Never used as a benchmark subject; parameter count not independently measured."
+      "notes": "Fills the 3B-4B investigation range (policy section 2). Round 7 subject via the 2026-12-08 same-tag re-pull (author-approved). Parameter count not independently measured. Never used before Round 7, so no longitudinal comparability concern.",
+      "superseded_export": {
+        "replaced_on": "2026-12-08",
+        "reason": "Same-tag re-pull repair (author-approved): old GGUF export failed to load under Ollama 0.40.21. See benchmarks/results/round07/baseline/INFRASTRUCTURE_BLOCKER_qwen35_load.md.",
+        "format": "GGUF single-blob",
+        "quantization": "Q4_K_M",
+        "manifest_digest": "sha256:2a654d98e6fba55d452b7043684e9b57a947e393bbffa62485a7aac05ee4eefd",
+        "config_digest": "sha256:de9fed2251b37295b763727a59ca35cf5cfe5c7379bc3e2104b2ce3c145aa887",
+        "blob_digest": "sha256:81fb60c7daa80fc1123380b98970b320ae233409f0f71a72ed7b9b0d62f40490",
+        "blob_bytes": 3389971840,
+        "pulled": "2026-07-10",
+        "used_in_rounds": [],
+        "blob_preserved_on_disk": true
+      },
+      "export_format": "MLX multi-tensor safetensors (733 layers, 3,973,455,737 bytes); ollama requires >= 0.19.0; capabilities: completion, vision, thinking",
+      "configured_context_observed": 32768
     },
     {
       "tag": "qwen4:35b-a3b-nvfp4",
@@ -84,9 +160,18 @@
       "declared_context_length": null,
       "effective_context_measured_round6": 131072,
       "inference_backend": "Ollama, mlx runner",
-      "used_in_rounds": [6],
+      "used_in_rounds": [
+        6
+      ],
       "sampling_used": {
-        "round6": {"temperature": 0.1, "seed": 42, "num_predict": 384, "max_repairs": 1, "think": false, "timeout_s": 120}
+        "round6": {
+          "temperature": 0.1,
+          "seed": 42,
+          "num_predict": 384,
+          "max_repairs": 1,
+          "think": false,
+          "timeout_s": 120
+        }
       },
       "notes": "Round 6 pilot subject. NO LONGER INSTALLED (ollama list, 2026-12-08). Restoring it requires re-pulling the exact tag (network + disk); it is not a permanent reference model and cannot be re-run without restore. Round 7 subjects must not be silently compared to Round 6 numbers."
     },
@@ -103,7 +188,12 @@
       "disk_size": "113 GB (ollama list, 2026-12-08)",
       "declared_context_length": 1048576,
       "effective_context_measured_round6": null,
-      "resident_2026_12_08": {"size_vram": "173 GB", "gpu": "100%", "runner": "mlx", "context_reported_by_ollama_ps": 1048576},
+      "resident_2026_12_08": {
+        "size_vram": "173 GB",
+        "gpu": "100%",
+        "runner": "mlx",
+        "context_reported_by_ollama_ps": 1048576
+      },
       "inference_backend": "Ollama, mlx runner",
       "used_in_rounds": [],
       "sampling_used": {},
@@ -154,7 +244,7 @@
     {
       "range_b": "3-4",
       "status": "partially_installed",
-      "detail": "qwen3.5:4b (3.4 GB, Q4_K_M) is installed and covers this range. Never used as a subject; parameter count not independently measured."
+      "detail": "qwen3.5:4b (4.0 GB, NVFP4 MLX safetensors re-pull 2026-12-08) is installed and covers this range. First benchmark subject in Round 7. Parameter count not independently measured."
     },
     {
       "range_b": "7-9",
@@ -163,8 +253,29 @@
     }
   ],
   "excluded_model_families": [
-    {"tags": ["evaluator-merged", "generator-merged", "evaluator", "evaluator-base", "generator", "generator-base", "size-probe"], "reason": "Project-specific merged/fine-tuned models, not general-purpose language models; excluded from the small-model reference suite."},
-    {"tags": ["*:cloud (mistral-large-4, muse-spark-open, beam, minimax-m3.1-flash, glm-5.3, minimax-m3, glm-5.2, kimi-k3, kimi-k2.7-code)"], "reason": "Cloud-hosted: quantization, backend, and effective context are not locally controllable or inspectable; incompatible with policy section 5 fairness controls."},
-    {"tags": ["nomic-embed-text"], "reason": "Embedding model, not a generative benchmark subject."}
+    {
+      "tags": [
+        "evaluator-merged",
+        "generator-merged",
+        "evaluator",
+        "evaluator-base",
+        "generator",
+        "generator-base",
+        "size-probe"
+      ],
+      "reason": "Project-specific merged/fine-tuned models, not general-purpose language models; excluded from the small-model reference suite."
+    },
+    {
+      "tags": [
+        "*:cloud (mistral-large-4, muse-spark-open, beam, minimax-m3.1-flash, glm-5.3, minimax-m3, glm-5.2, kimi-k3, kimi-k2.7-code)"
+      ],
+      "reason": "Cloud-hosted: quantization, backend, and effective context are not locally controllable or inspectable; incompatible with policy section 5 fairness controls."
+    },
+    {
+      "tags": [
+        "nomic-embed-text"
+      ],
+      "reason": "Embedding model, not a generative benchmark subject."
+    }
   ]
 }
