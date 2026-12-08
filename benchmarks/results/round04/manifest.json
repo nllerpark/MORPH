@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "round": 4,
+  "suite": "round4_experiment 7-arm (historical)",
+  "status": "completed_historical",
+  "date_utc": "not separately recorded (pre-consolidation)",
+  "compiler_commit_artifacts_present_since": "6f40590",
+  "models": [
+    {
+      "tag": "qwen3.5:9b",
+      "role": "benchmark_subject"
+    },
+    {
+      "tag": "llama3.1:8b",
+      "role": "benchmark_subject"
+    }
+  ],
+  "raw_artifacts": [
+    "benchmarks/round4_experiment_results.json",
+    "benchmarks/round4_ablation_results.json"
+  ],
+  "raw_outputs_dir": null,
+  "benchmark_script": "benchmarks/round4_experiment.py (deterministic ablation: benchmarks/round4_ablation.py)",
+  "problems": {
+    "n": 20,
+    "set": "H01-H20 fresh held-out (historically consumed; not reusable as Suite C)"
+  },
+  "controls": {
+    "temperature": 0.1,
+    "seed": 42,
+    "num_predict": 320,
+    "max_repairs": 1,
+    "think": false
+  },
+  "arms": {
+    "A_direct_lean": "Direct Lean",
+    "B_assisted_lean": "Assisted Lean + per-thm tactic hint",
+    "C_morph_r3_fullspec": "MORPH Python full spec",
+    "D_morph_r4_compact": "MORPH Python compact spec",
+    "E_morph_r4_discourse": "MORPH discourse (Lambek+DRT)",
+    "F_morph_r4_unopt": "MORPH Python unopt",
+    "G_morph_r4_uncertified": "MORPH uncertified (diagnostic)"
+  },
+  "historical_document_claims": [
+    {
+      "source": "docs/ROUND4_EXPERIMENTAL_RESULTS.md sec.1",
+      "model": "qwen3.5:9b",
+      "arm": "A_direct_lean",
+      "metric": "verified",
+      "expected": 6
+    },
+    {
+      "source": "docs/ROUND4_EXPERIMENTAL_RESULTS.md sec.1",
+      "model": "qwen3.5:9b",
+      "arm": "B_assisted_lean",
+      "metric": "verified",
+      "expected": 15
+    },
+    {
+      "source": "docs/ROUND4_EXPERIMENTAL_RESULTS.md sec.1",
+      "model": "qwen3.5:9b",
+      "arm": "C_morph_r3_fullspec",
+      "metric": "verified",
+      "expected": 9
+    },
+    {
+      "source": "docs/ROUND4_EXPERIMENTAL_RESULTS.md sec.1",
+      "model": "qwen3.5:9b",
+      "arm": "D_morph_r4_compact",
+      "metric": "verified",
+      "expected": 6
+    },
+    {
+      "source": "docs/ROUND4_EXPERIMENTAL_RESULTS.md sec.1",
+      "model": "qwen3.5:9b",
+      "arm": "E_morph_r4_discourse",
+      "metric": "verified",
+      "expected": 12
+    },
+    {
+      "source": "docs/ROUND4_EXPERIMENTAL_RESULTS.md sec.1",
+      "model": "qwen3.5:9b",
+      "arm": "F_morph_r4_unopt",
+      "metric": "verified",
+      "expected": 6
+    },
+    {
+      "source": "docs/ROUND4_EXPERIMENTAL_RESULTS.md sec.1",
+      "model": "qwen3.5:9b",
+      "arm": "G_morph_r4_uncertified",
+      "metric": "verified",
+      "expected": 8
+    },
+    {
+      "source": "docs/ROUND4_EXPERIMENTAL_RESULTS.md sec.1",
+      "model": "qwen3.5:9b",
+      "arm": "G_morph_r4_uncertified",
+      "metric": "uncertified_slips",
+      "expected": 4
+    },
+    {
+      "source": "docs/ROUND4_EXPERIMENTAL_RESULTS.md sec.2",
+      "model": "llama3.1:8b",
+      "arm": "A_direct_lean",
+      "metric": "verified",
+      "expected": 2
+    },
+    {
+      "source": "docs/ROUND4_EXPERIMENTAL_RESULTS.md sec.2",
+      "model": "llama3.1:8b",
+      "arm": "B_assisted_lean",
+      "metric": "verified",
+      "expected": 10
+    },
+    {
+      "source": "docs/ROUND4_EXPERIMENTAL_RESULTS.md sec.2",
+      "model": "llama3.1:8b",
+      "arm": "C_morph_r3_fullspec",
+      "metric": "verified",
+      "expected": 5
+    },
+    {
+      "source": "docs/ROUND4_EXPERIMENTAL_RESULTS.md sec.2",
+      "model": "llama3.1:8b",
+      "arm": "D_morph_r4_compact",
+      "metric": "verified",
+      "expected": 3
+    },
+    {
+      "source": "docs/ROUND4_EXPERIMENTAL_RESULTS.md sec.2",
+      "model": "llama3.1:8b",
+      "arm": "E_morph_r4_discourse",
+      "metric": "verified",
+      "expected": 3
+    },
+    {
+      "source": "docs/ROUND4_EXPERIMENTAL_RESULTS.md sec.2",
+      "model": "llama3.1:8b",
+      "arm": "F_morph_r4_unopt",
+      "metric": "verified",
+      "expected": 3
+    },
+    {
+      "source": "docs/ROUND4_EXPERIMENTAL_RESULTS.md sec.2",
+      "model": "llama3.1:8b",
+      "arm": "G_morph_r4_uncertified",
+      "metric": "verified",
+      "expected": 3
+    }
+  ],
+  "comparability": "Historical. Fresh 20-problem held-out set; 7 arms; Arm G quantifies certification necessity (4/8 uncertified slips on qwen3.5:9b)."
+}

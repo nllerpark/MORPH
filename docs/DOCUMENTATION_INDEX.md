@@ -32,6 +32,10 @@ This index organizes MORPH's documentation across six clearly separated categori
 - [ROUND4_COUNTEREXAMPLES.md](ROUND4_COUNTEREXAMPLES.md) — Round 4 formal & empirical counterexamples
 
 ## 4. Experimental, Benchmark & Audit Reports
+- [SMALL_MODEL_RESULTS.md](SMALL_MODEL_RESULTS.md) — **AUTO-GENERATED** small-model benchmark results (regenerate: `python3 benchmarks/scripts/report_benchmarks.py`)
+- [BENCHMARK_HISTORY.md](BENCHMARK_HISTORY.md) — Round 1–7 benchmark history, exact arm definitions, comparability ledger
+- [BENCHMARK_METHODOLOGY.md](BENCHMARK_METHODOLOGY.md) — Suite/arms/fairness/certification methodology (binding rules: `benchmarks/protocol.md`)
+- [MODEL_PROVENANCE.md](MODEL_PROVENANCE.md) — Model digests, quantizations, contexts, backends, sampling records; missing ranges & restoration
 - [experimental_results.md](experimental_results.md) — Consolidated Round 2–5 experimental record, controls, and caveats
 - [RELEASE_VERIFICATION.md](RELEASE_VERIFICATION.md) — Round 5 `v0.5.0` release verification record & checksums
 - [REPOSITORY_AUDIT.md](REPOSITORY_AUDIT.md) — Repository hygiene, link, and security/privacy audit

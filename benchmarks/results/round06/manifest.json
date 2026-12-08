@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "round": 6,
+  "suite": "round6_local_model_pilot (historical)",
+  "status": "completed_historical",
+  "date_utc": "Round 6 development (committed in 83e0674)",
+  "compiler_commit_artifacts_present_since": "83e0674",
+  "models": [
+    {
+      "tag": "qwen4:35b-a3b-nvfp4",
+      "role": "benchmark_subject",
+      "note": "NO LONGER INSTALLED (2026-12-08)"
+    }
+  ],
+  "raw_artifacts": [
+    "benchmarks/round6_local_model_pilot_results.json",
+    "benchmarks/round6_roundtrip_results.json"
+  ],
+  "raw_outputs_dir": "benchmarks/round6_pilot_artifacts",
+  "benchmark_script": "benchmarks/round6_local_model_pilot.py (+ benchmarks/round6_roundtrip_verification.py)",
+  "problems": {
+    "n": 10,
+    "set": "THEOREMS_40 pilot subset T01,T05,T08,T12,T14,T19,T25,T30,T35,T39"
+  },
+  "controls": {
+    "temperature": 0.1,
+    "seed": 42,
+    "num_predict": 384,
+    "max_repairs": 1,
+    "think": false,
+    "timeout_s": 120,
+    "effective_context_measured": 131072,
+    "vram_resident_bytes": 52663558136,
+    "runner": "mlx"
+  },
+  "arms": {
+    "A_direct_lean": "Direct Lean",
+    "B_morph_python": "MORPH Python compact spec",
+    "C_morph_discourse": "MORPH discourse compact spec",
+    "D_reverse": "deterministic reverse (zero LLM)",
+    "E_roundtrip": "deterministic true round-trip of arm-B theorems (zero LLM)"
+  },
+  "historical_document_claims": [
+    {
+      "source": "docs/ROUND6_LOCAL_MODEL_EXPERIMENT.md sec.4",
+      "arm": "A_direct_lean",
+      "metric": "verified",
+      "expected": 5
+    },
+    {
+      "source": "docs/ROUND6_LOCAL_MODEL_EXPERIMENT.md sec.4",
+      "arm": "A_direct_lean",
+      "metric": "first_pass",
+      "expected": 2
+    },
+    {
+      "source": "docs/ROUND6_LOCAL_MODEL_EXPERIMENT.md sec.4",
+      "arm": "B_morph_python",
+      "metric": "verified",
+      "expected": 6
+    },
+    {
+      "source": "docs/ROUND6_LOCAL_MODEL_EXPERIMENT.md sec.4",
+      "arm": "B_morph_python",
+      "metric": "certified",
+      "expected": 6
+    },
+    {
+      "source": "docs/ROUND6_LOCAL_MODEL_EXPERIMENT.md sec.4",
+      "arm": "C_morph_discourse",
+      "metric": "verified",
+      "expected": 5
+    },
+    {
+      "source": "docs/ROUND6_LOCAL_MODEL_EXPERIMENT.md sec.4",
+      "arm": "C_morph_discourse",
+      "metric": "first_pass",
+      "expected": 4
+    },
+    {
+      "source": "docs/ROUND6_LOCAL_MODEL_EXPERIMENT.md sec.4",
+      "arm": "D_reverse",
+      "metric": "declarations",
+      "expected": 27
+    },
+    {
+      "source": "docs/ROUND6_LOCAL_MODEL_EXPERIMENT.md sec.4",
+      "arm": "D_reverse",
+      "metric": "clean_axioms",
+      "expected": 27
+    },
+    {
+      "source": "docs/ROUND6_LOCAL_MODEL_EXPERIMENT.md sec.4",
+      "arm": "E_roundtrip",
+      "metric": "roundtrip_verified",
+      "expected": 6
+    },
+    {
+      "source": "benchmarks/round6_roundtrip_results.json",
+      "metric": "roundtrip_verified",
+      "expected": 10
+    },
+    {
+      "source": "benchmarks/round6_roundtrip_results.json",
+      "metric": "all_verified",
+      "expected": true
+    }
+  ],
+  "comparability": "Historical. Subject model qwen4:35b-a3b-nvfp4 is uninstalled; Round 7 results with a different model/quantization are NOT comparable to these numbers (policy sections 1-2)."
+}

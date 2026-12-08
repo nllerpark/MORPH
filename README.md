@@ -162,29 +162,46 @@ MORPH enforces strict multi-stage verification and never conflates source verifi
 
 ## 8. Experimental Results Summary
 
-All raw experimental logs and reproduction scripts are preserved under [benchmarks/](benchmarks/). Full methodology, confidence intervals, resource differences, and caveats are documented in [docs/experimental_results.md](docs/experimental_results.md).
+Canonical headline benchmark numbers are **auto-generated** from machine-readable records — never hand-maintained. See the generated section below and [docs/SMALL_MODEL_RESULTS.md](docs/SMALL_MODEL_RESULTS.md). Protocol: [benchmarks/protocol.md](benchmarks/protocol.md); benchmark history: [docs/BENCHMARK_HISTORY.md](docs/BENCHMARK_HISTORY.md); model provenance: [docs/MODEL_PROVENANCE.md](docs/MODEL_PROVENANCE.md). Detailed per-round reports (methodology, confidence intervals, McNemar tests, resource caveats): [docs/ROUND4_EXPERIMENTAL_RESULTS.md](docs/ROUND4_EXPERIMENTAL_RESULTS.md), [docs/ROUND5_EXPERIMENTAL_RESULTS.md](docs/ROUND5_EXPERIMENTAL_RESULTS.md), [docs/ROUND6_LOCAL_MODEL_EXPERIMENT.md](docs/ROUND6_LOCAL_MODEL_EXPERIMENT.md), [docs/experimental_results.md](docs/experimental_results.md). All raw artifacts preserved under [benchmarks/](benchmarks/).
 
-### Forward Compilation (Controlled Local-LLM Experiments)
-- **Round 3 (40 theorems, 15 held-out, blind MORPH vs Direct Lean vs Assisted Lean)**:
-  - `qwen3.5:9b` (`think: false`): Direct Lean `5/40` (`4/15` held-out), **MORPH Blind `26/40`** (`7/15` held-out, 100% certified), Assisted Lean `3/40` (`0/15` held-out); McNemar MORPH vs Direct $p = 4.9\times 10^{-5}$.
-  - `llama3.1:8b`: Direct Lean `1/40` (`1/15` held-out), **MORPH Blind `14/40`** (`2/15` held-out, 100% certified), Assisted Lean `6/40` (`2/15` held-out); McNemar MORPH vs Direct $p = 0.000977$.
-- **Round 4 (20 fresh held-out theorems, 7 arms)**:
-  - `qwen3.5:9b`: Blind Direct Lean `6/20`, **MORPH R4 Discourse (Lambek+DRT) `12/20`** (`12/12` certified, **-66.1% input tokens** vs R3 full spec), MORPH R3 Full-Spec Python `9/20`, Compact Python `6/20` (**-51.1% input tokens**, illustrating a prompt-compression vs example tradeoff). Assisted Lean with explicit per-theorem tactic hints scored `15/20` (`0/20` certified — unequal oracle resource). Disabling certification (`Arm G`) allowed **4/8 (50%)** passing proofs to silently drift from the target statement.
+<!-- BEGIN AUTO-GENERATED: SMALL MODEL BENCHMARKS (scripts/report_benchmarks.py) -->
+## Small Language Models, Formal Mathematics
 
-### Round 6 Verification & Local-Model Self-Hosting Pilot
-- **True round-trip re-run: 10/10 verified** against the actual Lean 4 kernel (OB-R5-02 discharged; `elem_07_am_gm_2` and `elem_11_rat_div_cancel` now carry explicit justification chains) — `benchmarks/round6_roundtrip_results.json`.
-- **Local-model pilot (`qwen4:35b-a3b-nvfp4`, N=10, zero Lean training in prompts)**: Direct Lean 5/10 (50%); MORPH Python 6/10 (60%, 100% statement-certified); MORPH Discourse 5/10 (50%, 100% certified, best first-pass); deterministic reverse interpretation 27/27 clean-axiom extractions; true round-trip of compiled output **6/6**. Live integrity catches: 2 statement-drift and 2 `sorry` attempts detected, never counted as success. Effective context inspected at 131,072 tokens (the reported 1M window was not assumed) — `docs/ROUND6_LOCAL_MODEL_EXPERIMENT.md`.
-- **Honest disclosure**: at pilot scale (N=10) the direct-Lean vs MORPH raw-verification gap narrowed versus 8B–9B models and confidence intervals overlap; no statistical superiority claim is made.
+*Generated section - regenerate with `python3 benchmarks/scripts/report_benchmarks.py`. Historical results are separated from longitudinal suite-v1 results below.*
 
-### Reverse Compilation (Round 5 Deterministic Benchmark, Zero LLM)
-- **104 diverse verified declarations** across 4 tiers (30 external elementary Lean, 30 Mathlib undergrad, 20 Mathlib advanced Hilbert/norms/PSD/topology, 24 structured + MORPH metatheory):
-  - **102/104** extracted cleanly (`102/102` clean axioms and proof terms; 2 Mathlib names absent from imported submodule and honestly reported as `missing`).
-  - **93/102 (91.2%)** fully decoded statements into shared Semantic IR; **9/102 (8.8%)** unmodeled constants honestly preserved as `PARTIAL_EXPOSITION` opaque terms.
-  - **8/10** targeted declarations passed full Lean-kernel round-trip verification (`ROUND_TRIP_VERIFIED`); remaining **2/10** reached `EXPOSITION_SEMANTICALLY_CERTIFIED`.
-  - **Exposition compression (Level 4 vs Level 3)**: derivation steps `341 → 189` (**-44.57%**), TeX size `156.6 KB → 125.3 KB` (**-20.00%**), PRISM deterministic sufficiency score `0.9979` before and after compression.
-  - **Adversarial mutation detection**: **19/19 (100%)** reverse-compilation mutation categories detected (in addition to Round 3's **12/12** forward mutation suite).
-  - **Separated optional LLM explanation baseline (`qwen3.5:9b`, 12 decls)**: `0/12` certified, omitted classical-axiom warnings on `3/12` declarations (`4,447` tokens).
-  - **Human-subject evaluation**: None has been conducted; structural and PRISM metrics do **not** establish measured human comprehension.
+### Reference models (permanent, per policy)
+
+| Model | Size | Quantization | Status |
+|---|---|---|---|
+| `llama3.1:8b` | 8.0B | Q4_K_M | installed |
+| `qwen3.5:9b` | 9.7B | Q4_K_M | installed |
+| `qwen3.5:4b` | not measured | Q4_K_M | installed |
+
+No 1B–2B general-purpose model is installed; restoration requires an explicit tag choice (see `docs/MODEL_PROVENANCE.md`). Large models (e.g. `qwen4:35b-a3b-mlx-bf16`, `gemma4:26b`) are supplementary only and never replace the reference suite.
+
+### Historical small-model results (Rounds 2–6; historical, not longitudinal)
+
+- **Round 2 (llama3.1:8b, N=8, no seed)**: MORPH 4/8 verified after repair (1/8 first pass); Direct Lean 0/8.
+- **Round 3 (llama3.1:8b, N=40)**: Direct 1/40; MORPH Python 14/40 (first pass 9); Assisted 6/40.
+- **Round 3 (qwen3.5:9b, N=40)**: Direct 5/40; MORPH Python 26/40 (first pass 22); Assisted 3/40.
+- **Round 4 (llama3.1:8b, N=20 fresh held-out)**: Direct 2/20; MORPH Discourse 3/20; uncertified diagnostic arm G 3/20 with **0 statement slips** (certification necessity).
+- **Round 4 (qwen3.5:9b, N=20 fresh held-out)**: Direct 6/20; MORPH Discourse 12/20; uncertified diagnostic arm G 8/20 with **4 statement slips** (certification necessity).
+- **Round 5 (deterministic, zero LLM)**: 102/104 clean axioms; round-trip 8/10. Arm F narrative baseline (qwen3.5:9b, N=12): **0/12 certified**.
+- **Round 6 (qwen4:35b-a3b-nvfp4 — no longer installed, N=10)**: Direct 5/10; MORPH Python 6/10 (certified 6/6 verified); MORPH Discourse 5/10 (first pass 4); deterministic arms D 27/27 clean, E 6/6 round-trip.
+
+Cross-round numbers are **not** comparable: different problem sets, models, quantizations, and budgets (see `docs/BENCHMARK_HISTORY.md`). Arm G (Round 4) and Arm F (Round 5) record unfavorable/diagnostic results deliberately.
+
+### Frozen longitudinal suite v1 (Round 7+)
+
+`morph-reference-v1 v1.0.0`: 40 problems, 6 arms (A direct, B assisted, C Python, D TeX, E discourse, F combined). Arms D/F pending the TeX proof frontend. **No suite-v1 run executed yet** — results will be generated here with model digest + compiler commit SHA per run.
+
+Charts, full tables, denominators, and reproduction commands: [`docs/SMALL_MODEL_RESULTS.md`](docs/SMALL_MODEL_RESULTS.md) (auto-generated). Methodology: [`benchmarks/protocol.md`](benchmarks/protocol.md). Provenance: [`docs/MODEL_PROVENANCE.md`](docs/MODEL_PROVENANCE.md). History: [`docs/BENCHMARK_HISTORY.md`](docs/BENCHMARK_HISTORY.md).
+
+```bash
+python3 benchmarks/scripts/report_benchmarks.py          # regenerate all numbers/charts
+python3 benchmarks/scripts/report_benchmarks.py --check  # drift detection
+```
+<!-- END AUTO-GENERATED: SMALL MODEL BENCHMARKS -->
 
 ---
 

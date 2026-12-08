@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "round": 7,
+  "suite": "frozen reference suite v1 (planned) + round7 development",
+  "status": "in_progress",
+  "date_utc": "2026-12-08 (suite v1 frozen)",
+  "compiler_commit_artifacts_present_since": null,
+  "models": [
+    {
+      "tag": "llama3.1:8b",
+      "role": "reference_subject_planned"
+    },
+    {
+      "tag": "qwen3.5:9b",
+      "role": "reference_subject_planned"
+    },
+    {
+      "tag": "qwen3.5:4b",
+      "role": "supplementary_small_planned"
+    },
+    {
+      "tag": "qwen4:35b-a3b-mlx-bf16",
+      "role": "supplementary_large_planned"
+    }
+  ],
+  "raw_artifacts": [],
+  "raw_outputs_dir": null,
+  "benchmark_script": "benchmarks/frozen/reference_suite_v1.json (runner: to be implemented under benchmarks/scripts/)",
+  "problems": {
+    "n": 40,
+    "set": "frozen reference suite v1"
+  },
+  "controls": {
+    "temperature": 0.1,
+    "seed": 42,
+    "num_predict": 384,
+    "max_repairs": 1,
+    "think": false
+  },
+  "arms": {
+    "A_direct_lean": "runnable",
+    "B_assisted_lean": "runnable",
+    "C_morph_python": "runnable",
+    "D_morph_tex": "pending_implementation",
+    "E_morph_discourse": "runnable",
+    "F_combined_frontends": "pending_implementation"
+  },
+  "historical_document_claims": [],
+  "comparability": "No model-inference results recorded yet. Arms D/F blocked on the TeX proof frontend (Round 7 M5). First suite-v1 run must record model digest + compiler commit SHA per run."
+}

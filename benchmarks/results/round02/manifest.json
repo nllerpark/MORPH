@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "round": 2,
+  "suite": "llm_blind (historical)",
+  "status": "completed_historical",
+  "date_utc": "not separately recorded (pre-consolidation)",
+  "compiler_commit_artifacts_present_since": "6f40590",
+  "models": [
+    {
+      "tag": "llama3.1:8b",
+      "role": "benchmark_subject"
+    }
+  ],
+  "raw_artifacts": [
+    "benchmarks/llm_blind_results.json"
+  ],
+  "raw_outputs_dir": null,
+  "benchmark_script": "benchmarks/llm_blind_benchmark.py",
+  "problems": {
+    "n": 8,
+    "set": "Round 2 blind set (8 elementary problems)"
+  },
+  "controls": {
+    "temperature": 0.1,
+    "seed": null,
+    "num_predict": 512,
+    "max_repair_turns": 2,
+    "note": "No seed pinning in Round 2; sampling not fully deterministic."
+  },
+  "arms": {
+    "morph": "MORPH-mediated compilation",
+    "direct_lean": "Direct Lean generation"
+  },
+  "historical_document_claims": [
+    {
+      "source": "benchmarks/llm_blind_results.json::morph_summary",
+      "metric": "morph_first_pass_verified",
+      "expected": 1
+    },
+    {
+      "source": "benchmarks/llm_blind_results.json::morph_summary",
+      "metric": "morph_verified_after_repair",
+      "expected": 4
+    },
+    {
+      "source": "benchmarks/llm_blind_results.json::direct_lean_summary",
+      "metric": "direct_first_pass_verified",
+      "expected": 0
+    },
+    {
+      "source": "benchmarks/llm_blind_results.json::direct_lean_summary",
+      "metric": "direct_verified",
+      "expected": 0
+    }
+  ],
+  "comparability": "Historical. 8-problem set; no seed; num_predict=512; max repairs 2. Not comparable to Rounds 3-6 budgets."
+}

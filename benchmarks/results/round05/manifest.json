@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "round": 5,
+  "suite": "round5_benchmark (deterministic + optional Arm F)",
+  "status": "completed_historical",
+  "date_utc": "not separately recorded (pre-consolidation)",
+  "compiler_commit_artifacts_present_since": "6f40590",
+  "models": [
+    {
+      "tag": "qwen3.5:9b",
+      "role": "benchmark_subject_armF_only"
+    }
+  ],
+  "raw_artifacts": [
+    "benchmarks/round5_benchmark_results.json",
+    "benchmarks/round5_ablation_results.json"
+  ],
+  "raw_outputs_dir": "benchmarks/round5_artifacts",
+  "benchmark_script": "benchmarks/round5_benchmark.py",
+  "problems": {
+    "n": 104,
+    "set": "104 declarations across benchmark tiers (deterministic arms A-E, zero LLM) + 12-declaration Arm F sample"
+  },
+  "controls": {
+    "deterministic_arms": "zero LLM inference",
+    "armF": {
+      "model": "qwen3.5:9b",
+      "temperature": 0.1,
+      "seed": 42,
+      "num_predict": 240,
+      "timeout_s": 45
+    }
+  },
+  "arms": {
+    "A_E": "deterministic reverse/exposition pipeline (zero LLM)",
+    "F": "optional local-LLM narrative explanation baseline (strictly separated)"
+  },
+  "historical_document_claims": [
+    {
+      "source": "benchmarks/round5_benchmark_results.json::overall",
+      "metric": "total_declarations",
+      "expected": 104
+    },
+    {
+      "source": "benchmarks/round5_benchmark_results.json::overall",
+      "metric": "clean_axioms",
+      "expected": 102
+    },
+    {
+      "source": "docs/ROUND5_EXPERIMENTAL_RESULTS.md",
+      "metric": "roundtrip_attempted",
+      "expected": 10
+    },
+    {
+      "source": "docs/ROUND5_EXPERIMENTAL_RESULTS.md",
+      "metric": "roundtrip_verified",
+      "expected": 8
+    },
+    {
+      "source": "docs/ROUND5_EXPERIMENTAL_RESULTS.md sec. (Arm F)",
+      "metric": "armF_n",
+      "expected": 12
+    },
+    {
+      "source": "docs/ROUND5_EXPERIMENTAL_RESULTS.md sec. (Arm F)",
+      "metric": "armF_certified",
+      "expected": 0
+    }
+  ],
+  "comparability": "Historical. Arm F is a narrative baseline only (0/12 certified); arms A-E deterministic and never mixed with model success."
+}

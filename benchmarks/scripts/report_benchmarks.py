@@ -1,0 +1,625 @@
+"""MORPH benchmark reporting engine (policy section 8).
+
+Single source of headline benchmark numbers. Reads ONLY machine-readable
+records (benchmarks/models.json, benchmarks/frozen/, benchmarks/results/,
+raw result JSONs), validates schemas, recomputes aggregates from raw rows,
+detects drift between historical documents and raw records, and regenerates:
+
+  - docs/SMALL_MODEL_RESULTS.md          (full generated results document)
+  - benchmarks/plots/*.svg               (grouped bar charts, one per round)
+  - the README section between the AUTO-GENERATED markers
+
+Usage:
+  python3 benchmarks/scripts/report_benchmarks.py            # regenerate
+  python3 benchmarks/scripts/report_benchmarks.py --check    # validate only, exit 1 on drift
+
+Headline numbers are never maintained by hand.
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+from typing import Any, Callable
+
+REPO = Path(__file__).resolve().parents[2]
+B = REPO / "benchmarks"
+DOCS = REPO / "docs"
+PLOTS = B / "plots"
+README = REPO / "README.md"
+
+BEGIN_MARKER = "<!-- BEGIN AUTO-GENERATED: SMALL MODEL BENCHMARKS (scripts/report_benchmarks.py) -->"
+END_MARKER = "<!-- END AUTO-GENERATED: SMALL MODEL BENCHMARKS -->"
+
+MODEL_COLORS = {
+    "llama3.1:8b": "#4C78A8",
+    "qwen3.5:9b": "#F58518",
+    "qwen3.5:4b": "#54A24B",
+    "qwen4:35b-a3b-nvfp4": "#B279A2",
+    "qwen4:35b-a3b-mlx-bf16": "#B279A2",
+    "gemma4:26b": "#E45756",
+}
+DEFAULT_COLOR = "#9D9D9D"
+
+FAILURES: list[str] = []
+
+
+def fail(msg: str) -> None:
+    FAILURES.append(msg)
+    print(f"[FAIL] {msg}")
+
+
+def ok(msg: str) -> None:
+    print(f"[ok]   {msg}")
+
+
+# ---------------------------------------------------------------- loading
+
+def load_json(path: Path) -> Any:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        fail(f"cannot load {path}: {exc}")
+        raise
+
+
+def load_records() -> dict[str, Any]:
+    models = load_json(B / "models.json")
+    suite = load_json(B / "frozen" / "reference_suite_v1.json")
+    manifests = {}
+    for p in sorted((B / "results").glob("round*/manifest.json")):
+        manifests[p.parent.name] = load_json(p)
+    validate_models(models)
+    validate_suite(suite)
+    for name, m in manifests.items():
+        validate_manifest(name, m)
+    return {"models": models, "suite": suite, "manifests": manifests}
+
+
+def validate_models(models: dict) -> None:
+    assert models.get("schema_version") == 1, "models.json schema_version"
+    required = {"tag", "role", "installed", "architecture", "quantization", "used_in_rounds"}
+    for m in models.get("models", []):
+        missing = required - set(m)
+        if missing:
+            fail(f"models.json entry {m.get('tag', '?')}: missing {sorted(missing)}")
+    for m in models.get("missing_reference_models", []):
+        if "status" not in m:
+            fail("models.json missing_reference_models entry lacks status")
+        if m.get("status") == "not_installed" and "restoration_requirement" not in m:
+            fail("models.json not_installed entry lacks restoration_requirement")
+    ok("models.json schema valid")
+
+
+def validate_suite(suite: dict) -> None:
+    assert suite.get("schema_version") == 1, "suite schema_version"
+    assert suite.get("suite_id") == "morph-reference-v1", "suite_id"
+    problems = suite.get("problems", [])
+    if len(problems) != 40:
+        fail(f"frozen suite: expected 40 problems, found {len(problems)}")
+    arms = suite.get("arms", {})
+    for arm in ("A_direct_lean", "B_assisted_lean", "C_morph_python", "D_morph_tex", "E_morph_discourse", "F_combined_frontends"):
+        if arm not in arms:
+            fail(f"frozen suite missing arm {arm}")
+    for arm, spec in arms.items():
+        if spec.get("status") == "runnable" and not spec.get("system_prompt"):
+            fail(f"frozen suite arm {arm} runnable but no system_prompt")
+    ok(f"frozen suite valid ({len(problems)} problems, {len(arms)} arms)")
+
+
+def validate_manifest(name: str, m: dict) -> None:
+    if m.get("schema_version") != 1:
+        fail(f"{name}: schema_version != 1")
+    if not m.get("models"):
+        fail(f"{name}: no models recorded")
+    for rel in m.get("raw_artifacts", []):
+        if not (REPO / rel).exists():
+            fail(f"{name}: raw artifact missing on disk: {rel}")
+    if m.get("status") == "completed_historical" and not m.get("historical_document_claims"):
+        fail(f"{name}: completed round without historical_document_claims")
+    ok(f"{name}: manifest valid")
+
+
+# ---------------------------------------------------------------- recompute
+
+def count(rows: list[dict], field: str, pred: Callable[[dict], bool] = lambda r: True) -> int:
+    return sum(1 for r in rows if r.get(field) is True and pred(r))
+
+
+def recompute_round(round_name: str, manifest: dict) -> dict[str, Any]:
+    """Recompute every metric a manifest claims, from RAW rows (not summaries)."""
+    out: dict[str, Any] = {}
+    arts = manifest.get("raw_artifacts", [])
+    if round_name == "round02":
+        raw = load_json(REPO / arts[0])
+        mr, dr = raw.get("morph_results", []), raw.get("direct_lean_results", [])
+        out["morph_first_pass_verified"] = count(mr, "first_pass_verified")
+        out["morph_verified_after_repair"] = count(mr, "verified_after_repair")
+        out["morph_statement_preserved"] = count(mr, "statement_preserved")
+        out["morph_n"] = len(mr)
+        out["direct_first_pass_verified"] = count(dr, "first_pass_verified")
+        out["direct_verified"] = count(dr, "verified_after_repair")
+        out["direct_n"] = len(dr)
+    elif round_name == "round03":
+        raw = load_json(REPO / arts[0])
+        for entry in raw.get("models", []):
+            tag = entry.get("model")
+            out[tag] = {}
+            for arm, rows in entry.get("arms", {}).items():
+                out[tag][arm] = {
+                    "n": len(rows),
+                    "first_pass": count(rows, "first_pass"),
+                    "verified": count(rows, "verified"),
+                    "certified_statement": count(rows, "certified_statement"),
+                    "held_out_verified": count(rows, "verified", lambda r: r.get("held_out") is True),
+                    "held_out_n": sum(1 for r in rows if r.get("held_out") is True),
+                    "total_tokens": sum(int(r.get("total_tokens", 0)) for r in rows),
+                }
+    elif round_name == "round04":
+        raw = load_json(REPO / arts[0])
+        for tag, entry in raw.get("models", {}).items():
+            out[tag] = {}
+            for arm, rows in entry.get("arms", {}).items():
+                out[tag][arm] = {
+                    "n": len(rows),
+                    "first_pass": count(rows, "first_pass"),
+                    "verified": count(rows, "verified"),
+                    "certified_stmt": count(rows, "certified_stmt"),
+                    "uncertified_slips": sum(1 for r in rows if r.get("uncertified_slip") is True),
+                    "total_tokens": sum(int(r.get("input_tokens", 0)) + int(r.get("output_tokens", 0)) for r in rows),
+                }
+    elif round_name == "round05":
+        raw = load_json(REPO / arts[0])
+        overall = raw.get("overall", {})
+        armf = raw.get("arm_f_optional_llm_baseline", {})
+        out["overall"] = {
+            "total_declarations": overall.get("total_declarations"),
+            "clean_axioms": overall.get("clean_axioms"),
+            "roundtrip_attempted": overall.get("roundtrip_attempted"),
+            "roundtrip_verified": overall.get("roundtrip_verified"),
+        }
+        out["armF"] = {
+            "model": armf.get("model"),
+            "n": armf.get("n"),
+            "certified": armf.get("certified_count"),
+            "classical_noted": armf.get("classical_noted_count"),
+            "hazards_noted": armf.get("hazards_noted_count"),
+            "total_tokens": armf.get("total_tokens"),
+        }
+    elif round_name == "round06":
+        raw = load_json(REPO / arts[0])
+        for arm_key, arm_name in (("A_direct_lean", "A_direct_lean"), ("B_morph_python", "B_morph_python"), ("C_morph_discourse", "C_morph_discourse")):
+            rows = raw.get("arms", {}).get(arm_key, [])
+            out[arm_name] = {
+                "n": len(rows),
+                "first_pass": count(rows, "first_pass"),
+                "verified": count(rows, "verified"),
+                "certified": count(rows, "certified_statement"),
+                "total_tokens": sum(int(r.get("total_tokens", 0)) for r in rows),
+            }
+        d = raw.get("arm_d_reverse", [])
+        out["D_reverse"] = {
+            "declarations": len(d),
+            "clean_axioms": sum(1 for r in d if r.get("clean_axioms") is True),
+            "derivation_certified": sum(1 for r in d if r.get("derivation_certified") is True),
+            "justification_complete": sum(1 for r in d if r.get("justification_complete") is True),
+            "status_counts": {},
+        }
+        for r in d:
+            s = r.get("highest_status", "?")
+            out["D_reverse"]["status_counts"][s] = out["D_reverse"]["status_counts"].get(s, 0) + 1
+        e = raw.get("arm_e_roundtrip", [])
+        out["E_roundtrip"] = {
+            "n": len(e),
+            "roundtrip_verified": sum(1 for r in e if r.get("roundtrip_verified") is True),
+        }
+        if len(arts) > 1:
+            rt = load_json(REPO / arts[1])
+            targets = rt.get("targets")
+            n_targets = targets if isinstance(targets, int) else len(targets or [])
+            out["roundtrip_verification"] = {
+                "targets": n_targets,
+                "roundtrip_verified": rt.get("roundtrip_verified"),
+                "all_verified": rt.get("all_verified"),
+            }
+    elif round_name == "round07":
+        out["status"] = "in_progress_no_model_runs"
+    else:
+        fail(f"{round_name}: no recompute reader implemented")
+    return out
+
+
+def check_claims(round_name: str, manifest: dict, recomputed: dict) -> list[tuple[bool, str]]:
+    results = []
+    for claim in manifest.get("historical_document_claims", []):
+        metric = claim.get("metric")
+        expected = claim.get("expected")
+        actual: Any = None
+        try:
+            if round_name == "round02":
+                actual = recomputed.get(metric)
+            elif round_name in ("round03", "round04"):
+                actual = recomputed.get(claim.get("model"), {}).get(claim.get("arm"), {}).get(metric)
+            elif round_name == "round05":
+                if metric in ("total_declarations", "clean_axioms", "roundtrip_attempted", "roundtrip_verified"):
+                    actual = recomputed["overall"].get(metric)
+                elif metric == "armF_n":
+                    actual = recomputed["armF"]["n"]
+                elif metric == "armF_certified":
+                    actual = recomputed["armF"]["certified"]
+            elif round_name == "round06":
+                arm = claim.get("arm")
+                if arm in ("A_direct_lean", "B_morph_python", "C_morph_discourse"):
+                    actual = recomputed.get(arm, {}).get(metric)
+                elif arm == "D_reverse":
+                    if metric == "declarations":
+                        actual = recomputed["D_reverse"]["declarations"]
+                    elif metric == "clean_axioms":
+                        actual = recomputed["D_reverse"]["clean_axioms"]
+                elif arm == "E_roundtrip":
+                    actual = recomputed["E_roundtrip"]["roundtrip_verified"]
+                elif metric == "roundtrip_verified":
+                    actual = recomputed["roundtrip_verification"]["roundtrip_verified"]
+                elif metric == "all_verified":
+                    actual = recomputed["roundtrip_verification"]["all_verified"]
+        except Exception as exc:
+            actual = f"resolver error: {exc}"
+        good = actual == expected
+        label = f"{round_name} claim [{claim.get('source', '?')}] {claim.get('model', '')} {claim.get('arm', '')} {metric}: expected {expected!r}, recomputed {actual!r}"
+        results.append((good, label))
+    return results
+
+
+# ---------------------------------------------------------------- SVG charts
+
+def esc(s: str) -> str:
+    return str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def grouped_bar_svg(title: str, groups: list[str], series: list[tuple[str, list[float | None]]],
+                    width: int = 760, height: int = 380) -> str:
+    """Series values are percentages 0-100; None skips a bar. Labels show v/n."""
+    pad_l, pad_b, pad_t = 52, 58, 44
+    plot_w, plot_h = width - pad_l - 20, height - pad_t - pad_b
+    n_groups, n_series = len(groups), len(series)
+    group_w = plot_w / max(n_groups, 1)
+    bar_w = min(46.0, (group_w * 0.72) / max(n_series, 1))
+    parts = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" font-family="Helvetica,Arial,sans-serif">',
+        f'<rect width="{width}" height="{height}" fill="white"/>',
+        f'<text x="{width/2}" y="24" text-anchor="middle" font-size="15" font-weight="bold">{esc(title)}</text>',
+    ]
+    for pct in range(0, 101, 25):
+        y = pad_t + plot_h * (1 - pct / 100)
+        parts.append(f'<line x1="{pad_l}" y1="{y:.1f}" x2="{pad_l + plot_w}" y2="{y:.1f}" stroke="#ddd" stroke-width="1"/>')
+        parts.append(f'<text x="{pad_l - 8}" y="{y + 4:.1f}" text-anchor="end" font-size="11" fill="#555">{pct}%</text>')
+    for gi, g in enumerate(groups):
+        gx = pad_l + gi * group_w + group_w * 0.14
+        for si, (sname, vals) in enumerate(series):
+            v = vals[gi] if gi < len(vals) else None
+            color = MODEL_COLORS.get(sname, DEFAULT_COLOR)
+            x = gx + si * (bar_w + 3)
+            if v is None:
+                parts.append(f'<text x="{x + bar_w/2:.1f}" y="{pad_t + plot_h/2:.1f}" text-anchor="middle" font-size="10" fill="#999">n/a</text>')
+                continue
+            h = plot_h * v / 100
+            y = pad_t + plot_h - h
+            parts.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{bar_w:.1f}" height="{max(h,0.5):.1f}" fill="{color}"/>')
+            parts.append(f'<text x="{x + bar_w/2:.1f}" y="{y - 4:.1f}" text-anchor="middle" font-size="10" fill="#333">{v:g}%</text>')
+        parts.append(f'<text x="{pad_l + gi * group_w + group_w/2:.1f}" y="{pad_t + plot_h + 18}" text-anchor="middle" font-size="11">{esc(g)}</text>')
+    parts.append(f'<line x1="{pad_l}" y1="{pad_t + plot_h}" x2="{pad_l + plot_w}" y2="{pad_t + plot_h}" stroke="#333" stroke-width="1.5"/>')
+    lx = pad_l
+    for sname, _ in series:
+        color = MODEL_COLORS.get(sname, DEFAULT_COLOR)
+        parts.append(f'<rect x="{lx}" y="{height - 22}" width="12" height="12" fill="{color}"/>')
+        parts.append(f'<text x="{lx + 16}" y="{height - 12}" font-size="11">{esc(sname)}</text>')
+        lx += 24 + 7.2 * len(sname)
+    parts.append("</svg>")
+    return "\n".join(parts)
+
+
+def pct(v: float | None, n: int | None) -> float | None:
+    if v is None or not n:
+        return None
+    return round(100.0 * v / n, 1)
+
+
+def charts_for_rounds(recomputed: dict[str, dict]) -> list[tuple[str, Path]]:
+    PLOTS.mkdir(parents=True, exist_ok=True)
+    written: list[tuple[str, Path]] = []
+
+    r2 = recomputed.get("round02")
+    if r2:
+        groups = ["MORPH", "Direct Lean"]
+        series = [("llama3.1:8b", [pct(r2["morph_verified_after_repair"], r2["morph_n"]), pct(r2["direct_verified"], r2["direct_n"])])]
+        svg = grouped_bar_svg("Round 2 — verified after repair (llama3.1:8b, N=8, no seed pinning)", groups, series)
+        p = PLOTS / "round02_verified.svg"; p.write_text(svg); written.append(("round02", p))
+
+    r3 = recomputed.get("round03")
+    if r3:
+        arms = ["A_direct_lean", "B_morph", "C_assisted_lean"]
+        tags = [t for t in ("llama3.1:8b", "qwen3.5:9b") if t in r3]
+        series = [(t, [pct(r3[t][a]["verified"], r3[t][a]["n"]) for a in arms]) for t in tags]
+        svg = grouped_bar_svg("Round 3 — kernel-verified (N=40 per arm, temp 0.1, seed 42)", arms, series, width=820)
+        p = PLOTS / "round03_verified.svg"; p.write_text(svg); written.append(("round03", p))
+
+    r4 = recomputed.get("round04")
+    if r4:
+        arms = ["A_direct_lean", "B_assisted_lean", "C_morph_r3_fullspec", "D_morph_r4_compact", "E_morph_r4_discourse", "F_morph_r4_unopt", "G_morph_r4_uncertified"]
+        tags = [t for t in ("qwen3.5:9b", "llama3.1:8b") if t in r4]
+        series = [(t, [pct(r4[t][a]["verified"], r4[t][a]["n"]) for a in arms]) for t in tags]
+        svg = grouped_bar_svg("Round 4 — kernel-verified on fresh held-out set (N=20 per arm)", arms, series, width=980)
+        p = PLOTS / "round04_verified.svg"; p.write_text(svg); written.append(("round04", p))
+
+    r5 = recomputed.get("round05")
+    if r5 and r5.get("armF"):
+        af = r5["armF"]
+        series = [(af["model"], [pct(af["certified"], af["n"])])]
+        svg = grouped_bar_svg(f"Round 5 — Arm F narrative baseline, certified (N={af['n']}, deterministic arms excluded)", ["Arm F (LLM)"], series, width=420)
+        p = PLOTS / "round05_armF_certified.svg"; p.write_text(svg); written.append(("round05", p))
+
+    r6 = recomputed.get("round06")
+    if r6:
+        arms = ["A_direct_lean", "B_morph_python", "C_morph_discourse"]
+        series = [("qwen4:35b-a3b-nvfp4", [pct(r6[a]["verified"], r6[a]["n"]) for a in arms])]
+        svg = grouped_bar_svg("Round 6 — kernel-verified (qwen4:35b-a3b-nvfp4, N=10; arms D/E deterministic, not shown)", arms, series, width=560)
+        p = PLOTS / "round06_verified.svg"; p.write_text(svg); written.append(("round06", p))
+
+    return written
+
+
+# ---------------------------------------------------------------- tables
+
+def fmt_arm_table(round_name: str, rec: dict) -> str:
+    lines = []
+    if round_name == "round02":
+        lines += ["| Arm | Model | N | First pass | Verified | Statement preserved |",
+                  "|---|---|---|---|---|---|",
+                  f"| MORPH | llama3.1:8b | {rec['morph_n']} | {rec['morph_first_pass_verified']} | {rec['morph_verified_after_repair']} | {rec['morph_statement_preserved']} |",
+                  f"| Direct Lean | llama3.1:8b | {rec['direct_n']} | {rec['direct_first_pass_verified']} | {rec['direct_verified']} | n/a (no statement certificate possible) |"]
+    elif round_name in ("round03", "round04"):
+        lines += ["| Arm | Model | N | First pass | Verified | Certified stmt | Tokens (in+out) |",
+                  "|---|---|---|---|---|---|---|"]
+        for tag in sorted(rec):
+            for arm in rec[tag]:
+                d = rec[tag][arm]
+                lines.append(f"| {arm} | {tag} | {d['n']} | {d['first_pass']} | {d['verified']} | {d.get('certified_statement', d.get('certified_stmt', 'n/a'))} | {d.get('total_tokens', 'n/a')} |")
+        if round_name == "round03":
+            lines += ["", "Held-out subset (15 of 40, historical labels):"]
+            for tag in sorted(rec):
+                for arm in rec[tag]:
+                    d = rec[tag][arm]
+                    lines.append(f"- {tag} / {arm}: {d['held_out_verified']}/{d['held_out_n']} held-out verified")
+    elif round_name == "round05":
+        o, af = rec["overall"], rec["armF"]
+        lines += ["| Component | Value |", "|---|---|",
+                  f"| Deterministic declarations (arms A-E, zero LLM) | {o['total_declarations']} |",
+                  f"| Clean axioms | {o['clean_axioms']}/{o['total_declarations']} |",
+                  f"| Round-trip verified (zero LLM) | {o['roundtrip_verified']}/{o['roundtrip_attempted']} |",
+                  f"| Arm F model (narrative baseline, strictly separated) | {af['model']} |",
+                  f"| Arm F declarations | {af['n']} |",
+                  f"| Arm F certified | {af['certified']}/{af['n']} |",
+                  f"| Arm F tokens | {af['total_tokens']} |"]
+    elif round_name == "round06":
+        lines += ["| Arm | Model | N | First pass | Verified | Certified stmt | Tokens (in+out) |",
+                  "|---|---|---|---|---|---|---|"]
+        for arm in ("A_direct_lean", "B_morph_python", "C_morph_discourse"):
+            d = rec[arm]
+            lines.append(f"| {arm} | qwen4:35b-a3b-nvfp4 | {d['n']} | {d['first_pass']} | {d['verified']} | {d['certified'] if arm != 'A_direct_lean' else 'n/a (no statement certificate possible)'} | {d['total_tokens']} |")
+        d, e = rec["D_reverse"], rec["E_roundtrip"]
+        sc = ", ".join(f"{k}: {v}" for k, v in sorted(d["status_counts"].items()))
+        lines += ["", f"- Arm D (deterministic reverse, zero LLM): {d['declarations']} declarations; clean axioms {d['clean_axioms']}/{d['declarations']}; derivation_certified {d['derivation_certified']}; justification_complete {d['justification_complete']}; statuses: {sc}",
+                  f"- Arm E (deterministic round-trip of arm-B, zero LLM): {e['roundtrip_verified']}/{e['n']} ROUND_TRIP_VERIFIED"]
+        if "roundtrip_verification" in rec:
+            rt = rec["roundtrip_verification"]
+            lines.append(f"- Frozen round-trip verification: {rt['roundtrip_verified']}/{rt['targets']} all_verified={rt['all_verified']}")
+    return "\n".join(lines)
+
+
+def longitudinal_delta_table(recomputed: dict) -> str:
+    """Same-model, same-round MORPH minus direct deltas (computed, never hand-written)."""
+    lines = ["| Round | Model | MORPH arm | Direct arm | Verified delta (pp) |", "|---|---|---|---|---|"]
+    pairs = [("round03", "B_morph", "A_direct_lean"), ("round04", "E_morph_r4_discourse", "A_direct_lean"), ("round04", "C_morph_r3_fullspec", "A_direct_lean"), ("round06", "B_morph_python", "A_direct_lean")]
+    for rnd, morph_arm, direct_arm in pairs:
+        rec = recomputed.get(rnd)
+        if not rec:
+            continue
+        if rnd in ("round03", "round04"):
+            for tag in sorted(rec):
+                if morph_arm in rec[tag] and direct_arm in rec[tag]:
+                    dm = rec[tag][morph_arm]; dd = rec[tag][direct_arm]
+                    pm, pd = pct(dm["verified"], dm["n"]), pct(dd["verified"], dd["n"])
+                    delta = round(pm - pd, 1) if pm is not None and pd is not None else None
+                    lines.append(f"| {rnd} | {tag} | {morph_arm} ({pm:g}%) | {direct_arm} ({pd:g}%) | {delta:+g} |" if delta is not None else f"| {rnd} | {tag} | {morph_arm} | {direct_arm} | n/a |")
+        elif rnd == "round06":
+            dm, dd = rec[morph_arm], rec[direct_arm]
+            pm, pd = pct(dm["verified"], dm["n"]), pct(dd["verified"], dd["n"])
+            lines.append(f"| {rnd} | qwen4:35b-a3b-nvfp4 | {morph_arm} ({pm:g}%) | {direct_arm} ({pd:g}%) | {round(pm - pd, 1):+g} |")
+    return "\n".join(lines)
+
+
+# ---------------------------------------------------------------- generators
+
+def generate_small_model_results(recomputed: dict, manifests: dict, models: dict, suite: dict, charts: list[tuple[str, Path]]) -> str:
+    out = ["# MORPH Small-Model Benchmark Results (AUTO-GENERATED)",
+           "",
+           "> Generated by `benchmarks/scripts/report_benchmarks.py` from machine-readable records only.",
+           "> **Do not edit by hand.** Regenerate: `python3 benchmarks/scripts/report_benchmarks.py`.",
+           "> Policy: Permanent Small-Model Benchmark Policy (Round 7). Headline numbers exist only here and in the README auto-generated section.",
+           ""]
+    out += ["## 1. Model provenance (installed benchmark subjects)",
+            "",
+            "| Model tag | Role | Parameters | Quantization | Installed | Rounds used |",
+            "|---|---|---|---|---|---|"]
+    for m in models["models"]:
+        params = m.get("parameters_total_b")
+        pstr = f"{params}B" if params else "not measured"
+        out.append(f"| `{m['tag']}` | {m['role']} | {pstr} | {m.get('quantization') or 'n/r'} | {'yes' if m['installed'] else '**NO**'} | {', '.join(str(r) for r in m['used_in_rounds']) or '—'} |")
+    out += ["", "Full provenance (digests, config digests, contexts, backends, sampling): `benchmarks/models.json` and `docs/MODEL_PROVENANCE.md`.",
+            "",
+            "Missing reference ranges: see `models.json::missing_reference_models` (no 1B–2B general-purpose model installed; restoration requires an explicit tag choice and network pull).",
+            ""]
+    out += ["## 2. Historical results (Rounds 2–6; NOT longitudinal-suite results)",
+            "",
+            "Rounds 2–6 used different problem sets, models, quantizations, and inference budgets. These numbers are historical records, never mixed into longitudinal comparisons. Unfavorable and inconclusive results are included in full.",
+            ""]
+    titles = {"round02": "Round 2 — blind 8-problem set (no seed pinning; num_predict 512; max repairs 2)",
+              "round03": "Round 3 — THEOREMS_40, 3 arms (temp 0.1, seed 42, num_predict 384, max repairs 1)",
+              "round04": "Round 4 — fresh held-out H01–H20, 7 arms (temp 0.1, seed 42, num_predict 320, max repairs 1)",
+              "round05": "Round 5 — deterministic benchmark (zero LLM) + optional Arm F narrative baseline",
+              "round06": "Round 6 — local-model self-hosting pilot, 10 problems (temp 0.1, seed 42, num_predict 384, max repairs 1)"}
+    for rnd in sorted(recomputed):
+        if rnd == "round07" or rnd not in titles:
+            continue
+        man = manifests.get(rnd, {})
+        out += [f"### {titles[rnd]}", ""]
+        if man.get("models"):
+            out.append("Subject model(s): " + ", ".join(f"`{m['tag']}`" + ("" if m.get("installed", True) else " *(no longer installed)*") for m in man["models"]))
+            out.append("")
+        out += [fmt_arm_table(rnd, recomputed[rnd]), ""]
+        chart = next((p for name, p in charts if name == rnd), None)
+        if chart:
+            rel = "../" + str(chart.relative_to(REPO))
+            out += [f"![{rnd} verified]({rel})", ""]
+    out += ["## 3. Within-round MORPH vs direct deltas (same model, same problem set)",
+            "",
+            longitudinal_delta_table(recomputed),
+            "",
+            "Deltas are computed from raw rows by the generator. Cross-round comparison is invalid where models/quantizations/sets differ (e.g. Round 6's `qwen4:35b-a3b-nvfp4` is uninstalled and BF16-vs-NVFP4 subjects differ from Round 7 plans).",
+            ""]
+    out += ["## 4. Frozen longitudinal suite v1 (Round 7 onward)",
+            "",
+            f"Suite `{suite['suite_id']} v{suite['version']}` frozen {suite['frozen_utc']}: {len(suite['problems'])} problems, arms A–F.",
+            "",
+            "| Arm | Status |", "|---|---|"]
+    for arm, spec in suite["arms"].items():
+        out.append(f"| {arm} | {spec['status']} |")
+    out += ["",
+            "**No suite-v1 model-inference run has been executed yet.** Round 7 results will appear here only after an actual run, with model digest and compiler commit SHA recorded per run. Arms D/F are pending the TeX proof frontend (Round 7 M5) and are reported as blockers, not passes.",
+            ""]
+    out += ["## 5. Reproduction",
+            "",
+            "```",
+            "python3 benchmarks/scripts/freeze_reference_suite.py     # regenerate frozen suite (byte-identical given same sources)",
+            "python3 benchmarks/scripts/report_benchmarks.py          # regenerate this file, plots, README section",
+            "python3 benchmarks/scripts/report_benchmarks.py --check  # validate + drift detection (exit 1 on inconsistency)",
+            "```",
+            "",
+            "Raw records: `benchmarks/results/round*/manifest.json` index the canonical raw artifacts (Rounds 1–5 artifacts preserved verbatim at original paths).",
+            ""]
+    return "\n".join(out)
+
+
+def generate_readme_section(recomputed: dict, manifests: dict, models: dict, suite: dict, charts: list[tuple[str, Path]]) -> str:
+    lines = [BEGIN_MARKER,
+             "## Small Language Models, Formal Mathematics",
+             "",
+             "*Generated section - regenerate with `python3 benchmarks/scripts/report_benchmarks.py`. Historical results are separated from longitudinal suite-v1 results below.*",
+             "",
+             "### Reference models (permanent, per policy)",
+             "",
+             "| Model | Size | Quantization | Status |",
+             "|---|---|---|---|"]
+    for m in models["models"]:
+        if m["role"] in ("reference_small", "available_small"):
+            params = m.get("parameters_total_b")
+            pstr = f"{params}B" if params else "not measured"
+            status = "installed" if m["installed"] else "**no longer installed**"
+            lines.append(f"| `{m['tag']}` | {pstr} | {m.get('quantization')} | {status} |")
+    lines += ["", "No 1B–2B general-purpose model is installed; restoration requires an explicit tag choice (see `docs/MODEL_PROVENANCE.md`). Large models (e.g. `qwen4:35b-a3b-mlx-bf16`, `gemma4:26b`) are supplementary only and never replace the reference suite.",
+              "",
+              "### Historical small-model results (Rounds 2–6; historical, not longitudinal)",
+              ""]
+    r2 = recomputed.get("round02")
+    if r2:
+        lines.append(f"- **Round 2 (llama3.1:8b, N=8, no seed)**: MORPH {r2['morph_verified_after_repair']}/{r2['morph_n']} verified after repair ({r2['morph_first_pass_verified']}/{r2['morph_n']} first pass); Direct Lean {r2['direct_verified']}/{r2['direct_n']}.")
+    r3 = recomputed.get("round03")
+    if r3:
+        for tag in sorted(r3):
+            a, b, c = r3[tag]["A_direct_lean"], r3[tag]["B_morph"], r3[tag]["C_assisted_lean"]
+            lines.append(f"- **Round 3 ({tag}, N=40)**: Direct {a['verified']}/40; MORPH Python {b['verified']}/40 (first pass {b['first_pass']}); Assisted {c['verified']}/40.")
+    r4 = recomputed.get("round04")
+    if r4:
+        for tag in sorted(r4):
+            e = r4[tag]["E_morph_r4_discourse"]; a = r4[tag]["A_direct_lean"]; g = r4[tag]["G_morph_r4_uncertified"]
+            lines.append(f"- **Round 4 ({tag}, N=20 fresh held-out)**: Direct {a['verified']}/20; MORPH Discourse {e['verified']}/20; uncertified diagnostic arm G {g['verified']}/20 with **{g['uncertified_slips']} statement slips** (certification necessity).")
+    r5 = recomputed.get("round05")
+    if r5:
+        o, af = r5["overall"], r5["armF"]
+        lines.append(f"- **Round 5 (deterministic, zero LLM)**: {o['clean_axioms']}/{o['total_declarations']} clean axioms; round-trip {o['roundtrip_verified']}/{o['roundtrip_attempted']}. Arm F narrative baseline ({af['model']}, N={af['n']}): **{af['certified']}/{af['n']} certified**.")
+    r6 = recomputed.get("round06")
+    if r6:
+        a, b, c = r6["A_direct_lean"], r6["B_morph_python"], r6["C_morph_discourse"]
+        lines.append(f"- **Round 6 (qwen4:35b-a3b-nvfp4 — no longer installed, N=10)**: Direct {a['verified']}/10; MORPH Python {b['verified']}/10 (certified {b['certified']}/6 verified); MORPH Discourse {c['verified']}/10 (first pass {c['first_pass']}); deterministic arms D {r6['D_reverse']['clean_axioms']}/{r6['D_reverse']['declarations']} clean, E {r6['E_roundtrip']['roundtrip_verified']}/{r6['E_roundtrip']['n']} round-trip.")
+    lines += ["", "Cross-round numbers are **not** comparable: different problem sets, models, quantizations, and budgets (see `docs/BENCHMARK_HISTORY.md`). Arm G (Round 4) and Arm F (Round 5) record unfavorable/diagnostic results deliberately.",
+              "",
+              "### Frozen longitudinal suite v1 (Round 7+)",
+              "",
+              f"`{suite['suite_id']} v{suite['version']}`: 40 problems, 6 arms (A direct, B assisted, C Python, D TeX, E discourse, F combined). Arms D/F pending the TeX proof frontend. **No suite-v1 run executed yet** — results will be generated here with model digest + compiler commit SHA per run.",
+              "",
+              "Charts, full tables, denominators, and reproduction commands: [`docs/SMALL_MODEL_RESULTS.md`](docs/SMALL_MODEL_RESULTS.md) (auto-generated). Methodology: [`benchmarks/protocol.md`](benchmarks/protocol.md). Provenance: [`docs/MODEL_PROVENANCE.md`](docs/MODEL_PROVENANCE.md). History: [`docs/BENCHMARK_HISTORY.md`](docs/BENCHMARK_HISTORY.md).",
+              "",
+              "```bash",
+              "python3 benchmarks/scripts/report_benchmarks.py          # regenerate all numbers/charts",
+              "python3 benchmarks/scripts/report_benchmarks.py --check  # drift detection",
+              "```",
+              END_MARKER]
+    return "\n".join(lines)
+
+
+def update_readme(section: str) -> None:
+    text = README.read_text(encoding="utf-8")
+    if BEGIN_MARKER in text and END_MARKER in text:
+        pre, rest = text.split(BEGIN_MARKER, 1)
+        _, post = rest.split(END_MARKER, 1)
+        new = pre + section + post
+    else:
+        raise SystemExit(f"README markers missing in {README}; add the marker pair manually first")
+    README.write_text(new, encoding="utf-8")
+    ok("README benchmark section regenerated")
+
+
+# ---------------------------------------------------------------- main
+
+def main() -> int:
+    check_only = "--check" in sys.argv
+    recs = load_records()
+    models, suite, manifests = recs["models"], recs["suite"], recs["manifests"]
+
+    recomputed: dict[str, dict] = {}
+    claim_results: list[tuple[bool, str]] = []
+    for name, man in manifests.items():
+        try:
+            rec = recompute_round(name, man)
+        except Exception as exc:
+            fail(f"{name}: recompute crashed: {exc}")
+            continue
+        recomputed[name] = rec
+        claim_results += check_claims(name, man, rec)
+
+    passed = sum(1 for good, _ in claim_results if good)
+    for good, label in claim_results:
+        if not good:
+            fail(label)
+    ok(f"historical-document drift check: {passed}/{len(claim_results)} claims reproduced from raw rows")
+
+    charts = charts_for_rounds(recomputed) if not check_only else []
+    if not check_only:
+        PLOTS.mkdir(parents=True, exist_ok=True)
+        for _, p in charts:
+            ok(f"chart -> {p.relative_to(REPO)}")
+        smd = generate_small_model_results(recomputed, manifests, models, suite, charts)
+        (DOCS / "SMALL_MODEL_RESULTS.md").write_text(smd, encoding="utf-8")
+        ok("docs/SMALL_MODEL_RESULTS.md regenerated")
+        update_readme(generate_readme_section(recomputed, manifests, models, suite, charts))
+
+    if FAILURES:
+        print(f"\n{len(FAILURES)} consistency/schema failures")
+        return 1
+    print("\nAll schema and consistency checks passed" + ("" if check_only else "; reports regenerated"))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

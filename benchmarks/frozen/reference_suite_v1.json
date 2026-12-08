@@ -1,0 +1,480 @@
+{
+  "schema_version": 1,
+  "suite_id": "morph-reference-v1",
+  "version": "1.0.0",
+  "frozen_utc": "2026-12-08",
+  "purpose": "Frozen longitudinal small-model benchmark (policy section 3, Suite A): fixed problems, fixed prompts, fixed model versions, fixed inference budgets, fixed verification criteria. Run against successive MORPH versions to measure compiler improvement.",
+  "problems": [
+    {
+      "id": "T01",
+      "family": "poly_id",
+      "held_out": false,
+      "title": "Square of sum",
+      "tex_statement": "\\forall a, b \\in \\mathbb{R}, (a + b)^2 = a^2 + 2ab + b^2",
+      "retrieval_hint": "import Mathlib.Tactic.Ring; tactic `ring` closes polynomial identities over \u211d."
+    },
+    {
+      "id": "T02",
+      "family": "poly_id",
+      "held_out": false,
+      "title": "Square of difference",
+      "tex_statement": "\\forall a, b \\in \\mathbb{R}, (a - b)^2 = a^2 - 2ab + b^2",
+      "retrieval_hint": "import Mathlib.Tactic.Ring; tactic `ring` closes polynomial identities over \u211d."
+    },
+    {
+      "id": "T03",
+      "family": "poly_id",
+      "held_out": false,
+      "title": "Difference of squares",
+      "tex_statement": "\\forall a, b \\in \\mathbb{R}, (a + b)(a - b) = a^2 - b^2",
+      "retrieval_hint": "import Mathlib.Tactic.Ring; tactic `ring` closes polynomial identities over \u211d."
+    },
+    {
+      "id": "T04",
+      "family": "poly_id",
+      "held_out": false,
+      "title": "Sum of squares identity",
+      "tex_statement": "\\forall a, b \\in \\mathbb{R}, (a + b)^2 + (a - b)^2 = 2a^2 + 2b^2",
+      "retrieval_hint": "import Mathlib.Tactic.Ring; tactic `ring` closes polynomial identities over \u211d."
+    },
+    {
+      "id": "T05",
+      "family": "poly_id",
+      "held_out": true,
+      "title": "Difference of squares of sums",
+      "tex_statement": "\\forall a, b \\in \\mathbb{R}, (a + b)^2 - (a - b)^2 = 4ab",
+      "retrieval_hint": "import Mathlib.Tactic.Ring; tactic `ring` closes polynomial identities over \u211d."
+    },
+    {
+      "id": "T06",
+      "family": "poly_id",
+      "held_out": true,
+      "title": "Binomial cube expansion",
+      "tex_statement": "\\forall a, b \\in \\mathbb{R}, (a + b)^3 = a^3 + 3a^2b + 3ab^2 + b^3",
+      "retrieval_hint": "import Mathlib.Tactic.Ring; tactic `ring` closes polynomial identities over \u211d."
+    },
+    {
+      "id": "T07",
+      "family": "real_ineq",
+      "held_out": false,
+      "title": "Nonnegativity of square",
+      "tex_statement": "\\forall x \\in \\mathbb{R}, 0 \\le x^2",
+      "retrieval_hint": "import Mathlib.Tactic.Positivity; `sq_nonneg x` or `positivity`."
+    },
+    {
+      "id": "T08",
+      "family": "real_ineq",
+      "held_out": false,
+      "title": "Two-variable AM-GM",
+      "tex_statement": "\\forall a, b \\in \\mathbb{R}, 2ab \\le a^2 + b^2",
+      "retrieval_hint": "import Mathlib.Tactic.Linarith; `nlinarith [sq_nonneg (a - b)]`."
+    },
+    {
+      "id": "T09",
+      "family": "real_ineq",
+      "held_out": false,
+      "title": "Four-times product bound",
+      "tex_statement": "\\forall a, b \\in \\mathbb{R}, 4ab \\le (a + b)^2",
+      "retrieval_hint": "import Mathlib.Tactic.Linarith; `nlinarith [sq_nonneg (a - b)]`."
+    },
+    {
+      "id": "T10",
+      "family": "real_ineq",
+      "held_out": false,
+      "title": "Sum of squares nonneg",
+      "tex_statement": "\\forall a, b \\in \\mathbb{R}, 0 \\le a^2 + b^2",
+      "retrieval_hint": "import Mathlib.Tactic.Positivity; `positivity` or `nlinarith [sq_nonneg a, sq_nonneg b]`."
+    },
+    {
+      "id": "T11",
+      "family": "real_ineq",
+      "held_out": true,
+      "title": "Cauchy-like sum bound",
+      "tex_statement": "\\forall a, b \\in \\mathbb{R}, (a + b)^2 \\le 2a^2 + 2b^2",
+      "retrieval_hint": "import Mathlib.Tactic.Linarith; `nlinarith [sq_nonneg (a - b)]`."
+    },
+    {
+      "id": "T12",
+      "family": "real_ineq",
+      "held_out": true,
+      "title": "Three-variable cyclic inequality",
+      "tex_statement": "\\forall a, b, c \\in \\mathbb{R}, ab + bc + ca \\le a^2 + b^2 + c^2",
+      "retrieval_hint": "import Mathlib.Tactic.Linarith; `nlinarith [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a)]`."
+    },
+    {
+      "id": "T13",
+      "family": "real_ineq",
+      "held_out": true,
+      "title": "Real linear transitivity",
+      "tex_statement": "\\forall a, b, c \\in \\mathbb{R}, a \\le b \\implies b \\le c \\implies a \\le c",
+      "retrieval_hint": "import Mathlib.Tactic.Linarith; `linarith` or `le_trans`."
+    },
+    {
+      "id": "T14",
+      "family": "rat_arith",
+      "held_out": false,
+      "title": "Right division cancellation",
+      "tex_statement": "\\forall a, b \\in \\mathbb{Q}, b \\neq 0 \\implies \\frac{a}{b} \\cdot b = a",
+      "retrieval_hint": "import Mathlib.Tactic.FieldSimp; `field_simp` or `div_mul_cancel\u2080`."
+    },
+    {
+      "id": "T15",
+      "family": "rat_arith",
+      "held_out": false,
+      "title": "Self division equals one",
+      "tex_statement": "\\forall a \\in \\mathbb{Q}, a \\neq 0 \\implies \\frac{a}{a} = 1",
+      "retrieval_hint": "import Mathlib.Tactic.FieldSimp; `field_simp` or `div_self`."
+    },
+    {
+      "id": "T16",
+      "family": "rat_arith",
+      "held_out": false,
+      "title": "Rational sum over common denominator",
+      "tex_statement": "\\forall a, b, c \\in \\mathbb{Q}, c \\neq 0 \\implies \\frac{a}{c} + \\frac{b}{c} = \\frac{a + b}{c}",
+      "retrieval_hint": "import Mathlib.Tactic.FieldSimp; `field_simp` or `add_div`."
+    },
+    {
+      "id": "T17",
+      "family": "rat_arith",
+      "held_out": true,
+      "title": "Rational scaling cancellation",
+      "tex_statement": "\\forall a, b \\in \\mathbb{Q}, b \\neq 0 \\implies \\frac{2a}{b} \\cdot b = 2a",
+      "retrieval_hint": "import Mathlib.Tactic.FieldSimp; `field_simp`."
+    },
+    {
+      "id": "T18",
+      "family": "rat_arith",
+      "held_out": true,
+      "title": "Rational linear inequality",
+      "tex_statement": "\\forall a, b \\in \\mathbb{Q}, a \\le b \\implies 2a + 1 \\le 2b + 1",
+      "retrieval_hint": "import Mathlib.Tactic.Linarith; `linarith`."
+    },
+    {
+      "id": "T19",
+      "family": "int_arith",
+      "held_out": false,
+      "title": "Odd vs even separation",
+      "tex_statement": "\\forall n \\in \\mathbb{Z}, 2n + 1 \\neq 2n",
+      "retrieval_hint": "tactic `omega` closes linear integer arithmetic."
+    },
+    {
+      "id": "T20",
+      "family": "int_arith",
+      "held_out": false,
+      "title": "Integer successor strict inequality",
+      "tex_statement": "\\forall n \\in \\mathbb{Z}, n < n + 1",
+      "retrieval_hint": "tactic `omega` closes linear integer arithmetic."
+    },
+    {
+      "id": "T21",
+      "family": "int_arith",
+      "held_out": false,
+      "title": "Integer monotonicity under addition",
+      "tex_statement": "\\forall a, b, c \\in \\mathbb{Z}, a \\le b \\implies a + c \\le b + c",
+      "retrieval_hint": "tactic `omega` closes linear integer arithmetic."
+    },
+    {
+      "id": "T22",
+      "family": "int_arith",
+      "held_out": false,
+      "title": "Double negation identity",
+      "tex_statement": "\\forall x \\in \\mathbb{Z}, -(-x) = x",
+      "retrieval_hint": "tactic `omega` or `Int.neg_neg`."
+    },
+    {
+      "id": "T23",
+      "family": "int_arith",
+      "held_out": true,
+      "title": "Natural number monotonicity",
+      "tex_statement": "\\forall a, b \\in \\mathbb{N}, a \\le b \\implies 3a + 2 \\le 3b + 5",
+      "retrieval_hint": "tactic `omega` closes linear natural-number arithmetic."
+    },
+    {
+      "id": "T24",
+      "family": "int_arith",
+      "held_out": true,
+      "title": "Integer midpoint inequality",
+      "tex_statement": "\\forall a, b \\in \\mathbb{Z}, a \\le b \\implies 2a \\le a + b",
+      "retrieval_hint": "tactic `omega` closes linear integer arithmetic."
+    },
+    {
+      "id": "T25",
+      "family": "quantifiers",
+      "held_out": false,
+      "title": "Additive inverse existence",
+      "tex_statement": "\\forall x \\in \\mathbb{Z}, \\exists y \\in \\mathbb{Z}, x + y = 0",
+      "retrieval_hint": "provide witness `\u27e8-x, by omega\u27e9`."
+    },
+    {
+      "id": "T26",
+      "family": "quantifiers",
+      "held_out": false,
+      "title": "Successor witness existence",
+      "tex_statement": "\\forall x \\in \\mathbb{Z}, \\exists y \\in \\mathbb{Z}, y = x + 1",
+      "retrieval_hint": "provide witness `\u27e8x + 1, rfl\u27e9`."
+    },
+    {
+      "id": "T27",
+      "family": "quantifiers",
+      "held_out": false,
+      "title": "Even double existence",
+      "tex_statement": "\\forall n \\in \\mathbb{N}, \\exists m \\in \\mathbb{N}, m = 2n",
+      "retrieval_hint": "provide witness `\u27e82 * n, rfl\u27e9`."
+    },
+    {
+      "id": "T28",
+      "family": "quantifiers",
+      "held_out": true,
+      "title": "Shifted sum existence",
+      "tex_statement": "\\forall x \\in \\mathbb{Z}, \\exists y \\in \\mathbb{Z}, x + y = 5",
+      "retrieval_hint": "provide witness `\u27e85 - x, by omega\u27e9`."
+    },
+    {
+      "id": "T29",
+      "family": "quantifiers",
+      "held_out": true,
+      "title": "Real additive inverse existence",
+      "tex_statement": "\\forall x \\in \\mathbb{R}, \\exists y \\in \\mathbb{R}, x + y = 0",
+      "retrieval_hint": "provide witness `\u27e8-x, by ring\u27e9`."
+    },
+    {
+      "id": "T30",
+      "family": "logic",
+      "held_out": false,
+      "title": "Conjunction commutativity",
+      "tex_statement": "\\forall P, Q : \\mathrm{Prop}, (P \\land Q) \\implies (Q \\land P)",
+      "retrieval_hint": "use `intro \u27e8hp, hq\u27e9; exact \u27e8hq, hp\u27e9` or `tauto`."
+    },
+    {
+      "id": "T31",
+      "family": "logic",
+      "held_out": false,
+      "title": "Conjunction left projection",
+      "tex_statement": "\\forall P, Q : \\mathrm{Prop}, (P \\land Q) \\implies P",
+      "retrieval_hint": "use `intro h; exact h.1` or `tauto`."
+    },
+    {
+      "id": "T32",
+      "family": "logic",
+      "held_out": false,
+      "title": "Disjunction left introduction",
+      "tex_statement": "\\forall P, Q : \\mathrm{Prop}, P \\implies (P \\lor Q)",
+      "retrieval_hint": "use `intro h; exact Or.inl h` or `tauto`."
+    },
+    {
+      "id": "T33",
+      "family": "logic",
+      "held_out": true,
+      "title": "Implication transitivity",
+      "tex_statement": "\\forall P, Q, R : \\mathrm{Prop}, (P \\implies Q) \\implies (Q \\implies R) \\implies (P \\implies R)",
+      "retrieval_hint": "use `intro h1 h2 hp; exact h2 (h1 hp)` or `tauto`."
+    },
+    {
+      "id": "T34",
+      "family": "logic",
+      "held_out": true,
+      "title": "Conjunction associativity",
+      "tex_statement": "\\forall P, Q, R : \\mathrm{Prop}, ((P \\land Q) \\land R) \\implies (P \\land (Q \\land R))",
+      "retrieval_hint": "use `tauto` or destructuring `\u27e8\u27e8hp, hq\u27e9, hr\u27e9`."
+    },
+    {
+      "id": "T35",
+      "family": "exact_cert",
+      "held_out": false,
+      "title": "Pythagorean triple 3-4-5",
+      "tex_statement": "3^2 + 4^2 = 5^2",
+      "retrieval_hint": "tactic `decide` or `norm_num`."
+    },
+    {
+      "id": "T36",
+      "family": "exact_cert",
+      "held_out": false,
+      "title": "Pythagorean triple 5-12-13",
+      "tex_statement": "5^2 + 12^2 = 13^2",
+      "retrieval_hint": "tactic `decide` or `norm_num`."
+    },
+    {
+      "id": "T37",
+      "family": "exact_cert",
+      "held_out": false,
+      "title": "Pythagorean triple 8-15-17",
+      "tex_statement": "8^2 + 15^2 = 17^2",
+      "retrieval_hint": "tactic `decide` or `norm_num`."
+    },
+    {
+      "id": "T38",
+      "family": "exact_cert",
+      "held_out": false,
+      "title": "Pythagorean triple 17-144-145",
+      "tex_statement": "17^2 + 144^2 = 145^2",
+      "retrieval_hint": "tactic `decide` or `norm_num`."
+    },
+    {
+      "id": "T39",
+      "family": "exact_cert",
+      "held_out": true,
+      "title": "Cube sum identity 3^3+4^3+5^3=6^3",
+      "tex_statement": "3^3 + 4^3 + 5^3 = 6^3",
+      "retrieval_hint": "tactic `decide` or `norm_num`."
+    },
+    {
+      "id": "T40",
+      "family": "exact_cert",
+      "held_out": true,
+      "title": "Concrete strict power inequality",
+      "tex_statement": "2^{10} < 1025",
+      "retrieval_hint": "tactic `decide` or `norm_num`."
+    }
+  ],
+  "problem_source": {
+    "definition": "benchmarks/controlled_experiment.py :: THEOREMS_40",
+    "count": 40,
+    "families": [
+      "exact_cert",
+      "int_arith",
+      "logic",
+      "poly_id",
+      "quantifiers",
+      "rat_arith",
+      "real_ineq"
+    ],
+    "held_out_ids": [
+      "T05",
+      "T06",
+      "T11",
+      "T12",
+      "T13",
+      "T17",
+      "T18",
+      "T23",
+      "T24",
+      "T28",
+      "T29",
+      "T33",
+      "T34",
+      "T39",
+      "T40"
+    ],
+    "note": "General mathematical problems (polynomial identities, real/integer/rational arithmetic, quantifiers, logic, exact certificates). Not MORPH-generated; no benchmark-specific lowering rules. The 15 held_out flags are historical Round 3 labels; Suite C requires a FRESH held-out set per evaluation (see benchmarks/heldout/README.md)."
+  },
+  "reference_models": {
+    "primary": [
+      "llama3.1:8b",
+      "qwen3.5:9b"
+    ],
+    "supplementary_small": [
+      "qwen3.5:4b"
+    ],
+    "policy": "Large models (gemma4:26b, qwen4:35b-a3b-mlx-bf16, ...) may be run as supplementary arms only; they never replace the reference suite."
+  },
+  "arms": {
+    "A_direct_lean": {
+      "description": "Direct Lean 4 generation from the TeX statement (no assistance).",
+      "system_prompt": "Write a complete, verified Lean 4 theorem and proof. Do NOT use `sorry`, `admit`, or custom `axiom` declarations. Output ONLY a ```lean ... ``` code block.",
+      "user_prompt_template": "Prove in Lean 4 ({title}):\n$${tex_statement}$$",
+      "output_block": "lean",
+      "status": "runnable"
+    },
+    "B_assisted_lean": {
+      "description": "Direct Lean 4 with comparable theorem retrieval (per-problem retrieval hint) and Lean diagnostics on repair (policy section 4, arm B).",
+      "system_prompt": "Write a complete, verified Lean 4 theorem and proof using the provided Mathlib/Lean retrieval hints. Do NOT use `sorry`, `admit`, or custom `axiom` declarations. Prefer minimal targeted Mathlib imports over `import Mathlib`. Output ONLY a ```lean ... ``` code block.",
+      "user_prompt_template": "Prove in Lean 4 ({title}):\n$${tex_statement}$$\n\nRetrieved Mathlib/Lean hint: {retrieval_hint}",
+      "output_block": "lean",
+      "retrieval_resource": "per-problem arm_c_retrieval_hint (import + tactic hint); NO hidden reference proofs",
+      "status": "runnable"
+    },
+    "C_morph_python": {
+      "description": "MORPH Python frontend (Round 4 PRISM-compact spec) -> certified compilation (lean-mathlib profile).",
+      "system_prompt": "You are a mathematician writing proofs in MORPH's Python subset.\nFollow the specification strictly. Output ONLY a ```python ... ``` code block.\n\nMORPH Python Proof Spec (compact):\nOutput ONLY one ```python ... ``` block containing `def name(params) -> Prop:`.\nTypes: Nat, Int, Rat, Real, Complex, Bool, Prop, Set[T], Mat2[T].\nOps: +,-,*,/,**, Rat(p,q), ==,!=,<,<=,>,>=, and,or,not, implies(P,Q), iff(P,Q), forall(x,T,P), exists(y,T,P), fin_sum(n, lambda i: e).\nProof API:\n- `h = assume(P)` (ONLY hypotheses stated in the theorem)\n- `h1 = have(P)` or `h1 = have(P, using=[h])` or `h1 = have(exists(y,Int,Q), witness=w)`\n- `h1 = certify(P)` (concrete ground arithmetic, no vars)\n- `with case_split(C, proves=G):` / `with case_pos() as hp:` / `with case_neg() as hn:`\n- `with induction(n):` / `with base_case():` / `with inductive_step() as (k, ih):`\n- `return h_final` (or `return <conclusion_prop>`)\nRules: No imports, no floats, no loops, no extra assumptions/params, no sorry.",
+      "user_prompt_template": "Prove the following theorem in MORPH Python ({title}):\n$${tex_statement}$$\nDefine `def {id}_thm(...) -> Prop:` matching the exact statement.",
+      "output_block": "python",
+      "compilation": "MorphCompiler(profile='lean-mathlib').compile_and_verify(proof_frontend='python', statement_frontend='tex', verify=True)",
+      "status": "runnable"
+    },
+    "D_morph_tex": {
+      "description": "MORPH TeX proof frontend (policy section 4, arm D).",
+      "system_prompt": null,
+      "user_prompt_template": null,
+      "output_block": "tex",
+      "status": "pending_implementation",
+      "blocker": "TeX proof frontend not yet implemented (Round 7 milestone M5). TeX is supported as statement frontend only. Arm must not be run or reported until implemented; no placeholder numbers."
+    },
+    "E_morph_discourse": {
+      "description": "MORPH controlled mathematical discourse frontend (Lambek+DRT, Round 4 compact spec) -> certified compilation.",
+      "system_prompt": "You are a mathematician writing controlled mathematical discourse.\n\nMORPH Controlled Mathematical Discourse Spec (compact):\nOutput ONLY one ```discourse ... ``` block. No Lean syntax, no sorry.\nExact line grammar:\nTheorem <name>:\nLet <vars> in <Type>.         # Types: Nat, Int, Rat, Real, Prop (omit if no variables)\nAssume h1: <prop>.            # ONLY hypotheses stated in the theorem\nGoal: <prop>.                 # Use ^ for power, = for equality, <=, >=, !=, and, or, implies(P,Q), exists(y,T,P)\nTherefore <prop>.             # Or: Since h1, s1: <prop>.  /  Certify c1: <prop>.\nQED.\nRules: Match binders, assumptions, and Goal EXACTLY. Never add extra assumptions.",
+      "user_prompt_template": "Prove the following theorem in controlled mathematical discourse ({title}):\n$${tex_statement}$$\nUse the exact line grammar from the spec. Never add extra assumptions.",
+      "output_block": "discourse",
+      "compilation": "MorphCompiler(profile='lean-mathlib').compile_and_verify(proof_frontend='discourse', statement_frontend='tex', verify=True)",
+      "status": "runnable"
+    },
+    "F_combined_frontends": {
+      "description": "Combined MORPH frontends (policy section 4, arm F): model may use every supported frontend for the same theorem.",
+      "system_prompt": null,
+      "user_prompt_template": null,
+      "status": "pending_implementation",
+      "blocker": "Requires arm D (TeX frontend); definition finalized when D lands. Until then, not run."
+    }
+  },
+  "controls": {
+    "temperature": 0.1,
+    "seed": 42,
+    "num_predict": 384,
+    "max_repairs": 1,
+    "think": false,
+    "think_fallback": "If the renderer rejects the think knob, retry once without it (Round 6 protocol).",
+    "request_timeout_s": 120,
+    "compile_timeout_s": 45,
+    "theorem_order": "suite problem order (frozen)",
+    "hidden_reference_proofs": false,
+    "leak_guard": {
+      "forbidden_tokens": [
+        "Mathlib",
+        "linarith",
+        "nlinarith",
+        "ring_nf",
+        "field_simp",
+        "omega",
+        "grind",
+        ":= by",
+        "#print axioms",
+        "MorphRuntime"
+      ],
+      "enforcement": "assert every generated prompt (system+user) and every spec text is free of FORBIDDEN_PROMPT_LEAKS before any request"
+    },
+    "determinism_note": "seed=42 fixes Ollama sampling per (model, prompt); identical prompts across MORPH versions are required for longitudinal comparison."
+  },
+  "repair_protocol": {
+    "budget": 1,
+    "direct_arms_feedback": "Lean 4 rejected your proof ({failure_category}):\n{lean_error}\nReturn ONLY the fixed ```{block} ... ``` block.",
+    "morph_arms_feedback": "Your MORPH {frontend} proof did not verify. Fix ONLY the reported issue and return ONLY a ```{block} ... ``` code block:\n\n{format_human_explanation(payload)}",
+    "payload_sanitize": "local_repair_requests attached; raw lean_message stripped from diagnostics before feedback (no raw Lean error leakage beyond MORPH's own translated diagnostics for C/E)."
+  },
+  "extraction": "First ```<block> fenced code block; fallback any fenced block; fallback raw text (controlled_experiment.extract_code).",
+  "verification_criteria": {
+    "kernel_acceptance": "lake env lean --stdin in the lean-mathlib workspace (Mathlib profile); theorem must elaborate and compile.",
+    "axiom_audit": "append `#print axioms <name>`; clean iff axiom report found, no forbidden source tokens (sorry/admit/custom axiom), and axioms subset of {propext, Classical.choice, Quot.sound} (sorryAx and any other axiom forbidden; src/morph/diagnostics.py).",
+    "statement_preservation": "MORPH arms: pipeline statement certificate (independent kernel-checked equivalence between the frozen TeX statement and the generated Lean statement); certified_statement requires PROVED + semantically_certified + equivalence_certified. Direct arms (A/B): the model states its own theorem, so no independent statement certificate is possible; certified_statement is reported False (historical fact: 0/N in Rounds 2-6). Suite v1 keeps the historical prompts for comparability; a fixed-statement variant is a protocol change requiring a new suite version.",
+    "first_pass": "verified on repair turn 0",
+    "verified": "kernel acceptance + clean axiom audit",
+    "certified": "verified + independent statement equivalence certificate (MORPH arms only)",
+    "failure_taxonomy": [
+      "syntax_error",
+      "axiom_or_sorry",
+      "statement_mismatch",
+      "missing_obligation",
+      "tactic_or_type_failure",
+      "unknown_identifier_or_tactic",
+      "timeout"
+    ]
+  },
+  "deterministic_suites": {
+    "compiler_regression": "python3 -m unittest discover -s tests -p 'test_*.py' (no model inference)",
+    "roundtrip_verification": "benchmarks/round6_roundtrip_verification.py (Lean -> discourse -> Lean kernel, zero LLM)",
+    "reverse_compilation": "MorphReverseCompiler on kernel-verified sources (Round 6 Arm D/E protocol, zero LLM)",
+    "separation_rule": "Deterministic success is NEVER mixed with autonomous model success (policy section 4)."
+  },
+  "comparability_notes": [
+    "Rounds 2-6 used different problem sets, models, and controls (see docs/BENCHMARK_HISTORY.md); their numbers are historical, not longitudinal-suite results.",
+    "Suite v1 results are the first directly comparable longitudinal record; each run must record the compiler commit SHA."
+  ]
+}

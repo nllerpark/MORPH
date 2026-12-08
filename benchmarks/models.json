@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-12-08",
+  "policy": "MORPH Permanent Small-Model Benchmark Policy (Round 7)",
+  "host": {
+    "cpu": "Apple M3 Ultra",
+    "ram_bytes": 274877906944,
+    "platform_round6": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "python_round6": "3.15.2",
+    "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "note": "Host facts measured 2026-12-08 via sysctl/sw_vers where possible; platform/Python/Lean strings are the values recorded in the Round 6 raw results JSON."
+  },
+  "models": [
+    {
+      "tag": "llama3.1:8b",
+      "role": "reference_small",
+      "installed": true,
+      "digest": "sha256:46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+      "config_digest": "sha256:455f34728c9b5dd3376378bfb809ee166c145b0b4c1f1a6feca069055066ef9a",
+      "architecture": "llama",
+      "parameters_total_b": 8.0,
+      "parameters_active_b": null,
+      "quantization": "Q4_K_M",
+      "disk_size": "4.9 GB (ollama list, 2026-12-08)",
+      "declared_context_length": 131072,
+      "inference_backend": "Ollama local",
+      "used_in_rounds": [2, 3, 4],
+      "sampling_used": {
+        "round2": {"temperature": 0.1, "seed": null, "num_predict": 512, "max_repair_turns": 2},
+        "round3": {"temperature": 0.1, "seed": 42, "num_predict": 384, "max_repairs": 1},
+        "round4": {"temperature": 0.1, "seed": 42, "num_predict": 320, "max_repairs": 1}
+      },
+      "notes": "Permanent reference model (policy section 2). Not used in Rounds 5-6."
+    },
+    {
+      "tag": "qwen3.5:9b",
+      "role": "reference_small",
+      "installed": true,
+      "digest": "sha256:6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+      "config_digest": "sha256:be595b49fe22012bd1f5605ec14c7ffa58331783a88a4fd8c22e5fc8ec42cf9f",
+      "architecture": "qwen35",
+      "parameters_total_b": 9.7,
+      "parameters_active_b": null,
+      "quantization": "Q4_K_M",
+      "disk_size": "6.6 GB (ollama list, 2026-12-08)",
+      "declared_context_length": 262144,
+      "inference_backend": "Ollama local",
+      "used_in_rounds": [3, 4, 5],
+      "sampling_used": {
+        "round3": {"temperature": 0.1, "seed": 42, "num_predict": 384, "max_repairs": 1},
+        "round4": {"temperature": 0.1, "seed": 42, "num_predict": 320, "max_repairs": 1, "think": false},
+        "round5_armF": {"temperature": 0.1, "seed": 42, "num_predict": 240, "timeout_s": 45}
+      },
+      "notes": "Permanent reference model (policy section 2). Round 5 usage is Arm F only (strictly separated narrative baseline)."
+    },
+    {
+      "tag": "qwen3.5:4b",
+      "role": "available_small",
+      "installed": true,
+      "digest": "sha256:2a654d98e6fba55d452b7043684e9b57a947e393bbffa62485a7aac05ee4eefd",
+      "config_digest": "sha256:de9fed2251b37295b763727a59ca35cf5cfe5c7379bc3e2104b2ce3c145aa887",
+      "architecture": "qwen35",
+      "parameters_total_b": null,
+      "parameters_active_b": null,
+      "quantization": "Q4_K_M",
+      "disk_size": "3.4 GB (ollama list, 2026-12-08)",
+      "declared_context_length": null,
+      "inference_backend": "Ollama local",
+      "used_in_rounds": [],
+      "sampling_used": {},
+      "notes": "Fills the 3B-4B investigation range (policy section 2). Never used as a benchmark subject; parameter count not independently measured."
+    },
+    {
+      "tag": "qwen4:35b-a3b-nvfp4",
+      "role": "supplementary_large",
+      "installed": false,
+      "digest": null,
+      "config_digest": null,
+      "architecture": "qwen4_moe (per Round 6 raw results)",
+      "parameters_total_b": null,
+      "parameters_active_b": null,
+      "quantization": "NVFP4 (per tag)",
+      "disk_size": "uninstalled; size not recorded",
+      "declared_context_length": null,
+      "effective_context_measured_round6": 131072,
+      "inference_backend": "Ollama, mlx runner",
+      "used_in_rounds": [6],
+      "sampling_used": {
+        "round6": {"temperature": 0.1, "seed": 42, "num_predict": 384, "max_repairs": 1, "think": false, "timeout_s": 120}
+      },
+      "notes": "Round 6 pilot subject. NO LONGER INSTALLED (ollama list, 2026-12-08). Restoring it requires re-pulling the exact tag (network + disk); it is not a permanent reference model and cannot be re-run without restore. Round 7 subjects must not be silently compared to Round 6 numbers."
+    },
+    {
+      "tag": "qwen4:35b-a3b-mlx-bf16",
+      "role": "supplementary_large",
+      "installed": true,
+      "digest": "sha256:f422421aa3b815e142b27ff46c8645093f197b3299d8c02d7260b3738da8b35c",
+      "config_digest": "sha256:4f0ea8aabd8f412bb6077c3115b5f46e2e195b25b6047f7ed2327b1611792ad4",
+      "architecture": "qwen4_moe",
+      "parameters_total_b": 56.8,
+      "parameters_active_b": null,
+      "quantization": "BF16",
+      "disk_size": "113 GB (ollama list, 2026-12-08)",
+      "declared_context_length": 1048576,
+      "effective_context_measured_round6": null,
+      "resident_2026_12_08": {"size_vram": "173 GB", "gpu": "100%", "runner": "mlx", "context_reported_by_ollama_ps": 1048576},
+      "inference_backend": "Ollama, mlx runner",
+      "used_in_rounds": [],
+      "sampling_used": {},
+      "notes": "Currently resident large model. Planned Round 7 supplementary subject only (policy sections 1-2: large models are supplementary, never a replacement for the small-model reference suite). Tag says 35b-a3b but ollama show reports 56.8B total parameters; active-parameter count not independently measured. The context value from `ollama ps` is the configured window; true effective context must be re-inspected via /api/ps at experiment runtime (Round 6 lesson: nvfp4 advertised a larger window than its measured 131072)."
+    },
+    {
+      "tag": "gemma4:26b",
+      "role": "available_large",
+      "installed": true,
+      "digest": "sha256:001e5dafc3c77684c2307ebc6ab8e336e10c9b18eca52acf547d72fc83c3ca8c",
+      "config_digest": "sha256:cd16db7156ed565454ebd05c77012323f4df73ab8d80d28519cc3afe57426b89",
+      "architecture": "gemma4",
+      "parameters_total_b": 25.2,
+      "parameters_active_b": null,
+      "quantization": "Q4_K_M",
+      "disk_size": "18 GB (ollama list, 2026-12-08)",
+      "declared_context_length": 262144,
+      "inference_backend": "Ollama local (not resident)",
+      "used_in_rounds": [],
+      "sampling_used": {},
+      "notes": "Never used as a benchmark subject. Available for supplementary runs only."
+    },
+    {
+      "tag": "mistral-small3.2:24b",
+      "role": "available_large",
+      "installed": true,
+      "digest": "sha256:5a408ab55df5c1b5cf46533c368813b30bf9e4d8fc39263bf2a3338cfa3b895b",
+      "config_digest": "sha256:7ae301728ba8f217be575419ca950190a4d43cfa293ffa9732ce6eb6498d7f6d",
+      "architecture": null,
+      "parameters_total_b": null,
+      "parameters_active_b": null,
+      "quantization": null,
+      "disk_size": "15 GB (ollama list, 2026-12-08)",
+      "declared_context_length": null,
+      "inference_backend": "Ollama local (not resident)",
+      "used_in_rounds": [],
+      "sampling_used": {},
+      "notes": "Outside the small reference ranges; never used. Not a reference model."
+    }
+  ],
+  "missing_reference_models": [
+    {
+      "range_b": "1-2",
+      "status": "not_installed",
+      "detail": "No general-purpose 1B-2B model is installed (ollama list, 2026-12-08). The only installed models below 3B are custom project fine-tunes (evaluator/generator families), which are excluded from the reference suite because they are not general-purpose and their provenance predates MORPH benchmarking.",
+      "restoration_requirement": "Author decision on an exact tag (e.g. a 1B-2B general-purpose instruct model), then a network pull (Ollama registry) and ~2-15 GB disk. Not pulled automatically: policy section 2 forbids silent substitution, so the tag must be chosen deliberately."
+    },
+    {
+      "range_b": "3-4",
+      "status": "partially_installed",
+      "detail": "qwen3.5:4b (3.4 GB, Q4_K_M) is installed and covers this range. Never used as a subject; parameter count not independently measured."
+    },
+    {
+      "range_b": "7-9",
+      "status": "installed",
+      "detail": "llama3.1:8b (4.9 GB) and qwen3.5:9b (6.6 GB) are both installed with full digest records above."
+    }
+  ],
+  "excluded_model_families": [
+    {"tags": ["evaluator-merged", "generator-merged", "evaluator", "evaluator-base", "generator", "generator-base", "size-probe"], "reason": "Project-specific merged/fine-tuned models, not general-purpose language models; excluded from the small-model reference suite."},
+    {"tags": ["*:cloud (mistral-large-4, muse-spark-open, beam, minimax-m3.1-flash, glm-5.3, minimax-m3, glm-5.2, kimi-k3, kimi-k2.7-code)"], "reason": "Cloud-hosted: quantization, backend, and effective context are not locally controllable or inspectable; incompatible with policy section 5 fairness controls."},
+    {"tags": ["nomic-embed-text"], "reason": "Embedding model, not a generative benchmark subject."}
+  ]
+}

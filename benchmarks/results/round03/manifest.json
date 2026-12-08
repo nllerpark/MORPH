@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "round": 3,
+  "suite": "controlled_experiment (historical)",
+  "status": "completed_historical",
+  "date_utc": "not separately recorded (pre-consolidation)",
+  "compiler_commit_artifacts_present_since": "6f40590",
+  "models": [
+    {
+      "tag": "llama3.1:8b",
+      "role": "benchmark_subject"
+    },
+    {
+      "tag": "qwen3.5:9b",
+      "role": "benchmark_subject"
+    }
+  ],
+  "raw_artifacts": [
+    "benchmarks/controlled_experiment_results.json"
+  ],
+  "raw_outputs_dir": null,
+  "benchmark_script": "benchmarks/controlled_experiment.py",
+  "problems": {
+    "n": 40,
+    "set": "THEOREMS_40 (general: poly_id, real_ineq, rat_arith, int_arith, quantifiers, logic, exact_cert); 15 flagged held_out"
+  },
+  "controls": {
+    "temperature": 0.1,
+    "seed": 42,
+    "num_predict": 384,
+    "max_repairs": 1
+  },
+  "arms": {
+    "A_direct_lean": "Direct Lean",
+    "B_morph": "MORPH Python (full Round 3 spec)",
+    "C_assisted_lean": "Direct Lean + retrieval hint"
+  },
+  "historical_document_claims": [
+    {
+      "source": "docs/ROUND4_EXPERIMENTAL_RESULTS.md sec.5 (cites Round 3)",
+      "model": "qwen3.5:9b",
+      "arm": "A_direct_lean",
+      "metric": "verified",
+      "expected": 5
+    },
+    {
+      "source": "docs/ROUND4_EXPERIMENTAL_RESULTS.md sec.5 (cites Round 3)",
+      "model": "qwen3.5:9b",
+      "arm": "B_morph",
+      "metric": "verified",
+      "expected": 26
+    },
+    {
+      "source": "docs/ROUND4_EXPERIMENTAL_RESULTS.md sec.5 (cites Round 3)",
+      "model": "qwen3.5:9b",
+      "arm": "C_assisted_lean",
+      "metric": "verified",
+      "expected": 3
+    },
+    {
+      "source": "docs/ROUND4_EXPERIMENTAL_RESULTS.md sec.5 (cites Round 3)",
+      "model": "llama3.1:8b",
+      "arm": "A_direct_lean",
+      "metric": "verified",
+      "expected": 1
+    },
+    {
+      "source": "docs/ROUND4_EXPERIMENTAL_RESULTS.md sec.5 (cites Round 3)",
+      "model": "llama3.1:8b",
+      "arm": "B_morph",
+      "metric": "verified",
+      "expected": 14
+    },
+    {
+      "source": "docs/ROUND4_EXPERIMENTAL_RESULTS.md sec.5 (cites Round 3)",
+      "model": "llama3.1:8b",
+      "arm": "C_assisted_lean",
+      "metric": "verified",
+      "expected": 6
+    }
+  ],
+  "comparability": "Historical. First paired seed-pinned controlled experiment; full-spec MORPH Python prompt."
+}
