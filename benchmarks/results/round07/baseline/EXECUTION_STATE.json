@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "purpose": "Durable execution state for the Round 7 frozen small-model baseline. Read this first after any session interruption; do not repeat completed phases.",
-  "updated_utc": "2026-12-08",
-  "phase": "launched",
+  "updated_utc": "2026-12-08 (after pilot start)",
+  "phase": "pilot_running",
   "astop_job": {
     "job_id": "morph-r7-baseline",
     "pid": 71527,
@@ -11,9 +11,24 @@
     "wait_command": "/usr/local/bin/astop job wait morph-r7-baseline --timeout 30m"
   },
   "chain": [
-    {"step": "preflight", "command": "python3 benchmarks/scripts/preflight_baseline.py", "status": "pending", "note": "Lean-side only (frozen statements + checker unit tests + morph smoke); no inference"},
-    {"step": "pilot", "command": "python3 benchmarks/scripts/run_frozen_baseline.py --stage pilot", "status": "pending", "note": "10 problems x 3 models x arms A/B/C/E; run_id baseline_pilot; gate checked by chain"},
-    {"step": "full", "command": "python3 benchmarks/scripts/run_frozen_baseline.py --stage full", "status": "pending", "note": "40 problems x 3 models x arms A/B/C/E; only if pilot gate passed=true; run_id baseline_full"}
+    {
+      "step": "preflight",
+      "command": "python3 benchmarks/scripts/preflight_baseline.py",
+      "status": "pending",
+      "note": "Lean-side only (frozen statements + checker unit tests + morph smoke); no inference"
+    },
+    {
+      "step": "pilot",
+      "command": "python3 benchmarks/scripts/run_frozen_baseline.py --stage pilot",
+      "status": "pending",
+      "note": "10 problems x 3 models x arms A/B/C/E; run_id baseline_pilot; gate checked by chain"
+    },
+    {
+      "step": "full",
+      "command": "python3 benchmarks/scripts/run_frozen_baseline.py --stage full",
+      "status": "pending",
+      "note": "40 problems x 3 models x arms A/B/C/E; only if pilot gate passed=true; run_id baseline_full"
+    }
   ],
   "completed_before_this_state_file": [
     "M0 policy infrastructure (1527c98)",
@@ -22,13 +37,26 @@
     "M0d qwen3.5 same-tag re-pull provenance + chain launcher (ce61932)"
   ],
   "models": {
-    "llama3.1:8b": {"digest": "sha256:46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e", "status": "verified operational"},
-    "qwen3.5:9b": {"digest": "sha256:d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911", "status": "re-pulled 2026-12-08, operational (mlx, context 32768)"},
-    "qwen3.5:4b": {"digest": "sha256:7f3251fa6878a78a606bcb3c074283306e5ad2ea411a7774a9dd98a4bc7f2d13", "status": "re-pulled 2026-12-08, operational (mlx, context 32768)"}
+    "llama3.1:8b": {
+      "digest": "sha256:46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+      "status": "verified operational"
+    },
+    "qwen3.5:9b": {
+      "digest": "sha256:d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911",
+      "status": "re-pulled 2026-12-08, operational (mlx, context 32768)"
+    },
+    "qwen3.5:4b": {
+      "digest": "sha256:7f3251fa6878a78a606bcb3c074283306e5ad2ea411a7774a9dd98a4bc7f2d13",
+      "status": "re-pulled 2026-12-08, operational (mlx, context 32768)"
+    }
   },
   "frozen_constraints": {
     "compiler_commit": "1527c98a062f5a0e0c4c822db331eab72e0f5945",
-    "compiler_paths_asserted_unmodified": ["src/", "src/lean/", "tests/"],
+    "compiler_paths_asserted_unmodified": [
+      "src/",
+      "src/lean/",
+      "tests/"
+    ],
     "do_not_modify_during_run": true,
     "resident_35b_dev_model": "qwen4:35b-a3b-mlx-bf16 must never be unloaded or interrupted"
   },
@@ -43,5 +71,15 @@
     "manifest inspection (digests recorded in benchmarks/models.json)",
     "harness fixes (M0c)",
     "provenance updates (M0d)"
+  ],
+  "progress_snapshot": {
+    "preflight": "PASSED (40 canonical statements + variants compile, audit clean; checker unit tests ok; morph smoke ok)",
+    "pilot": "running: old crashed run preserved at runs/baseline_pilot_incomplete_20261208T080707Z; new baseline_pilot at llama3.1:8b T12 of 10-problem set; failure distribution matches old run (legitimate, not a harness regression)",
+    "full": "not started (chain runs it automatically if pilot gate passed=true)"
+  },
+  "observation_gap": "astop job wait/jobs return 'operation failed (Other)' as of 2026-12-08 launch; the chain is a detached process (pid 71527) writing chain_job.log independently of astop observation. Monitor via chain_job.log at phase boundaries; do not restart the job.",
+  "commits_since_launch": [
+    "ce61932 (M0d provenance + chain launcher)",
+    "5093f7e (development-model provenance docs + README section + execution state)"
   ]
 }
