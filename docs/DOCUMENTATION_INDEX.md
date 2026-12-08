@@ -38,6 +38,8 @@ This index organizes MORPH's documentation across six clearly separated categori
 - [MODEL_PROVENANCE.md](MODEL_PROVENANCE.md) — Model digests, quantizations, contexts, backends, sampling records; missing ranges & restoration
 - [experimental_results.md](experimental_results.md) — Consolidated Round 2–5 experimental record, controls, and caveats
 - [RELEASE_VERIFICATION.md](RELEASE_VERIFICATION.md) — Round 5 `v0.5.0` release verification record & checksums
+- [RELEASE_PREVIEW.md](RELEASE_PREVIEW.md) — `v0.6.0` public research preview: positioning, GitHub metadata, publication receipt, AI-assistance disclosure
+- [DEVELOPMENT_MODEL_PROVENANCE.md](DEVELOPMENT_MODEL_PROVENANCE.md) — Local-LLM development provenance (development vs benchmark models, no self-improvement claim)
 - [REPOSITORY_AUDIT.md](REPOSITORY_AUDIT.md) — Repository hygiene, link, and security/privacy audit
 - [ROUND6_BASELINE_AUDIT.md](ROUND6_BASELINE_AUDIT.md) — Round 6 repository-state recovery & defect reproduction audit
 - [ROUND6_TRUST_BOUNDARY.md](ROUND6_TRUST_BOUNDARY.md) — Per-boundary trust map (verified / validated / tested / trusted / unsupported)
