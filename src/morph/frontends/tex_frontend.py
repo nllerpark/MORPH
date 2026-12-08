@@ -8,22 +8,39 @@ enforcing strict disambiguation:
 - Quantifiers without explicit domains produce explicit AMBIGUOUS_TEX errors
 - Unknown TeX macros produce explicit UNSUPPORTED_TEX_MACRO errors
 Never silently guesses a materially different theorem.
+
+The frontend also accepts `proof` environments, in two shapes:
+
+- *statement-plus-proof*: a theorem/lemma/proposition environment fixes the
+  statement while the proof environment contributes proof steps only;
+- *proof-document*: a lone proof environment whose body is a complete
+  controlled mathematical discourse document with TeX mathematics inline.
+
+Proof bodies are converted line by line into the controlled discourse grammar
+and parsed by the shared discourse frontend.  Every unsupported structure is
+rejected explicitly, a single unreadable proof line voids the whole proof,
+and all diagnostics and proof-step spans are mapped back onto the original
+TeX source lines.
 """
 
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field, replace
 
 from ..ast_nodes import (
     Assumption,
     BinOp,
     Binder,
     CallExpr,
+    CaseSplitStepAST,
     Compare,
     Expr,
     FinSumExpr,
     InSet,
+    InductionStepAST,
+    ProofStepAST,
+    format_prop,
     IntLit,
     LogicOp,
     NotProp,
@@ -34,6 +51,7 @@ from ..ast_nodes import (
     TheoremAST,
     UnaryOp,
     Var,
+    normalize_prop,
 )
 from ..diagnostics import Diagnostic, DiagnosticSeverity, SourceSpan
 from ..types import (
@@ -47,6 +65,9 @@ from ..types import (
     MathType,
     SetType,
 )
+
+from .discourse_frontend import parse_discourse
+from .discourse_frontend import parse_discourse
 
 
 @dataclass(frozen=True)
@@ -177,10 +198,717 @@ def tokenize_tex(src: str) -> list[Tok]:
     return tokens
 
 
+# ----------------------------------------------------------------------
+# Proof-environment conversion: line-preserving TeX -> controlled discourse
+#
+# A `\begin{proof} ... \end{proof}` environment is converted line by line
+# into controlled mathematical discourse and delegated to `parse_discourse`.
+# The conversion is deliberately strict: every TeX macro outside the
+# documented proof-line subset produces an explicit diagnostic, and every
+# produced discourse line keeps the original source line number.
+# ----------------------------------------------------------------------
+
+_TEX_BB_MAP = {"N": "Nat", "Z": "Int", "Q": "Rat", "R": "Real"}
+_TEX_DOMAIN_WORDS = frozenset({"Prop", "Bool", "Nat", "Int", "Rat", "Real"})
+_TEX_REL_MAP = {
+    "\\leq": "<=",
+    "\\le": "<=",
+    "\\geq": ">=",
+    "\\ge": ">=",
+    "\\neq": "!=",
+    "\\ne": "!=",
+    "\\cdot": "*",
+    "\\times": "*",
+    "\\wedge": " and ",
+    "\\vee": " or ",
+    "\\neg": "not ",
+    "\\in": " in ",
+}
+_TEX_IMPLICATION_CMDS = frozenset(
+    {
+        "\\to",
+        "\\rightarrow",
+        "\\Rightarrow",
+        "\\Longrightarrow",
+        "\\leftarrow",
+        "\\Leftarrow",
+        "\\iff",
+        "\\Leftrightarrow",
+        "\\implies",
+        "\\impliedby",
+    }
+)
+_TEX_DROP_CMDS = frozenset({"\\left", "\\right", "\\displaystyle", "\\quad", "\\qquad"})
+_TEX_SPACING_CMDS = frozenset({"\\,", "\\;", "\\:", "\\!", "\\ "})
+_TEX_FUNCS = frozenset({"\\det", "\\sin", "\\cos", "\\exp", "\\ln", "\\sqrt"})
+
+_TEX_QUANT_RE = re.compile(
+    r"\\(forall|exists)\s*"
+    r"((?:[A-Za-z][A-Za-z0-9_]*\s*,\s*)*[A-Za-z][A-Za-z0-9_]*)\s*"
+    r"(?:\\in|:)\s*"
+    r"(?:\\mathbb\s*\{([NZQR])\}"
+    r"|\\mathrm\s*\{([A-Za-z]+)\}"
+    r"|\\text\s*\{([A-Za-z]+)\}"
+    r"|([A-Za-z][A-Za-z0-9_]*))\s*"
+    r"[,:]?\s*"
+)
+
+
+def _strip_tex_comment(raw: str) -> str:
+    """Cut a TeX source line at its comment start, honouring `\\%` escapes."""
+    i = 0
+    n = len(raw)
+    while i < n:
+        if raw[i] == "\\" and i + 1 < n:
+            i += 2
+            continue
+        if raw[i] == "%":
+            return raw[:i]
+        i += 1
+    return raw
+
+
+def _blank_comments(src: str) -> str:
+    """Replace every comment region with spaces, preserving all offsets.
+
+    Commented-out `\\begin{proof}` markers can therefore neither create nor
+    destroy proof environments, while span offsets keep referring to the
+    original source text.
+    """
+    out = list(src)
+    i = 0
+    n = len(src)
+    while i < n:
+        if src[i] == "\\" and i + 1 < n:
+            i += 2
+            continue
+        if src[i] == "%":
+            while i < n and src[i] != "\n":
+                out[i] = " "
+                i += 1
+            continue
+        i += 1
+    return "".join(out)
+
+
+def _scan_braced(text: str, i: int) -> tuple[str, int] | None:
+    """If `text[i] == "{"`, return (inner_text, index_after_closing_brace)."""
+    if i >= len(text) or text[i] != "{":
+        return None
+    depth = 0
+    j = i
+    while j < len(text):
+        if text[j] == "{":
+            depth += 1
+        elif text[j] == "}":
+            depth -= 1
+            if depth == 0:
+                return text[i + 1 : j], j + 1
+        j += 1
+    return None
+
+
+def _tex_read_func_arg(text: str, i: int) -> tuple[str, str | None, int]:
+    """Read one function argument at position `i`.
+
+    Returns ("ok", inner_raw_tex, next_index) | ("missing", None, i)
+    | ("unbalanced", None, i).  Accepted forms: `{...}`, `(...)`, or a
+    single identifier/number primary (matching the statement grammar's
+    `_parse_func_arg`).
+    """
+    n = len(text)
+    if i >= n:
+        return ("missing", None, i)
+    ch = text[i]
+    if ch == "{":
+        scanned = _scan_braced(text, i)
+        if scanned is None:
+            return ("unbalanced", None, i)
+        return ("ok", scanned[0], scanned[1])
+    if ch == "(":
+        depth = 0
+        j = i
+        while j < n:
+            if text[j] == "(":
+                depth += 1
+            elif text[j] == ")":
+                depth -= 1
+                if depth == 0:
+                    return ("ok", text[i + 1 : j], j + 1)
+            j += 1
+        return ("unbalanced", None, i)
+    m = re.match(r"[A-Za-z][A-Za-z0-9_]*|\d+", text[i:])
+    if m:
+        return ("ok", m.group(0), i + m.end(0))
+    return ("missing", None, i)
+
+
+def _tex_convert_fragment(text: str, filename: str, line: int) -> tuple[str | None, list[Diagnostic]]:
+    """Convert one proof-line TeX fragment into Python-parseable mathematics.
+
+    The conversion never invents mathematical content: unsupported macros,
+    subscripts, implication forms, and unbalanced groups all produce explicit
+    diagnostics.  Multi-letter runs pass through verbatim (implicit
+    multiplication is a statement-grammar feature only).
+    """
+    diags: list[Diagnostic] = []
+    out: list[str] = []
+    i = 0
+    n = len(text)
+    open_brace: int | None = None
+
+    def err(code: str, message: str, pos: int, hint: str | None = None):
+        diags.append(
+            Diagnostic(
+                code=code,
+                severity=DiagnosticSeverity.ERROR,
+                message=message,
+                span=SourceSpan(
+                    file=filename,
+                    line=line,
+                    col=pos + 1,
+                    end_line=line,
+                    end_col=pos + 2,
+                    frontend="tex",
+                ),
+                repair_hint=hint,
+            )
+        )
+        return None, diags
+
+    while i < n:
+        ch = text[i]
+        if ch == "\\":
+            j = i + 1
+            if j < n and not text[j].isalpha():
+                two = text[i : j + 1]
+                if two in _TEX_SPACING_CMDS:
+                    i = j + 1
+                    continue
+                return err(
+                    "UNSUPPORTED_TEX_MACRO",
+                    f"Unsupported TeX control sequence `{two}` in a proof line.",
+                    i,
+                    "Only the documented proof-line TeX subset is supported.",
+                )
+            while j < n and text[j].isalpha():
+                j += 1
+            cmd = text[i:j]
+            if cmd == "\\mathbb":
+                scanned = _scan_braced(text, j)
+                if scanned is None:
+                    return err(
+                        "UNSUPPORTED_TEX_MACRO",
+                        "Macro `\\mathbb` requires a braced single-letter argument.",
+                        j,
+                        "Write `\\mathbb{R}` for the real numbers.",
+                    )
+                letter, nxt = scanned
+                if len(letter) != 1 or letter not in _TEX_BB_MAP:
+                    return err(
+                        "UNSUPPORTED_TEX_MACRO",
+                        f"Blackboard-bold domain `\\mathbb{{{letter}}}` is not supported in this fragment.",
+                        i,
+                        "Supported domains: `\\mathbb{N}`, `\\mathbb{Z}`, `\\mathbb{Q}`, `\\mathbb{R}`.",
+                    )
+                out.append(_TEX_BB_MAP[letter])
+                i = nxt
+                continue
+            if cmd == "\\frac":
+                num = _scan_braced(text, j)
+                if num is None:
+                    return err(
+                        "UNSUPPORTED_TEX_MACRO",
+                        "Macro `\\frac` requires a braced numerator.",
+                        j,
+                        "Write `\\frac{p}{q}` with an exact integer numerator and denominator.",
+                    )
+                k = num[1]
+                while k < n and text[k] in " \t":
+                    k += 1
+                den = _scan_braced(text, k)
+                if den is None:
+                    return err(
+                        "UNSUPPORTED_TEX_MACRO",
+                        "Macro `\\frac` requires a braced denominator.",
+                        j,
+                        "Write `\\frac{p}{q}`.",
+                    )
+                a, a_diags = _tex_convert_fragment(num[0], filename, line)
+                if a is None:
+                    diags.extend(a_diags)
+                    return None, diags
+                b, b_diags = _tex_convert_fragment(den[0], filename, line)
+                if b is None:
+                    diags.extend(b_diags)
+                    return None, diags
+                out.append(f"(({a})/({b}))")
+                i = den[1]
+                continue
+            if cmd in _TEX_FUNCS:
+                fn = cmd[1:]
+                status, inner, nxt = _tex_read_func_arg(text, j)
+                if status == "missing":
+                    return err(
+                        "TEX_FUNC_ARGUMENT_MISSING",
+                        f"Macro `{cmd}` requires a mathematical argument.",
+                        i,
+                        f"Write `{cmd}{{...}}`, `{cmd}(...)`, or `{cmd} x`.",
+                    )
+                if status == "unbalanced":
+                    return err(
+                        "UNBALANCED_BRACES",
+                        f"Unbalanced braces or parentheses in the argument of `{cmd}`.",
+                        i,
+                    )
+                a, a_diags = _tex_convert_fragment(inner, filename, line)
+                if a is None:
+                    diags.extend(a_diags)
+                    return None, diags
+                out.append(f"{fn}({a})")
+                i = nxt
+                continue
+            if cmd in {"\\mathrm", "\\text", "\\operatorname"}:
+                scanned = _scan_braced(text, j)
+                if scanned is None:
+                    return err(
+                        "UNSUPPORTED_TEX_MACRO",
+                        f"Macro `{cmd}` requires a braced argument.",
+                        j,
+                    )
+                word, nxt = scanned
+                if word in _TEX_DOMAIN_WORDS:
+                    out.append(word)
+                elif word in {"tr", "trace"}:
+                    out.append("trace")
+                else:
+                    return err(
+                        "UNSUPPORTED_TEX_MACRO",
+                        f"Roman word `{{{word}}}` after `{cmd}` is not a supported domain or operator name.",
+                        i,
+                        "Supported: Prop, Bool, Nat, Int, Rat, Real, tr/trace.",
+                    )
+                i = nxt
+                continue
+            if cmd in _TEX_REL_MAP:
+                out.append(_TEX_REL_MAP[cmd])
+                i = j
+                continue
+            if cmd in _TEX_IMPLICATION_CMDS:
+                return err(
+                    "UNSUPPORTED_PROPOSITION_FORM",
+                    f"Implication macro `{cmd}` is not supported inside proof-line propositions.",
+                    i,
+                    "Introduce hypotheses with `Assume h: <prop>.` lines and cite them in `Since`/`By theorem` steps.",
+                )
+            if cmd in _TEX_DROP_CMDS:
+                i = j
+                continue
+            if cmd == "\\sum":
+                return err(
+                    "UNSUPPORTED_TEX_MACRO",
+                    "Finite sums `\\sum` in proof-line propositions are not supported in this fragment (statement-side only).",
+                    i,
+                    "State the sum identity at theorem level, or expand the sum into explicit addends.",
+                )
+            if cmd in {"\\forall", "\\exists"}:
+                qm = _TEX_QUANT_RE.match(text, i)
+                if qm is None:
+                    mb = re.match(
+                        r"\\(?:forall|exists)((?:\s*[A-Za-z][A-Za-z0-9_]*\s*,)*\s*)\\mathbb\s*\{([A-Za-z]+)\}",
+                        text[i:],
+                    )
+                    if mb is not None and mb.group(2) not in _TEX_BB_MAP:
+                        return err(
+                            "UNSUPPORTED_TEX_MACRO",
+                            f"Blackboard-bold domain `\\mathbb{{{mb.group(2)}}}` is not supported in this fragment.",
+                            i,
+                            "Supported domains: `\\mathbb{N}`, `\\mathbb{Z}`, `\\mathbb{Q}`, `\\mathbb{R}`.",
+                        )
+                    return err(
+                        "AMBIGUOUS_TEX",
+                        f"Quantifier `{cmd}` is missing an explicit mathematical domain.",
+                        i,
+                        "Write `\\forall x \\in \\mathbb{R}, ...` or `\\forall x : Nat, ...`.",
+                    )
+                quant = qm.group(1)
+                var_names = [v.strip() for v in qm.group(2).split(",") if v.strip()]
+                if qm.group(3) is not None:
+                    dom = _TEX_BB_MAP[qm.group(3)]
+                else:
+                    dom = qm.group(4) or qm.group(5) or qm.group(6)
+                    if dom not in _TEX_DOMAIN_WORDS:
+                        return err(
+                            "UNKNOWN_TYPE",
+                            f"Unknown mathematical domain `{dom}` in quantifier.",
+                            i,
+                            "Supported domains: Prop, Bool, Nat, Int, Rat, Real.",
+                        )
+                rest_start = qm.end(0)
+                depth = 0
+                body_end = n
+                k = rest_start
+                while k < n:
+                    ck = text[k]
+                    if ck == "(":
+                        depth += 1
+                    elif ck == ")":
+                        if depth == 0:
+                            body_end = k
+                            break
+                        depth -= 1
+                    k += 1
+                body_raw = text[rest_start:body_end].rstrip()
+                if body_raw.endswith("."):
+                    body_raw = body_raw[:-1]
+                if not body_raw.strip():
+                    return err(
+                        "AMBIGUOUS_TEX",
+                        f"Quantifier `{cmd}` has an empty body.",
+                        i,
+                        "Write `\\forall x \\in \\mathbb{R}, <proposition>`.",
+                    )
+                body, b_diags = _tex_convert_fragment(body_raw, filename, line)
+                if body is None:
+                    diags.extend(b_diags)
+                    return None, diags
+                built = body
+                for v in reversed(var_names):
+                    built = f"{quant}({v}, {dom}, {built})"
+                out.append(built)
+                i = body_end
+                continue
+            return err(
+                "UNSUPPORTED_TEX_MACRO",
+                f"Unsupported TeX macro `{cmd}` in a proof line.",
+                i,
+                "Only the documented proof-line TeX subset is supported.",
+            )
+        if ch == "_":
+            if i + 1 < n and text[i + 1] == "{":
+                scanned = _scan_braced(text, i + 1)
+                if scanned is None:
+                    return err("UNBALANCED_BRACES", "Unbalanced braces in a subscript.", i)
+                sub, nxt = scanned
+                if not sub or not sub.isalnum():
+                    return err(
+                        "UNSUPPORTED_SUBSCRIPT",
+                        f"Subscript `{{{sub}}}` must be a non-empty alphanumeric run.",
+                        i,
+                        "Write `x_1` or `x_{11}`.",
+                    )
+                out.append(f"_{sub}")
+                i = nxt
+                continue
+            if i + 1 < n and text[i + 1].isalnum():
+                out.append(text[i : i + 2])
+                i += 2
+                continue
+            return err(
+                "UNSUPPORTED_SUBSCRIPT",
+                "A bare `_` must be followed by an alphanumeric subscript.",
+                i,
+                "Write `x_1` or `x_{11}`.",
+            )
+        if ch == "^":
+            if i + 1 < n and text[i + 1] == "{":
+                scanned = _scan_braced(text, i + 1)
+                if scanned is None:
+                    return err("UNBALANCED_BRACES", "Unbalanced braces in an exponent.", i)
+                expo, nxt = scanned
+                e_conv, e_diags = _tex_convert_fragment(expo, filename, line)
+                if e_conv is None:
+                    diags.extend(e_diags)
+                    return None, diags
+                out.append(f"**({e_conv})")
+                i = nxt
+                continue
+            out.append("^")
+            i += 1
+            continue
+        if ch == "{":
+            if open_brace is None:
+                open_brace = i
+            out.append("(")
+            i += 1
+            continue
+        if ch == "}":
+            return err(
+                "UNBALANCED_BRACES",
+                "Unbalanced `}` in a proof line: no matching `{`.",
+                i,
+            )
+        out.append(ch)
+        i += 1
+    if open_brace is not None:
+        return err(
+            "UNBALANCED_BRACES",
+            "Unclosed `{` in a proof line: no matching `}`.",
+            open_brace,
+            "Close every mathematical group with `}`.",
+        )
+    return "".join(out), diags
+
+
+def _tex_line_to_discourse(raw: str, filename: str, abs_line: int) -> tuple[str | None, list[Diagnostic]]:
+    """Convert one raw proof-environment line into controlled discourse text."""
+    s = _strip_tex_comment(raw)
+    for delim in ("\\(", "\\)", "\\[", "\\]", "$"):
+        s = s.replace(delim, " ")
+    conv, diags = _tex_convert_fragment(s, filename, abs_line)
+    if conv is None:
+        return None, diags
+    conv = re.sub(r"\s+\.$", ".", conv)
+    return conv.strip(), diags
+
+
+def tex_proof_to_discourse(
+    body: str, filename: str = "<tex>", line_base: int = 1
+) -> tuple[str, list[Diagnostic]]:
+    """Convert a `\\begin{proof}` body into line-preserving controlled discourse.
+
+    Line `k` of the result (1-based) corresponds to source line
+    `line_base + k - 1`, so discourse diagnostics can be remapped onto the
+    original TeX lines exactly.  Blank and comment-only lines are preserved
+    as empty lines; a line whose TeX conversion fails is reported through an
+    explicit diagnostic and emitted as an empty line (no cascading errors).
+    """
+    diags: list[Diagnostic] = []
+    out_lines: list[str] = []
+    for idx, raw in enumerate(body.splitlines()):
+        abs_line = line_base + idx
+        stripped = raw.strip()
+        if not stripped or stripped.startswith("%"):
+            out_lines.append("")
+            continue
+        conv, ldiags = _tex_line_to_discourse(raw, filename, abs_line)
+        diags.extend(ldiags)
+        out_lines.append(conv if conv is not None else "")
+    return "\n".join(out_lines), diags
+
+
+def _has_math_content(body: str) -> bool:
+    """True when a statement fragment carries non-comment mathematical content."""
+    for ln in body.splitlines():
+        if _strip_tex_comment(ln).strip():
+            return True
+    return False
+
+
+_PROOF_BEGIN_MARK = "\\begin{proof}"
+_PROOF_END_MARK = "\\end{proof}"
+_THM_ENV_BEGIN_RE = re.compile(r"\\begin\{(theorem|lemma|proposition)\}")
+_TEX_STMT_LINE_RE = re.compile(r"^(Theorem|Let|Assume|Goal|Prove)\b")
+_TEX_THM_DECL_RE = re.compile(r"^Theorem\s+[A-Za-z_][A-Za-z0-9_]*\s*:?\s*$", re.MULTILINE)
+
+
+def _offset_to_linecol(src: str, offset: int) -> tuple[int, int]:
+    """1-based (line, column) of a character offset in `src`."""
+    line = src.count("\n", 0, offset) + 1
+    line_start = src.rfind("\n", 0, offset) + 1
+    return line, offset - line_start + 1
+
+
+def _blank_span(source: str, start: int, end: int) -> str:
+    """Replace a character span with spaces, preserving every offset and newline.
+
+    Blanking the proof environment therefore keeps statement-side token
+    offsets and line numbers identical to the original source.
+    """
+    out = list(source)
+    for i in range(max(0, start), min(end, len(out))):
+        if out[i] != "\n":
+            out[i] = " "
+    return "".join(out)
+
+
+def _shift_span(span: SourceSpan, line_base: int, filename: str) -> SourceSpan:
+    """Map a converted-document span back onto the original TeX source lines."""
+    delta = line_base - 1
+    return replace(
+        span,
+        file=filename,
+        line=span.line + delta,
+        end_line=span.end_line + delta,
+        frontend="tex",
+    )
+
+
+def _remap_diag(diag: Diagnostic, line_base: int, filename: str) -> Diagnostic:
+    """Remap one converted-document diagnostic onto original TeX source lines."""
+    if diag.span is None:
+        return diag
+    return replace(diag, span=_shift_span(diag.span, line_base, filename))
+
+
+def _remap_step_spans(
+    steps: tuple[ProofStepAST, ...], line_base: int, filename: str
+) -> list[ProofStepAST]:
+    """Shift proof-step spans, including nested branch steps, onto source lines."""
+    out: list[ProofStepAST] = []
+    for step in steps:
+        shifted = step
+        if step.span is not None:
+            shifted = replace(shifted, span=_shift_span(step.span, line_base, filename))
+        if isinstance(shifted, CaseSplitStepAST):
+            shifted = replace(
+                shifted,
+                then_steps=tuple(_remap_step_spans(shifted.then_steps, line_base, filename)),
+                else_steps=tuple(_remap_step_spans(shifted.else_steps, line_base, filename)),
+            )
+        elif isinstance(shifted, InductionStepAST):
+            shifted = replace(
+                shifted,
+                base_steps=tuple(_remap_step_spans(shifted.base_steps, line_base, filename)),
+                step_steps=tuple(_remap_step_spans(shifted.step_steps, line_base, filename)),
+            )
+        out.append(shifted)
+    return out
+
+
+def _locate_proof_env(
+    source: str, filename: str
+) -> tuple[_TexProofEnv | None, list[Diagnostic]]:
+    """Locate the single `\\begin{proof} ... \\end{proof}` environment, if any.
+
+    Returns `(None, [])` for statement-only sources.  Every structural
+    irregularity -- multiple or unclosed environments, stray ends, titled
+    optional arguments, nesting inside a theorem environment, or ambiguous
+    theorem association -- yields an explicit diagnostic and no environment,
+    so callers must never fall back to statement-only parsing silently.
+    Commented-out markers neither create nor destroy environments.
+    """
+    blanked = _blank_comments(source)
+    begins = [m.start() for m in re.finditer(re.escape(_PROOF_BEGIN_MARK), blanked)]
+    ends = [m.start() for m in re.finditer(re.escape(_PROOF_END_MARK), blanked)]
+    diags: list[Diagnostic] = []
+
+    def err(code: str, message: str, offset: int, hint: str | None = None) -> None:
+        line, col = _offset_to_linecol(source, offset)
+        diags.append(
+            Diagnostic(
+                code=code,
+                severity=DiagnosticSeverity.ERROR,
+                message=message,
+                span=SourceSpan(
+                    file=filename,
+                    line=line,
+                    col=col,
+                    end_line=line,
+                    end_col=col + 1,
+                    frontend="tex",
+                ),
+                repair_hint=hint,
+            )
+        )
+
+    if not begins and not ends:
+        return None, []
+    if len(begins) > 1:
+        err(
+            "TEX_ENV_STRUCTURE_ERROR",
+            f"Found {len(begins)} `\\begin{{proof}}` environments; at most one proof environment is supported per file.",
+            begins[1],
+            "Keep exactly one `\\begin{proof} ... \\end{proof}` environment; nested or repeated proof environments are not supported.",
+        )
+        return None, diags
+    if not begins:
+        err(
+            "TEX_ENV_STRUCTURE_ERROR",
+            "Stray `\\end{proof}` without a matching `\\begin{proof}`.",
+            ends[0],
+            "Remove the unmatched `\\end{proof}`, or open the environment with `\\begin{proof}`.",
+        )
+        return None, diags
+    begin = begins[0]
+    if not ends:
+        err(
+            "TEX_ENV_STRUCTURE_ERROR",
+            "Proof environment `\\begin{proof}` is never closed.",
+            begin,
+            "Close the environment with `\\end{proof}`.",
+        )
+        return None, diags
+    end = ends[0]
+    if end < begin:
+        err(
+            "TEX_ENV_STRUCTURE_ERROR",
+            "Stray `\\end{proof}` precedes the only `\\begin{proof}`.",
+            end,
+            "Remove the unmatched `\\end{proof}`, or open the environment with `\\begin{proof}`.",
+        )
+        return None, diags
+    if len(ends) > 1:
+        err(
+            "TEX_ENV_STRUCTURE_ERROR",
+            f"Found {len(ends)} `\\end{{proof}}` markers for one `\\begin{{proof}}` environment.",
+            ends[1],
+            "Keep exactly one `\\end{proof}`.",
+        )
+        return None, diags
+    titled = re.match(r"[ \t]*\[", source[begin + len(_PROOF_BEGIN_MARK):])
+    if titled is not None:
+        err(
+            "UNSUPPORTED_TEX_ENV",
+            "Titled proof environments `\\begin{proof}[Title]` are not supported.",
+            begin + len(_PROOF_BEGIN_MARK) + titled.start(),
+            "Write a bare `\\begin{proof}`; the theorem environment already names the result.",
+        )
+        return None, diags
+    span_end = end + len(_PROOF_END_MARK)
+    pre_text = _blank_span(blanked, begin, span_end)
+    thm_spans: list[tuple[int, int]] = []
+    for m in _THM_ENV_BEGIN_RE.finditer(pre_text):
+        end_mark = f"\\end{{{m.group(1)}}}"
+        end_idx = pre_text.find(end_mark, m.end())
+        if end_idx != -1:
+            thm_spans.append((m.start(), end_idx + len(end_mark)))
+    for thm_begin, thm_end in thm_spans:
+        if thm_begin < begin and span_end < thm_end:
+            err(
+                "TEX_ENV_STRUCTURE_ERROR",
+                "Proof environment is nested inside a theorem/lemma/proposition environment.",
+                thm_begin,
+                "Place `\\begin{proof} ... \\end{proof}` after the closing `\\end{theorem}` (or the matching environment end).",
+            )
+            return None, diags
+    if len(thm_spans) >= 2:
+        err(
+            "AMBIGUOUS_TEX",
+            f"Found {len(thm_spans)} theorem/lemma/proposition environments with one proof environment; the proof cannot be associated with a unique statement.",
+            thm_spans[1][0],
+            "Keep a single theorem environment per proof file, or split the file into one statement-plus-proof document per theorem.",
+        )
+        return None, diags
+    body_start = begin + len(_PROOF_BEGIN_MARK)
+    body_line_base = _offset_to_linecol(source, body_start)[0]
+    return (
+        _TexProofEnv(
+            text=source[body_start:end],
+            body_line_base=body_line_base,
+            span_start=begin,
+            span_end=span_end,
+        ),
+        [],
+    )
+
+
+@dataclass(frozen=True)
+class _TexProofEnv:
+    """Locates one `\\begin{proof} ... \\end{proof}` environment in the source."""
+
+    text: str  # raw body between the environment markers
+    body_line_base: int  # 1-based source line of the body's first character
+    span_start: int  # char offset of `\begin{proof}`
+    span_end: int  # char offset just after `\end{proof}`
+
+
 @dataclass
 class TexParseResult:
     theorem: TheoremAST | None
     diagnostics: list[Diagnostic]
+    tokens: list[Tok] = field(default_factory=list)
+    statement_body: str = ""
 
 
 class TexParser:
@@ -254,7 +982,30 @@ class TexParser:
         return name, cleaned
 
     def parse(self) -> TexParseResult:
-        thm_name, body = self._extract_theorem_body(self.source)
+        """Parse a mathematical TeX source.
+
+        Three accepted shapes:
+
+        - statement only (no `proof` environment): unchanged statement parsing;
+        - theorem environment plus `proof` environment: the theorem environment
+          uniquely fixes name, binders, hypotheses, and conclusion, while the
+          proof environment contributes proof steps only (a `Goal:` line may
+          restate the conclusion, but any deviation is rejected);
+        - `proof` environment only: the body is a complete controlled
+          mathematical discourse document with TeX mathematics inline.
+        """
+        env, env_diags = _locate_proof_env(self.source, self.filename)
+        if env_diags:
+            return TexParseResult(None, env_diags)
+        if env is None:
+            return self._parse_statement_source(self.source)
+        pre_text = _blank_span(self.source, env.span_start, env.span_end)
+        if _has_math_content(pre_text):
+            return self._parse_statement_with_proof(pre_text, env)
+        return self._parse_proof_document(env)
+
+    def _parse_statement_source(self, text: str) -> TexParseResult:
+        thm_name, body = self._extract_theorem_body(text)
         try:
             self.tokens = tokenize_tex(body)
             prop = self._parse_prop()
@@ -283,7 +1034,7 @@ class TexParser:
                     repair_hint=err.hint,
                 )
             )
-            return TexParseResult(None, self.diagnostics)
+            return TexParseResult(None, self.diagnostics, tokens=self.tokens, statement_body=body)
 
         # Unpack top-level universal quantifiers & top-level implications into TheoremAST
         binders: list[Binder] = []
@@ -313,7 +1064,7 @@ class TexParser:
                     repair_hint=f"Bind variables explicitly with quantifiers, e.g., `\\forall {sorted(free_vars)[0]} \\in \\mathbb{{R}}, ...`.",
                 )
             )
-            return TexParseResult(None, self.diagnostics)
+            return TexParseResult(None, self.diagnostics, tokens=self.tokens, statement_body=body)
 
         thm = TheoremAST(
             name=thm_name,
@@ -322,10 +1073,169 @@ class TexParser:
             conclusion=cur,
             steps=(),
             frontend="tex",
+            source_text=text,
+            span=SourceSpan(file=self.filename, line=1, col=1, frontend="tex"),
+        )
+        return TexParseResult(thm, self.diagnostics, tokens=self.tokens, statement_body=body)
+
+    def _parse_statement_with_proof(self, pre_text: str, env: _TexProofEnv) -> TexParseResult:
+        """Parse a theorem environment supplemented by a `proof` environment.
+
+        The theorem environment uniquely fixes the statement; the proof body
+        is converted line by line into controlled mathematical discourse and
+        parsed by the shared discourse frontend.  `Theorem`/`Let`/`Assume`
+        lines inside the proof environment are rejected because they would
+        silently mutate the statement; a `Goal:`/`Prove:` line may restate
+        the conclusion and is checked against it.  Any unreadable proof line
+        voids the whole proof, and the proof must establish exactly the stated
+        conclusion.
+        """
+        stmt_res = self._parse_statement_source(pre_text)
+        stmt = stmt_res.theorem
+        if stmt is None:
+            return stmt_res
+        disc_text, conv_diags = tex_proof_to_discourse(env.text, self.filename, env.body_line_base)
+        if conv_diags:
+            # A proof line whose mathematics cannot be interpreted voids the
+            # whole proof: a partially readable proof is not a completed one.
+            return TexParseResult(None, stmt_res.diagnostics + conv_diags)
+        conflicts: list[Diagnostic] = []
+        goal_lines = 0
+        for idx, line in enumerate(disc_text.splitlines(), start=1):
+            stripped = line.strip()
+            if not stripped:
+                continue
+            m = _TEX_STMT_LINE_RE.match(stripped)
+            if m is None:
+                continue
+            keyword = m.group(1)
+            if keyword in ("Goal", "Prove"):
+                # A goal line only restates the statement; consistency with
+                # the theorem environment is enforced by the comparison below.
+                goal_lines += 1
+                continue
+            abs_line = env.body_line_base + idx - 1
+            conflicts.append(
+                Diagnostic(
+                    code="TEX_PROOF_STATEMENT_CONFLICT",
+                    severity=DiagnosticSeverity.ERROR,
+                    message=(
+                        f"Statement-level `{keyword}` line inside the proof environment: "
+                        "the theorem environment already fixes the statement."
+                    ),
+                    span=SourceSpan(
+                        file=self.filename,
+                        line=abs_line,
+                        col=1,
+                        end_line=abs_line,
+                        end_col=len(stripped) + 1,
+                        frontend="tex",
+                    ),
+                    repair_hint=(
+                        f"Remove the `{keyword}` line from the proof environment; declare binders, "
+                        "hypotheses, and the goal in the theorem environment (a single matching "
+                        "`Goal:` restatement is allowed)."
+                    ),
+                )
+            )
+        if goal_lines > 1:
+            conflicts.append(
+                Diagnostic(
+                    code="TEX_PROOF_STATEMENT_CONFLICT",
+                    severity=DiagnosticSeverity.ERROR,
+                    message=(
+                        f"Found {goal_lines} `Goal:`/`Prove:` lines inside the proof environment; "
+                        "the theorem environment fixes a single conclusion."
+                    ),
+                    span=SourceSpan(
+                        file=self.filename,
+                        line=env.body_line_base,
+                        col=1,
+                        end_line=env.body_line_base,
+                        end_col=2,
+                        frontend="tex",
+                    ),
+                    repair_hint="Keep exactly one matching `Goal:` line, or none.",
+                )
+            )
+        if conflicts:
+            return TexParseResult(None, stmt_res.diagnostics + conv_diags + conflicts)
+        dres = parse_discourse(disc_text, self.filename)
+        if dres.theorem is None:
+            remapped = [_remap_diag(d, env.body_line_base, self.filename) for d in dres.diagnostics]
+            return TexParseResult(None, stmt_res.diagnostics + conv_diags + remapped)
+        inferred = dres.theorem.conclusion
+        if normalize_prop(inferred) != normalize_prop(stmt.conclusion):
+            last_span = dres.theorem.steps[-1].span if dres.theorem.steps else None
+            anchor = (
+                _shift_span(last_span, env.body_line_base, self.filename)
+                if last_span is not None
+                else SourceSpan(file=self.filename, line=1, col=1, end_line=1, end_col=2, frontend="tex")
+            )
+            mismatch = Diagnostic(
+                code="TEX_PROOF_GOAL_MISMATCH",
+                severity=DiagnosticSeverity.ERROR,
+                message=(
+                    f"The proof establishes `{format_prop(inferred)}` but the theorem statement "
+                    f"concludes `{format_prop(stmt.conclusion)}`."
+                ),
+                span=anchor,
+                repair_hint=(
+                    "Make the final proof step (or the single `Goal:` restatement) establish "
+                    "exactly the stated conclusion."
+                ),
+            )
+            return TexParseResult(None, stmt_res.diagnostics + conv_diags + [mismatch])
+        steps = tuple(_remap_step_spans(dres.theorem.steps, env.body_line_base, self.filename))
+        merged = TheoremAST(
+            name=stmt.name,
+            binders=stmt.binders,
+            assumptions=stmt.assumptions,
+            conclusion=stmt.conclusion,
+            steps=steps,
+            frontend="tex",
+            source_text=self.source,
+            span=stmt.span,
+        )
+        return TexParseResult(
+            merged,
+            stmt_res.diagnostics + conv_diags,
+            tokens=[],
+            statement_body=stmt_res.statement_body,
+        )
+
+    def _parse_proof_document(self, env: _TexProofEnv) -> TexParseResult:
+        """Parse a `proof`-environment-only source as a complete discourse document.
+
+        The converted body must itself be controlled mathematical discourse
+        (optional `Theorem` name line, `Let`, `Assume`, `Goal`, proof steps,
+        `QED.`).  Without a `Theorem` line the frontend default name is used.
+        Diagnostics and proof-step spans are mapped back onto the original
+        TeX source lines.
+        """
+        disc_text, conv_diags = tex_proof_to_discourse(env.text, self.filename, env.body_line_base)
+        if conv_diags:
+            return TexParseResult(None, conv_diags)
+        dres = parse_discourse(disc_text, self.filename)
+        if dres.theorem is None:
+            remapped = [_remap_diag(d, env.body_line_base, self.filename) for d in dres.diagnostics]
+            return TexParseResult(None, conv_diags + remapped)
+        thm = dres.theorem
+        name = thm.name
+        if _TEX_THM_DECL_RE.search(disc_text) is None:
+            name = self.default_name
+        steps = tuple(_remap_step_spans(thm.steps, env.body_line_base, self.filename))
+        merged = TheoremAST(
+            name=name,
+            binders=thm.binders,
+            assumptions=thm.assumptions,
+            conclusion=thm.conclusion,
+            steps=steps,
+            frontend="tex",
             source_text=self.source,
             span=SourceSpan(file=self.filename, line=1, col=1, frontend="tex"),
         )
-        return TexParseResult(thm, self.diagnostics)
+        return TexParseResult(merged, [], tokens=[], statement_body=disc_text)
 
     def _collect_free_vars_expr(self, e: Expr, bound: set[str]) -> set[str]:
         if isinstance(e, Var):
