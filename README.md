@@ -1,15 +1,33 @@
 # MORPH
 
-**Bidirectional Certified Mathematical Language Infrastructure**
+# MORPH: Toward an LLVM for Mathematics
 
-A mathematically grounded, model-independent infrastructure for compiling human mathematical representations (Python, TeX, and controlled mathematical discourse) into formally verifiable Lean 4 proofs and deterministically decompiling verified Lean 4 declarations into human-readable mathematical exposition (controlled discourse, LaTeX, and Markdown).
+**Compiling Mathematics Instead of Training Models.**  
+**Developed with Local LLMs. Empowering Small LLMs. Verified by Lean.**
+
+MORPH is an independent mathematical compiler research project: a mathematically
+grounded, model-independent infrastructure for compiling human mathematical
+representations (Python, TeX, and controlled mathematical discourse) into
+formally verifiable Lean 4 proofs and deterministically decompiling verified
+Lean 4 declarations into human-readable mathematical exposition (controlled
+discourse, LaTeX, and Markdown).
+
+**Focus**
+
+- Mathematical compiler theory
+- Mathematical linguistics and information theory
+- Certified semantic transformations
+- Deterministic bidirectional compilation
+- Model-independent mathematical infrastructure
+- Local LLM-assisted compiler development
+- Reproducible small-model benchmark results
 
 **Author**: Park Junhu  
-**Development Status**: Private research milestone `v0.6.0` (Rounds 1–6 consolidated; active research software, not production-ready; licensing undecided).
+**Development Status**: Private research milestone `v0.6.0` (Rounds 1–6 consolidated; Round 7 frozen small-model baseline completed at `869ec68`; public research preview in preparation; active research software, not production-ready; licensing undecided).
 
 ---
 
-## Built by Local LLMs. Designed to Empower Small LLMs.
+## Developed with Local LLMs. Empowering Small LLMs. Verified by Lean.
 
 MORPH is developed by **locally hosted language models** under explicit human
 mathematical direction, and every mathematical claim it produces is checked by
