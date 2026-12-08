@@ -268,6 +268,7 @@ class _LeanEmitter:
         source_text: str = "",
         real_param: str = "R",
         cert_bundle=None,
+        matrix_bundle=None,
         oracle_statement: str | None = None,
     ) -> None:
         self.ir = ir
@@ -277,6 +278,7 @@ class _LeanEmitter:
         self.real_param = real_param
         self.source_text = source_text
         self.cert_bundle = cert_bundle
+        self.matrix_bundle = matrix_bundle
         self.oracle_statement = oracle_statement
         self.lines: list[str] = []
         self.source_map = SourceMap()
@@ -739,7 +741,10 @@ class _LeanEmitter:
         tactics.append(
             "simp only [Morph.Mat2.mul_def, Morph.Mat2.add_def, Morph.Mat2.det, Morph.Mat2.trace, Morph.Mat2.transpose, Morph.Mat2.mul, Morph.Mat2.add, Morph.Mat2.sub]"
         )
-        tactics.append("grind")
+        # `try` guards against the entrywise `simp` pass already closing the
+        # goal (e.g. `transpose (transpose A) = A`); a genuinely unproven
+        # goal still leaves unsolved goals and fails verification.
+        tactics.append("try grind")
         return tactics
 
     def _emit_nodes(
@@ -1008,9 +1013,15 @@ class _LeanEmitter:
                 self._emit(f"import {imp}")
         else:
             self.selected_imports = ["Std", "MorphRuntime", "MorphCertValidator"]
-            self._emit("import Std")
-            self._emit("import MorphRuntime")
-            self._emit("import MorphCertValidator")
+            if self.matrix_bundle is not None and self.matrix_bundle.supported:
+                self.selected_imports = [
+                    "Std",
+                    "MorphRuntime",
+                    "MorphCertValidator",
+                    "MorphMatrixCert",
+                ]
+            for imp in self.selected_imports:
+                self._emit(f"import {imp}")
         self._emit("")
         self._emit("namespace MorphGenerated")
         self._emit("")
@@ -1098,6 +1109,36 @@ class _LeanEmitter:
                 f"  Morph.Cert.validateStmtCert_sound _ _ _ {self.ir.theorem_name}_cert_valid"
             )
 
+        # Emit kernel-checked matrix translation certificate
+        # (`Morph.MatCert.validateMatStmtCert_sound` against an independent
+        # compositional denotational model of exact 2x2 matrices)
+        if self.matrix_bundle is not None and self.matrix_bundle.supported and not self.is_mathlib:
+            self._emit("")
+            self._emit(
+                f"def {self.ir.theorem_name}_mat_src : Morph.MatCert.MatProp {self.matrix_bundle.elem_lean} :="
+            )
+            self._emit(f"  {self.matrix_bundle.src_lean}")
+            self._emit(
+                f"def {self.ir.theorem_name}_mat_tgt : Morph.MatCert.MatProp {self.matrix_bundle.elem_lean} :="
+            )
+            self._emit(f"  {self.matrix_bundle.tgt_lean}")
+            self._emit(f"def {self.ir.theorem_name}_mat_cert : Morph.MatCert.MatStmtCert :=")
+            self._emit(f"  {self.matrix_bundle.cert_lean}")
+            self._emit(
+                f"theorem {self.ir.theorem_name}_mat_cert_valid : "
+                f"Morph.MatCert.validateMatStmtCert {self.ir.theorem_name}_mat_src "
+                f"{self.ir.theorem_name}_mat_tgt {self.ir.theorem_name}_mat_cert = true := by"
+            )
+            self._emit("  decide")
+            self._emit(
+                f"theorem {self.ir.theorem_name}_mat_sem_equiv : "
+                f"Morph.MatCert.MatSemanticallyEquivalent {self.ir.theorem_name}_mat_src "
+                f"{self.ir.theorem_name}_mat_tgt :="
+            )
+            self._emit(
+                f"  Morph.MatCert.validateMatStmtCert_sound _ _ _ {self.ir.theorem_name}_mat_cert_valid"
+            )
+
         # Emit kernel-checked independent `P_oracle ↔ Q_emitted` statement equivalence theorem
         if self.oracle_statement is not None:
             emitted_closed = self._render_prop(self.ir.closed_statement(), self.var_types)
@@ -1159,6 +1200,7 @@ def emit_lean(
     registry: TheoremRegistry,
     source_text: str = "",
     cert_bundle=None,
+    matrix_bundle=None,
     oracle_statement: str | None = None,
 ) -> EmittedLean:
     """Emit standard Lean 4 source code and a line-level `SourceMap` from `ProofIR`."""
@@ -1167,5 +1209,6 @@ def emit_lean(
         registry,
         source_text=source_text,
         cert_bundle=cert_bundle,
+        matrix_bundle=matrix_bundle,
         oracle_statement=oracle_statement,
     ).emit()

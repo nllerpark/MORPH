@@ -234,3 +234,42 @@ The 10 Round 5 true-round-trip targets were re-verified unchanged after M2
 preserved from M1 — re-run differs only in `elapsed_s` timings). Test suite:
 **136/136 OK** (112 established + 24 Round 8 M2). Report:
 `docs/ROUND8_STRUCTURED_DISCOURSE.md`.
+
+## Round 8 M3 Certified Exact 2×2 Matrix Fragment — Kernel Verification (actual Lean 4 kernel, 2026-12-09)
+
+`lake build Morphed`: **19 modules, 40 jobs**, 0 errors/warnings (new
+`src/lean/MorphMatrixCert.lean`). M3 adds **no new scalar metatheorems**; it
+adds a second, independent certified-translation stack for exact 2×2 matrices:
+
+| Mechanism | Location | Role |
+|---|---|---|
+| Independent matrix model | `MorphMatrixCert.lean` (`Mx4`, `denoteMat/denoteScal/denoteMatProp`) | Compositional semantics independent of `Morph.Mat2` and of validation |
+| Non-circular equivalence | `MatSemanticallyEquivalent` | Direct semantic bi-implication `∀ ρ, denote ρ src ↔ denote ρ tgt` |
+| Two-environment soundness | `MatEnvAgrees` + `matEnvAgrees_cons` + `validate*_sound` | Kernel-checked rename-chain soundness (single-env would be unsound) |
+| Capture guard | `noBinderCapture` | Kernel rejects captured binder correspondences |
+| Faithful bridge | `mat2OfMx4`/`mx4OfMat2` + `evalMat2_eq_denoteMat` (axiom-free) | Model evaluation = runtime `Morph.Mat2` evaluation |
+| Certificate builder | `src/morph/passes/cert_builder.py` (`build_matrix_translation_certificate`) | Parallel source/IR walk; explicit unsupported reasons |
+| Obligation emission | `src/morph/backend/lean_emitter.py` | `_mat_cert_valid := by decide` + `_mat_sem_equiv` in the same compiled file |
+| Reverse decoding | `src/morph/reverse/expression_decoder.py` | `Morph.Mat2` types + `det/trace/transpose/mk` heads |
+
+Kernel-verified matrix identities (all `PROVED` with kernel-enforced matrix
+certificates; `lean-core` profile): distributivity
+`(A+B)*C = A*C + B*C`; det-multiplicativity `det(A*B) = det A * det B`;
+trace-additivity `trace(A+B) = trace A + trace B`; transpose involution
+`transpose(transpose A) = A`; `det(transpose A) = det A`; assumption-folded
+`A*B = B*A → det(A*B) = det(B*A)`; `Mat2[Nat]` trace commutativity.
+
+Kernel adversarial controls: corrupted certificate rejected (`decide`);
+mutated statement rejected; binder capture (`∀X∀X. X = X` vs `∀A∀B. A = B`)
+rejected by `noBinderCapture`; pure renaming validated positively.
+
+Axiom profile: certificate obligations depend only on
+`[propext, Classical.choice, Quot.sound]` — isolated-source investigation shows
+the profile originates in Lean core `String` `BEq`/`List.lookup` reduction and
+matches the scalar `validateStmtCert` obligations exactly. `evalMat2_eq_denoteMat`
+is axiom-free; `evalScal2_eq_denoteScal`/`mat2_ext` use `[propext]`. Zero
+`sorry`, zero custom axioms.
+
+Test suite: **158/158 OK** (136 established + 22 Round 8 M3). Report:
+`docs/ROUND8_NONSCALAR_CERTIFICATION.md`. **OB-R4-02 advanced (matrices
+instance); Hilbert spaces, filters, measures remain open.**

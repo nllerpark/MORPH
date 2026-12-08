@@ -10,7 +10,7 @@ package morph where
 -- module name defined in `src/lean/Morphed.lean`.
 lean_lib Morphed where
   srcDir := "lean"
-  roots := #[`Morphed, `SemanticIntegrity, `RepresentationBoundary, `MorphRuntime, `MorphMetatheory, `MorphCertValidator, `MorphScheduling, `MorphLambek, `MorphDiscourse, `MorphInformation, `MorphRepComplexity, `MorphReverseSemantics, `MorphProofDecompilation, `MorphSemanticGeneration, `MorphExpositionCompression, `MorphBidirectional, `MorphJustification, `MorphArithmetic]
+  roots := #[`Morphed, `SemanticIntegrity, `RepresentationBoundary, `MorphRuntime, `MorphMetatheory, `MorphCertValidator, `MorphScheduling, `MorphLambek, `MorphDiscourse, `MorphInformation, `MorphRepComplexity, `MorphReverseSemantics, `MorphProofDecompilation, `MorphSemanticGeneration, `MorphExpositionCompression, `MorphBidirectional, `MorphJustification, `MorphArithmetic, `MorphMatrixCert]
 
 -- No explicit `module` target is required; the `lean_lib` declaration above
 -- builds the `Morphed` library.

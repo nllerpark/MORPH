@@ -106,9 +106,17 @@ compilation": each stage's validation mechanism is named explicitly.
   `P_oracle ↔ Q_emitted` (`independent_oracle.py`) and `_cert_valid := by decide`
   for all compiled theorems.
 - **Independently validated**: alpha-canonical statement-preservation checker;
-  abstract-space theorems (Hilbert spaces, matrices, measures) rely on the
-  kernel-checked `stmt_iff` + elaborated-type audit rather than a deep
-  denotational model (OB-R4-02, **still open**).
+  **Round 8 M3 (OB-R4-02 partial discharge)**: exact 2×2 matrix theorems over
+  `Mat2[Int/Nat/Rat]` now carry a deep denotational certificate —
+  `Morph.MatCert.validateMatStmtCert_sound` (independent `Mx4` compositional
+  model, two-environment `MatEnvAgrees` soundness, `noBinderCapture` guard,
+  faithful rfl bridge to `Morph.Mat2`) with kernel-enforced
+  `_mat_cert_valid := by decide` + `_mat_sem_equiv` obligations emitted in the
+  same compiled file (`src/lean/MorphMatrixCert.lean`; 22 tests;
+  `docs/ROUND8_NONSCALAR_CERTIFICATION.md`). Abstract-space theorems still
+  relying on the kernel-checked `stmt_iff` + elaborated-type audit: Hilbert
+  spaces, measures, topological filters, general dimensions (OB-R4-02
+  remainder, **still open**).
 - **Experimentally tested**: Round 4 Arm G ablation — disabling certification let
   4/8 passing proofs silently drift from the target statement (demonstrating the
   certification is load-bearing, not decorative).
@@ -185,7 +193,9 @@ facts are reported independently, never merged.
 1. Lean 4 kernel + elaborator (by design — the verification backend).
 2. Character-level surface lexing/parsing in Python (B1) — OB-R4-01.
 3. Python orchestration outside the mechanized `MorphCertValidator` scalar
-   fragment (B3, B4, B7) — OB-R4-02 for abstract spaces.
+   fragment (B3, B4, B7) — OB-R4-02 for abstract spaces (the exact 2×2 matrix
+   instance moved into the mechanized fragment in Round 8 M3; Hilbert spaces,
+   filters, measures remain).
 4. Tactic-family detection heuristics in reverse reconstruction (evidence-based on
    kernel `proof_deps`; every reconstructed step is labeled with its
    `ReconstructionKind`, and round-trips are kernel-adjudicated).

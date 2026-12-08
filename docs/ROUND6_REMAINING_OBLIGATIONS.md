@@ -36,7 +36,7 @@ Round 6 additions are numbered OB-R6-*.
 | ID | Obligation | Round 6 status |
 |----|-----------|----------------|
 | OB-R3-1 / OB-R4-01 | Mechanized source-parser verification (surface lexing in Python TCB) | **Open** — unchanged |
-| OB-R3-2 / OB-R4-02 | `MorphCertValidator` beyond the scalar/FOL fragment (abstract Mathlib spaces) | **Open** — unchanged |
+| OB-R3-2 / OB-R4-02 | `MorphCertValidator` beyond the scalar/FOL fragment (abstract Mathlib spaces) | **Partially discharged (Round 8 M3)** — matrices instance closed by `src/lean/MorphMatrixCert.lean` (independent `Mx4` model, kernel-checked soundness, 22 tests); Hilbert spaces, filters, measures, abstract Mathlib spaces remain **Open** |
 | OB-R3-3 | `Subspace` implicit-instance `stmt_iff` support (R2) | **Open** — unchanged |
 | OB-R4-03 | General multi-premise Lambek cut-elimination & free prose | **Open** — unchanged |
 | OB-R4-04 | Global minimum-register DAG pebbling (NP-hard; greedy admissibility-preserving scheduler) | **Open** — unchanged |

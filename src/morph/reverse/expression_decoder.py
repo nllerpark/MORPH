@@ -223,6 +223,8 @@ def _decode_type(node: dict[str, Any] | None, ctx: list[str], type_params: dict[
             if dim_s == "2":
                 return Mat2Type(elem_ty)
             return MatrixType(dim_s, elem_ty)
+        if head in ("Morph.Mat2", "Mat2") and args:
+            return Mat2Type(_decode_type(args[0], ctx, type_params))
         if head in ("Submodule", "Subspace") and len(args) >= 2:
             return SubspaceType(_decode_type(args[1], ctx, type_params))
         if head == "MeasureTheory.Measure" and args:
@@ -460,6 +462,16 @@ class LeanExprDecoder:
                 return CallExpr("transpose", (self.decode_expr(args[-1], ctx),))
             if head == "Matrix.conjTranspose" and args:
                 return CallExpr("conjTranspose", (self.decode_expr(args[-1], ctx),))
+            if head in ("Morph.Mat2.det", "Mat2.det") and args:
+                return CallExpr("det", (self.decode_expr(args[-1], ctx),))
+            if head in ("Morph.Mat2.trace", "Mat2.trace") and args:
+                return CallExpr("trace", (self.decode_expr(args[-1], ctx),))
+            if head in ("Morph.Mat2.transpose", "Mat2.transpose") and args:
+                return CallExpr("transpose", (self.decode_expr(args[-1], ctx),))
+            if head in ("Morph.Mat2.mk", "Mat2.mk") and len(args) >= 4:
+                return CallExpr(
+                    "mat2", tuple(self.decode_expr(a, ctx) for a in args[-4:])
+                )
             if head == "Nat.succ" and args:
                 return BinOp("add", self.decode_expr(args[-1], ctx), IntLit(1))
             if head in ("Max.max", "max") and len(args) >= 2:

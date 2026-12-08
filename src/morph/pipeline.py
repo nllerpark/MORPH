@@ -25,7 +25,12 @@ from .information.metrics import ProofComplexityProfile, compute_proof_complexit
 from .information.semantic_compression import DAGCompressionStats, compress_proof_dag
 from .ir import HaveNode, IRNode, ProofIR, print_ir
 from .linguistics.discourse_context import DiscourseAnalysisReport, parse_rich_discourse
-from .passes.cert_builder import TranslationCertificateBundle, build_translation_certificate
+from .passes.cert_builder import (
+    MatrixCertificateBundle,
+    TranslationCertificateBundle,
+    build_matrix_translation_certificate,
+    build_translation_certificate,
+)
 from .passes.context_pressure_scheduling import ContextSchedulingStats, schedule_for_context_pressure
 from .passes.dependency import analyze_and_schedule
 from .passes.independent_oracle import render_independent_source_statement
@@ -78,6 +83,7 @@ class CompilationResult:
     axiom_audit: AxiomAudit | None = None
     trust_stages: TrustStages = field(default_factory=TrustStages)
     translation_certificate: TranslationCertificateBundle | None = None
+    matrix_certificate: MatrixCertificateBundle | None = None
     repairs_applied: list[LocalRepairAction] = field(default_factory=list)
     lean_file: str | None = None
     # Round 4 structured linguistics, semantics, compression & complexity reports
@@ -97,6 +103,9 @@ class CompilationResult:
             "trust_stages": self.trust_stages.to_dict(),
             "translation_certificate": (
                 self.translation_certificate.to_dict() if self.translation_certificate else None
+            ),
+            "matrix_certificate": (
+                self.matrix_certificate.to_dict() if self.matrix_certificate else None
             ),
             "frontend_cert": self.frontend_cert.to_dict() if self.frontend_cert else None,
             "discourse_report": self.discourse_report.to_dict() if self.discourse_report else None,
@@ -432,6 +441,7 @@ class MorphCompiler:
         # 6b. Build Certified Translation Validation certificate & independent P ↔ Q oracle statement
         cert_source_ast = stmt_ast if stmt_ast is not None else proof_ast
         cert_bundle = build_translation_certificate(cert_source_ast, ir)
+        matrix_bundle = build_matrix_translation_certificate(cert_source_ast, ir)
         oracle_stmt: str | None = None
         if not any(isinstance(b.ty, SubspaceType) for b in ir.binders):
             try:
@@ -449,6 +459,7 @@ class MorphCompiler:
             self.registry,
             source_text=proof_source,
             cert_bundle=cert_bundle,
+            matrix_bundle=matrix_bundle,
             oracle_statement=oracle_stmt,
         )
         if out_lean_path is not None and not verify:
@@ -534,7 +545,9 @@ class MorphCompiler:
         )
 
         stmt_check.elaborated_lean_type = ver_res.elaborated_type
-        if ver_res.succeeded and (cert_bundle.supported or oracle_stmt is not None):
+        if ver_res.succeeded and (
+            cert_bundle.supported or matrix_bundle.supported or oracle_stmt is not None
+        ):
             stmt_check.equivalence_certified = True
         if ver_res.elaborated_type:
             ind_ok, ind_discs = audit_elaborated_lean_type(ver_res.elaborated_type, ir)
@@ -578,6 +591,7 @@ class MorphCompiler:
             axiom_audit=ver_res.axiom_audit,
             trust_stages=trust,
             translation_certificate=cert_bundle,
+            matrix_certificate=matrix_bundle,
             repairs_applied=repairs,
             lean_file=ver_res.lean_file,
             discourse_report=discourse_rep,
