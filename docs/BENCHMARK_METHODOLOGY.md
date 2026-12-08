@@ -9,8 +9,9 @@ and `benchmarks/models.json`; the round-by-round record lives in
 ## 1. Research question
 
 Whether reusable mathematical compiler infrastructure lets a **small,
-general-purpose, untrained** language model perform substantially more
-verified formal mathematics — not whether a large model can write Lean.
+general-purpose, off-the-shelf local** language model (without MORPH-specific
+fine-tuning) perform substantially more verified formal mathematics — not
+whether a large model can write Lean.
 
 Consequently:
 

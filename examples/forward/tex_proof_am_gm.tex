@@ -1,0 +1,15 @@
+% MORPH M5a example: TeX proof-environment frontend (shape P1).
+% The theorem environment uniquely fixes name, binders, hypotheses, and
+% conclusion; the bare \begin{proof} environment contributes proof steps only.
+% Verify with:
+%   ./morph verify examples/forward/tex_proof_am_gm.tex --frontend tex --profile lean-core
+\begin{theorem}[am_gm_tex]
+\forall a, b \in \mathbb{R}, 2ab \le a^2 + b^2
+\end{theorem}
+\begin{proof}
+By theorem sq_nonneg(a - b), h1: 0 <= (a - b)^2.
+Have h2: (a - b)^2 = a^2 - 2*a*b + b^2.
+Since h1, h2, h3: 0 <= a^2 - 2*a*b + b^2.
+Since h3, h4: 2*a*b <= a^2 + b^2.
+QED.
+\end{proof}

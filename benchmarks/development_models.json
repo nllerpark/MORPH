@@ -51,7 +51,7 @@
     },
     {
       "rounds": "7",
-      "status": "in_progress",
+      "status": "completed",
       "development_model": {
         "tag": "qwen4:35b-a3b-mlx-bf16",
         "locally_hosted": true,
@@ -74,7 +74,12 @@
         "1527c98 (M0: permanent small-model benchmark policy and infrastructure)",
         "cdd3647 (M0b: frozen statement reference, baseline runner, preflight)",
         "90f5979 (M0c: harness fixes, qwen3.5 load-blocker record, crashed-pilot evidence)",
-        "ce61932 (M0d: qwen3.5 same-tag re-pull provenance, chain launcher)"
+        "ce61932 (M0d: qwen3.5 same-tag re-pull provenance, chain launcher)",
+        "5093f7e (development-model provenance records + README local-LLM section)",
+        "14c4a76 (execution-state snapshot: pilot running, observation gap recorded)",
+        "5a06b51 (frozen pilot complete: 120/120 cells, gate passed)",
+        "1cb5dcf (benchmark tables/charts regenerated from records)",
+        "869ec68 (frozen full suite complete: 480/480 cells, gate derived PASSED)"
       ],
       "compiler_improvements": [
         "Benchmark policy suites A (frozen longitudinal) / B (expanding coverage) / C (held-out)",
@@ -89,8 +94,58 @@
         "M4 Mathlib semantic linker",
         "M5 TeX frontend parity + parser certificate slice"
       ],
-      "verification_status": "Pending: frozen pre-Round-7 small-model baseline (detached job morph-r7-baseline) is the first Round 7 verification artifact; results under benchmarks/results/round07/baseline/",
-      "frozen_compiler_commit": "1527c98a062f5a0e0c4c822db331eab72e0f5945"
+      "verification_status": "Completed: frozen pilot 120/120 cells (5a06b51) and frozen full 40-problem suite 480/480 cells = 40 problems x 3 reference models x arms A/B/C/E at compiler 1527c98 (869ec68, gate derived PASSED); reports/charts regenerated from machine-readable records; raw records preserved under benchmarks/results/round07/. Arms D/F not run (pending implementation per frozen protocol). Post-hoc oracle-union analysis (B-union-E = 32/40 for qwen3.5:9b) labeled descriptive post-hoc union, not a routing result.",
+      "frozen_compiler_commit": "1527c98a062f5a0e0c4c822db331eab72e0f5945",
+      "milestone_execution_note": "Compiler milestones M1-M5 originally planned for Round 7 were executed in Round 8 on top of the frozen compiler baseline 1527c98 (M1-M4 and M5a completed; see Round 8 entry)."
+    },
+    {
+      "rounds": "8",
+      "status": "compiler_milestones_completed",
+      "development_model": {
+        "tag": "qwen4:35b-a3b-mlx-bf16",
+        "locally_hosted": true,
+        "inference_backend": "Ollama local, mlx runner",
+        "manifest_digest": "sha256:f422421aa3b815e142b27ff46c8645093f197b3299d8c02d7260b3738da8b35c",
+        "config_digest": "sha256:4f0ea8aabd8f412bb6077c3115b5f46e2e195b25b6047f7ed2327b1611792ad4",
+        "architecture": "qwen4_moe",
+        "parameters_total_b": 56.8,
+        "parameters_total_note": "ollama show reports 56.8B; tag says 35b-a3b; active count not independently measured",
+        "parameters_active_b": null,
+        "quantization": "BF16",
+        "disk_size_gb": 113,
+        "resident_vram_gb_observed": 144,
+        "configured_context_window": 1048576,
+        "effective_context_note": "ollama ps reports the configured window; effective context must be re-inspected via /api/ps at experiment runtime",
+        "agent_interface": "Agentic coding CLI session (shell, file editing, Lean toolchain, astop observation layer)",
+        "hardware": "Apple M3 Ultra, 274877906944 bytes (256 GiB) unified memory, macOS 27.2.1 arm64"
+      },
+      "development_model_note": "Same resident locally hosted instance as Round 7; development and benchmark roles remain strictly separate.",
+      "commits": [
+        "f1a7be3 (M1: arithmetic certificate reconstruction - OB-R6-01 discharged; MorphArithmetic.lean J4/J5)",
+        "d86605d (M2: structured case analysis & induction - OB-R6-02 discharged; capture-avoiding named substitution)",
+        "e7d5fb3 (M3: certified exact 2x2 matrix fragment - OB-R4-02 advanced; MorphMatrixCert.lean)",
+        "b1321a8 (M4: environment-backed Mathlib semantic linker - OB-R6-03 discharged; supersedes orphaned pre-amendment commit b80e34c, see benchmarks/results/round08/CORRECTIONS.md)",
+        "8036ec8 (benchmark reporting erratum: valid Wilson CIs + verified complementarity analysis; published to public main as f9b580a)",
+        "d3f024e (record published erratum + pre-push verification evidence)",
+        "8b9a1a3 (author & citation metadata correction: canonical bibliographic naming, SPDX BSD-3-Clause)",
+        "ed0795a (M5a: TeX proof-environment frontend - 54 tests, 4 kernel-verified e2e compilations)",
+        "8b5f597 (translator test-collection fix; full-suite collection 240 -> 243)",
+        "(Round 8 documentation-consolidation commit; SHA recorded in git history - README/foundations/inventory/ledger/manifest resolution)"
+      ],
+      "compiler_improvements": [
+        "Arithmetic certificate reconstruction: ring normal-form chains + hypothesis-free integer difference certificates; CERTIFIED_ALTERNATIVE_DERIVATION labeling; J4 axiom-free, J5 [propext, Quot.sound]",
+        "Structured case analysis & genuine Nat.rec induction: capture-avoiding named substitution, motive-is-goal + motive-instance-consistency gates, machine-checked case conditions",
+        "Certified exact 2x2 matrix semantics: independent Mx4 model, non-circular MatSemanticallyEquivalent, two-environment soundness, noBinderCapture, axiom-free evalMat2_eq_denoteMat bridge",
+        "Environment-backed Mathlib semantic linker: persistent version-keyed index (504,733 theorems; 37,769 unsafe names skipped/counted; schema v2), exact-module verification, retrieval-source honesty",
+        "TeX proof-environment frontend (M5a): two proof shapes, line-preserving discourse lowering, statement-integrity gates, brace tightening, FrontendTransducerCertificate fragment-level certification",
+        "Benchmark reporting erratum: Wilson CI repair, explicit failure on invalid CIs, verified paired complementarity analysis (post-hoc oracle union labeled as such)"
+      ],
+      "verification_status": "lake build Morphed: 19 modules / 40 jobs, 0 errors/warnings; full regression suite 243/243 OK (fresh run); report consistency check 42/42; obligations discharged OB-R6-01/OB-R6-02/OB-R6-03; OB-R4-02 advanced (exact 2x2 matrix instance). Consolidated v0.7.0 candidate prepared - UNPUBLISHED pending explicit author authorization.",
+      "pending_items": [
+        "public GitHub Actions verification workflow",
+        "v0.7.0 release gate (author authorization required)",
+        "benchmark arms D/F activation (requires explicit frozen-protocol amendment)"
+      ]
     }
   ],
   "receipts_preserved": [

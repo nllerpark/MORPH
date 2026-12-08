@@ -227,3 +227,95 @@ MORPH compiler, its Semantic Integrity Layer, and Implementation Round 1.
 * **Local-model self-hosting pilot** (`benchmarks/round6_local_model_pilot.py`):
   results recorded in `docs/ROUND6_LOCAL_MODEL_EXPERIMENT.md` and
   `benchmarks/round6_local_model_pilot_results.json`.
+
+---
+
+## Implementation Round 7 — Permanent Small-Model Benchmark Policy & Frozen Longitudinal Baseline
+
+* **M0–M0d benchmark infrastructure** (`1527c98`, `cdd3647`, `90f5979`, `ce61932`):
+  permanent reference models (`llama3.1:8b`, `qwen3.5:9b`, `qwen3.5:4b`);
+  three-suite architecture (A frozen longitudinal / B expanding coverage /
+  C independent held-out); six mandatory arms (A direct Lean, B assisted Lean,
+  C MORPH Python, D MORPH TeX, E MORPH discourse, F combined) with separate
+  deterministic-compiler and reverse-compilation benchmarks; fairness and
+  certification rules (statement-preservation checks and axiom audits applied
+  to every arm); frozen statement reference; preflight validation; fail-fast
+  baseline harness; qwen3.5 same-tag re-pull provenance with preserved
+  superseded records.
+* **Development-model provenance** (`5093f7e`): `docs/DEVELOPMENT_MODEL_PROVENANCE.md`
+  and `benchmarks/development_models.json` — locally hosted Qwen development
+  strictly separated from benchmark subjects; earlier AGY-assisted Rounds 1–5
+  history preserved; no retroactive exclusive-local claim.
+* **Frozen baseline execution**: pilot **120/120 cells** gate passed (`5a06b51`);
+  execution-state snapshot (`14c4a76`); full **40-problem suite 480/480 cells**
+  (40 problems × 3 reference models × 4 arms A/B/C/E) at frozen compiler
+  `1527c98`, gate derived **PASSED** (`869ec68`); tables and SVG charts
+  regenerated from machine-readable records (`1cb5dcf` for Round 7 provenance
+  reflection). Arms D/F remain explicitly pending implementation per the
+  frozen protocol — never silently excluded. Raw records preserved under
+  `benchmarks/results/round07/`.
+* **Post-hoc oracle-union analysis** (descriptive, added with the reporting
+  erratum): Arm B vs Arm E success sets for `qwen3.5:9b` are complementary
+  (8 both / 12 B-only / 12 E-only / 8 both-fail; union 32/40). The 32/40
+  figure is explicitly labeled a **post-hoc oracle union**, not an
+  experimentally demonstrated adaptive-routing success rate.
+
+## Implementation Round 8 — Certificate Reconstruction, Structured Discourse, Certified Matrix Semantics, Environment-Backed Linking & TeX Proof Frontend
+
+Development model: locally hosted `qwen4:35b-a3b-mlx-bf16` (resident instance;
+see `docs/DEVELOPMENT_MODEL_PROVENANCE.md`). Compiler milestones executed on
+top of the frozen baseline:
+
+* **M1 — Arithmetic certificate reconstruction** (`f1a7be3`, **OB-R6-01 discharged**):
+  ring normal-form chains and hypothesis-free integer difference certificates
+  (`src/morph/reverse/normal_form.py`); `src/lean/MorphArithmetic.lean` (18th
+  module) with J4 `normal_form_chain_sound` (axiom-free) and J5
+  `difference_certificate_{lt,le,gt,ge,eq,ne}` (`[propext, Quot.sound]`);
+  10/10 round-trip targets re-verified; reconstructed steps labeled
+  `CERTIFIED_ALTERNATIVE_DERIVATION`; 23 new tests.
+* **M2 — Structured case analysis & induction** (`d86605d`, **OB-R6-02 discharged**):
+  capture-avoiding named substitution (`src/morph/semantics/substitution.py`),
+  genuine `Nat.rec` induction decoding behind motive-is-goal and
+  motive-instance-consistency gates, machine-checked case conditions;
+  `struct_04_case_sign`, `struct_06_ind_add_zero`, `struct_07_ind_zero_add`
+  kernel `ROUND_TRIP_VERIFIED` with explicit justification; 24 new tests.
+* **M3 — Certified exact 2×2 matrix fragment** (`e7d5fb3`, **advances OB-R4-02**):
+  `src/lean/MorphMatrixCert.lean` (19th module; 40 build jobs) — independent
+  matrix model, non-circular `MatSemanticallyEquivalent`, two-environment
+  soundness, `noBinderCapture`, axiom-free `evalMat2_eq_denoteMat` bridge;
+  kernel-enforced matrix certificates in emitted Lean; 22 new tests.
+* **M4 — Environment-backed Mathlib semantic linker** (`b1321a8`,
+  **OB-R6-03 discharged**): persistent version-keyed theorem index (504,733
+  theorems; 37,769 unsafe names skipped and counted; schema v2); exact-module
+  verification; whole-environment bounded search; retrieval-source honesty in
+  `describe_theorem`; end-to-end Cauchy–Schwarz `PROVED` via
+  `abs_real_inner_le_norm`, honest `UNKNOWN_THEOREM` with
+  `MORPH_NO_ENV_INDEX=1`; 14 new tests; measured costs in
+  `benchmarks/results/round08/env_index_report.json`.
+* **Benchmark reporting erratum** (`8036ec8`; published to public `main` as
+  `f9b580a`, recorded `d3f024e`): repaired invalid `[0–0]` Wilson confidence
+  intervals (20/40 → ≈35.2–64.8%); silent fallback eliminated — invalid
+  intervals are now explicit report-generation failures; added the verified
+  paired complementarity analysis; 14 reporting tests; `--check` 42/42.
+* **Author & citation metadata correction** (`8b9a1a3`): canonical
+  bibliographic naming (`family-names: "Junhu"`, `given-names: "Park"`),
+  SPDX `BSD-3-Clause`, citation examples; historical records preserved.
+* **M5a — TeX proof-environment frontend** (`ed0795a`): two proof shapes
+  (theorem environment + bare proof environment; proof-environment-only
+  controlled discourse), line-preserving discourse lowering with span remap,
+  statement-integrity gates, brace tightening; 54 new tests including
+  4 kernel-verified end-to-end compilations; report
+  `docs/ROUND8_TEX_PROOF_FRONTEND.md`.
+* **Test-infrastructure fix** (`8b5f597`): Round 1 translator test collection
+  repaired (assignment-only sources); full-suite collection 240 → **243**.
+* **Documentation consolidation** (this round's final commit): README §3/§4
+  rewrite (structured foundations + original contributions), theorem inventory
+  and foundations extended to Rounds 6–8, ledger/progress/changelog entries,
+  Round 7 manifest metadata resolution, `benchmarks/results/round08/CORRECTIONS.md`
+  (M4 commit-amendment provenance), canonical "off-the-shelf local models
+  without MORPH-specific fine-tuning" phrasing.
+* **Round 8 verification**: `lake build Morphed` **19 modules, 40 jobs, 0
+  errors/warnings**; full regression suite **243/243 OK**; report consistency
+  check **42/42**; obligations discharged OB-R6-01/OB-R6-02/OB-R6-03,
+  OB-R4-02 advanced (matrix instance); consolidated `v0.7.0` candidate
+  prepared — **unpublished pending explicit author authorization**.

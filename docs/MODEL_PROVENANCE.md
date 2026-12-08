@@ -16,8 +16,9 @@ digest = model digest; config digest read from the manifest JSON).
 | Verification backend | Lean 4.36.0 kernel + `#print axioms` audit | Adjudicator only |
 
 The central research question is whether compiler infrastructure improves
-**small, general-purpose, untrained** models. Large-model results are
-supplementary and never replace the reference suite.
+**small, general-purpose, off-the-shelf local** models (without MORPH-specific
+fine-tuning). Large-model results are supplementary and never replace the
+reference suite.
 
 ## 2. Reference models (permanent)
 

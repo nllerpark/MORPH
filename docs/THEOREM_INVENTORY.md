@@ -1,6 +1,6 @@
-# MORPH Mathematical Theorem Inventory (16 Lean 4 Modules)
+# MORPH Mathematical Theorem Inventory (19 Lean 4 Modules)
 
-This inventory catalogs the machine-checked Lean 4 metatheory in `src/lean/` (built via `lake build Morphed` — **34/34 build jobs, 0 errors, 0 warnings, zero `sorry`, zero `admit`, zero `sorryAx`, zero custom axioms**) and explicitly separates **abstract Lean metatheoretical guarantees** from **executable Python implementation guarantees**.
+This inventory catalogs the machine-checked Lean 4 metatheory in `src/lean/` (built via `lake build Morphed` — **40/40 build jobs, 0 errors, 0 warnings, zero `sorry`, zero `admit`, zero `sorryAx`, zero custom axioms**; 338 machine-counted top-level declarations, 142 of them `theorem`/`lemma`) and explicitly separates **abstract Lean metatheoretical guarantees** from **executable Python implementation guarantees**.
 
 ## Epistemic Status Legend
 - **`KERNEL-VERIFIED THEOREM`**: Proved inside Lean 4's kernel with only standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) or no axioms.
@@ -15,11 +15,11 @@ This inventory catalogs the machine-checked Lean 4 metatheory in `src/lean/` (bu
 
 | Module | Key Declarations | Axioms | Semantic Fragment | Implementation Correspondence | Status |
 |--------|-----------------|--------|-------------------|-------------------------------|--------|
-| `src/lean/Morphed.lean` | `morphed_type_soundness` | Standard Lean | Core typed proof state model | Formal model of MORPH type discipline | `KERNEL-VERIFIED THEOREM` (`ABSTRACT METATHEORETICAL GUARANTEE`) |
+| `src/lean/Morphed.lean` | `Expr`/`Ty` inductives, `eval`, `eval_int` (integer evaluation of the core typed model) | none | Core typed proof state model | Formal model of MORPH type discipline | `KERNEL-VERIFIED THEOREM` (`ABSTRACT METATHEORETICAL GUARANTEE`) |
 | `src/lean/SemanticIntegrity.lean` | Semantic fingerprint & boundary lemmas | Standard Lean | Source-hash integrity | Mirrors `src/morph/passes/semantic_audit.py` | `KERNEL-VERIFIED THEOREM` (`ABSTRACT METATHEORETICAL GUARANTEE`) |
 | `src/lean/RepresentationBoundary.lean` | Representation-boundary separation lemmas | Standard Lean | Boundary discipline | Mirrors `src/morph/security.py` | `KERNEL-VERIFIED THEOREM` (`ABSTRACT METATHEORETICAL GUARANTEE`) |
 | `src/lean/MorphRuntime.lean` | Standalone runtime helpers (`sq_nonneg`, etc.) | Standard Lean | `lean-core` Init/Std backend | Imported directly by generated `lean-core` proofs | `KERNEL-VERIFIED THEOREM` (`EXECUTABLE IMPLEMENTATION GUARANTEE`) |
-| `src/lean/MorphMetatheory.lean` | `validBlock_sound`, `scoped_case_split_sound`, `scope_weakening`, `independent_swap_sound`, `frontend_independence`, `statement_preservation` | Standard Lean | Scoped IR blocks & multi-frontend lowering model | Abstract model of `src/morph/ir.py` & `dependency.py` | `KERNEL-VERIFIED THEOREM` (`ABSTRACT METATHEORETICAL GUARANTEE`) |
+| `src/lean/MorphMetatheory.lean` | `morphed_type_soundness` (Progress & Type Preservation), `validBlock_sound`, `scoped_case_split_sound`, `scope_weakening`, `independent_swap_sound`, `frontend_independence`, `statement_preservation` | Standard Lean | Scoped IR blocks & multi-frontend lowering model | Abstract model of `src/morph/ir.py` & `dependency.py` | `KERNEL-VERIFIED THEOREM` (`ABSTRACT METATHEORETICAL GUARANTEE`) |
 | `src/lean/MorphCertValidator.lean` | `validateStmtCert_sound : validateStmtCert src tgt cert = true → SemanticallyEquivalent src tgt` | `propext`, `Classical.choice`, `Quot.sound` | Scalar `Nat`/`Int`/`Rat` arithmetic + FOL + quantifiers + binder-capture freedom | **Directly executed per compiled theorem** via emitted `_cert_valid := by decide` and `_sem_equiv` | `KERNEL-VERIFIED THEOREM` (`EXECUTABLE IMPLEMENTATION GUARANTEE`) |
 | `src/lean/MorphScheduling.lean` | `exists_admissible_schedule`, `adjacent_swap_preserves_admissible`, `connected_by_independent_swaps`, `valid_under_admissible_schedule`, `global_scheduling_invariance`, `scoped_block_scheduling_invariance` | `propext` / Standard Lean | Explicit + implicit + metavariable deps across `flat`/`caseSplit`/`induction` scopes | Formal justification for `src/morph/passes/dependency.py` & `context_pressure_scheduling.py` | `KERNEL-VERIFIED THEOREM` (`ABSTRACT METATHEORETICAL GUARANTEE`) |
 
@@ -56,9 +56,23 @@ This inventory catalogs the machine-checked Lean 4 metatheory in `src/lean/` (bu
 
 ---
 
+## 3c. Round 8 Arithmetic Certificate Reconstruction (Module 18, 7 Declarations)
+
+| Module | Key Declarations | Axioms | Semantic Fragment | Implementation Correspondence | Status |
+|--------|-----------------|--------|-------------------|-------------------------------|--------|
+| `src/lean/MorphArithmetic.lean` | `normal_form_chain_sound` (**J4**, axiom-free), `difference_certificate_{lt,le,gt,ge,eq,ne}` (**J5**) | J4: none; J5: `[propext, Quot.sound]` | Ring normal-form chains over genuine commutative-ring binders; hypothesis-free integer difference certificates with the full orientation table | Formal basis for `src/morph/reverse/normal_form.py` and the M1 discourse-chain emitters; reconstructed steps are labeled `CERTIFIED_ALTERNATIVE_DERIVATION` (never an exact recovery of `ring`/`omega` internals) | `KERNEL-VERIFIED THEOREM` (`CONCRETE FRAGMENT GUARANTEE`) |
+
+## 3d. Round 8 Certified Exact 2×2 Matrix Fragment (Module 19)
+
+| Module | Key Declarations | Axioms | Semantic Fragment | Implementation Correspondence | Status |
+|--------|-----------------|--------|-------------------|-------------------------------|--------|
+| `src/lean/MorphMatrixCert.lean` | `Mx4` model, `denoteMat`/`denoteScal`/`denoteMatProp`, `MatEnvAgrees`, `MatSemanticallyEquivalent`, `noBinderCapture`, `validateMatStmtCert`, `validateMatStmtCert_sound`, bridges `mat2OfMx4_*`, `mat2_ext`, `evalMat2_eq_denoteMat` (axiom-free), `evalScal2_eq_denoteScal` | none / `[propext]` per declaration | Exact 2×2 matrices over `Int`/`Nat`/`Rat` with `det`/`trace`/`transpose`/scalar arithmetic; independent compositional semantics; non-circular bi-implicational equivalence | Formal basis for `build_matrix_translation_certificate` (`src/morph/passes/cert_builder.py`) and the emitted `_mat_cert_valid := by decide` + `_mat_sem_equiv` obligations; second independent certified stack beside the scalar fragment | `KERNEL-VERIFIED THEOREM` (`EXECUTABLE IMPLEMENTATION GUARANTEE`) |
+
+---
+
 ## 4. Explicit Remaining Trusted Computing Base (TCB)
 1. **Lean 4 Kernel & Standard Library**: Trusted foundation for all proof checking and `#print axioms`.
-2. **Surface Character Lexing / Parsing (`OPEN OBLIGATION`)**: Python's `ast.parse`, TeX tokenizer, and discourse sentence segmentation are implemented in Python (bounded by `FrontendTransducerCertificate` De Bruijn hashing and `independent_oracle.py`).
+2. **Surface Character Lexing / Parsing (`OPEN OBLIGATION`, OB-R4-01)**: Python's `ast.parse`, TeX tokenizer, and discourse sentence segmentation are implemented in Python (bounded by `FrontendTransducerCertificate` De Bruijn hashing and `independent_oracle.py`). Round 8 M5a extends the same certified boundary to the TeX proof-environment frontend (theorem environment + `\begin{proof}` documents, line-preserving discourse lowering, `docs/ROUND8_TEX_PROOF_FRONTEND.md`); the surface-lexing TCB itself is unchanged and remains open.
 3. **Non-Scalar Mathlib Fragment (`OPEN OBLIGATION`)**: Theorems involving Hilbert spaces, matrices, measures, and filters outside `MorphCertValidator.lean`'s scalar fragment rely on `independent_oracle.py`'s kernel-checked `P_oracle ↔ Q_emitted` theorem and `#check` elaborated-type auditing.
 4. **Python Reverse-Compiler Orchestration**: `MorphReverseSemantics.lean` and `MorphProofDecompilation.lean` prove soundness of the formal algorithms; executable fidelity of the Python reverse pipeline is additionally checked per-theorem via De Bruijn re-parsing (`EXPOSITION_SEMANTICALLY_CERTIFIED`) and optional Lean-kernel round-trip compilation (`ROUND_TRIP_VERIFIED`).
 5. **Tactic-Family Detection Heuristics (`OPEN OBLIGATION`, Round 6)**: certificate-family detection (kernel `proof_deps` evidence), the wrapper-plumbing head set (`le_of_not_gt`, `of_eq_true`, `id`, `congrArg`), and the structural AM-GM fragment gate are Python heuristics; every reconstructed step is labeled with its `ReconstructionKind`, and emitted chains are kernel-adjudicated on round-trip (J1–J3 mechanize the AM-GM fragment they govern).

@@ -1,31 +1,50 @@
 {
   "schema_version": 1,
   "round": 7,
-  "suite": "frozen reference suite v1 (planned) + round7 development",
-  "status": "in_progress",
+  "suite": "frozen reference suite v1",
+  "status": "completed",
   "date_utc": "2026-12-08 (suite v1 frozen)",
-  "compiler_commit_artifacts_present_since": null,
+  "compiler_commit_artifacts_present_since": "1527c98a062f5a0e0c4c822db331eab72e0f5945",
   "models": [
     {
       "tag": "llama3.1:8b",
-      "role": "reference_subject_planned"
+      "role": "reference_subject"
     },
     {
       "tag": "qwen3.5:9b",
-      "role": "reference_subject_planned"
+      "role": "reference_subject"
     },
     {
       "tag": "qwen3.5:4b",
-      "role": "supplementary_small_planned"
+      "role": "reference_subject"
     },
     {
       "tag": "qwen4:35b-a3b-mlx-bf16",
-      "role": "supplementary_large_planned"
+      "role": "development_model_not_benchmark_subject"
     }
   ],
-  "raw_artifacts": [],
-  "raw_outputs_dir": null,
-  "benchmark_script": "benchmarks/frozen/reference_suite_v1.json (runner: to be implemented under benchmarks/scripts/)",
+  "raw_artifacts": [
+    "benchmarks/results/round07/baseline/chain_job.log",
+    "benchmarks/results/round07/baseline/pilot_job.log",
+    "benchmarks/results/round07/baseline/repull_job.log",
+    "benchmarks/results/round07/baseline/EXECUTION_STATE.json",
+    "benchmarks/results/round07/baseline/INFRASTRUCTURE_BLOCKER_qwen35_load.md",
+    "benchmarks/results/round07/baseline/runs/baseline_pilot/COMPLETED",
+    "benchmarks/results/round07/baseline/runs/baseline_pilot/cells.jsonl",
+    "benchmarks/results/round07/baseline/runs/baseline_pilot/gate.json",
+    "benchmarks/results/round07/baseline/runs/baseline_pilot/provenance.json",
+    "benchmarks/results/round07/baseline/runs/baseline_pilot/rows.jsonl",
+    "benchmarks/results/round07/baseline/runs/baseline_pilot/summary.json",
+    "benchmarks/results/round07/baseline/runs/baseline_pilot/artifacts",
+    "benchmarks/results/round07/baseline/runs/baseline_full/COMPLETED",
+    "benchmarks/results/round07/baseline/runs/baseline_full/cells.jsonl",
+    "benchmarks/results/round07/baseline/runs/baseline_full/provenance.json",
+    "benchmarks/results/round07/baseline/runs/baseline_full/rows.jsonl",
+    "benchmarks/results/round07/baseline/runs/baseline_full/summary.json",
+    "benchmarks/results/round07/baseline/runs/baseline_full/artifacts"
+  ],
+  "raw_outputs_dir": "benchmarks/results/round07/baseline/runs",
+  "benchmark_script": "benchmarks/scripts/run_frozen_baseline.py (chain launcher: benchmarks/scripts/run_round7_baseline_chain.sh; freeze: benchmarks/scripts/freeze_reference_suite.py)",
   "problems": {
     "n": 40,
     "set": "frozen reference suite v1"
@@ -46,7 +65,7 @@
     "F_combined_frontends": "pending_implementation"
   },
   "historical_document_claims": [],
-  "comparability": "No model-inference results recorded yet. Arms D/F blocked on the TeX proof frontend (Round 7 M5). First suite-v1 run must record model digest + compiler commit SHA per run.",
+  "comparability": "Both suite-v1 runs record compiler commit SHA (1527c98), harness commit, suite/statements digests, per-run provenance, and model identities; raw cells preserved per run. Arms D/F were not run (pending implementation per the frozen protocol). No arm, prompt, model, or sampling change was made between pilot and full run.",
   "suite_v1_runs": [
     {
       "run_id": "baseline_pilot",
@@ -168,5 +187,7 @@
       "gate": null,
       "gate_passed": null
     }
-  ]
+  ],
+  "completed_utc": "2026-12-08",
+  "header_resolution_note": "2026-12-09: stale planning-era header fields (status, suite description, model roles, raw-artifact paths, benchmark script, comparability) resolved to as-built values; raw_artifacts now lists concrete repo-root-relative record files and the per-run artifacts directories (4,338 raw model-response/kernel/source files under runs/*/artifacts/). suite_v1_runs, problems, controls, arms, and every raw experimental observation are unchanged. See git history for this edit."
 }

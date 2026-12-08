@@ -24,7 +24,7 @@ discourse, LaTeX, and Markdown).
 
 **Author**: Park Junhu  
 **License**: BSD 3-Clause (see [LICENSE](LICENSE))  
-**Development Status**: Public research preview `v0.6.0` (Rounds 1–6 consolidated; Round 7 frozen small-model baseline completed at `869ec68`; active research software, not production-ready).
+**Development Status**: Public research preview `v0.6.0` published; consolidated `v0.7.0` candidate in preparation (Rounds 1–8; Round 7 frozen small-model baseline completed at `869ec68`; active research software, not production-ready).
 
 ---
 
@@ -37,7 +37,7 @@ the **Lean 4 kernel** — not by the development model's self-assessment.
 The development models (AGY-assisted sessions for Rounds 1–5; locally hosted
 Qwen from Round 6 onward) are **separate from the benchmark subjects**. The
 central experimental question is not whether a large model can write Lean, but
-whether **small, general-purpose, untrained local models** (`llama3.1:8b`,
+whether **small, general-purpose, off-the-shelf local models without MORPH-specific fine-tuning** (`llama3.1:8b`,
 `qwen3.5:9b`, `qwen3.5:4b`) can perform substantially more formal mathematics
 when equipped with MORPH's reusable compiler infrastructure — **without any
 weight updates**. Large models may appear only as labeled supplementary
@@ -95,25 +95,222 @@ flowchart TB
 
 ## 3. Mathematical Foundations
 
-MORPH's metatheory is formalized across **17 machine-checked Lean 4 modules** (36 Lake build jobs, 0 errors/warnings, zero `sorry`/`admit`/`sorryAx`/custom axioms):
+MORPH's metatheory is formalized across **19 machine-checked Lean 4 modules**
+(40 Lake build jobs, 0 errors/warnings, zero `sorry`/`admit`/`sorryAx`/custom
+axioms). The library contains **338 machine-counted top-level declarations** —
+142 of them `theorem`/`lemma` declarations, of which roughly 90 (a documented
+classification, not a machine count) are substantive metatheorems once
+auxiliary definitions and routine lemmas are set aside. The framework is
+organized by mathematical domain below; exact statements, assumptions, axiom
+dependencies, and the explicit boundary between abstract Lean models and the
+executable Python compiler are cataloged in
+[docs/THEOREM_INVENTORY.md](docs/THEOREM_INVENTORY.md) and
+[docs/MATHEMATICAL_FOUNDATIONS.md](docs/MATHEMATICAL_FOUNDATIONS.md).
 
-- **Justification-preserving round-trip (Round 6)**: `MorphJustification.lean` — emitted SOS-chain soundness (J1), kernel-discharged chain premises (J2), and the kernel-checked counterexample proving the structural fragment gate necessary (J3)
-- **Curry–Howard & Curry–Howard–Lambek correspondence**: `MorphLambek.lean`, `MorphProofDecompilation.lean`
-- **Noncommutative Lambek calculus & Montague compositional semantics**: `MorphLambek.lean`, `MorphSemanticGeneration.lean`
-- **Discourse Representation Theory (`D = (U, C, H, B, E, O)`) & scope discharge**: `MorphDiscourse.lean`
-- **Attribute grammars & partial-vs-totalized operation soundness**: `MorphDiscourse.lean`
-- **Binding-aware De Bruijn tree transformations**: `MorphDiscourse.lean`
-- **Certified translation validation (non-circular independent semantics)**: `MorphCertValidator.lean`
-- **Scoped proof dependency scheduling invariance**: `MorphScheduling.lean`
-- **Information sufficiency (PRISM specialization), compression bounds & MDL**: `MorphInformation.lean`, `MorphBidirectional.lean`
-- **Vector proof representation complexity `(mathCost, adminCost)` & DAG sharing**: `MorphRepComplexity.lean`, `MorphExpositionCompression.lean`
-- **Certified bidirectional representation & information-loss impossibility**: `MorphReverseSemantics.lean`, `MorphBidirectional.lean`
+### 3.1 Mathematical Logic and Proof Theory
 
-See [docs/THEOREM_INVENTORY.md](docs/THEOREM_INVENTORY.md) and [docs/MATHEMATICAL_FOUNDATIONS.md](docs/MATHEMATICAL_FOUNDATIONS.md) for exact statements, axioms, and the explicit boundary between abstract Lean models and the executable Python compiler.
+Curry–Howard and Curry–Howard–Lambek correspondence (`MorphLambek.lean`,
+`MorphProofDecompilation.lean`), natural-deduction and sequent structure for
+scoped proof blocks, classical case analysis and structural induction as
+first-class IR constructs, scope preservation and branch discharge
+(`MorphMetatheory.lean`: `scoped_case_split_sound`, `scope_weakening`), and
+justification-preserving proof transformations (`MorphJustification.lean`:
+J1–J3).
+
+### 3.2 Type Theory and Categorical Semantics
+
+Propositions-as-types for the Typed Proof IR; full Progress & Type
+Preservation for the morphed core (`MorphMetatheory.lean`:
+`morphed_type_soundness` — every well-typed `Morphed.Expr` evaluates to a
+concrete value); binding and substitution preservation via De Bruijn tree
+transducers and capture-avoiding named substitution (`MorphDiscourse.lean`);
+Lambek residuation with explicit adjunction bijections
+(`MorphLambek.lean`: `left_residuation`, `right_residuation`); and functorial
+compilation laws. Cartesian-closed and locally-closed categorical
+interpretations are documented correspondence sketches, not fully formalized
+results; no general dependent-type soundness is claimed — only the restricted
+fragments above are mechanized.
+
+### 3.3 Mathematical Linguistics
+
+The noncommutative Lambek calculus with CKY chart parsing, Montague
+compositional semantics, Discourse Representation Theory
+`D = (U, C, H, B, E, O)` with scope discharge
+(`discharged_hyp_inaccessible`), attribute grammars for partial-vs-totalized
+operations (`attr_div_sound`), and capture-avoiding De Bruijn substitutions
+form one integrated mathematical language compiler. Grammaticality is
+deliberately kept distinct from provability — the separation is a
+kernel-verified theorem, not a remark (`grammatical_not_logically_valid`).
+
+### 3.4 Information Theory and Mathematical Information Sufficiency
+
+PRISM specialization (`prism_det_exposition_sufficiency`), deterministic
+semantic information preservation, constructive zero-distortion compression
+bounds (`zero_distortion_cardinality_bound`), amortized MDL dominance
+(`mdl_amortized_dominance`) with a kernel-checked overhead counterexample
+(`mdl_overhead_counterexample`), and the strict separation of statistical
+sufficiency from logical validity (`sufficiency_not_logical_validity`,
+`statistical_sufficiency_not_proof_validity`). Every result carries its
+precise hypotheses; statistical sufficiency is never presented as logical
+correctness.
+
+### 3.5 Proof Representation Complexity
+
+The vector representation cost `C(π) = (mathCost(π), adminCost(π))`
+(`MorphRepComplexity.lean`): representation-dependent administrative
+complexity, certified representation transfer
+(`certified_representation_transfer`), complexity transfer and separation
+(`admin_transfer_and_separation`, `complexity_transfer_lower_bound`), and
+context-pressure scheduling reduction. These are formal results within the
+cost model's scope; they are not extrapolated into unrestricted claims about
+the computational complexity of mathematical discovery.
+
+### 3.6 Graph Theory and Proof Scheduling
+
+Scoped dependency DAGs with explicit, implicit, and metavariable dependencies
+(`MorphScheduling.lean`): acyclicity, linear extensions,
+adjacent-transposition connectivity (`connected_by_independent_swaps`),
+antichain width bounds, scope-respecting subproof sharing, peak-live-context
+analysis, and scheduling invariance (`global_scheduling_invariance`,
+`scoped_block_scheduling_invariance`). Optimal minimum-register DAG pebbling
+is NP-hard (open obligation OB-R4-04): MORPH uses a monotone
+admissibility-preserving greedy scheduler and claims no optimal scheduling.
+
+### 3.7 Certified Translation and Independent Semantics
+
+Representation-boundary integrity, compositional semantic preservation, and
+certified translation validation with independently defined source and target
+denotations (`MorphCertValidator.lean`: `SemanticallyEquivalent`,
+`validateStmtCert_sound` and companions — semantic equivalence is a direct
+bi-implication under the independent denotation, never defined in terms of
+validation itself). The mechanized validator fragment is scalar `Nat`/`Int`/
+`Rat` arithmetic with first-order logic, quantifiers, and binder-capture
+freedom; an independently certified exact 2×2 matrix fragment
+(`MorphMatrixCert.lean`, section 4 family 11) extends certified semantics
+beyond scalars. Parser and orchestration trust boundaries remain explicit
+(section 8).
+
+### 3.8 Bidirectional Mathematical Compilation
+
+`MorphReverseSemantics.lean` and `MorphBidirectional.lean`: reverse statement
+soundness (Theorem A), proof-term decompilation soundness (Theorem B),
+non-circular semantic discourse generation (Theorem C), forward-reverse
+semantic stability (Theorem D), reverse-forward verification (Theorem E),
+semantic quotient retraction (`quotient_roundtrip_id`), and the
+non-injectivity information-loss impossibility
+(`forward_non_injective_info_loss`). Which properties are established for the
+formal models and which are enforced in the executable pipeline is
+distinguished declaration by declaration in the theorem inventory.
+
+### 3.9 Algebraic Certificate Reconstruction
+
+`MorphJustification.lean` (J1–J3) and `MorphArithmetic.lean` (J4–J5): emitted
+SOS-chain soundness, kernel-discharged chain premises, and the kernel-checked
+counterexample proving the structural fragment gate necessary; ring
+normal-form chain soundness (J4, axiom-free) and the integer difference
+certificate family (J5, `[propext, Quot.sound]`). Reconstructed derivations
+are always labeled `CERTIFIED_ALTERNATIVE_DERIVATION` — a kernel-verified
+alternative derivation is never misrepresented as recovery of the original
+tactic execution history.
+
+### 3.10 Mathematical Exposition and Compression
+
+Proof DAG sharing (`dag_sharing_sound`), sound unused-step elimination
+(Theorem F1 `elimUnused_sound`), equality-chain fusion (Theorem F2
+`eqChain_compression_sound`), exposition information sufficiency,
+mathematical traceability, dependency-ordered document generation, and the
+formalized separation between shortest and clearest representations
+(`shortest_not_clearest_tradeoff`).
 
 ---
 
-## 4. Implemented Capabilities
+## 4. Original Mathematical Contributions
+
+MORPH's contributions are constructions, definitions, propositions, and
+algorithms built on established mathematical theories (type theory, Lambek
+calculus, Montague semantics, DRT, information theory, proof complexity,
+graph algorithms). This section lists the substantive result families as
+project constructions with precise scope — not claims of literature-wide
+priority. Exact statements, assumptions, axiom dependencies, executable
+correspondences, and development provenance are inventoried in
+[docs/THEOREM_INVENTORY.md](docs/THEOREM_INVENTORY.md).
+
+1. **Representation-Boundary Integrity** — formal separation of the
+   representation layer from mathematical content
+   (`RepresentationBoundary.lean`, `SemanticIntegrity.lean`), with
+   boundary-discipline lemmas mirroring the executable security scanner.
+2. **Certified Translation Validation** — a non-circular validator
+   (`MorphCertValidator.lean`) whose semantic equivalence is an independent
+   bi-implication under separately defined source/target denotations,
+   executed per compiled theorem by the Lean kernel (emitted `decide`
+   obligations and `_sem_equiv` theorems).
+3. **Scoped Proof Scheduling Calculus** — an admissibility calculus over
+   scoped dependency DAGs with proved scheduling invariance under adjacent
+   transpositions (`MorphScheduling.lean`).
+4. **Lambek–Montague–DRT Mathematical Language Architecture** — an integrated
+   mathematical language compiler combining noncommutative Lambek parsing,
+   Montague compositionality, DRT scope/discharge, and attribute-grammar
+   partial-operation checks (`MorphLambek.lean`, `MorphDiscourse.lean`).
+5. **Information-Theoretic Foundations of Mathematical Exposition** — PRISM
+   specialization, zero-distortion bounds, and amortized MDL dominance with
+   explicit hypotheses (`MorphInformation.lean`, `MorphBidirectional.lean`).
+6. **Proof Representation Complexity and Complexity Transfer** — the vector
+   cost model `C(π) = (mathCost, adminCost)`, certified transfer, and the
+   complexity separation lower bound (`MorphRepComplexity.lean`).
+7. **Certified Bidirectional Compilation** — Theorems A–E plus semantic
+   quotient retraction, establishing sound reverse semantics and stability of
+   the forward-reverse composition (`MorphReverseSemantics.lean`,
+   `MorphBidirectional.lean`).
+8. **Justification-Preserving Round-Trip Theory** — J1–J3: emitted-chain
+   soundness, kernel-discharged premises, and the necessity of the structural
+   fragment gate (`MorphJustification.lean`).
+9. **Arithmetic Certificate Reconstruction** — J4 ring normal-form chains
+   (axiom-free) and J5 integer difference certificates, reconstructing
+   hypothesis-free `ring`/`omega` reasoning as certified alternative
+   derivations (`MorphArithmetic.lean`;
+   [docs/ROUND8_CERTIFICATE_RECONSTRUCTION.md](docs/ROUND8_CERTIFICATE_RECONSTRUCTION.md)).
+10. **Exposition Compression Theory** — sound unused-step elimination,
+    equality-chain fusion, and the formalized shortest-vs-clearest separation
+    (`MorphExpositionCompression.lean`).
+11. **Independently Certified Non-Scalar Matrix Semantics** — an exact 2×2
+    matrix fragment with its own denotation, name-erased certificates,
+    binder-capture rejection, two-environment recursive soundness, and a
+    faithful bridge to `Morph.Mat2` (`MorphMatrixCert.lean`;
+    [docs/ROUND8_NONSCALAR_CERTIFICATION.md](docs/ROUND8_NONSCALAR_CERTIFICATION.md)).
+12. **Additional Verified Contributions** — the environment-backed Mathlib
+    semantic linker (persistent version-keyed index over 504,733 theorems,
+    exact retrieval explicitly distinguished from proof construction, Round 8
+    M4); scope-preserving structured case/induction discourse with
+    kernel-verified branch composition (Round 8 M2); and the TeX
+    proof-environment frontend lowering into the shared Typed Proof IR with
+    offset-preserving diagnostic and span remapping (Round 8 M5a).
+
+### 4.1 Formalized Negative Results and Mathematical Limitations
+
+Eight negative results are kernel-verified theorems, not informal remarks.
+They are part of the mathematical contribution because they delimit exactly
+what MORPH's certification machinery can and cannot do:
+
+| # | Theorem | Module | What it rules out |
+|---|---------|--------|-------------------|
+| 1 | `grammatical_not_logically_valid` | `MorphLambek` | grammaticality implying provability |
+| 2 | `sufficiency_not_logical_validity` | `MorphInformation` | information sufficiency implying logical validity |
+| 3 | `statistical_sufficiency_not_proof_validity` | `MorphBidirectional` | statistical sufficiency as a proof-validity criterion |
+| 4 | `loose_fragment_not_inferential` (J3) | `MorphJustification` | substring-style AM-GM fragment gates (counterexample x=5, y=z=1) |
+| 5 | `mdl_overhead_counterexample` | `MorphInformation` | naive MDL dominance under encoding overhead (witness ⟨700, 100, 150, 5⟩) |
+| 6 | `shortest_not_clearest_tradeoff` | `MorphExpositionCompression` | the shortest representation being the clearest one |
+| 7 | `forward_non_injective_info_loss` | `MorphBidirectional` | complete recovery of surface history under non-injective elaboration |
+| 8 | `unsupported_never_approximated` | `MorphReverseSemantics` | silent approximation of unsupported opaque expressions |
+
+Three further limitations are documented but not formalized: NP-hardness of
+optimal minimum-register DAG pebbling (OB-R4-04), undecidability of general
+logical equivalence in `morph sync` (OB-R5-06), and specification
+underdetermination ([docs/SPECIFICATION_UNDERDETERMINATION.md](docs/SPECIFICATION_UNDERDETERMINATION.md), S5).
+Exact scope: [OPEN_OBLIGATIONS.md](OPEN_OBLIGATIONS.md).
+
+---
+
+## 5. Implemented Capabilities
 
 ### Forward Compilation (`Python / TeX / Controlled Discourse → Lean 4`)
 - Three frontends (Python proof subset, TeX theorem statements, and Lambek+DRT controlled mathematical discourse) lowering to a single SSA-style scoped Typed Proof IR.
@@ -132,7 +329,7 @@ See [docs/THEOREM_INVENTORY.md](docs/THEOREM_INVENTORY.md) and [docs/MATHEMATICA
 
 ---
 
-## 5. Toolchain Requirements & Installation
+## 6. Toolchain Requirements & Installation
 
 - **Python**: Python 3.11+ (tested on Python `3.14.2`, standard library only — zero external Python packages required for deterministic operation).
 - **Lean 4**: Installed via `elan` / `lake` (standalone `lean-core` tested on Lean `v4.36.0`).
@@ -141,10 +338,10 @@ See [docs/THEOREM_INVENTORY.md](docs/THEOREM_INVENTORY.md) and [docs/MATHEMATICA
 - **Ollama (optional, strictly for LLM benchmarks)**: Local Ollama server (`127.0.0.1:11434`). Deterministic forward and reverse compilation requires **zero** LLM inference.
 
 ```bash
-# Build all 17 Lean 4 metatheory modules
+# Build all 19 Lean 4 metatheory modules
 lake build Morphed
 
-# Verify the complete Round 1–6 test suite (89 tests)
+# Verify the complete Round 1–8 test suite (243 tests)
 python3 -m unittest discover -s tests -p 'test_*.py' -v
 
 # Check CLI help
@@ -155,7 +352,7 @@ See [docs/installation.md](docs/installation.md) and [docs/quickstart.md](docs/q
 
 ---
 
-## 6. Quick-Start Examples
+## 7. Quick-Start Examples
 
 All runnable examples live under [examples/](examples/) and are verified against the live CLI.
 
@@ -193,7 +390,7 @@ All runnable examples live under [examples/](examples/) and are verified against
 
 ---
 
-## 7. Verification & Trust Model
+## 8. Verification & Trust Model
 
 MORPH enforces strict multi-stage verification and never conflates source verification with exposition correctness:
 
@@ -203,7 +400,7 @@ MORPH enforces strict multi-stage verification and never conflates source verifi
 
 ---
 
-## 8. Experimental Results Summary
+## 9. Experimental Results Summary
 
 Canonical headline benchmark numbers are **auto-generated** from machine-readable records — never hand-maintained. See the generated section below and [docs/SMALL_MODEL_RESULTS.md](docs/SMALL_MODEL_RESULTS.md). Protocol: [benchmarks/protocol.md](benchmarks/protocol.md); benchmark history: [docs/BENCHMARK_HISTORY.md](docs/BENCHMARK_HISTORY.md); model provenance: [docs/MODEL_PROVENANCE.md](docs/MODEL_PROVENANCE.md). Detailed per-round reports (methodology, confidence intervals, McNemar tests, resource caveats): [docs/ROUND4_EXPERIMENTAL_RESULTS.md](docs/ROUND4_EXPERIMENTAL_RESULTS.md), [docs/ROUND5_EXPERIMENTAL_RESULTS.md](docs/ROUND5_EXPERIMENTAL_RESULTS.md), [docs/ROUND6_LOCAL_MODEL_EXPERIMENT.md](docs/ROUND6_LOCAL_MODEL_EXPERIMENT.md), [docs/experimental_results.md](docs/experimental_results.md). All raw artifacts preserved under [benchmarks/](benchmarks/).
 
@@ -252,7 +449,7 @@ python3 benchmarks/scripts/report_benchmarks.py --check  # drift detection
 
 ---
 
-## 9. Supported Fragments & Current Limitations
+## 10. Supported Fragments & Current Limitations
 
 - **Supported**: Scalar arithmetic (`Nat`, `Int`, `Rat`, `Real`, `Complex`), exact rational/integer certificates, polynomial identities, linear/quadratic inequalities, first-order logic & quantifiers, scoped case analysis, structural induction on `Nat`, sets, matrices (`Mat2`, `Matrix`), Hilbert/normed spaces (`norm`, `inner`, `PosSemidef`, `IsSymmetric`), continuity/limits, and Curry–Howard proof terms (`And`, `Or`, `Exists`, `Classical.byCases`, `Nat.rec`, `Eq`).
 - **Not supported / open limitations**:
@@ -265,27 +462,27 @@ See [docs/limitations.md](docs/limitations.md) and [OPEN_OBLIGATIONS.md](OPEN_OB
 
 ---
 
-## 10. Repository Organization
+## 11. Repository Organization
 
 ```text
 MORPH/
 ├── README.md                    # Project overview & quick start
-├── CHANGELOG.md                 # Round 1–5 development history (v0.5.0)
+├── CHANGELOG.md                 # Round 1–8 development history (v0.6.0 published)
 ├── CONTRIBUTING.md              # Contribution & verification standards
 ├── SECURITY.md                  # Soundness & private research security policy
 ├── CITATION.cff                 # Citation metadata
 ├── PROGRESS.md                  # Chronological round-by-round progress log
 ├── OPEN_OBLIGATIONS.md          # Open formal & engineering obligations
 ├── PROOF_LEDGER.md              # Verified theorem & benchmark ledger
-├── lakefile.lean                # Lean 4 package configuration (17 modules)
+├── lakefile.lean                # Lean 4 package configuration (19 modules)
 ├── morph                        # Executable CLI entry point
 ├── src/
-│   ├── lean/                    # 17 machine-checked Lean 4 metatheory modules
+│   ├── lean/                    # 19 machine-checked Lean 4 metatheory modules
 │   └── morph/                   # Forward compiler, linguistics, semantics, information, reverse compiler & exposition
 ├── examples/                    # Runnable verified Examples A–F
-├── tests/                       # 89 regression, linguistic, reverse & adversarial tests
+├── tests/                       # 243 regression, linguistic, reverse & adversarial tests
 ├── benchmarks/                  # Controlled experiments, ablations, raw JSON & generated artifacts
-├── docs/                        # Consolidated documentation index + Round 1–6 research reports
+├── docs/                        # Consolidated documentation index + Round 1–8 research reports
 └── research/state/              # Frozen baselines (Rounds 1, 3, 4) & release verification manifest
 ```
 
@@ -293,7 +490,7 @@ Full navigation guide: [docs/DOCUMENTATION_INDEX.md](docs/DOCUMENTATION_INDEX.md
 
 ---
 
-## 11. Author & Licensing
+## 12. Author & Licensing
 
 - **Author**: Park Junhu
 - **Visibility**: This repository is published as a **public** research preview.

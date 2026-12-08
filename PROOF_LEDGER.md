@@ -314,3 +314,58 @@ Measured costs: `benchmarks/results/round08/env_index_report.json`
 `docs/ROUND8_MATHLIB_SEMANTIC_LINKER.md`. **OB-R6-03 discharged**; residual
 limits (definitions/axioms not indexed, unsafe-name theorems legacy-only,
 bounded enrichment, statement-level retrieval only) recorded in the report.
+
+## Round 8 M5a TeX Proof-Environment Frontend — Scope-Preserving Discourse Lowering (2026-12-09)
+
+M5a adds **no new metatheorems and no new Lean modules**; `lake build Morphed`
+unchanged — **19 modules, 40 jobs**, 0 errors/warnings. M5a completes the TeX
+frontend milestone started in the Round 7 plan (arms D/F activation remains
+subject to the frozen benchmark protocol).
+
+| Mechanism | Location | Role |
+|---|---|---|
+| Proof-environment locator | `src/morph/frontends/tex_frontend.py` | Theorem/lemma/proposition environment + bare `\begin{proof}`; two document shapes: (P1) theorem environment uniquely fixes name/binders/hypotheses/conclusion and the proof environment contributes steps only; (P2) proof-environment-only document whose body is a complete controlled discourse document; ambiguity/structure errors explicit (`AMBIGUOUS_TEX`, `STRUCTURE`, `UNSUPPORTED_TEX_ENV`) |
+| Line-preserving proof-line conversion | `src/morph/frontends/tex_frontend.py` (`_tex_convert_fragment`, `tex_proof_to_discourse`) | Each supported TeX proof line converts to a controlled discourse line with line numbers preserved; IR spans remap through the conversion so diagnostics point at original TeX lines; unsupported proposition forms/macros rejected explicitly (`UNSUPPORTED_PROPOSITION_FORM`, `UNSUPPORTED_TEX_MACRO`, `UNRECOGNIZED_DISCOURSE`) |
+| Statement-integrity gates | `src/morph/frontends/tex_frontend.py` | Theorem-environment vs proof-assumption conflict → `TEX_PROOF_STATEMENT_CONFLICT`; Goal line vs established theorem → `TEX_PROOF_GOAL_MISMATCH`; unreadable/empty proof body → `MISSING_CONCLUSION` (never a vacuous QED) |
+| Brace tightening | `src/morph/frontends/tex_frontend.py` | Unclosed `{` / stray `}` in proof lines → explicit `UNBALANCED_BRACES` diagnostic with source column |
+| Fragment-level certification | `src/morph/passes/tree_transducer.py` + `independent_oracle.py` | The frontend emits a `FrontendTransducerCertificate` (AST→IR De Bruijn hash; `transducer_preserves_statement`); surface-lexing TCB unchanged — OB-R4-01 remains open; no unrestricted TeX compilation claimed |
+
+Kernel-verified end-to-end evidence (real Lean 4 kernel, `verify=True`):
+AM-GM (P1 merged document), a P2 documentation proof, structural induction,
+and classical case analysis all `PROVED` with clean `axiom_audit`
+(`forbidden_axioms == []`); a two-file statement-only theorem environment +
+P2 proof document compiles `PROVED` with `statement_check.preserved`; the
+discourse-equivalence transducer certificate matches the AST→IR De Bruijn
+hash (`frontend_cert.ir_debruijn_hash == cert.ast_debruijn_hash`).
+
+Test suite: **54 M5a tests** (`tests/test_tex_proof_frontend.py`); full-suite
+collection 240 → **243** after the translator fix below. Report:
+`docs/ROUND8_TEX_PROOF_FRONTEND.md`.
+
+## Round 8 Test-Infrastructure & Documentation Consolidation (2026-12-09)
+
+* **Translator test-collection fix** (`8b5f597`): `src/morph_translator.py`
+  `translate()` previously dropped assignment-only sources ("no expression
+  found"); it now collects `lets` and uses the first assignment when no
+  expression is present (the render-side `Expr.int 0` placeholder path already
+  existed). `tests/test_translator.py` rewritten as a proper `unittest.TestCase`
+  with tempfile isolation; the three original assertions preserved. The
+  only in-repo consumer of `translate` (`semantic_integrity.py`, uses `1 + 2`)
+  passes 2/2. Full-suite collection **243**.
+* **Full-suite verification** (fresh, post-consolidation tree): **243/243 OK**
+  (203.7 s); benchmark report consistency check **42/42** (exit 0);
+  `lake build Morphed` **19 modules / 40 jobs**, 0 errors/warnings.
+* **Documentation consolidation**: README §3 rewritten as a structured
+  mathematical-foundations map (10 subsections) with a new §4 Original
+  Mathematical Contributions (12 result families + formalized negative-results
+  table); `docs/THEOREM_INVENTORY.md` extended to 19 modules / 40 jobs with
+  Round 8 tables (`MorphArithmetic` J4/J5; `MorphMatrixCert`) and the
+  `morphed_type_soundness` attribution corrected to `MorphMetatheory.lean`;
+  `docs/MATHEMATICAL_FOUNDATIONS.md` gains Round 6, Round 8, and the
+  integrated-framework sections; `PROGRESS.md` gains Round 7/8 entries;
+  Round 7 manifest header metadata resolved without altering any experimental
+  observation; `benchmarks/results/round08/CORRECTIONS.md` records the M4
+  commit-amendment provenance (`b80e34c` → `b1321a8`); canonical phrasing
+  "off-the-shelf local models without MORPH-specific fine-tuning" replaces
+  "untrained local models" in live methodology/provenance documents (historical
+  round records preserved verbatim).

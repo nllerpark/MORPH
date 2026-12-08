@@ -77,7 +77,7 @@ This is **not** a claim of autonomous recursive self-improvement. In every round
   axioms (as reported for the `83e0674` baseline; raw records preserved under
   `benchmarks/results/round06/` and `research/`).
 
-### Round 7 — locally hosted Qwen development (current)
+### Round 7 — locally hosted Qwen development (completed — frozen baseline)
 
 - **Development model**: locally hosted `qwen4:35b-a3b-mlx-bf16`, the resident
   development instance serving the active agent session.
@@ -98,18 +98,61 @@ This is **not** a claim of autonomous recursive self-improvement. In every round
   infrastructure), `cdd3647` (M0b: frozen statement reference, baseline runner,
   preflight), `90f5979` (M0c: harness fixes, qwen3.5 load-blocker record,
   crashed-pilot evidence), `ce61932` (M0d: qwen3.5 same-tag re-pull provenance,
-  chain launcher). Round 7 milestones M1–M5 (arithmetic certificate
-  reconstruction, structured case analysis/induction, non-scalar certification,
-  Mathlib semantic linker, TeX frontend parity) are in progress on top of the
-  frozen compiler baseline `1527c98`.
+  chain launcher), `5093f7e` (development-model provenance records), `14c4a76`
+  (execution-state snapshot), `5a06b51` (frozen pilot 120/120, gate passed),
+  `1cb5dcf` (tables/charts regenerated), `869ec68` (frozen full suite
+  480/480 cells, gate derived PASSED). The compiler milestones originally
+  planned as Round 7 M1–M5 (arithmetic certificate reconstruction, structured
+  case analysis/induction, non-scalar certification, Mathlib semantic linker,
+  TeX frontend parity) were executed in **Round 8** on top of the frozen
+  compiler baseline `1527c98` — see the Round 8 record below.
 - **Compiler improvements so far**: benchmark policy suites (A frozen / B
   expanding / C held-out), frozen reference suite v1 + independent statement
   reference, fail-fast baseline harness with independent statement-equivalence
   checking and axiom audits, model-provenance repair infrastructure.
-- **Verification status**: pending — the frozen pre-Round-7 small-model baseline
-  (detached job `morph-r7-baseline`) is the first Round 7 verification
-  artifact; results will be recorded under
-  `benchmarks/results/round07/baseline/`.
+- **Verification status**: **completed** — frozen pilot **120/120 cells**
+  (gate passed, `5a06b51`); frozen full suite **480/480 cells** (40 problems ×
+  3 reference models × arms A/B/C/E at compiler `1527c98`; gate derived
+  **PASSED**, `869ec68`); reports and SVG charts regenerated from
+  machine-readable records. Raw results preserved under
+  `benchmarks/results/round07/`. Arms D/F were not run (pending implementation
+  per the frozen protocol — never silently excluded). The post-hoc oracle-union
+  analysis (B∪E = 32/40 for `qwen3.5:9b`) is labeled a descriptive
+  post-hoc union, not a routing result.
+
+### Round 8 — locally hosted Qwen development (current)
+
+- **Development model**: same resident locally hosted instance as Round 7 —
+  `qwen4:35b-a3b-mlx-bf16` (Ollama, `mlx` runner; BF16; manifest digest
+  `sha256:f422421a…8b35c`; config digest `sha256:4f0ea8aa…92ad4`; M3 Ultra
+  256 GiB). Development and benchmark roles remain strictly separate: the
+  development model is never a benchmark subject.
+- **Commits**: `f1a7be3` (M1: arithmetic certificate reconstruction — OB-R6-01
+  discharged), `d86605d` (M2: structured case analysis & induction — OB-R6-02
+  discharged), `e7d5fb3` (M3: certified exact 2×2 matrix fragment — OB-R4-02
+  advanced), `b1321a8` (M4: environment-backed Mathlib semantic linker —
+  OB-R6-03 discharged; supersedes orphaned pre-amendment commit `b80e34c`,
+  see `benchmarks/results/round08/CORRECTIONS.md`), `8036ec8` (benchmark
+  reporting erratum; published to public `main` as `f9b580a`), `d3f024e`
+  (publication record), `8b9a1a3` (author & citation metadata correction),
+  `ed0795a` (M5a: TeX proof-environment frontend), `8b5f597` (translator
+  test-collection fix; suite collection 240 → 243), plus the Round 8
+  documentation-consolidation commit (README §3/§4, theorem inventory,
+  foundations, ledger, manifest resolution).
+- **Compiler improvements**: arithmetic certificate reconstruction (ring
+  normal-form chains; integer difference certificates; `MorphArithmetic.lean`
+  J4/J5); structured case analysis & genuine `Nat.rec` induction with
+  capture-avoiding named substitution; certified exact 2×2 matrix semantics
+  (`MorphMatrixCert.lean`); environment-backed Mathlib semantic linker
+  (version-keyed 504,733-theorem index); TeX proof-environment frontend (54
+  tests); benchmark-reporting erratum (valid Wilson intervals; explicit
+  failure on invalid CIs; verified complementarity analysis); author metadata
+  correction.
+- **Verification status**: `lake build Morphed` **19 modules / 40 jobs**, 0
+  errors/warnings; full regression suite **243/243 OK**; report consistency
+  check **42/42**; obligations discharged OB-R6-01 / OB-R6-02 / OB-R6-03;
+  OB-R4-02 advanced (exact 2×2 matrix instance). Consolidated `v0.7.0`
+  candidate prepared — **unpublished pending explicit author authorization**.
 
 ## 4. Prompts, receipts, and what is not preserved
 

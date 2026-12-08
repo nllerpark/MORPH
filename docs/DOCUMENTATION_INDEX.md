@@ -22,8 +22,8 @@ This index organizes MORPH's documentation across six clearly separated categori
 - [reproducibility.md](reproducibility.md) — Exact commands to reproduce Lean builds, tests, benchmarks, and TeX artifacts
 
 ## 3. Mathematical Theory & Machine-Checked Metatheory
-- [THEOREM_INVENTORY.md](THEOREM_INVENTORY.md) — Navigable inventory of all 17 Lean 4 metatheory modules, axioms, and implementation correspondence
-- [MATHEMATICAL_FOUNDATIONS.md](MATHEMATICAL_FOUNDATIONS.md) — Unified formal foundations across Rounds 1–5
+- [THEOREM_INVENTORY.md](THEOREM_INVENTORY.md) — Navigable inventory of all 19 Lean 4 metatheory modules, axioms, and implementation correspondence
+- [MATHEMATICAL_FOUNDATIONS.md](MATHEMATICAL_FOUNDATIONS.md) — Unified formal foundations across Rounds 1–8, incl. the integrated mathematical-compiler framework map
 - [PROOF_LEDGER.md](../PROOF_LEDGER.md) — Chronological ledger of all verified Lean theorems and benchmark proofs
 - [ROUND6_BIDIRECTIONAL_THEOREMS.md](ROUND6_BIDIRECTIONAL_THEOREMS.md) — Round 6 properties A–F mapping + `MorphJustification` J1–J3 (emitted-chain soundness, premise discharge, fragment-gate necessity)
 - [ROUND5_BIDIRECTIONAL_THEOREMS.md](ROUND5_BIDIRECTIONAL_THEOREMS.md) — Bidirectional Theorems A–H and quotient retraction
@@ -52,6 +52,7 @@ This index organizes MORPH's documentation across six clearly separated categori
 - [ROUND8_STRUCTURED_DISCOURSE.md](ROUND8_STRUCTURED_DISCOURSE.md) — Round 8 M2: structured case analysis & induction (OB-R6-02 discharged; 136/136 tests; struct_04/06/07 kernel round-trips)
 - [ROUND8_NONSCALAR_CERTIFICATION.md](ROUND8_NONSCALAR_CERTIFICATION.md) — Round 8 M3: certified exact 2×2 matrix fragment (OB-R4-02 advanced; 158/158 tests; 19 modules/40 jobs; kernel adversarial controls)
 - [ROUND8_MATHLIB_SEMANTIC_LINKER.md](ROUND8_MATHLIB_SEMANTIC_LINKER.md) — Round 8 M4: environment-backed Mathlib semantic linker (OB-R6-03 discharged; 172/172 tests; 504,733-theorem version-keyed index; measured costs)
+- [ROUND8_TEX_PROOF_FRONTEND.md](ROUND8_TEX_PROOF_FRONTEND.md) — Round 8 M5a: TeX proof-environment frontend (two proof shapes, line-preserving discourse lowering, statement-integrity gates, 54 tests; fragment-level certification via FrontendTransducerCertificate)
 - [ROUND5_EXPERIMENTAL_RESULTS.md](ROUND5_EXPERIMENTAL_RESULTS.md) — 104-declaration 6-arm reverse benchmark
 - [ROUND5_ABLATION_REPORT.md](ROUND5_ABLATION_REPORT.md) — Round 5 exposition compression & component ablations
 - [ROUND5_ADVERSARIAL_AUDIT.md](ROUND5_ADVERSARIAL_AUDIT.md) — 19/19 reverse-compilation adversarial mutation audit
