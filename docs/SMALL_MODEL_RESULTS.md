@@ -9,8 +9,8 @@
 | Model tag | Role | Parameters | Quantization | Installed | Rounds used |
 |---|---|---|---|---|---|
 | `llama3.1:8b` | reference_small | 8.0B | Q4_K_M | yes | 2, 3, 4 |
-| `qwen3.5:9b` | reference_small | 9.7B | Q4_K_M | yes | 3, 4, 5 |
-| `qwen3.5:4b` | available_small | not measured | Q4_K_M | yes | — |
+| `qwen3.5:9b` | reference_small | 9.7B | NVFP4 (MLX safetensors export; supersedes Q4_K_M GGUF) | yes | 3, 4, 5, 7 |
+| `qwen3.5:4b` | available_small | not measured | NVFP4 (config file_type=nvfp4; MLX safetensors export; supersedes Q4_K_M GGUF) | yes | 7 |
 | `qwen4:35b-a3b-nvfp4` | supplementary_large | not measured | NVFP4 (per tag) | **NO** | 6 |
 | `qwen4:35b-a3b-mlx-bf16` | supplementary_large | 56.8B | BF16 | yes | — |
 | `gemma4:26b` | available_large | 25.2B | Q4_K_M | yes | — |

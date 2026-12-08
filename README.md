@@ -198,8 +198,8 @@ Canonical headline benchmark numbers are **auto-generated** from machine-readabl
 | Model | Size | Quantization | Status |
 |---|---|---|---|
 | `llama3.1:8b` | 8.0B | Q4_K_M | installed |
-| `qwen3.5:9b` | 9.7B | Q4_K_M | installed |
-| `qwen3.5:4b` | not measured | Q4_K_M | installed |
+| `qwen3.5:9b` | 9.7B | NVFP4 (MLX safetensors export; supersedes Q4_K_M GGUF) | installed |
+| `qwen3.5:4b` | not measured | NVFP4 (config file_type=nvfp4; MLX safetensors export; supersedes Q4_K_M GGUF) | installed |
 
 No 1B–2B general-purpose model is installed; restoration requires an explicit tag choice (see `docs/MODEL_PROVENANCE.md`). Large models (e.g. `qwen4:35b-a3b-mlx-bf16`, `gemma4:26b`) are supplementary only and never replace the reference suite.
 
@@ -217,7 +217,9 @@ Cross-round numbers are **not** comparable: different problem sets, models, quan
 
 ### Frozen longitudinal suite v1 (Round 7+)
 
+
 `morph-reference-v1 v1.0.0`: 40 problems, 6 arms (A direct, B assisted, C Python, D TeX, E discourse, F combined). Arms D/F pending the TeX proof frontend. **No suite-v1 run executed yet** — results will be generated here with model digest + compiler commit SHA per run.
+
 
 Charts, full tables, denominators, and reproduction commands: [`docs/SMALL_MODEL_RESULTS.md`](docs/SMALL_MODEL_RESULTS.md) (auto-generated). Methodology: [`benchmarks/protocol.md`](benchmarks/protocol.md). Provenance: [`docs/MODEL_PROVENANCE.md`](docs/MODEL_PROVENANCE.md). History: [`docs/BENCHMARK_HISTORY.md`](docs/BENCHMARK_HISTORY.md).
 
