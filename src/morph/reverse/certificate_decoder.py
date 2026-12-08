@@ -32,6 +32,16 @@ from ..ast_nodes import (
 )
 from .expression_decoder import DecodedStatement
 from .lean_environment import ExtractedDeclaration
+from .normal_form import (
+    DifferenceCertificate,
+    PolynomialNormalForm,
+    linear_difference_certificate,
+    render_difference_claim,
+    render_ring_lhs_claim,
+    render_ring_rhs_claim,
+    ring_binder_types_supported,
+    ring_normal_form_pair,
+)
 from .status import ReconstructionKind
 
 
@@ -51,6 +61,12 @@ class ReconstructedCertStep:
     # (Round 6: `By theorem sq_nonneg(<sos_base>), ...` chains and `Since <field_deps>, ...`)
     sos_base: str | None = None
     field_deps: list[str] = field(default_factory=list)
+    # Machine-readable certificate data for the Round 8 normal-form / difference
+    # chains (`Have h_nf_lhs/h_nf_rhs/h_diff` discourse emission). The data is
+    # checked for consistency against the emitted claim strings by the discourse
+    # generator before any chain line is emitted.
+    normal_form_data: PolynomialNormalForm | None = None
+    difference_data: DifferenceCertificate | None = None
 
     def to_dict(self) -> dict[str, Any]:
         d: dict[str, Any] = {
@@ -66,6 +82,10 @@ class ReconstructedCertStep:
             d["sos_base"] = self.sos_base
         if self.field_deps:
             d["field_deps"] = list(self.field_deps)
+        if self.normal_form_data is not None:
+            d["normal_form_data"] = self.normal_form_data.to_dict()
+        if self.difference_data is not None:
+            d["difference_data"] = self.difference_data.to_dict()
         return d
 
 
@@ -166,6 +186,87 @@ def detect_tactic_families(proof_deps: list[str], source_snippet: str | None) ->
     return fams
 
 
+def reconstruct_statement_certificate(
+    decoded: DecodedStatement,
+) -> list[ReconstructedCertStep] | None:
+    """Statement-driven certificate reconstruction (Round 8 M1, OB-R6-01).
+
+    Attempts, in order, certificates computed directly from the decoded
+    statement (no tactic-family evidence required):
+
+    1. **Ring normal-form chain** — for a hypothesis-free equation over genuine
+       commutative-ring binders (`Int`/`Rat`/`Real`/`Complex`, or ground goals):
+       both sides are normalized to integer polynomials and the chain
+       `L = N`, `R = N`, therefore `L = R` is emitted exactly when the normal
+       forms coincide (exact coefficient comparison; Lean's `ring` is never
+       invoked).
+    2. **Linear difference certificate** — for a hypothesis-free relational
+       goal over `Int` binders: the constant difference `R - L` is computed and
+       orientation-checked against the relation (sound-but-incomplete by
+       design; a non-constant difference yields `None`).
+
+    Returns `None` when no statement-driven certificate applies. Callers keep
+    their family-driven or structural behavior in that case; `None` never means
+    "the goal is false".
+    """
+    concl = decoded.conclusion
+    if not isinstance(concl, Compare) or decoded.assumptions:
+        return None
+
+    # 1. Ring normal-form chain (equations only)
+    if concl.op == "eq" and ring_binder_types_supported(decoded.binders):
+        nform = ring_normal_form_pair(concl.left, concl.right)
+        if nform is not None:
+            return [
+                ReconstructedCertStep(
+                    step_id="c_ring_lhs",
+                    kind=ReconstructionKind.CERTIFIED_ALTERNATIVE_DERIVATION,
+                    claim=render_ring_lhs_claim(nform),
+                    justification="Expanding the left-hand side by distributivity and collecting like terms gives the canonical polynomial normal form.",
+                    normal_form_data=nform,
+                ),
+                ReconstructedCertStep(
+                    step_id="c_ring_rhs",
+                    kind=ReconstructionKind.CERTIFIED_ALTERNATIVE_DERIVATION,
+                    claim=render_ring_rhs_claim(nform),
+                    justification="Expanding the right-hand side by distributivity and collecting like terms gives the same canonical polynomial normal form.",
+                    normal_form_data=nform,
+                ),
+                ReconstructedCertStep(
+                    step_id="c_ring_final",
+                    kind=ReconstructionKind.CERTIFIED_ALTERNATIVE_DERIVATION,
+                    claim=format_prop(concl),
+                    justification="Both sides equal the same canonical normal form, so they are equal by symmetry and transitivity of equality.",
+                    cited_theorems=["Morph.Arithmetic.normal_form_chain_sound"],
+                    prop_ast=concl,
+                    normal_form_data=nform,
+                ),
+            ]
+
+    # 2. Linear difference certificate (any relation, `Int` binders)
+    dcert = linear_difference_certificate(concl, decoded.binders)
+    if dcert is not None:
+        return [
+            ReconstructedCertStep(
+                step_id="c_omega_diff",
+                kind=ReconstructionKind.CERTIFIED_ALTERNATIVE_DERIVATION,
+                claim=render_difference_claim(dcert),
+                justification=f"Computing the difference (right-hand side) - (left-hand side) and collecting like terms gives the constant {dcert.difference}.",
+                difference_data=dcert,
+            ),
+            ReconstructedCertStep(
+                step_id="c_omega_final",
+                kind=ReconstructionKind.CERTIFIED_ALTERNATIVE_DERIVATION,
+                claim=format_prop(concl),
+                justification=f"The constant difference {dcert.difference} satisfies the orientation required by the relation `{dcert.relation}`, so the difference-certificate rule yields the goal.",
+                cited_theorems=[f"Morph.Arithmetic.difference_certificate_{dcert.relation}"],
+                prop_ast=concl,
+                difference_data=dcert,
+            ),
+        ]
+    return None
+
+
 def reconstruct_tactic_certificate(
     extracted: ExtractedDeclaration,
     decoded: DecodedStatement,
@@ -254,6 +355,15 @@ def reconstruct_tactic_certificate(
 
     # 3. Polynomial ring normalization certificate
     if "ring_certificate" in fams and isinstance(concl, Compare) and concl.op == "eq":
+        # Round 8 (OB-R6-01): hypothesis-free equations over genuine
+        # commutative-ring binders are reconstructed as the explicit
+        # normal-form chain (L = N, R = N, therefore L = R), computed
+        # coefficient-wise here — Lean's `ring` is never invoked. Unsupported
+        # shapes fall back to the generic step below (honest, as before).
+        if not decoded.assumptions:
+            stmt_steps = reconstruct_statement_certificate(decoded)
+            if stmt_steps is not None:
+                return stmt_steps
         steps.append(
             ReconstructedCertStep(
                 step_id="c_ring",
@@ -282,6 +392,17 @@ def reconstruct_tactic_certificate(
             )
         )
         return steps
+
+    # 4b. Statement-driven certificate (Round 8, OB-R6-01): ring normal form
+    #     or linear difference, computed from the decoded statement itself.
+    #     Family detection alone is insufficient: kernel `proof_deps` for the
+    #     `omega` family carry no stable family marker (empirical finding,
+    #     Round 7 audit). The certificate is orientation-checked here and
+    #     honestly yields nothing when unavailable (sound-but-incomplete).
+    if isinstance(concl, Compare) and not decoded.assumptions:
+        stmt_steps = reconstruct_statement_certificate(decoded)
+        if stmt_steps is not None:
+            return stmt_steps
 
     # 5. Linear arithmetic certificate (`omega` / `linarith`)
     if "linear_omega_certificate" in fams or "grind_smt_certificate" in fams:

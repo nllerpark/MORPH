@@ -80,6 +80,8 @@ def _compress_scope(
                     branch_labels=list(st.branch_labels),
                     sos_base=st.sos_base,
                     field_deps=list(st.field_deps),
+                    normal_form_data=st.normal_form_data,
+                    difference_data=st.difference_data,
                 )
             )
         else:

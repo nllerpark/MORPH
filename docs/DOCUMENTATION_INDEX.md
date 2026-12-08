@@ -48,6 +48,7 @@ This index organizes MORPH's documentation across six clearly separated categori
 - [ROUND6_VERIFICATION.md](ROUND6_VERIFICATION.md) — Round 6 verification receipts (89/89 tests, 36 jobs, 10/10 round-trips)
 - [ROUND6_LOCAL_MODEL_EXPERIMENT.md](ROUND6_LOCAL_MODEL_EXPERIMENT.md) — Local-model self-hosting pilot (`qwen4:35b-a3b-nvfp4`, N=10, 5 arms)
 - [ROUND6_COUNTEREXAMPLES.md](ROUND6_COUNTEREXAMPLES.md) — Round 6 kernel-checked & reproduced counterexamples
+- [ROUND8_CERTIFICATE_RECONSTRUCTION.md](ROUND8_CERTIFICATE_RECONSTRUCTION.md) — Round 8 M1: arithmetic certificate reconstruction (OB-R6-01 discharged; 112/112 tests, 38 jobs, 10/10 round-trips)
 - [ROUND5_EXPERIMENTAL_RESULTS.md](ROUND5_EXPERIMENTAL_RESULTS.md) — 104-declaration 6-arm reverse benchmark
 - [ROUND5_ABLATION_REPORT.md](ROUND5_ABLATION_REPORT.md) — Round 5 exposition compression & component ablations
 - [ROUND5_ADVERSARIAL_AUDIT.md](ROUND5_ADVERSARIAL_AUDIT.md) — 19/19 reverse-compilation adversarial mutation audit

@@ -9,6 +9,9 @@ Tests:
    non-matching goals never receive fabricated intermediate claims.
 4. Adversarial: a bare `Therefore <goal>. QED.` without reconstructible steps is never
    presented as a complete derivation (explicit notes + unresolved obligations).
+   Round 8 note: the previously-incomplete omega tautology (`r6_linear_no_hyp`) now
+   carries a certified linear difference chain (M1, OB-R6-01); the bare-`Therefore`
+   guard below still applies to genuinely unreconstructible fragments.
 5. Adversarial: corrupted justification propositions are rejected (never PROVED).
 6. Adversarial: the `lean-mathlib` registry never emits MORPH-local `Morph.*` names
    (profile-mixing sorryAx-artifact fix); unresolved names fail honestly.
@@ -115,17 +118,26 @@ class TestRound6JustificationRoundTrip(unittest.TestCase):
                     "DERIVATION_NOT_EXPRESSED_IN_DISCOURSE", r.trust.unresolved_obligations
                 )
 
-    def test_05_linear_tautology_roundtrip_is_alternative_derivation(self) -> None:
-        """An omega tautology with no discourse-expressible steps still round-trips as a
-        kernel-checked alternative derivation, with the derivation gap recorded."""
+    def test_05_linear_tautology_roundtrip_is_certified_difference_chain(self) -> None:
+        """Round 8 (OB-R6-01): the omega tautology now round-trips as a kernel-checked
+        linear difference certificate chain with complete justification.
+
+        Round 6 recorded this target as an incomplete alternative derivation
+        (`DERIVATION_NOT_EXPRESSED_IN_DISCOURSE`); M1 statement-driven certificate
+        reconstruction discharges that obligation honestly. The emitted chain is a
+        `CERTIFIED_ALTERNATIVE_DERIVATION` (it is not a recovery of `omega`'s internal
+        execution history) and every claim is individually kernel-checked.
+        """
         r = self.results["r6_linear_no_hyp"]
-        self.assertFalse(r.discourse.justification_complete)
-        self.assertIn("DERIVATION_NOT_EXPRESSED_IN_DISCOURSE", r.trust.unresolved_obligations)
-        # The forward compiler may legitimately re-establish the statement by its own
-        # kernel-checked tactics (bidirectional stability, Round 6 §4E); either outcome
-        # is honest as long as the obligation is recorded.
-        if r.trust.round_trip_verified:
-            self.assertEqual(r.trust.highest_status().value, "ROUND_TRIP_VERIFIED")
+        d = r.discourse
+        self.assertIn("Have h_diff: ((n + 1) - n) = 1.", d.controlled_discourse)
+        self.assertIn("Since h_diff, h_final: n < (n + 1).", d.controlled_discourse)
+        self.assertTrue(d.justification_complete)
+        self.assertEqual(d.discourse_notes, [])
+        self.assertEqual(r.trust.unresolved_obligations, [])
+        self.assertTrue(r.trust.round_trip_verified, f"roundtrip={r.roundtrip_status}")
+        self.assertTrue(r.trust.derivation_certified)
+        self.assertEqual(r.trust.highest_status().value, "ROUND_TRIP_VERIFIED")
 
 
 @unittest.skipUnless(_MATHLIB_READY, "prebuilt local Mathlib workspace unavailable")

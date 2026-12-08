@@ -3,6 +3,17 @@
 All notable research and engineering milestones of MORPH are documented in this file.
 Versioning tracks private research milestones and does not imply production readiness or complete mathematical coverage.
 
+## [Unreleased] — Round 8 (in progress): Higher-Order Semantics & Certificate Reconstruction
+
+### M1 — Arithmetic Certificate Reconstruction (OB-R6-01 discharged, 2026-12-08)
+- **Ring normal-form chains**: hypothesis-free equations over genuine commutative-ring binders (`Int`/`Rat`/`Real`/`Complex`) now emit explicit discourse chains `Have h_nf_lhs: L = N.` / `Have h_nf_rhs: R = N.` / `Since h_nf_lhs, h_nf_rhs, h_final: L = R.`, computed by an exact integer-polynomial engine (coefficient-exact comparison; Lean's `ring` never invoked).
+- **Linear difference certificates**: hypothesis-free relational goals over `Int` binders emit `Have h_diff: (R - L) = c.` / `Since h_diff, h_final: <goal>.` with the full orientation table (`lt`/`le`/`gt`/`ge`/`eq`/`ne`); sound-but-incomplete by design (non-constant differences honestly yield no certificate).
+- **Plumbing gate**: traces whose only non-intro steps cite pure tactic plumbing (named decidability heads `Decidable.byContradiction`/`byCases`/`decide`, `of_decide_eq_true`, plus anonymous tactic-synthesized `<theorem>._proof_…` auxiliary declarations created by `omega` for `≠` goals) are superseded by statement-driven certificates when available; otherwise untouched.
+- **Integrity gates**: discourse chains emit only when machine-readable certificate data is present and consistent with claim strings and the realized goal; corrupted data falls through to the honest note path.
+- **`src/lean/MorphArithmetic.lean`** (18th module; 38 build jobs): J4 `normal_form_chain_sound` (axiom-free), J5 `difference_certificate_{lt,le,gt,ge,eq,ne}` (`[propext, Quot.sound]`).
+- **Verification**: 10/10 round-trip targets re-verified (`benchmarks/round8_roundtrip_results.json`; Round 6 results preserved); `elem_01_sq_sum`/`elem_14_int_succ_lt`/`elem_15_int_odd_ne_even` now fully justified; suite **112/112 OK** (23 new Round 8 tests); report `docs/ROUND8_CERTIFICATE_RECONSTRUCTION.md`.
+- **Honesty**: all reconstructed chain steps are `CERTIFIED_ALTERNATIVE_DERIVATION` — never an exact recovery of `ring`/`omega` internals; `Nat` binders, hypothesis-bearing goals, and resource-capped expressions are honestly excluded (boundaries documented).
+
 ## [v0.6.0] — 2026-12-07 (Round 6: Justification-Preserving Round-Trip, Trust-Boundary Closure & Local-Model Self-Hosting Pilot)
 
 ### Fixed

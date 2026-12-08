@@ -164,3 +164,39 @@ Raw results: `benchmarks/round6_roundtrip_results.json`. Test suite: 89/89 OK
 alternative derivations with `DERIVATION_NOT_EXPRESSED_IN_DISCOURSE` recorded
 (obligation OB-R6-01) — statement re-establishment and derivation fidelity are
 reported independently.
+
+## Round 8 Arithmetic Certificate Metatheory & Round-Trip Re-Verification (actual Lean 4 kernel, 2026-12-08)
+
+`lake build Morphed`: **18 modules, 38 jobs**, 0 errors/warnings. New module
+`src/lean/MorphArithmetic.lean` (M1, OB-R6-01 discharge):
+
+| Theorem | Location | Status | Kernel Axioms |
+|---|---|---|---|
+| `Morph.Arithmetic.normal_form_chain_sound` (J4) | `src/lean/MorphArithmetic.lean` | PROVED | none |
+| `Morph.Arithmetic.difference_certificate_lt` (J5) | `src/lean/MorphArithmetic.lean` | PROVED | `[propext, Quot.sound]` |
+| `Morph.Arithmetic.difference_certificate_le` (J5) | `src/lean/MorphArithmetic.lean` | PROVED | `[propext, Quot.sound]` |
+| `Morph.Arithmetic.difference_certificate_gt` (J5) | `src/lean/MorphArithmetic.lean` | PROVED | `[propext, Quot.sound]` |
+| `Morph.Arithmetic.difference_certificate_ge` (J5) | `src/lean/MorphArithmetic.lean` | PROVED | `[propext, Quot.sound]` |
+| `Morph.Arithmetic.difference_certificate_eq` (J5) | `src/lean/MorphArithmetic.lean` | PROVED | `[propext, Quot.sound]` |
+| `Morph.Arithmetic.difference_certificate_ne` (J5) | `src/lean/MorphArithmetic.lean` | PROVED | `[propext, Quot.sound]` |
+
+All 18 Lean modules contain zero `sorry`, zero `admit`, zero `sorryAx`, and zero
+custom axioms.
+
+Round 8 re-verification of the 10 Round 5 true-round-trip targets
+(`benchmarks/round8_roundtrip_results.json`; Round 6 raw results preserved
+unmodified): **10/10 `ROUND_TRIP_VERIFIED`**. M1 discharge moves the two
+OB-R6-01 targets from noted alternative derivations to fully justified chains:
+
+| Target | Profile | Highest Status | Round-Trip | Explicit Justification |
+|---|---|---|---|---|
+| `elem_01_sq_sum` | lean-mathlib | ROUND_TRIP_VERIFIED | PROVED | yes (`Have h_nf_lhs`/`Have h_nf_rhs`/`Since …, h_final` normal-form chain; OB-R6-01 discharged) |
+| `elem_14_int_succ_lt` | lean-mathlib | ROUND_TRIP_VERIFIED | PROVED | yes (`Have h_diff`/`Since h_diff, h_final` difference certificate; OB-R6-01 discharged) |
+
+The other 8 targets are unchanged from Round 6 (all `ROUND_TRIP_VERIFIED`;
+`elem_07`/`elem_11` SOS/field chains, `elem_17`/`struct_*` dependency-declared
+paths). Reconstructed chain steps are labeled `CERTIFIED_ALTERNATIVE_DERIVATION`
+— they are independently kernel-verified alternative derivations, not recoveries
+of `ring`/`omega` execution histories. Test suite: **112/112 OK** (89 established
++ 23 Round 8); Round 6 `test_05` updated to assert the now-justified difference
+chain. Report: `docs/ROUND8_CERTIFICATE_RECONSTRUCTION.md`.

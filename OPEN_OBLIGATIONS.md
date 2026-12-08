@@ -74,3 +74,14 @@ See `docs/ROUND4_REMAINING_OBLIGATIONS.md` for full details.
 16. **Undecidability of General Logical Equivalence in `morph sync` (`OB-R5-06`)**: Handled conservatively by returning `UNKNOWN` when neither exact digest, De Bruijn hash, nor structural strengthening/weakening applies.
 
 See `docs/ROUND5_REMAINING_OBLIGATIONS.md`.
+
+---
+
+## Round 6 Open Obligations (Higher-Order Semantics & Certificate Reconstruction)
+
+17. ~~**Tactic-Certificate Families Without Discourse Syntax (`OB-R6-01`)**~~ — **DISCHARGED in Round 8 (M1)**: the ring family emits an explicit normal-form chain (`Have h_nf_lhs` / `Have h_nf_rhs` / `Since h_nf_lhs, h_nf_rhs, h_final`) and the hypothesis-free omega family an explicit difference certificate (`Have h_diff` / `Since h_diff, h_final`), kernel-verified against the actual Lean 4 kernel (10/10 round-trip targets; `benchmarks/round8_roundtrip_results.json`). Mechanized support: `src/lean/MorphArithmetic.lean` (J4 axiom-free; J5 orientation family), engines in `src/morph/reverse/normal_form.py`, 23 Round 8 regression tests. Reconstructed steps are labeled `CERTIFIED_ALTERNATIVE_DERIVATION` (never an exact recovery of `ring`/`omega` internals); sound-but-incomplete boundaries documented in `docs/ROUND8_CERTIFICATE_RECONSTRUCTION.md`.
+18. **Case-Split Branch Structure in Controlled Discourse (`OB-R6-02`)**: decompiled case-split branches are disclosed via derivation notes but not yet emitted as `Consider two cases: … / Case 1 … / Case 2 …` structures with branch-scope verification. **Open** (Round 8 M2 target).
+19. **Live-Resolution Import-Candidate Coverage (`OB-R6-03`)**: `lean-mathlib` live resolution tries a small domain-mapped candidate import set; genuine Mathlib names reachable only through other imports fail honestly (`UNKNOWN_THEOREM`). **Open** (Round 8 M4 target).
+20. **Benchmark Status-Lattice Comparability (`OB-R6-04`)**: Round 6 honesty fixes intentionally shifted reported statuses; historical comparisons must account for the disclosed shift. **Open** (governs Round 8 benchmark comparisons).
+
+See `docs/ROUND6_REMAINING_OBLIGATIONS.md` for full details.

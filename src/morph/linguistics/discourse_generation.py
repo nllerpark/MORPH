@@ -15,6 +15,11 @@ from typing import Any
 
 from ..ast_nodes import Compare, format_prop
 from ..reverse.expression_decoder import DecodedStatement
+from ..reverse.normal_form import (
+    render_difference_claim,
+    render_ring_lhs_claim,
+    render_ring_rhs_claim,
+)
 from ..reverse.proof_term_decoder import DerivStep, ScopedDerivation
 from ..reverse.status import ReconstructionKind
 from .discourse_context import DRSEntity, DRSFact, DRSHypothesis, DRSScope, DiscourseRepresentation
@@ -99,6 +104,46 @@ def generate_discourse_from_derivation(
         (st for st in derivation.steps if st.rule == "classical_cases" and len(st.branches) == 2),
         None,
     )
+    ring_lhs = next((st for st in derivation.steps if st.step_id == "c_ring_lhs"), None)
+    ring_rhs = next((st for st in derivation.steps if st.step_id == "c_ring_rhs"), None)
+    ring_final = next((st for st in derivation.steps if st.step_id == "c_ring_final"), None)
+    omega_diff = next((st for st in derivation.steps if st.step_id == "c_omega_diff"), None)
+    omega_final = next((st for st in derivation.steps if st.step_id == "c_omega_final"), None)
+
+    # Round 8 (OB-R6-01): the explicit normal-form and difference chains are
+    # emitted only when the machine-readable certificate data is present AND
+    # consistent with the claim strings and the realized goal. Corrupted or
+    # mismatched data never produces a chain; it falls through to the honest
+    # note path below (an explicit integrity gate, not a formatting choice).
+    ring_chain: list[str] = []
+    if ring_lhs is not None and ring_rhs is not None and ring_final is not None:
+        nfd = ring_lhs.normal_form_data
+        if (
+            nfd is not None
+            and ring_rhs.normal_form_data == nfd
+            and ring_final.normal_form_data == nfd
+            and ring_lhs.statement == render_ring_lhs_claim(nfd)
+            and ring_rhs.statement == render_ring_rhs_claim(nfd)
+            and ring_final.statement == concl_ctrl
+        ):
+            ring_chain = [
+                f"Have h_nf_lhs: {ring_lhs.statement}.",
+                f"Have h_nf_rhs: {ring_rhs.statement}.",
+                f"Since h_nf_lhs, h_nf_rhs, h_final: {concl_ctrl}.",
+            ]
+    omega_chain: list[str] = []
+    if omega_diff is not None and omega_final is not None:
+        ddata = omega_diff.difference_data
+        if (
+            ddata is not None
+            and omega_final.difference_data == ddata
+            and omega_diff.statement == render_difference_claim(ddata)
+            and omega_final.statement == concl_ctrl
+        ):
+            omega_chain = [
+                f"Have h_diff: {omega_diff.statement}.",
+                f"Since h_diff, h_final: {concl_ctrl}.",
+            ]
 
     if comp_step is not None and decoded.conclusion is not None:
         step_lines.append(f"Certify c_eval: {concl_ctrl}.")
@@ -114,6 +159,10 @@ def generate_discourse_from_derivation(
         ]
         if nz:
             step_lines.append(f"Since {', '.join(nz)}, h_field: {field_step.statement}.")
+    elif ring_chain:
+        step_lines.extend(ring_chain)
+    elif omega_chain:
+        step_lines.extend(omega_chain)
     elif classical_step is not None:
         step_lines.append(f"Therefore {concl_ctrl}.")
         notes.append(

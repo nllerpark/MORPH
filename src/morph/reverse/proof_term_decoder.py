@@ -19,8 +19,10 @@ from .certificate_decoder import (
     ReconstructedCertStep,
     detect_tactic_families,
     extract_mathematical_lemmas,
+    reconstruct_statement_certificate,
     reconstruct_tactic_certificate,
 )
+from .normal_form import DifferenceCertificate, PolynomialNormalForm
 from .expression_decoder import DecodedStatement, LeanExprDecoder, _head_const
 from .lean_environment import ExtractedDeclaration
 from .status import ReconstructionKind
@@ -35,6 +37,18 @@ _WRAPPER_PLUMBING_HEADS = frozenset({
     "of_eq_true",
     "id",
     "congrArg",
+})
+
+# Lean decidability plumbing used by `omega`/`decide`-style closers to wrap a
+# decision procedure into a propositional argument. A trace whose ONLY non-intro
+# steps cite these carries no mathematical content beyond the underlying
+# decision procedure; the statement-driven certificate reconstruction runs
+# regardless of kernel family evidence (Round 8 M1, OB-R6-01).
+_DECIDABILITY_PLUMBING_HEADS = frozenset({
+    "Decidable.byContradiction",
+    "Decidable.byCases",
+    "Decidable.decide",
+    "of_decide_eq_true",
 })
 
 # Tactic-certificate families that `reconstruct_tactic_certificate` turns into
@@ -71,6 +85,10 @@ class DerivStep:
     # (Round 6: explicit `By theorem sq_nonneg(<sos_base>)` / `Since <field_deps>` discourse)
     sos_base: str | None = None
     field_deps: list[str] = field(default_factory=list)
+    # Machine-readable certificate data (Round 8 M1): preserved verbatim through
+    # compression so the discourse generator can re-check chain consistency.
+    normal_form_data: PolynomialNormalForm | None = None
+    difference_data: DifferenceCertificate | None = None
 
     def to_dict(self) -> dict[str, Any]:
         d: dict[str, Any] = {
@@ -91,6 +109,10 @@ class DerivStep:
             d["sos_base"] = self.sos_base
         if self.field_deps:
             d["field_deps"] = list(self.field_deps)
+        if self.normal_form_data is not None:
+            d["normal_form_data"] = self.normal_form_data.to_dict()
+        if self.difference_data is not None:
+            d["difference_data"] = self.difference_data.to_dict()
         if self.branches:
             d["branches"] = [
                 {"label": lbl, "steps": [s.to_dict() for s in br]}
@@ -292,8 +314,64 @@ class ProofTermDecompiler:
                         is_computational=cs.is_computational,
                         sos_base=cs.sos_base,
                         field_deps=list(cs.field_deps),
+                        normal_form_data=cs.normal_form_data,
+                        difference_data=cs.difference_data,
                     )
                 )
+
+        # Round 8 M1 (OB-R6-01): a structural trace whose ONLY non-intro steps cite
+        # pure decidability plumbing (e.g. `Decidable.byContradiction` around an
+        # `omega` goal) carries no mathematical content. The statement-driven
+        # certificate reconstruction runs regardless of family evidence; if it
+        # produces nothing (`None`), the original steps are left untouched.
+        def _is_tactic_plumbing_citation(cited: str) -> bool:
+            if cited in _DECIDABILITY_PLUMBING_HEADS:
+                return True
+            # Anonymous tactic-synthesized auxiliary declarations (e.g.
+            # `X._proof_1_1`, created by `omega` when closing a `≠` goal) carry no
+            # user-facing mathematical content: they are internal packaging of a
+            # decision procedure, exactly like the named plumbing heads above.
+            return cited.startswith(f"{self.extracted.name}._proof_")
+
+        non_intro = [s for s in steps if s.rule not in ("intro_var", "intro_hyp")]
+        decidability_only = bool(non_intro) and all(
+            s.rule == "apply_theorem"
+            and len(s.cited_theorems) == 1
+            and _is_tactic_plumbing_citation(s.cited_theorems[0])
+            for s in non_intro
+        )
+        if decidability_only:
+            stmt_steps = reconstruct_statement_certificate(self.decoded)
+            if stmt_steps is not None:
+                steps = [
+                    s
+                    for s in steps
+                    if s.rule in ("intro_var", "intro_hyp")
+                ]
+                for cs in stmt_steps:
+                    if cs.is_computational:
+                        self.uses_computational = True
+                    if cs.is_classical:
+                        self.uses_classical = True
+                    for t in cs.cited_theorems:
+                        self._add_cited(t)
+                    steps.append(
+                        DerivStep(
+                            step_id=cs.step_id,
+                            rule="certificate",
+                            kind=cs.kind,
+                            scope_id=0,
+                            statement=cs.claim,
+                            justification=cs.justification,
+                            cited_theorems=cs.cited_theorems,
+                            is_classical=cs.is_classical,
+                            is_computational=cs.is_computational,
+                            sos_base=cs.sos_base,
+                            field_deps=list(cs.field_deps),
+                            normal_form_data=cs.normal_form_data,
+                            difference_data=cs.difference_data,
+                        )
+                    )
 
         # Determine honest overall primary_kind
         non_intro = [s for s in steps if s.rule not in ("intro_var", "intro_hyp")]

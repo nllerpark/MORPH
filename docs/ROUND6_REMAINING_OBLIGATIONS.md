@@ -1,8 +1,9 @@
 # MORPH Round 6 — Remaining Obligations
 
 **Epistemic Status**: `OPEN OBLIGATION` ledger — updated after the Round 6
-verification runs. IDs are stable; discharged obligations are struck through
-with their discharge evidence, and Round 6 additions are numbered OB-R6-*.
+verification runs; OB-R6-01 discharged in Round 8 (M1). IDs are stable;
+discharged obligations are struck through with their discharge evidence, and
+Round 6 additions are numbered OB-R6-*.
 
 ---
 
@@ -49,15 +50,22 @@ with their discharge evidence, and Round 6 additions are numbered OB-R6-*.
 
 ## New Round 6 obligations
 
-- **OB-R6-01 — Tactic-certificate families without discourse syntax.**
-  The ring-normalization family (`ring`) and the hypothesis-free linear-arithmetic
-  family (`omega`) reconstruct honestly but have **no controlled-discourse step
-  syntax** yet: `elem_01_sq_sum` and `elem_14_int_succ_lt` pass their round-trips
-  as kernel-checked *alternative derivations* with
-  `DERIVATION_NOT_EXPRESSED_IN_DISCOURSE` recorded. Closing this requires a
-  mathematical-notation step marker (e.g. an explicit "normal-form expansion"
-  step) that does **not** transfer Lean tactic complexity into the source DSL.
-  Mitigation in place: honest notes + ledger obligations; never a vacuous QED.
+- ~~**OB-R6-01 — Tactic-certificate families without discourse syntax.**~~ —
+  **DISCHARGED in Round 8 (M1).** The ring family now emits an explicit
+  normal-form chain (`Have h_nf_lhs: L = N.` / `Have h_nf_rhs: R = N.` /
+  `Since h_nf_lhs, h_nf_rhs, h_final: L = R.`) and the hypothesis-free omega
+  family an explicit difference certificate (`Have h_diff: (R - L) = c.` /
+  `Since h_diff, h_final: <goal>.`), both kernel-verified against the actual
+  Lean 4 kernel (10/10 round-trip targets; `benchmarks/round8_roundtrip_results.json`).
+  The step markers are mathematical notation (normal-form expansion / constant
+  difference), not transferred tactic complexity. Mechanized support:
+  `src/lean/MorphArithmetic.lean` J4/J5; engines in
+  `src/morph/reverse/normal_form.py`; tests
+  `tests/test_round8_certificate_reconstruction.py`. Reconstructed steps are
+  labeled `CERTIFIED_ALTERNATIVE_DERIVATION` — never an exact recovery of
+  `ring`/`omega` internals. Sound-but-incomplete boundaries (Nat binders,
+  non-constant differences, resource caps) are documented in
+  `docs/ROUND8_CERTIFICATE_RECONSTRUCTION.md` §9.
 
 - **OB-R6-02 — Case-split branch structure in controlled discourse.**
   Decompiled `Classical.byCases`/case-split branches are disclosed via derivation
