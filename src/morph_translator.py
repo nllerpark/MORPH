@@ -52,16 +52,17 @@ def translate(source: str, out_path: Path):
     tree = ast.parse(source)
     # Assume a single expression or assignment chain
     exprs=[]
+    lets=[]
     for stmt in tree.body:
         if isinstance(stmt, ast.Expr):
             exprs.append(py_to_expr(stmt.value))
         elif isinstance(stmt, ast.Assign):
-            # build let chain
-            let = py_to_expr(stmt)
-            # attach subsequent expr as body if any
-            # for simplicity we only handle single let followed by expr
-            continue
-    # For demo take first expr
+            # build let chain; render() supplies the documented placeholder
+            # body (Expr.int 0) when a let is not followed by an expression
+            lets.append(py_to_expr(stmt))
+    # For demo take first expr; an assignment-only source yields the first let
+    if not exprs and lets:
+        exprs.append(lets[0])
     if not exprs:
         raise ValueError("no expression found")
     lean_expr = render(exprs[0])
