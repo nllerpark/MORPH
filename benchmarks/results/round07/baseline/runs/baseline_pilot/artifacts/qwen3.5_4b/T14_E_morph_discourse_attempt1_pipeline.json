@@ -31,10 +31,29 @@
       "E": [],
       "O": []
     },
-    "num_derivations": 0,
+    "num_derivations": 2,
     "anaphora": [],
     "ambiguities": [],
     "diagnostics": [
+      {
+        "code": "UNKNOWN_TYPE",
+        "severity": "error",
+        "message": "Unknown mathematical type `Nat. Assume h1: $b \\neq 0$. Goal: $\\frac{a}{b} \\cdot b = a$. Therefore Since h1, the definition of division implies $(\\frac{a}{b}) \\cdot b = a$. QED`.",
+        "span": {
+          "file": "T14_1.txt",
+          "line": 2,
+          "col": 1,
+          "end_line": 1,
+          "end_col": 1,
+          "frontend": "discourse",
+          "snippet": "Let $a, b \\in \\mathbb{Q}$ in Nat. Assume h1: $b \\neq 0$. Goal: $\\frac{a}{b} \\cdot b = a$. Therefore Since h1, the definition of division implies $(\\frac{a}{b}) \\cdot b = a$. QED."
+        },
+        "ir_node_id": null,
+        "lean_line": null,
+        "lean_message": null,
+        "repair_hint": null,
+        "details": {}
+      },
       {
         "code": "MISSING_CONCLUSION",
         "severity": "error",
@@ -69,6 +88,25 @@
   "repairs_applied": [],
   "obligations": [],
   "diagnostics": [
+    {
+      "code": "UNKNOWN_TYPE",
+      "severity": "error",
+      "message": "Unknown mathematical type `Nat. Assume h1: $b \\neq 0$. Goal: $\\frac{a}{b} \\cdot b = a$. Therefore Since h1, the definition of division implies $(\\frac{a}{b}) \\cdot b = a$. QED`.",
+      "span": {
+        "file": "T14_1.txt",
+        "line": 2,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": "Let $a, b \\in \\mathbb{Q}$ in Nat. Assume h1: $b \\neq 0$. Goal: $\\frac{a}{b} \\cdot b = a$. Therefore Since h1, the definition of division implies $(\\frac{a}{b}) \\cdot b = a$. QED."
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
     {
       "code": "MISSING_CONCLUSION",
       "severity": "error",

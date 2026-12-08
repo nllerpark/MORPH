@@ -1,1 +1,8 @@
-[API ERROR] HTTPError 500: Internal Server Error
+```discourse
+Theorem additive_inverse_existence:
+Let x in Int.
+Assume h1: True.
+Goal: exists(y, Int, x + y = 0).
+Therefore exists(y, Int, x + y = 0) by choosing y := -x and verifying x + (-x) = 0.
+QED.
+```

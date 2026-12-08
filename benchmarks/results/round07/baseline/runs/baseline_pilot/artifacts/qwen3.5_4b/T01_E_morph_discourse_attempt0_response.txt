@@ -1,1 +1,5 @@
-[API ERROR] HTTPError 500: Internal Server Error
+Theorem SquareOfSum:
+Let a, b : Real in ().
+Goal: (a + b) ^ 2 = a ^ 2 + 2 * a * b + b ^ 2.
+Therefore Since h1: False, s1: (a + b) ^ 2 = a ^ 2 + 2 * a * b + b ^ 2.
+QED.

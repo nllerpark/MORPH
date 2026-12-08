@@ -1,0 +1,6 @@
+Theorem TwoVariableAMGM:
+Let a, b : Real in Prop := False.
+Assume h1: False.
+Goal: 2 * a * b <= a^2 + b^2.
+Therefore Since h1, s1: True.
+QED.

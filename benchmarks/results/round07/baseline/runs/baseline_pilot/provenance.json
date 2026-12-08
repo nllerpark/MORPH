@@ -1,7 +1,7 @@
 {
   "run_id": "baseline_pilot",
   "stage": "pilot",
-  "started_utc": "2026-12-08T06:12:24Z",
+  "started_utc": "2026-12-08T08:07:07Z",
   "suite": {
     "path": "benchmarks/frozen/reference_suite_v1.json",
     "digest": "sha256:594dc86e9d73bd53f0921ad162111563314d5d6d95da1e14cb876283132bfff9",
@@ -12,7 +12,7 @@
     "digest": "sha256:bebf4a64ca00f2d8475224d98e1256c8f0a6bb177c68e09920d757ddf385cdea"
   },
   "compiler_commit": "1527c98a062f5a0e0c4c822db331eab72e0f5945",
-  "harness_commit": "cdd3647f6accd9e4815aec2b6aec5e70794b30ff",
+  "harness_commit": "ce61932bdcf0c1515cd4beca10e97f9ecbec759a",
   "compiler_frozen_assertion": "src/, src/lean/, tests/ identical to frozen commit at startup",
   "host": {
     "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
@@ -26,10 +26,24 @@
     "ollama_ps_at_start": [
       {
         "name": "qwen4:35b-a3b-mlx-bf16",
-        "size_vram": 127927359844,
+        "size_vram": 145041558626,
         "processor": null,
         "context_length": 1048576,
-        "expires_at": "2319-03-20T14:45:17.856043807+09:00"
+        "expires_at": "2319-03-20T16:54:14.637661807+09:00"
+      },
+      {
+        "name": "qwen3.5:9b",
+        "size_vram": 7994661348,
+        "processor": null,
+        "context_length": 32768,
+        "expires_at": "2026-12-08T17:15:37.339949+09:00"
+      },
+      {
+        "name": "qwen3.5:4b",
+        "size_vram": 4377056784,
+        "processor": null,
+        "context_length": 32768,
+        "expires_at": "2026-12-08T17:15:36.973512+09:00"
       }
     ]
   },
@@ -50,28 +64,28 @@
     {
       "tag": "qwen3.5:9b",
       "role": "reference_small",
-      "digest": "sha256:6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
-      "config_digest": "sha256:be595b49fe22012bd1f5605ec14c7ffa58331783a88a4fd8c22e5fc8ec42cf9f",
+      "digest": "sha256:d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911",
+      "config_digest": "sha256:5722a374e0a15d5fb862583dc2866284414447af80a518bd25eba2272695b7cb",
       "architecture": "qwen35",
       "parameters_total_b": 9.7,
-      "quantization": "Q4_K_M",
-      "declared_context_length": 262144,
-      "inference_backend": "Ollama local",
-      "effective_context_length": null,
-      "ollama_list_id": "6488c96fa5fa"
+      "quantization": "NVFP4 (MLX safetensors export; supersedes Q4_K_M GGUF)",
+      "declared_context_length": null,
+      "inference_backend": "Ollama local, mlx runner (MLX safetensors export)",
+      "effective_context_length": 32768,
+      "ollama_list_id": "d63f830f28d5"
     },
     {
       "tag": "qwen3.5:4b",
       "role": "available_small",
-      "digest": "sha256:2a654d98e6fba55d452b7043684e9b57a947e393bbffa62485a7aac05ee4eefd",
-      "config_digest": "sha256:de9fed2251b37295b763727a59ca35cf5cfe5c7379bc3e2104b2ce3c145aa887",
+      "digest": "sha256:7f3251fa6878a78a606bcb3c074283306e5ad2ea411a7774a9dd98a4bc7f2d13",
+      "config_digest": "sha256:2dacb491745bc7b2a481550d5b44d5737b0bde4ab1bd8f8d360d33e76a65fd3b",
       "architecture": "qwen35",
       "parameters_total_b": null,
-      "quantization": "Q4_K_M",
+      "quantization": "NVFP4 (config file_type=nvfp4; MLX safetensors export; supersedes Q4_K_M GGUF)",
       "declared_context_length": null,
-      "inference_backend": "Ollama local",
-      "effective_context_length": null,
-      "ollama_list_id": "2a654d98e6fb"
+      "inference_backend": "Ollama local, mlx runner (MLX safetensors export)",
+      "effective_context_length": 32768,
+      "ollama_list_id": "7f3251fa6878"
     }
   ],
   "controls": {
@@ -114,6 +128,6 @@
     "T35-T40 TeX statements are untyped; Nat/Int/Rat/Real canonicalizations are enumerated as frozen variants and the matched variant is recorded."
   ],
   "resource_policy": "Models run sequentially; the resident 35B development model is never unloaded or interrupted; memory and ollama ps snapshots recorded per attempt.",
-  "finished_utc": "2026-12-08T06:18:43Z",
-  "wall_total_s": 378.5
+  "finished_utc": "2026-12-08T08:15:26Z",
+  "wall_total_s": 499.1
 }

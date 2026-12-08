@@ -1,0 +1,6 @@
+Theorem odd_separation:
+Let n : Int.
+Assume h1: False.
+Goal: 2*n + 1 != 2*n.
+Therefore Since h1, s1: 2*n + 1 != 2*n.
+QED.

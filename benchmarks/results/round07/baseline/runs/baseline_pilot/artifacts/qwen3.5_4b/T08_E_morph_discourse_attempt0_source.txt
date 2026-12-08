@@ -1,0 +1,6 @@
+Theorem TwoVariableAMGM:
+Let a, b : Real in Prop := (a > 0) /\ (b > 0).
+Assume h1: a > 0 and b > 0.
+Goal: 2 * a * b <= a^2 + b^2.
+Therefore Since h1, s1: (a - b)^2 >= 0.
+QED.

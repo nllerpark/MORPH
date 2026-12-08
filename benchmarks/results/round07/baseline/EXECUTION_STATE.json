@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "purpose": "Durable execution state for the Round 7 frozen small-model baseline. Read this first after any session interruption; do not repeat completed phases.",
-  "updated_utc": "2026-12-08 (after pilot start)",
-  "phase": "pilot_running",
+  "updated_utc": "2026-12-08T08:16Z (pilot gate passed; full stage started automatically)",
+  "phase": "full_running",
   "astop_job": {
     "job_id": "morph-r7-baseline",
     "pid": 71527,
@@ -73,13 +73,41 @@
     "provenance updates (M0d)"
   ],
   "progress_snapshot": {
-    "preflight": "PASSED (40 canonical statements + variants compile, audit clean; checker unit tests ok; morph smoke ok)",
-    "pilot": "running: old crashed run preserved at runs/baseline_pilot_incomplete_20261208T080707Z; new baseline_pilot at llama3.1:8b T12 of 10-problem set; failure distribution matches old run (legitimate, not a harness regression)",
-    "full": "not started (chain runs it automatically if pilot gate passed=true)"
+    "preflight": "PASSED",
+    "pilot": "COMPLETED, gate passed=true (120/120 cells, 0 api errors, 0 unclassified); summary at runs/baseline_pilot/summary.json; committed",
+    "full": "running: runs/baseline_full/, 480 cells (40 problems x 3 models x 4 arms); ETA ~30-60 min from 08:15Z"
   },
   "observation_gap": "astop job wait/jobs return 'operation failed (Other)' as of 2026-12-08 launch; the chain is a detached process (pid 71527) writing chain_job.log independently of astop observation. Monitor via chain_job.log at phase boundaries; do not restart the job.",
   "commits_since_launch": [
     "ce61932 (M0d provenance + chain launcher)",
     "5093f7e (development-model provenance docs + README section + execution state)"
-  ]
+  ],
+  "pilot_headline": {
+    "verified_k_of_10": {
+      "llama3.1:8b": {
+        "A": 0,
+        "B": 1,
+        "C": 3,
+        "E": 2
+      },
+      "qwen3.5:9b": {
+        "A": 3,
+        "B": 4,
+        "C": 2,
+        "E": 4
+      },
+      "qwen3.5:4b": {
+        "A": 0,
+        "B": 0,
+        "C": 2,
+        "E": 0
+      }
+    },
+    "C_minus_A_pp": {
+      "llama3.1:8b": 30.0,
+      "qwen3.5:9b": -10.0,
+      "qwen3.5:4b": 20.0
+    },
+    "scaling_note": "C_minus_A by capacity order [4b, 8b, 9b] = [20, 30, -10]; hypothesis tested not assumed; small-n pilot, no superiority claim"
+  }
 }

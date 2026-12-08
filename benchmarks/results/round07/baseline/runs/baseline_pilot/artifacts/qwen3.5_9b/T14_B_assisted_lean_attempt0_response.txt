@@ -1,1 +1,6 @@
-[API ERROR] HTTPError 500: Internal Server Error
+```lean
+import Mathlib.Tactic.FieldSimp
+
+theorem right_division_cancellation (a b : ℚ) (hb : b ≠ 0) : a / b * b = a := by
+  field_simp [hb]
+```

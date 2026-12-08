@@ -28,17 +28,36 @@
   "obligations": [],
   "diagnostics": [
     {
-      "code": "NO_THEOREM_FOUND",
+      "code": "INVALID_CASE_BRANCH",
       "severity": "error",
-      "message": "No theorem function definition found in Python source.",
+      "message": "Expected `case_pos()` or `case_neg()`, got `induction`.",
+      "span": {
+        "file": "T25_1.py",
+        "line": 4,
+        "col": 9,
+        "end_line": 8,
+        "end_col": 28,
+        "frontend": "python",
+        "snippet": "with induction(x) as (k, ih):"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "MISSING_CONCLUSION",
+      "severity": "error",
+      "message": "Theorem `T25_thm` has no conclusion (`return <proposition>` or `prove(<proposition>)`).",
       "span": {
         "file": "T25_1.py",
         "line": 1,
         "col": 1,
-        "end_line": 1,
-        "end_col": 1,
+        "end_line": 8,
+        "end_col": 28,
         "frontend": "python",
-        "snippet": ""
+        "snippet": "def T25_thm() -> Prop:"
       },
       "ir_node_id": null,
       "lean_line": null,

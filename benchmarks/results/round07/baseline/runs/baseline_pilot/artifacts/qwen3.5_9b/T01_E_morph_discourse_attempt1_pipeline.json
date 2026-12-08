@@ -1,23 +1,36 @@
 {
   "status": "OPEN",
-  "theorem_name": "unknown",
+  "theorem_name": "square_of_sum",
   "frontend": "discourse",
   "profile": "lean-mathlib",
   "trust_stages": {
-    "SOURCE_VALIDATED": false,
+    "SOURCE_VALIDATED": true,
     "IR_VALIDATED": false,
     "TARGET_ELABORATED": false,
     "KERNEL_VERIFIED": false,
     "SEMANTICALLY_CERTIFIED": false,
-    "highest_stage": "UNVALIDATED"
+    "highest_stage": "SOURCE_VALIDATED"
   },
   "translation_certificate": null,
   "frontend_cert": null,
   "discourse_report": {
     "ok": false,
-    "theorem_name": null,
+    "theorem_name": "square_of_sum",
     "drs": {
-      "U": [],
+      "U": [
+        {
+          "name": "a",
+          "type": "Real",
+          "scope_id": 0,
+          "role": "binder"
+        },
+        {
+          "name": "b",
+          "type": "Real",
+          "scope_id": 0,
+          "role": "binder"
+        }
+      ],
       "C": [],
       "H": [],
       "B": [
@@ -28,25 +41,109 @@
           "active": true
         }
       ],
-      "E": [],
+      "E": [
+        {
+          "name": "h_therefore_1",
+          "prop": "((a + b) ^ 2) = (((a ^ 2) + ((2 * a) * b)) + (b ^ 2))",
+          "scope_id": 0,
+          "rule": "auto",
+          "discharged": false
+        }
+      ],
       "O": []
     },
-    "num_derivations": 0,
+    "num_derivations": 5,
     "anaphora": [],
     "ambiguities": [],
     "diagnostics": [
       {
-        "code": "MISSING_CONCLUSION",
+        "code": "LAMBEK_PARSE_ERROR",
         "severity": "error",
-        "message": "Discourse proof has no `Goal:` or `Therefore` conclusion.",
+        "message": "No Lambek lexical segmentation matched sentence: `Since h1: (a + b) ^ 2 = (a + b) * (a + b).`",
         "span": {
           "file": "T01_1.txt",
-          "line": 1,
+          "line": 4,
           "col": 1,
           "end_line": 1,
           "end_col": 1,
           "frontend": "discourse",
-          "snippet": ""
+          "snippet": "Since h1: (a + b) ^ 2 = (a + b) * (a + b)."
+        },
+        "ir_node_id": null,
+        "lean_line": null,
+        "lean_message": null,
+        "repair_hint": null,
+        "details": {}
+      },
+      {
+        "code": "LAMBEK_PARSE_ERROR",
+        "severity": "error",
+        "message": "No Lambek lexical segmentation matched sentence: `Since h2: (a + b) * (a + b) = (a * a + a * b + b * a + b * b).`",
+        "span": {
+          "file": "T01_1.txt",
+          "line": 5,
+          "col": 1,
+          "end_line": 1,
+          "end_col": 1,
+          "frontend": "discourse",
+          "snippet": "Since h2: (a + b) * (a + b) = (a * a + a * b + b * a + b * b)."
+        },
+        "ir_node_id": null,
+        "lean_line": null,
+        "lean_message": null,
+        "repair_hint": null,
+        "details": {}
+      },
+      {
+        "code": "LAMBEK_PARSE_ERROR",
+        "severity": "error",
+        "message": "No Lambek lexical segmentation matched sentence: `Since h3: a * a = a ^ 2.`",
+        "span": {
+          "file": "T01_1.txt",
+          "line": 6,
+          "col": 1,
+          "end_line": 1,
+          "end_col": 1,
+          "frontend": "discourse",
+          "snippet": "Since h3: a * a = a ^ 2."
+        },
+        "ir_node_id": null,
+        "lean_line": null,
+        "lean_message": null,
+        "repair_hint": null,
+        "details": {}
+      },
+      {
+        "code": "LAMBEK_PARSE_ERROR",
+        "severity": "error",
+        "message": "No Lambek lexical segmentation matched sentence: `Since h4: b * b = b ^ 2.`",
+        "span": {
+          "file": "T01_1.txt",
+          "line": 7,
+          "col": 1,
+          "end_line": 1,
+          "end_col": 1,
+          "frontend": "discourse",
+          "snippet": "Since h4: b * b = b ^ 2."
+        },
+        "ir_node_id": null,
+        "lean_line": null,
+        "lean_message": null,
+        "repair_hint": null,
+        "details": {}
+      },
+      {
+        "code": "LAMBEK_PARSE_ERROR",
+        "severity": "error",
+        "message": "No Lambek lexical segmentation matched sentence: `Since h5: a * b + b * a = 2 * a * b.`",
+        "span": {
+          "file": "T01_1.txt",
+          "line": 8,
+          "col": 1,
+          "end_line": 1,
+          "end_col": 1,
+          "frontend": "discourse",
+          "snippet": "Since h5: a * b + b * a = 2 * a * b."
         },
         "ir_node_id": null,
         "lean_line": null,
@@ -56,36 +153,247 @@
       }
     ]
   },
-  "attribute_eval": null,
+  "attribute_eval": {
+    "ok": true,
+    "num_nodes": 7,
+    "constraints": [],
+    "obligations": [],
+    "diagnostics": []
+  },
   "dag_compression": null,
   "context_scheduling": null,
   "complexity_profile": null,
-  "ir": null,
-  "ir_text": "",
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "square_of_sum",
+    "frontend": "discourse",
+    "uses_real": true,
+    "statement_hash": "4ce194f5af4038db0237095fa49aa0c78986013dbb1329d5a88a4788f7bc10b4",
+    "binders": [
+      {
+        "name": "a",
+        "ty": "Real"
+      },
+      {
+        "name": "b",
+        "ty": "Real"
+      }
+    ],
+    "assumptions": [],
+    "conclusion": "((a + b) ^ 2) = (((a ^ 2) + ((2 * a) * b)) + (b ^ 2))",
+    "nodes": [
+      {
+        "op": "morph.have",
+        "node_id": "have1",
+        "scope_id": 0,
+        "proof_name": "h_since_1",
+        "prop": "((a + b) ^ 2) = ((a + b) * (a + b))",
+        "rule": "auto",
+        "goal_class": "poly_eq",
+        "theorem_ref": null,
+        "theorem_args": [],
+        "witness": null,
+        "deps": [
+          "h1"
+        ]
+      },
+      {
+        "op": "morph.have",
+        "node_id": "have2",
+        "scope_id": 0,
+        "proof_name": "h_since_2",
+        "prop": "((a + b) * (a + b)) = ((((a * a) + (a * b)) + (b * a)) + (b * b))",
+        "rule": "auto",
+        "goal_class": "poly_eq",
+        "theorem_ref": null,
+        "theorem_args": [],
+        "witness": null,
+        "deps": [
+          "h2"
+        ]
+      },
+      {
+        "op": "morph.have",
+        "node_id": "have3",
+        "scope_id": 0,
+        "proof_name": "h_since_3",
+        "prop": "(a * a) = (a ^ 2)",
+        "rule": "auto",
+        "goal_class": "poly_eq",
+        "theorem_ref": null,
+        "theorem_args": [],
+        "witness": null,
+        "deps": [
+          "h3"
+        ]
+      },
+      {
+        "op": "morph.have",
+        "node_id": "have4",
+        "scope_id": 0,
+        "proof_name": "h_since_4",
+        "prop": "(b * b) = (b ^ 2)",
+        "rule": "auto",
+        "goal_class": "poly_eq",
+        "theorem_ref": null,
+        "theorem_args": [],
+        "witness": null,
+        "deps": [
+          "h4"
+        ]
+      },
+      {
+        "op": "morph.have",
+        "node_id": "have5",
+        "scope_id": 0,
+        "proof_name": "h_since_5",
+        "prop": "((a * b) + (b * a)) = ((2 * a) * b)",
+        "rule": "auto",
+        "goal_class": "poly_eq",
+        "theorem_ref": null,
+        "theorem_args": [],
+        "witness": null,
+        "deps": [
+          "h5"
+        ]
+      },
+      {
+        "op": "morph.have",
+        "node_id": "have6",
+        "scope_id": 0,
+        "proof_name": "h_therefore_6",
+        "prop": "((a + b) ^ 2) = (((a ^ 2) + ((2 * a) * b)) + (b ^ 2))",
+        "rule": "auto",
+        "goal_class": "poly_eq",
+        "theorem_ref": null,
+        "theorem_args": [],
+        "witness": null,
+        "deps": []
+      }
+    ],
+    "typeclass_constraints": [],
+    "schedule_order": [
+      "have1",
+      "have2",
+      "have3",
+      "have4",
+      "have5",
+      "have6"
+    ],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @square_of_sum(%a : Real, %b : Real) -> Proof[((a + b) ^ 2) = (((a ^ 2) + ((2 * a) * b)) + (b ^ 2))] {\n  %h_since_1 : Proof[((a + b) ^ 2) = ((a + b) * (a + b))] = morph.have<auto:poly_eq> using [%h1]\n  %h_since_2 : Proof[((a + b) * (a + b)) = ((((a * a) + (a * b)) + (b * a)) + (b * b))] = morph.have<auto:poly_eq> using [%h2]\n  %h_since_3 : Proof[(a * a) = (a ^ 2)] = morph.have<auto:poly_eq> using [%h3]\n  %h_since_4 : Proof[(b * b) = (b ^ 2)] = morph.have<auto:poly_eq> using [%h4]\n  %h_since_5 : Proof[((a * b) + (b * a)) = ((2 * a) * b)] = morph.have<auto:poly_eq> using [%h5]\n  %h_therefore_6 : Proof[((a + b) ^ 2) = (((a ^ 2) + ((2 * a) * b)) + (b ^ 2))] = morph.have<auto:poly_eq>\n}",
   "lean_code": "",
   "lean_file": null,
-  "statement_check": null,
+  "statement_check": {
+    "preserved": true,
+    "statement_hash": "4ce194f5af4038db0237095fa49aa0c78986013dbb1329d5a88a4788f7bc10b4",
+    "proof_hash": "4ce194f5af4038db0237095fa49aa0c78986013dbb1329d5a88a4788f7bc10b4",
+    "discrepancies": [],
+    "semantic_note": "Exact alpha-canonical AST equivalence verified.",
+    "elaborated_lean_type": null,
+    "independent_audit_passed": false,
+    "equivalence_certified": false,
+    "hazards": []
+  },
   "axiom_audit": null,
   "repairs_applied": [],
   "obligations": [],
   "diagnostics": [
     {
-      "code": "MISSING_CONCLUSION",
+      "code": "MISSING_HYPOTHESIS",
       "severity": "error",
-      "message": "Discourse proof has no `Goal:` or `Therefore` conclusion.",
+      "message": "Unresolved proof dependency: hypothesis `%h1` is not defined in scope.",
       "span": {
         "file": "T01_1.txt",
-        "line": 1,
+        "line": 4,
         "col": 1,
         "end_line": 1,
         "end_col": 1,
         "frontend": "discourse",
-        "snippet": ""
+        "snippet": "Since h1: (a + b) ^ 2 = (a + b) * (a + b)."
       },
-      "ir_node_id": null,
+      "ir_node_id": "have1",
       "lean_line": null,
       "lean_message": null,
-      "repair_hint": null,
+      "repair_hint": "Introduce `%h1` via `assume(...)` or `have(...)` before referencing it.",
+      "details": {}
+    },
+    {
+      "code": "MISSING_HYPOTHESIS",
+      "severity": "error",
+      "message": "Unresolved proof dependency: hypothesis `%h2` is not defined in scope.",
+      "span": {
+        "file": "T01_1.txt",
+        "line": 5,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": "Since h2: (a + b) * (a + b) = (a * a + a * b + b * a + b * b)."
+      },
+      "ir_node_id": "have2",
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Introduce `%h2` via `assume(...)` or `have(...)` before referencing it.",
+      "details": {}
+    },
+    {
+      "code": "MISSING_HYPOTHESIS",
+      "severity": "error",
+      "message": "Unresolved proof dependency: hypothesis `%h3` is not defined in scope.",
+      "span": {
+        "file": "T01_1.txt",
+        "line": 6,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": "Since h3: a * a = a ^ 2."
+      },
+      "ir_node_id": "have3",
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Introduce `%h3` via `assume(...)` or `have(...)` before referencing it.",
+      "details": {}
+    },
+    {
+      "code": "MISSING_HYPOTHESIS",
+      "severity": "error",
+      "message": "Unresolved proof dependency: hypothesis `%h4` is not defined in scope.",
+      "span": {
+        "file": "T01_1.txt",
+        "line": 7,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": "Since h4: b * b = b ^ 2."
+      },
+      "ir_node_id": "have4",
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Introduce `%h4` via `assume(...)` or `have(...)` before referencing it.",
+      "details": {}
+    },
+    {
+      "code": "MISSING_HYPOTHESIS",
+      "severity": "error",
+      "message": "Unresolved proof dependency: hypothesis `%h5` is not defined in scope.",
+      "span": {
+        "file": "T01_1.txt",
+        "line": 8,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": "Since h5: a * b + b * a = 2 * a * b."
+      },
+      "ir_node_id": "have5",
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Introduce `%h5` via `assume(...)` or `have(...)` before referencing it.",
       "details": {}
     }
   ],

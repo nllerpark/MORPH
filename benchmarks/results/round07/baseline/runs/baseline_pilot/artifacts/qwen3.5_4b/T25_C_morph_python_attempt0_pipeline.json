@@ -28,17 +28,55 @@
   "obligations": [],
   "diagnostics": [
     {
-      "code": "NO_THEOREM_FOUND",
+      "code": "INVALID_INDUCTION",
       "severity": "error",
-      "message": "No theorem function definition found in Python source.",
+      "message": "`with induction(n):` requires a bound `Nat` variable name.",
+      "span": {
+        "file": "T25_0.py",
+        "line": 2,
+        "col": 5,
+        "end_line": 10,
+        "end_col": 31,
+        "frontend": "python",
+        "snippet": "with induction(0):"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "UNSUPPORTED_PROP_CALL",
+      "severity": "error",
+      "message": "Unsupported proposition constructor `certify`.",
+      "span": {
+        "file": "T25_0.py",
+        "line": 11,
+        "col": 12,
+        "end_line": 11,
+        "end_col": 63,
+        "frontend": "python",
+        "snippet": "return certify(forall(x, Int, exists(y, Int, x + y == 0)))"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "MISSING_CONCLUSION",
+      "severity": "error",
+      "message": "Theorem `T25_thm` has no conclusion (`return <proposition>` or `prove(<proposition>)`).",
       "span": {
         "file": "T25_0.py",
         "line": 1,
         "col": 1,
-        "end_line": 1,
-        "end_col": 1,
+        "end_line": 11,
+        "end_col": 63,
         "frontend": "python",
-        "snippet": ""
+        "snippet": "def T25_thm() -> Prop:"
       },
       "ir_node_id": null,
       "lean_line": null,

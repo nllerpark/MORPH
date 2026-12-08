@@ -1,1 +1,6 @@
-[API ERROR] HTTPError 500: Internal Server Error
+```lean
+import Mathlib.Tactic.Ring
+
+theorem difference_of_squares_of_sums (a b : ℝ) : (a + b) ^ 2 - (a - b) ^ 2 = 4 * a * b := by
+  ring
+```

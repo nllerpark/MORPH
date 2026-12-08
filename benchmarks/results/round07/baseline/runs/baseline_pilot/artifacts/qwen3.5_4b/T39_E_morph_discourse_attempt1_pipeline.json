@@ -31,10 +31,86 @@
       "E": [],
       "O": []
     },
-    "num_derivations": 0,
+    "num_derivations": 6,
     "anaphora": [],
     "ambiguities": [],
     "diagnostics": [
+      {
+        "code": "UNKNOWN_TYPE",
+        "severity": "error",
+        "message": "Unknown mathematical type `Nat in Prop.         # Types: Nat, Int, Rat, Real, Prop (omit if no variables)`.",
+        "span": {
+          "file": "T39_1.txt",
+          "line": 2,
+          "col": 1,
+          "end_line": 1,
+          "end_col": 1,
+          "frontend": "discourse",
+          "snippet": "Let n : Nat in Prop.         # Types: Nat, Int, Rat, Real, Prop (omit if no variables)"
+        },
+        "ir_node_id": null,
+        "lean_line": null,
+        "lean_message": null,
+        "repair_hint": null,
+        "details": {}
+      },
+      {
+        "code": "FLOAT_IN_PROOF",
+        "severity": "error",
+        "message": "Floating-point literal `5.0` is forbidden in formal proofs; use exact integers or `Rat(p, q)`.",
+        "span": {
+          "file": "T39_1.txt",
+          "line": 3,
+          "col": 1,
+          "end_line": 1,
+          "end_col": 1,
+          "frontend": "discourse",
+          "snippet": "3 = 3 and 4 = 4 and 5 = 5.            # ONLY hypotheses stated in the theorem"
+        },
+        "ir_node_id": null,
+        "lean_line": null,
+        "lean_message": null,
+        "repair_hint": "Replace floating-point literals with exact rational expressions like `Rat(1, 2)`.",
+        "details": {}
+      },
+      {
+        "code": "FLOAT_IN_PROOF",
+        "severity": "error",
+        "message": "Floating-point literal `3.0` is forbidden in formal proofs; use exact integers or `Rat(p, q)`.",
+        "span": {
+          "file": "T39_1.txt",
+          "line": 4,
+          "col": 1,
+          "end_line": 1,
+          "end_col": 1,
+          "frontend": "discourse",
+          "snippet": "3^3 + 4^3 + 5^3 = 6^3.                 # Use ^ for power, = for equality, <=, >=, !=, and, or, implies(P,Q), exists(y,T,P)"
+        },
+        "ir_node_id": null,
+        "lean_line": null,
+        "lean_message": null,
+        "repair_hint": "Replace floating-point literals with exact rational expressions like `Rat(1, 2)`.",
+        "details": {}
+      },
+      {
+        "code": "FLOAT_IN_PROOF",
+        "severity": "error",
+        "message": "Floating-point literal `216.0` is forbidden in formal proofs; use exact integers or `Rat(p, q)`.",
+        "span": {
+          "file": "T39_1.txt",
+          "line": 5,
+          "col": 1,
+          "end_line": 1,
+          "end_col": 1,
+          "frontend": "discourse",
+          "snippet": "27 + 64 + 125 = 216.             # Or: Since h1, s1: <prop>.  /  Certify c1: <prop>"
+        },
+        "ir_node_id": null,
+        "lean_line": null,
+        "lean_message": null,
+        "repair_hint": "Replace floating-point literals with exact rational expressions like `Rat(1, 2)`.",
+        "details": {}
+      },
       {
         "code": "MISSING_CONCLUSION",
         "severity": "error",
@@ -69,6 +145,82 @@
   "repairs_applied": [],
   "obligations": [],
   "diagnostics": [
+    {
+      "code": "UNKNOWN_TYPE",
+      "severity": "error",
+      "message": "Unknown mathematical type `Nat in Prop.         # Types: Nat, Int, Rat, Real, Prop (omit if no variables)`.",
+      "span": {
+        "file": "T39_1.txt",
+        "line": 2,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": "Let n : Nat in Prop.         # Types: Nat, Int, Rat, Real, Prop (omit if no variables)"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "FLOAT_IN_PROOF",
+      "severity": "error",
+      "message": "Floating-point literal `5.0` is forbidden in formal proofs; use exact integers or `Rat(p, q)`.",
+      "span": {
+        "file": "T39_1.txt",
+        "line": 3,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": "3 = 3 and 4 = 4 and 5 = 5.            # ONLY hypotheses stated in the theorem"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Replace floating-point literals with exact rational expressions like `Rat(1, 2)`.",
+      "details": {}
+    },
+    {
+      "code": "FLOAT_IN_PROOF",
+      "severity": "error",
+      "message": "Floating-point literal `3.0` is forbidden in formal proofs; use exact integers or `Rat(p, q)`.",
+      "span": {
+        "file": "T39_1.txt",
+        "line": 4,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": "3^3 + 4^3 + 5^3 = 6^3.                 # Use ^ for power, = for equality, <=, >=, !=, and, or, implies(P,Q), exists(y,T,P)"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Replace floating-point literals with exact rational expressions like `Rat(1, 2)`.",
+      "details": {}
+    },
+    {
+      "code": "FLOAT_IN_PROOF",
+      "severity": "error",
+      "message": "Floating-point literal `216.0` is forbidden in formal proofs; use exact integers or `Rat(p, q)`.",
+      "span": {
+        "file": "T39_1.txt",
+        "line": 5,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": "27 + 64 + 125 = 216.             # Or: Since h1, s1: <prop>.  /  Certify c1: <prop>"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Replace floating-point literals with exact rational expressions like `Rat(1, 2)`.",
+      "details": {}
+    },
     {
       "code": "MISSING_CONCLUSION",
       "severity": "error",

@@ -46,5 +46,52 @@
     "F_combined_frontends": "pending_implementation"
   },
   "historical_document_claims": [],
-  "comparability": "No model-inference results recorded yet. Arms D/F blocked on the TeX proof frontend (Round 7 M5). First suite-v1 run must record model digest + compiler commit SHA per run."
+  "comparability": "No model-inference results recorded yet. Arms D/F blocked on the TeX proof frontend (Round 7 M5). First suite-v1 run must record model digest + compiler commit SHA per run.",
+  "suite_v1_runs": [
+    {
+      "run_id": "baseline_pilot",
+      "stage": "pilot",
+      "suite_id": "morph-reference-v1",
+      "suite_digest": "sha256:594dc86e9d73bd53f0921ad162111563314d5d6d95da1e14cb876283132bfff9",
+      "statements_digest": "sha256:bebf4a64ca00f2d8475224d98e1256c8f0a6bb177c68e09920d757ddf385cdea",
+      "compiler_commit": "1527c98a062f5a0e0c4c822db331eab72e0f5945",
+      "harness_commit": "ce61932bdcf0c1515cd4beca10e97f9ecbec759a",
+      "models": [
+        "llama3.1:8b",
+        "qwen3.5:9b",
+        "qwen3.5:4b"
+      ],
+      "problems_n": 10,
+      "problem_ids": [
+        "T01",
+        "T05",
+        "T08",
+        "T12",
+        "T14",
+        "T19",
+        "T25",
+        "T30",
+        "T35",
+        "T39"
+      ],
+      "arms": [
+        "A_direct_lean",
+        "B_assisted_lean",
+        "C_morph_python",
+        "E_morph_discourse"
+      ],
+      "pending_arms": [
+        "D_morph_tex",
+        "F_combined_frontends"
+      ],
+      "utc": "2026-12-08T08:07:07Z",
+      "wall_total_s": 499.1,
+      "records": "benchmarks/results/round07/baseline/runs/baseline_pilot/rows.jsonl",
+      "cells": "benchmarks/results/round07/baseline/runs/baseline_pilot/cells.jsonl",
+      "summary": "benchmarks/results/round07/baseline/runs/baseline_pilot/summary.json",
+      "provenance": "benchmarks/results/round07/baseline/runs/baseline_pilot/provenance.json",
+      "gate": "benchmarks/results/round07/baseline/runs/baseline_pilot/gate.json",
+      "gate_passed": true
+    }
+  ]
 }

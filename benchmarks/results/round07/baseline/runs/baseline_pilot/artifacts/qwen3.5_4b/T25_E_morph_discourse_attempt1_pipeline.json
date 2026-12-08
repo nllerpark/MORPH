@@ -19,7 +19,14 @@
     "drs": {
       "U": [],
       "C": [],
-      "H": [],
+      "H": [
+        {
+          "name": "h1",
+          "prop": "False",
+          "scope_id": 0,
+          "discharged": false
+        }
+      ],
       "B": [
         {
           "scope_id": 0,
@@ -31,10 +38,67 @@
       "E": [],
       "O": []
     },
-    "num_derivations": 0,
+    "num_derivations": 6,
     "anaphora": [],
     "ambiguities": [],
     "diagnostics": [
+      {
+        "code": "UNKNOWN_TYPE",
+        "severity": "error",
+        "message": "Unknown mathematical type `Int in Nat`.",
+        "span": {
+          "file": "T25_1.txt",
+          "line": 2,
+          "col": 1,
+          "end_line": 1,
+          "end_col": 1,
+          "frontend": "discourse",
+          "snippet": "Let x : Int in Nat."
+        },
+        "ir_node_id": null,
+        "lean_line": null,
+        "lean_message": null,
+        "repair_hint": null,
+        "details": {}
+      },
+      {
+        "code": "DISCOURSE_PROP_SYNTAX",
+        "severity": "error",
+        "message": "Could not parse proposition `exists(y:Int, x + y = 0)`: invalid syntax",
+        "span": {
+          "file": "T25_1.txt",
+          "line": 4,
+          "col": 1,
+          "end_line": 1,
+          "end_col": 1,
+          "frontend": "discourse",
+          "snippet": "exists(y:Int, x + y = 0)"
+        },
+        "ir_node_id": null,
+        "lean_line": null,
+        "lean_message": null,
+        "repair_hint": null,
+        "details": {}
+      },
+      {
+        "code": "DISCOURSE_PROP_SYNTAX",
+        "severity": "error",
+        "message": "Could not parse proposition `Since h1, s1: exists(y:Int, x + y = 0)`: invalid syntax",
+        "span": {
+          "file": "T25_1.txt",
+          "line": 5,
+          "col": 1,
+          "end_line": 1,
+          "end_col": 1,
+          "frontend": "discourse",
+          "snippet": "Since h1, s1: exists(y:Int, x + y = 0)"
+        },
+        "ir_node_id": null,
+        "lean_line": null,
+        "lean_message": null,
+        "repair_hint": null,
+        "details": {}
+      },
       {
         "code": "MISSING_CONCLUSION",
         "severity": "error",
@@ -69,6 +133,63 @@
   "repairs_applied": [],
   "obligations": [],
   "diagnostics": [
+    {
+      "code": "UNKNOWN_TYPE",
+      "severity": "error",
+      "message": "Unknown mathematical type `Int in Nat`.",
+      "span": {
+        "file": "T25_1.txt",
+        "line": 2,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": "Let x : Int in Nat."
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "DISCOURSE_PROP_SYNTAX",
+      "severity": "error",
+      "message": "Could not parse proposition `exists(y:Int, x + y = 0)`: invalid syntax",
+      "span": {
+        "file": "T25_1.txt",
+        "line": 4,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": "exists(y:Int, x + y = 0)"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "DISCOURSE_PROP_SYNTAX",
+      "severity": "error",
+      "message": "Could not parse proposition `Since h1, s1: exists(y:Int, x + y = 0)`: invalid syntax",
+      "span": {
+        "file": "T25_1.txt",
+        "line": 5,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": "Since h1, s1: exists(y:Int, x + y = 0)"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
     {
       "code": "MISSING_CONCLUSION",
       "severity": "error",

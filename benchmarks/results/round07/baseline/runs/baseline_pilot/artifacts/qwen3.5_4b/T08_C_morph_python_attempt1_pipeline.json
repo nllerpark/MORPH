@@ -28,17 +28,74 @@
   "obligations": [],
   "diagnostics": [
     {
-      "code": "NO_THEOREM_FOUND",
+      "code": "UNSUPPORTED_WITH",
       "severity": "error",
-      "message": "No theorem function definition found in Python source.",
+      "message": "Unsupported `with case_pos(...)` construct.",
+      "span": {
+        "file": "T08_1.py",
+        "line": 3,
+        "col": 5,
+        "end_line": 4,
+        "end_col": 46,
+        "frontend": "python",
+        "snippet": "with case_pos() as hp:"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "UNSUPPORTED_WITH",
+      "severity": "error",
+      "message": "Unsupported `with case_neg(...)` construct.",
+      "span": {
+        "file": "T08_1.py",
+        "line": 5,
+        "col": 5,
+        "end_line": 6,
+        "end_col": 47,
+        "frontend": "python",
+        "snippet": "with case_neg() as hn:"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "UNSUPPORTED_PROP_CALL",
+      "severity": "error",
+      "message": "Unsupported proposition constructor `certify`.",
+      "span": {
+        "file": "T08_1.py",
+        "line": 7,
+        "col": 12,
+        "end_line": 7,
+        "end_col": 41,
+        "frontend": "python",
+        "snippet": "return certify(2*a*b <= a**2 + b**2)"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "MISSING_CONCLUSION",
+      "severity": "error",
+      "message": "Theorem `T08_thm` has no conclusion (`return <proposition>` or `prove(<proposition>)`).",
       "span": {
         "file": "T08_1.py",
         "line": 1,
         "col": 1,
-        "end_line": 1,
-        "end_col": 1,
+        "end_line": 7,
+        "end_col": 41,
         "frontend": "python",
-        "snippet": ""
+        "snippet": "def T08_thm(a: Real, b: Real) -> Prop:"
       },
       "ir_node_id": null,
       "lean_line": null,

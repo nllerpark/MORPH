@@ -28,17 +28,55 @@
   "obligations": [],
   "diagnostics": [
     {
-      "code": "NO_THEOREM_FOUND",
+      "code": "MISSING_TYPE_ANNOTATION",
       "severity": "error",
-      "message": "No theorem function definition found in Python source.",
+      "message": "All mathematical variables must have explicit type annotations (e.g., `a: Real`, `n: Nat`).",
       "span": {
         "file": "T12_0.py",
         "line": 1,
-        "col": 1,
+        "col": 13,
         "end_line": 1,
-        "end_col": 1,
+        "end_col": 14,
         "frontend": "python",
-        "snippet": ""
+        "snippet": "def T12_thm(a, b, c: Real) -> Prop:"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Add an explicit type annotation such as `: Nat`, `: Int`, `: Rat`, `: Real`, `: Prop`, or `: Mat2[Int]`.",
+      "details": {}
+    },
+    {
+      "code": "MISSING_TYPE_ANNOTATION",
+      "severity": "error",
+      "message": "All mathematical variables must have explicit type annotations (e.g., `a: Real`, `n: Nat`).",
+      "span": {
+        "file": "T12_0.py",
+        "line": 1,
+        "col": 16,
+        "end_line": 1,
+        "end_col": 17,
+        "frontend": "python",
+        "snippet": "def T12_thm(a, b, c: Real) -> Prop:"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Add an explicit type annotation such as `: Nat`, `: Int`, `: Rat`, `: Real`, `: Prop`, or `: Mat2[Int]`.",
+      "details": {}
+    },
+    {
+      "code": "INVALID_CASE_BODY",
+      "severity": "error",
+      "message": "Inside `with case_split(...)`, use `with case_pos() as h:` and `with case_neg() as h:`.",
+      "span": {
+        "file": "T12_0.py",
+        "line": 4,
+        "col": 9,
+        "end_line": 4,
+        "end_col": 13,
+        "frontend": "python",
+        "snippet": "pass"
       },
       "ir_node_id": null,
       "lean_line": null,

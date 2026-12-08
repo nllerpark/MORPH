@@ -1,49 +1,126 @@
 {
   "status": "OPEN",
-  "theorem_name": "unknown",
+  "theorem_name": "T05_thm",
   "frontend": "python",
   "profile": "lean-mathlib",
   "trust_stages": {
-    "SOURCE_VALIDATED": false,
+    "SOURCE_VALIDATED": true,
     "IR_VALIDATED": false,
     "TARGET_ELABORATED": false,
     "KERNEL_VERIFIED": false,
     "SEMANTICALLY_CERTIFIED": false,
-    "highest_stage": "UNVALIDATED"
+    "highest_stage": "SOURCE_VALIDATED"
   },
   "translation_certificate": null,
   "frontend_cert": null,
   "discourse_report": null,
-  "attribute_eval": null,
+  "attribute_eval": {
+    "ok": true,
+    "num_nodes": 2,
+    "constraints": [],
+    "obligations": [],
+    "diagnostics": []
+  },
   "dag_compression": null,
   "context_scheduling": null,
   "complexity_profile": null,
-  "ir": null,
-  "ir_text": "",
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "T05_thm",
+    "frontend": "python",
+    "uses_real": true,
+    "statement_hash": "874e0682f91c3d3300a367495fd7e58c53235a73bba26fca986834f6e9632399",
+    "binders": [
+      {
+        "name": "a",
+        "ty": "Real"
+      },
+      {
+        "name": "b",
+        "ty": "Real"
+      }
+    ],
+    "assumptions": [],
+    "conclusion": "(((a + b) ^ 2) - ((a - b) ^ 2)) = ((4 * a) * b)",
+    "nodes": [
+      {
+        "op": "morph.have",
+        "node_id": "have1",
+        "scope_id": 0,
+        "proof_name": "h1",
+        "prop": "(((a + b) ^ 2) - ((a - b) ^ 2)) = ((4 * a) * b)",
+        "rule": "auto",
+        "goal_class": "poly_eq",
+        "theorem_ref": null,
+        "theorem_args": [],
+        "witness": null,
+        "deps": [
+          "a",
+          "b"
+        ]
+      }
+    ],
+    "typeclass_constraints": [],
+    "schedule_order": [
+      "have1"
+    ],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @T05_thm(%a : Real, %b : Real) -> Proof[(((a + b) ^ 2) - ((a - b) ^ 2)) = ((4 * a) * b)] {\n  %h1 : Proof[(((a + b) ^ 2) - ((a - b) ^ 2)) = ((4 * a) * b)] = morph.have<auto:poly_eq> using [%a, %b]\n}",
   "lean_code": "",
   "lean_file": null,
-  "statement_check": null,
+  "statement_check": {
+    "preserved": true,
+    "statement_hash": "874e0682f91c3d3300a367495fd7e58c53235a73bba26fca986834f6e9632399",
+    "proof_hash": "874e0682f91c3d3300a367495fd7e58c53235a73bba26fca986834f6e9632399",
+    "discrepancies": [],
+    "semantic_note": "Exact alpha-canonical AST equivalence verified.",
+    "elaborated_lean_type": null,
+    "independent_audit_passed": false,
+    "equivalence_certified": false,
+    "hazards": []
+  },
   "axiom_audit": null,
   "repairs_applied": [],
   "obligations": [],
   "diagnostics": [
     {
-      "code": "NO_THEOREM_FOUND",
+      "code": "MISSING_HYPOTHESIS",
       "severity": "error",
-      "message": "No theorem function definition found in Python source.",
+      "message": "Unresolved proof dependency: hypothesis `%a` is not defined in scope.",
       "span": {
         "file": "T05_0.py",
-        "line": 1,
-        "col": 1,
-        "end_line": 1,
-        "end_col": 1,
+        "line": 2,
+        "col": 5,
+        "end_line": 2,
+        "end_col": 62,
         "frontend": "python",
-        "snippet": ""
+        "snippet": "h1 = have((a + b)**2 - (a - b)**2 == 4*a*b, using=[a, b])"
       },
-      "ir_node_id": null,
+      "ir_node_id": "have1",
       "lean_line": null,
       "lean_message": null,
-      "repair_hint": null,
+      "repair_hint": "Introduce `%a` via `assume(...)` or `have(...)` before referencing it.",
+      "details": {}
+    },
+    {
+      "code": "MISSING_HYPOTHESIS",
+      "severity": "error",
+      "message": "Unresolved proof dependency: hypothesis `%b` is not defined in scope.",
+      "span": {
+        "file": "T05_0.py",
+        "line": 2,
+        "col": 5,
+        "end_line": 2,
+        "end_col": 62,
+        "frontend": "python",
+        "snippet": "h1 = have((a + b)**2 - (a - b)**2 == 4*a*b, using=[a, b])"
+      },
+      "ir_node_id": "have1",
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Introduce `%b` via `assume(...)` or `have(...)` before referencing it.",
       "details": {}
     }
   ],

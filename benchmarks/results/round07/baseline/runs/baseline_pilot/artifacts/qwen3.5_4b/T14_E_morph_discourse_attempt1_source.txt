@@ -1,0 +1,2 @@
+Theorem RightDivisionCancellation:
+Let $a, b \in \mathbb{Q}$ in Nat. Assume h1: $b \neq 0$. Goal: $\frac{a}{b} \cdot b = a$. Therefore Since h1, the definition of division implies $(\frac{a}{b}) \cdot b = a$. QED.

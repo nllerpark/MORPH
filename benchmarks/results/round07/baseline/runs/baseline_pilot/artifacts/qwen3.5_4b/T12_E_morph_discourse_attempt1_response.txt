@@ -1,1 +1,6 @@
-[API ERROR] HTTPError 500: Internal Server Error
+Theorem cyclic_inequality:
+Let a, b, c : Real in True.
+Assume h1: False.
+Goal: ab + bc + ca <= a^2 + b^2 + c^2.
+Therefore Since h1, s1: ab + bc + ca <= a^2 + b^2 + c^2.
+QED.

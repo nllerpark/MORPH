@@ -28,17 +28,55 @@
   "obligations": [],
   "diagnostics": [
     {
-      "code": "NO_THEOREM_FOUND",
+      "code": "INVALID_QUANTIFIER",
       "severity": "error",
-      "message": "No theorem function definition found in Python source.",
+      "message": "`forall(var, Type, body)` expects exactly 3 arguments.",
       "span": {
         "file": "T30_1.py",
-        "line": 1,
-        "col": 1,
-        "end_line": 1,
-        "end_col": 1,
+        "line": 2,
+        "col": 16,
+        "end_line": 2,
+        "end_col": 42,
         "frontend": "python",
-        "snippet": ""
+        "snippet": "h = assume(forall(P,Prop,Q,(P and Q)))"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "UNSUPPORTED_STATEMENT",
+      "severity": "error",
+      "message": "Unsupported Python statement `Return` in proof body.",
+      "span": {
+        "file": "T30_1.py",
+        "line": 5,
+        "col": 13,
+        "end_line": 5,
+        "end_col": 46,
+        "frontend": "python",
+        "snippet": "return have((Q and P), using=[h])"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "UNSUPPORTED_STATEMENT",
+      "severity": "error",
+      "message": "Unsupported Python statement `Return` in proof body.",
+      "span": {
+        "file": "T30_1.py",
+        "line": 7,
+        "col": 13,
+        "end_line": 7,
+        "end_col": 46,
+        "frontend": "python",
+        "snippet": "return have((Q and P), using=[h])"
       },
       "ir_node_id": null,
       "lean_line": null,

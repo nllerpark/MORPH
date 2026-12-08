@@ -28,17 +28,36 @@
   "obligations": [],
   "diagnostics": [
     {
-      "code": "NO_THEOREM_FOUND",
+      "code": "UNSUPPORTED_PROP",
       "severity": "error",
-      "message": "No theorem function definition found in Python source.",
+      "message": "Expected a mathematical proposition, got `Constant`.",
       "span": {
         "file": "T35_1.py",
-        "line": 1,
-        "col": 1,
-        "end_line": 1,
-        "end_col": 1,
+        "line": 2,
+        "col": 18,
+        "end_line": 2,
+        "end_col": 19,
         "frontend": "python",
-        "snippet": ""
+        "snippet": "h1 = certify(9)"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "UNSUPPORTED_PROP",
+      "severity": "error",
+      "message": "Expected a mathematical proposition, got `Constant`.",
+      "span": {
+        "file": "T35_1.py",
+        "line": 3,
+        "col": 18,
+        "end_line": 3,
+        "end_col": 20,
+        "frontend": "python",
+        "snippet": "h2 = certify(16)"
       },
       "ir_node_id": null,
       "lean_line": null,

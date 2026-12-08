@@ -1,1 +1,11 @@
-[API ERROR] HTTPError 500: Internal Server Error
+```discourse
+Theorem cyclic_inequality:
+Let a, b, c in Real.
+Assume h1: True.
+Goal: ab + bc + ca <= a^2 + b^2 + c^2.
+Since (a - b)^2 >= 0 and (b - c)^2 >= 0 and (c - a)^2 >= 0, we have (a - b)^2 + (b - c)^2 + (c - a)^2 >= 0.
+Expanding the squares yields 2(a^2 + b^2 + c^2) - 2(ab + bc + ca) >= 0.
+Dividing by 2 gives a^2 + b^2 + c^2 - (ab + bc + ca) >= 0.
+Therefore ab + bc + ca <= a^2 + b^2 + c^2.
+QED.
+```

@@ -30,53 +30,15 @@
     {
       "code": "UNSUPPORTED_PROP",
       "severity": "error",
-      "message": "Expected a mathematical proposition, got `List`.",
+      "message": "Expected a mathematical proposition, got `Lambda`.",
       "span": {
         "file": "T08_0.py",
         "line": 4,
-        "col": 40,
+        "col": 46,
         "end_line": 4,
-        "end_col": 47,
+        "end_col": 58,
         "frontend": "python",
-        "snippet": "with case_split(a * b >= 0, proves=[h, h1]):"
-      },
-      "ir_node_id": null,
-      "lean_line": null,
-      "lean_message": null,
-      "repair_hint": null,
-      "details": {}
-    },
-    {
-      "code": "UNSUPPORTED_STATEMENT",
-      "severity": "error",
-      "message": "Unsupported Python statement `Return` in proof body.",
-      "span": {
-        "file": "T08_0.py",
-        "line": 8,
-        "col": 13,
-        "end_line": 8,
-        "end_col": 29,
-        "frontend": "python",
-        "snippet": "return h2 and h3"
-      },
-      "ir_node_id": null,
-      "lean_line": null,
-      "lean_message": null,
-      "repair_hint": null,
-      "details": {}
-    },
-    {
-      "code": "UNSUPPORTED_STATEMENT",
-      "severity": "error",
-      "message": "Unsupported Python statement `Return` in proof body.",
-      "span": {
-        "file": "T08_0.py",
-        "line": 13,
-        "col": 13,
-        "end_line": 13,
-        "end_col": 36,
-        "frontend": "python",
-        "snippet": "return h4 and h5 and h6"
+        "snippet": "with case_split(a == 0 or b == 0, proves=lambda: True):"
       },
       "ir_node_id": null,
       "lean_line": null,

@@ -28,17 +28,55 @@
   "obligations": [],
   "diagnostics": [
     {
-      "code": "NO_THEOREM_FOUND",
+      "code": "INVALID_DEP",
       "severity": "error",
-      "message": "No theorem function definition found in Python source.",
+      "message": "Proof dependencies must be hypothesis names.",
       "span": {
         "file": "T05_0.py",
-        "line": 1,
-        "col": 1,
-        "end_line": 1,
-        "end_col": 1,
+        "line": 2,
+        "col": 56,
+        "end_line": 2,
+        "end_col": 97,
         "frontend": "python",
-        "snippet": ""
+        "snippet": "h1 = have((a + b)**2 - (a - b)**2 == 4*a*b, using=[assume((a + b)**2 == a**2 + 2*a*b + b**2), assume((a - b)**2 == a**2 - 2*a*b + b**2)])"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "INVALID_DEP",
+      "severity": "error",
+      "message": "Proof dependencies must be hypothesis names.",
+      "span": {
+        "file": "T05_0.py",
+        "line": 2,
+        "col": 99,
+        "end_line": 2,
+        "end_col": 140,
+        "frontend": "python",
+        "snippet": "h1 = have((a + b)**2 - (a - b)**2 == 4*a*b, using=[assume((a + b)**2 == a**2 + 2*a*b + b**2), assume((a - b)**2 == a**2 - 2*a*b + b**2)])"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "UNSUPPORTED_PROP_CALL",
+      "severity": "error",
+      "message": "Unsupported proposition constructor `certify`.",
+      "span": {
+        "file": "T05_0.py",
+        "line": 5,
+        "col": 12,
+        "end_line": 5,
+        "end_col": 23,
+        "frontend": "python",
+        "snippet": "return certify(h3)"
       },
       "ir_node_id": null,
       "lean_line": null,

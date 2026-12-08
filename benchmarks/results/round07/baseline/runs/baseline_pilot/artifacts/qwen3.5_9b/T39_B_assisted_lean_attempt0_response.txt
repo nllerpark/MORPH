@@ -1,1 +1,6 @@
-[API ERROR] HTTPError 500: Internal Server Error
+```lean
+import Mathlib.Tactic
+
+theorem cube_sum_identity : 3 ^ 3 + 4 ^ 3 + 5 ^ 3 = 6 ^ 3 := by
+  norm_num
+```

@@ -1,1 +1,8 @@
-[API ERROR] HTTPError 500: Internal Server Error
+```discourse
+Theorem right_div_cancel:
+Let a, b in Rat.
+Assume h1: b != 0.
+Goal: (a / b) * b = a.
+Therefore (a / b) * b = a.
+QED.
+```

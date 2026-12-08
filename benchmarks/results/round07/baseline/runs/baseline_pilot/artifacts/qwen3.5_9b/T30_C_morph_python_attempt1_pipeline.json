@@ -1,15 +1,15 @@
 {
   "status": "OPEN",
-  "theorem_name": "unknown",
+  "theorem_name": "T30_thm",
   "frontend": "python",
   "profile": "lean-mathlib",
   "trust_stages": {
-    "SOURCE_VALIDATED": false,
+    "SOURCE_VALIDATED": true,
     "IR_VALIDATED": false,
     "TARGET_ELABORATED": false,
     "KERNEL_VERIFIED": false,
     "SEMANTICALLY_CERTIFIED": false,
-    "highest_stage": "UNVALIDATED"
+    "highest_stage": "SOURCE_VALIDATED"
   },
   "translation_certificate": null,
   "frontend_cert": null,
@@ -18,29 +18,98 @@
   "dag_compression": null,
   "context_scheduling": null,
   "complexity_profile": null,
-  "ir": null,
-  "ir_text": "",
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "T30_thm",
+    "frontend": "python",
+    "uses_real": false,
+    "statement_hash": "d6694b77045ac3ca94c060bc159f078fb53d4aeeba6e7a7d8d5b410f0d39c789",
+    "binders": [
+      {
+        "name": "P",
+        "ty": "Prop"
+      },
+      {
+        "name": "Q",
+        "ty": "Prop"
+      }
+    ],
+    "assumptions": [
+      {
+        "name": "h",
+        "prop": "(P and Q)"
+      }
+    ],
+    "conclusion": "(Q and P)",
+    "nodes": [
+      {
+        "op": "morph.have",
+        "node_id": "have1",
+        "scope_id": 0,
+        "proof_name": "h_1",
+        "prop": "Q",
+        "rule": "auto",
+        "goal_class": "logic_prop",
+        "theorem_ref": null,
+        "theorem_args": [],
+        "witness": null,
+        "deps": [
+          "h"
+        ]
+      },
+      {
+        "op": "morph.have",
+        "node_id": "have2",
+        "scope_id": 0,
+        "proof_name": "h_2",
+        "prop": "h1",
+        "rule": "auto",
+        "goal_class": "logic_prop",
+        "theorem_ref": null,
+        "theorem_args": [],
+        "witness": null,
+        "deps": [
+          "h"
+        ]
+      }
+    ],
+    "typeclass_constraints": [],
+    "schedule_order": [],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @T30_thm(%P : Prop, %Q : Prop, %h : Proof[(P and Q)]) -> Proof[(Q and P)] {\n  %h_1 : Proof[Q] = morph.have<auto:logic_prop> using [%h]\n  %h_2 : Proof[h1] = morph.have<auto:logic_prop> using [%h]\n}",
   "lean_code": "",
   "lean_file": null,
-  "statement_check": null,
+  "statement_check": {
+    "preserved": true,
+    "statement_hash": "d6694b77045ac3ca94c060bc159f078fb53d4aeeba6e7a7d8d5b410f0d39c789",
+    "proof_hash": "d6694b77045ac3ca94c060bc159f078fb53d4aeeba6e7a7d8d5b410f0d39c789",
+    "discrepancies": [],
+    "semantic_note": "Exact alpha-canonical AST equivalence verified.",
+    "elaborated_lean_type": null,
+    "independent_audit_passed": false,
+    "equivalence_certified": false,
+    "hazards": []
+  },
   "axiom_audit": null,
   "repairs_applied": [],
   "obligations": [],
   "diagnostics": [
     {
-      "code": "NO_THEOREM_FOUND",
+      "code": "UNBOUND_PROP_VAR",
       "severity": "error",
-      "message": "No theorem function definition found in Python source.",
+      "message": "Unbound propositional variable `h1`.",
       "span": {
         "file": "T30_1.py",
-        "line": 1,
-        "col": 1,
-        "end_line": 1,
-        "end_col": 1,
+        "line": 4,
+        "col": 10,
+        "end_line": 4,
+        "end_col": 12,
         "frontend": "python",
-        "snippet": ""
+        "snippet": "have(h1, P, using=[h])"
       },
-      "ir_node_id": null,
+      "ir_node_id": "have2",
       "lean_line": null,
       "lean_message": null,
       "repair_hint": null,

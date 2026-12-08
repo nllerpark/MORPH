@@ -1,78 +1,101 @@
 {
   "status": "OPEN",
-  "theorem_name": "unknown",
+  "theorem_name": "diff_sq_sum",
   "frontend": "discourse",
   "profile": "lean-mathlib",
   "trust_stages": {
-    "SOURCE_VALIDATED": false,
+    "SOURCE_VALIDATED": true,
     "IR_VALIDATED": false,
     "TARGET_ELABORATED": false,
     "KERNEL_VERIFIED": false,
     "SEMANTICALLY_CERTIFIED": false,
-    "highest_stage": "UNVALIDATED"
+    "highest_stage": "SOURCE_VALIDATED"
   },
   "translation_certificate": null,
   "frontend_cert": null,
-  "discourse_report": {
-    "ok": false,
-    "theorem_name": null,
-    "drs": {
-      "U": [],
-      "C": [],
-      "H": [],
-      "B": [
-        {
-          "scope_id": 0,
-          "kind": "root",
-          "parent_id": null,
-          "active": true
-        }
-      ],
-      "E": [],
-      "O": []
-    },
-    "num_derivations": 0,
-    "anaphora": [],
-    "ambiguities": [],
-    "diagnostics": [
-      {
-        "code": "MISSING_CONCLUSION",
-        "severity": "error",
-        "message": "Discourse proof has no `Goal:` or `Therefore` conclusion.",
-        "span": {
-          "file": "T05_0.txt",
-          "line": 1,
-          "col": 1,
-          "end_line": 1,
-          "end_col": 1,
-          "frontend": "discourse",
-          "snippet": ""
-        },
-        "ir_node_id": null,
-        "lean_line": null,
-        "lean_message": null,
-        "repair_hint": null,
-        "details": {}
-      }
-    ]
-  },
+  "discourse_report": null,
   "attribute_eval": null,
   "dag_compression": null,
   "context_scheduling": null,
   "complexity_profile": null,
-  "ir": null,
-  "ir_text": "",
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "diff_sq_sum",
+    "frontend": "discourse",
+    "uses_real": false,
+    "statement_hash": "c26dce7a8a8c5b078ab19ab5cf60ba31de5718eb50294b17e226ee01587f504e",
+    "binders": [],
+    "assumptions": [],
+    "conclusion": "(((a + b) ^ 2) - ((a - b) ^ 2)) = ((4 * a) * b)",
+    "nodes": [],
+    "typeclass_constraints": [],
+    "schedule_order": [],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @diff_sq_sum() -> Proof[(((a + b) ^ 2) - ((a - b) ^ 2)) = ((4 * a) * b)] {\n}",
   "lean_code": "",
   "lean_file": null,
-  "statement_check": null,
+  "statement_check": {
+    "preserved": false,
+    "statement_hash": "874e0682f91c3d3300a367495fd7e58c53235a73bba26fca986834f6e9632399",
+    "proof_hash": "c26dce7a8a8c5b078ab19ab5cf60ba31de5718eb50294b17e226ee01587f504e",
+    "discrepancies": [
+      "Binder count mismatch: statement declares 2, proof declares 0.",
+      "Canonical statement mismatch:\n  statement: forall a : Real, forall b : Real, (((a + b) ^ 2) - ((a - b) ^ 2)) = ((4 * a) * b)\n  proof:     (((a + b) ^ 2) - ((a - b) ^ 2)) = ((4 * a) * b)"
+    ],
+    "semantic_note": "",
+    "elaborated_lean_type": null,
+    "independent_audit_passed": false,
+    "equivalence_certified": false,
+    "hazards": []
+  },
   "axiom_audit": null,
   "repairs_applied": [],
   "obligations": [],
   "diagnostics": [
     {
-      "code": "MISSING_CONCLUSION",
+      "code": "UNKNOWN_TYPE",
       "severity": "error",
-      "message": "Discourse proof has no `Goal:` or `Therefore` conclusion.",
+      "message": "Unknown mathematical type `Real in ()`.",
+      "span": {
+        "file": "T05_0.txt",
+        "line": 2,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": "Let a, b : Real in ()."
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "DISCOURSE_PROP_SYNTAX",
+      "severity": "error",
+      "message": "Could not parse proposition `Since h1: False, s1: (a + b) ^ 2 - (a - b) ^ 2 = (a^2 + 2ab + b^2) - (a^2 - 2ab + b^2), c1: 4 * a * b`: invalid decimal literal",
+      "span": {
+        "file": "T05_0.txt",
+        "line": 4,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": "Since h1: False, s1: (a + b) ^ 2 - (a - b) ^ 2 = (a^2 + 2ab + b^2) - (a^2 - 2ab + b^2), c1: 4 * a * b"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Binder count mismatch: statement declares 2, proof declares 0.",
       "span": {
         "file": "T05_0.txt",
         "line": 1,
@@ -85,7 +108,26 @@
       "ir_node_id": null,
       "lean_line": null,
       "lean_message": null,
-      "repair_hint": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    },
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Canonical statement mismatch:\n  statement: forall a : Real, forall b : Real, (((a + b) ^ 2) - ((a - b) ^ 2)) = ((4 * a) * b)\n  proof:     (((a + b) ^ 2) - ((a - b) ^ 2)) = ((4 * a) * b)",
+      "span": {
+        "file": "T05_0.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
       "details": {}
     }
   ],

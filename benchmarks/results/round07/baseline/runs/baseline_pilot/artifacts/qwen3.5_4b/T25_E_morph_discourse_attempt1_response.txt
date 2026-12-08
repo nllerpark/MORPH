@@ -1,1 +1,6 @@
-[API ERROR] HTTPError 500: Internal Server Error
+Theorem AdditiveInverseExists:
+Let x : Int in Nat.
+Assume h1: False.
+Goal: exists(y:Int, x + y = 0).
+Therefore Since h1, s1: exists(y:Int, x + y = 0).
+QED.

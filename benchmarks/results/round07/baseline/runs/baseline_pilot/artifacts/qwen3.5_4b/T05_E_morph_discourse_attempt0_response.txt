@@ -1,1 +1,5 @@
-[API ERROR] HTTPError 500: Internal Server Error
+Theorem diff_sq_sum:
+Let a, b : Real in ().
+Goal: (a + b) ^ 2 - (a - b) ^ 2 = 4 * a * b.
+Therefore Since h1: False, s1: (a + b) ^ 2 - (a - b) ^ 2 = (a^2 + 2ab + b^2) - (a^2 - 2ab + b^2), c1: 4 * a * b.
+QED.

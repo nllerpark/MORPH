@@ -28,17 +28,17 @@
   "obligations": [],
   "diagnostics": [
     {
-      "code": "NO_THEOREM_FOUND",
+      "code": "UNSUPPORTED_WITH",
       "severity": "error",
-      "message": "No theorem function definition found in Python source.",
+      "message": "Unsupported `with case_pos(...)` construct.",
       "span": {
         "file": "T19_1.py",
-        "line": 1,
-        "col": 1,
-        "end_line": 1,
-        "end_col": 1,
+        "line": 3,
+        "col": 5,
+        "end_line": 4,
+        "end_col": 13,
         "frontend": "python",
-        "snippet": ""
+        "snippet": "with case_pos() as h_eq:"
       },
       "ir_node_id": null,
       "lean_line": null,

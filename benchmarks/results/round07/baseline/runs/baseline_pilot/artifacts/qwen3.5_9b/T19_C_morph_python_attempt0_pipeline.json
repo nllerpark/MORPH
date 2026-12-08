@@ -28,17 +28,17 @@
   "obligations": [],
   "diagnostics": [
     {
-      "code": "NO_THEOREM_FOUND",
+      "code": "INVALID_CASE_BODY",
       "severity": "error",
-      "message": "No theorem function definition found in Python source.",
+      "message": "Inside `with case_split(...)`, use `with case_pos() as h:` and `with case_neg() as h:`.",
       "span": {
         "file": "T19_0.py",
-        "line": 1,
-        "col": 1,
-        "end_line": 1,
-        "end_col": 1,
+        "line": 4,
+        "col": 9,
+        "end_line": 4,
+        "end_col": 13,
         "frontend": "python",
-        "snippet": ""
+        "snippet": "pass"
       },
       "ir_node_id": null,
       "lean_line": null,

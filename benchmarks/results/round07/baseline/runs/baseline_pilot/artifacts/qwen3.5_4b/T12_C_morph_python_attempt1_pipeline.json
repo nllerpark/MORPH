@@ -28,17 +28,36 @@
   "obligations": [],
   "diagnostics": [
     {
-      "code": "NO_THEOREM_FOUND",
+      "code": "INVALID_INDUCTION",
       "severity": "error",
-      "message": "No theorem function definition found in Python source.",
+      "message": "`with induction(n):` requires a bound `Nat` variable name.",
+      "span": {
+        "file": "T12_1.py",
+        "line": 2,
+        "col": 5,
+        "end_line": 5,
+        "end_col": 21,
+        "frontend": "python",
+        "snippet": "with induction(0):"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "MISSING_CONCLUSION",
+      "severity": "error",
+      "message": "Theorem `T12_thm` has no conclusion (`return <proposition>` or `prove(<proposition>)`).",
       "span": {
         "file": "T12_1.py",
         "line": 1,
         "col": 1,
-        "end_line": 1,
-        "end_col": 1,
+        "end_line": 5,
+        "end_col": 21,
         "frontend": "python",
-        "snippet": ""
+        "snippet": "def T12_thm(a: Real, b: Real, c: Real) -> Prop:"
       },
       "ir_node_id": null,
       "lean_line": null,

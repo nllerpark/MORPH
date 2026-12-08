@@ -1,45 +1,238 @@
 {
   "status": "OPEN",
-  "theorem_name": "unknown",
+  "theorem_name": "T14_thm",
   "frontend": "python",
   "profile": "lean-mathlib",
   "trust_stages": {
-    "SOURCE_VALIDATED": false,
-    "IR_VALIDATED": false,
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": true,
     "TARGET_ELABORATED": false,
     "KERNEL_VERIFIED": false,
     "SEMANTICALLY_CERTIFIED": false,
-    "highest_stage": "UNVALIDATED"
+    "highest_stage": "IR_VALIDATED"
   },
-  "translation_certificate": null,
-  "frontend_cert": null,
+  "translation_certificate": {
+    "supported": true,
+    "reason": "Certified within Morph.Cert arithmetic/quantifier fragment.",
+    "binder_map": [],
+    "src_lean": "(.forallP \"a\" .rat (.forallP \"b\" .rat (.impP (.rel .ne (.var \"b\") (.natLit 0)) (.rel .eq (.mul (.div (.var \"a\") (.var \"b\")) (.var \"b\")) (.var \"a\")))))",
+    "tgt_lean": "(.forallP \"a\" .rat (.forallP \"b\" .rat (.impP (.rel .ne (.var \"b\") (.ratVal (0 : Rat))) (.rel .eq (.mul (.div (.var \"a\") (.var \"b\")) (.var \"b\")) (.var \"a\")))))",
+    "cert_lean": "{ initialBinders := [], propCert := (.forallP .ratToRat (.forallP .ratToRat (.impP (.relDirect .var .natLit) (.relDirect (.mul (.div .var .var) .var) .var)))) }"
+  },
+  "frontend_cert": {
+    "frontend": "python",
+    "source_sha256": "29f9f9d00a87b653fddb4b09",
+    "ast_debruijn_hash": "dcf8baac70691f315241cc25",
+    "ir_debruijn_hash": "dcf8baac70691f315241cc25",
+    "transducer_preserves_statement": true,
+    "binder_count": 2,
+    "assumption_count": 1,
+    "tcb_boundary_note": "AST->DeBruijn->IR statement correspondence is hash-verified and backed by `MorphDiscourse.transduceProp_preserves_denotation`; character lexing in the surface frontend remains in the minimal trusted parser boundary."
+  },
   "discourse_report": null,
-  "attribute_eval": null,
-  "dag_compression": null,
-  "context_scheduling": null,
-  "complexity_profile": null,
-  "ir": null,
-  "ir_text": "",
-  "lean_code": "",
+  "attribute_eval": {
+    "ok": true,
+    "num_nodes": 2,
+    "constraints": [
+      "partial_div_nonzero(b != 0)",
+      "partial_div_nonzero(b != 0)"
+    ],
+    "obligations": [],
+    "diagnostics": []
+  },
+  "dag_compression": {
+    "nodes_before": 1,
+    "nodes_after": 1,
+    "duplicates_removed": 0,
+    "rewritten_refs": 0,
+    "reduction_ratio": 0.0,
+    "ir_bytes_before": 186,
+    "ir_bytes_after": 186
+  },
+  "context_scheduling": {
+    "peak_live_before": 0,
+    "peak_live_after": 0,
+    "peak_reduction": 0,
+    "avg_live_before": 0.0,
+    "avg_live_after": 0.0,
+    "nodes_reordered": 0,
+    "admissibility_preserved": true
+  },
+  "complexity_profile": {
+    "theorem_name": "T14_thm",
+    "math_cost": 5,
+    "source_admin_cost": 2,
+    "target_lean_admin_cost": 12,
+    "admin_transfer_ratio": 6.0,
+    "dep_depth": 1,
+    "dep_width": 1,
+    "peak_live_context": 0,
+    "avg_live_context": 0.0,
+    "total_ir_nodes": 1,
+    "have_nodes": 1,
+    "unique_subproofs": 1,
+    "source_bytes": 151,
+    "ir_bytes": 186,
+    "lean_bytes": 865,
+    "compression_ratio_bytes": 0.175,
+    "source_shannon_bits": 680.636,
+    "lean_shannon_bits": 4349.515,
+    "prism_chain": {
+      "X_source_bytes": 151,
+      "Y_canonical_ir_bytes": 186,
+      "L_lambda_lean_bytes": 865,
+      "T_tau_est_source_tokens": 29,
+      "T_tau_est_lean_tokens": 129,
+      "P_ir_nodes": 1,
+      "C_peak_live_context": 0
+    }
+  },
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "T14_thm",
+    "frontend": "python",
+    "uses_real": false,
+    "statement_hash": "61b5c723c5b73ead3adebe02a3589b29356cd72aa3fb6c2c05c26e3fabf8fd9e",
+    "binders": [
+      {
+        "name": "a",
+        "ty": "Rat"
+      },
+      {
+        "name": "b",
+        "ty": "Rat"
+      }
+    ],
+    "assumptions": [
+      {
+        "name": "h_nonzero",
+        "prop": "b != 0"
+      }
+    ],
+    "conclusion": "((a / b) * b) = a",
+    "nodes": [
+      {
+        "op": "morph.have",
+        "node_id": "have1",
+        "scope_id": 0,
+        "proof_name": "h_def",
+        "prop": "((1 / b) * b) = 1",
+        "rule": "auto",
+        "goal_class": "field_div",
+        "theorem_ref": null,
+        "theorem_args": [],
+        "witness": null,
+        "deps": [
+          "h_nonzero"
+        ]
+      }
+    ],
+    "typeclass_constraints": [],
+    "schedule_order": [
+      "have1"
+    ],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @T14_thm(%a : Rat, %b : Rat, %h_nonzero : Proof[b != 0]) -> Proof[((a / b) * b) = a] {\n  %h_def : Proof[((1 / b) * b) = 1] = morph.have<auto:field_div> using [%h_nonzero]\n}",
+  "lean_code": "-- source fingerprint: 29f9f9d00a87b653fddb4b09db906a2311cd80da0eae45d5d3b2f763356dd43b\n-- morph statement hash: 61b5c723c5b73ead3adebe02a3589b29356cd72aa3fb6c2c05c26e3fabf8fd9e\n-- morph profile: lean-mathlib\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Positivity\nimport Mathlib.Tactic.FieldSimp\nimport Mathlib.Tactic.NormNum\n\nnamespace MorphGenerated\n\ntheorem T14_thm (a : Rat) (b : Rat) (h_nonzero : (b \u2260 0)) : (((a / b) * b) = a) := by\n  have h_def : (((1 / b) * b) = 1) := by\n    field_simp <;> ring\n  nlinarith\n\n#check @T14_thm\n#print axioms T14_thm\n\ntheorem T14_thm_stmt_iff : ((\u2200 (a : Rat), (\u2200 (b : Rat), ((b \u2260 0) \u2192 (((a / b) * b) = a))))) \u2194 ((\u2200 (a : Rat), (\u2200 (b : Rat), ((b \u2260 0) \u2192 (((a / b) * b) = a))))) := by\n  first | exact Iff.rfl | rfl | (constructor <;> intro h <;> exact h)\n\nend MorphGenerated\n",
   "lean_file": null,
-  "statement_check": null,
-  "axiom_audit": null,
+  "statement_check": {
+    "preserved": true,
+    "statement_hash": "61b5c723c5b73ead3adebe02a3589b29356cd72aa3fb6c2c05c26e3fabf8fd9e",
+    "proof_hash": "61b5c723c5b73ead3adebe02a3589b29356cd72aa3fb6c2c05c26e3fabf8fd9e",
+    "discrepancies": [],
+    "semantic_note": "Exact alpha-canonical AST equivalence verified.",
+    "elaborated_lean_type": "\u2200 (a b : \u211a), b \u2260 0 \u2192 a / b * b = a",
+    "independent_audit_passed": true,
+    "equivalence_certified": false,
+    "hazards": []
+  },
+  "axiom_audit": {
+    "theorem_name": "T14_thm",
+    "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden_axioms": [
+      "sorryAx"
+    ],
+    "forbidden_tokens": [],
+    "clean": false
+  },
   "repairs_applied": [],
   "obligations": [],
   "diagnostics": [
     {
-      "code": "NO_THEOREM_FOUND",
+      "code": "LEAN_VERIFICATION_ERROR",
       "severity": "error",
-      "message": "No theorem function definition found in Python source.",
+      "message": "Formal verification failed at `close theorem goal: ((a / b) * b) = a`: linarith failed to find a contradiction",
       "span": {
         "file": "T14_0.py",
         "line": 1,
         "col": 1,
-        "end_line": 1,
-        "end_col": 1,
+        "end_line": 4,
+        "end_col": 28,
         "frontend": "python",
-        "snippet": ""
+        "snippet": "def T14_thm(a: Rat, b: Rat) -> Prop:"
       },
+      "ir_node_id": "conclusion",
+      "lean_line": 15,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: Unused tactic linter: `rfl` does nothing",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 21,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: Unused tactic linter: `(constructor <;> intro h <;> exact h)` does nothing",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 21,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: this tactic is never executed",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 21,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: this tactic is never executed",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 21,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "FORBIDDEN_AXIOM",
+      "severity": "error",
+      "message": "Soundness violation: unacceptable axioms used by `T14_thm`: sorryAx.",
+      "span": null,
       "ir_node_id": null,
       "lean_line": null,
       "lean_message": null,
@@ -47,5 +240,54 @@
       "details": {}
     }
   ],
-  "source_map": []
+  "source_map": [
+    {
+      "lean_start_line": 12,
+      "lean_end_line": 12,
+      "ir_node_id": "theorem_signature",
+      "role": "signature",
+      "source_span": {
+        "file": "T14_0.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 4,
+        "end_col": 28,
+        "frontend": "python",
+        "snippet": "def T14_thm(a: Rat, b: Rat) -> Prop:"
+      },
+      "description": "theorem T14_thm"
+    },
+    {
+      "lean_start_line": 13,
+      "lean_end_line": 14,
+      "ir_node_id": "have1",
+      "role": "have",
+      "source_span": {
+        "file": "T14_0.py",
+        "line": 3,
+        "col": 5,
+        "end_line": 3,
+        "end_col": 56,
+        "frontend": "python",
+        "snippet": "h_def = have(Rat(1, b) * b == 1, using=[h_nonzero])"
+      },
+      "description": "have h_def : ((1 / b) * b) = 1"
+    },
+    {
+      "lean_start_line": 15,
+      "lean_end_line": 15,
+      "ir_node_id": "conclusion",
+      "role": "conclusion",
+      "source_span": {
+        "file": "T14_0.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 4,
+        "end_col": 28,
+        "frontend": "python",
+        "snippet": "def T14_thm(a: Rat, b: Rat) -> Prop:"
+      },
+      "description": "close theorem goal: ((a / b) * b) = a"
+    }
+  ]
 }
