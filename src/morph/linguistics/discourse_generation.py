@@ -13,7 +13,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any
 
-from ..ast_nodes import Compare, format_prop
+from ..ast_nodes import BinOp, Compare, IntLit, Var, format_prop
+from ..semantics.substitution import subst_prop
 from ..reverse.expression_decoder import DecodedStatement
 from ..reverse.normal_form import (
     render_difference_claim,
@@ -145,6 +146,63 @@ def generate_discourse_from_derivation(
                 f"Since h_diff, h_final: {concl_ctrl}.",
             ]
 
+    # Round 8 M2 (OB-R6-02): a decoded classical case split is re-emitted as an
+    # explicit `Consider two cases:` structure whose branch conclusions are
+    # kernel-checkable obligations (the forward `auto` closer must re-prove each
+    # branch goal). The condition is the machine-checked `case_condition` PropExpr,
+    # never prose scraped from a branch label, so the emitted discourse re-parses
+    # to the same condition and the DRT scope/discharge gates apply unchanged.
+    # Branch-internal derivation traces are deliberately NOT rendered here: they
+    # carry no `prop_ast`, so collapsing them into re-derived branch obligations is
+    # the honest statement-level increment (backed by `scoped_case_split_sound`).
+    case_split_chain: list[str] = []
+    if (
+        classical_step is not None
+        and classical_step.case_condition is not None
+        and decoded.conclusion is not None
+        and len(classical_step.branches) == 2
+    ):
+        cond_ctrl = realize_prop_controlled(classical_step.case_condition)
+        case_split_chain = [
+            f"Consider two cases: {cond_ctrl}.",
+            "Case 1 (h_pos):",
+            f"Since h_pos, h_case1: {concl_ctrl}.",
+            "Case 2 (h_neg):",
+            f"Since h_neg, h_case2: {concl_ctrl}.",
+        ]
+
+    # Round 8 M2 (OB-R6-02): a decoded `Nat.rec` structural induction is re-emitted
+    # as an explicit `By induction on` structure. The base/step propositions are the
+    # faithful motive instances carried in `induction_data` (never prose scraped from
+    # a branch label). Two integrity gates apply before emission: (1) the motive-is-goal
+    # gate refuses goal-family discourse when the motive instance at the induction
+    # variable is not syntactically the decoded conclusion; (2) a data-consistency
+    # gate re-checks that the three motive instances agree under `k`-substitution.
+    # The forward `auto` closer must re-prove each branch obligation, and the Lean
+    # kernel re-verifies the emitted `induction` proof via the genuine recursor.
+    induction_step = next(
+        (st for st in derivation.steps if st.rule == "induction" and st.induction_data is not None),
+        None,
+    )
+    induction_chain: list[str] = []
+    if (
+        induction_step is not None
+        and induction_step.induction_data is not None
+        and induction_step.induction_data.motive_is_goal
+        and decoded.conclusion is not None
+    ):
+        cert = induction_step.induction_data
+        k_plus_one = BinOp("add", Var(cert.ind_name), IntLit(1))
+        if (
+            subst_prop(cert.ih_prop, cert.ind_name, k_plus_one) == cert.step_prop
+            and subst_prop(cert.ih_prop, cert.ind_name, IntLit(0)) == cert.base_prop
+        ):
+            induction_chain = [
+                f"By induction on {cert.induction_var}:",
+                f"Base case: {realize_prop_controlled(cert.base_prop)}.",
+                f"Inductive step ({cert.ind_name}, {cert.ih_name}): {realize_prop_controlled(cert.step_prop)}.",
+            ]
+
     if comp_step is not None and decoded.conclusion is not None:
         step_lines.append(f"Certify c_eval: {concl_ctrl}.")
     elif sos1 is not None and sos2 is not None and decoded.conclusion is not None:
@@ -163,6 +221,10 @@ def generate_discourse_from_derivation(
         step_lines.extend(ring_chain)
     elif omega_chain:
         step_lines.extend(omega_chain)
+    elif case_split_chain:
+        step_lines.extend(case_split_chain)
+    elif induction_chain:
+        step_lines.extend(induction_chain)
     elif classical_step is not None:
         step_lines.append(f"Therefore {concl_ctrl}.")
         notes.append(

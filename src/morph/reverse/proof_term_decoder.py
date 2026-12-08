@@ -14,7 +14,20 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any
 
-from ..ast_nodes import Expr, PropExpr, format_expr, format_prop
+from ..ast_nodes import (
+    BinOp,
+    Expr,
+    IntLit,
+    PropExpr,
+    Var,
+    format_expr,
+    format_prop,
+)
+from ..semantics.substitution import (
+    SubstitutionUnsupported,
+    free_vars_prop,
+    subst_prop,
+)
 from .certificate_decoder import (
     ReconstructedCertStep,
     detect_tactic_families,
@@ -64,6 +77,43 @@ _CERTIFICATE_FAMILIES = frozenset({
 })
 
 
+@dataclass(frozen=True)
+class InductionCertificate:
+    """Genuine `Nat.rec` structural-induction data decoded from a proof term.
+
+    `base_prop`, `ih_prop`, and `step_prop` are faithful beta-instances of the
+    extracted motive (`motive 0`, `motive k`, `motive (k + 1)`), computed by
+    capture-avoiding named substitution into the motive body -- never prose
+    scraped from a branch label. `induction_var` is resolved from the recursor
+    target through the ambient binder context. `motive_is_goal` records the
+    conservative syntactic gate: whether the motive instance at the induction
+    variable is identical to the decoded theorem conclusion. Only a certificate
+    passing that gate may be emitted as goal-family induction discourse; the
+    Lean kernel re-verifies the emitted `induction` proof regardless.
+    """
+
+    induction_var: str
+    base_prop: PropExpr
+    ih_prop: PropExpr
+    step_prop: PropExpr
+    ind_name: str = "k"
+    ih_name: str = "ih"
+    motive_is_goal: bool = False
+    motive_head: str = "Nat.rec"
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "induction_var": self.induction_var,
+            "base_prop": self.base_prop.to_dict(),
+            "ih_prop": self.ih_prop.to_dict(),
+            "step_prop": self.step_prop.to_dict(),
+            "ind_name": self.ind_name,
+            "ih_name": self.ih_name,
+            "motive_is_goal": self.motive_is_goal,
+            "motive_head": self.motive_head,
+        }
+
+
 @dataclass
 class DerivStep:
     """One scoped step in a reconstructed natural-deduction proof derivation."""
@@ -89,6 +139,16 @@ class DerivStep:
     # compression so the discourse generator can re-check chain consistency.
     normal_form_data: PolynomialNormalForm | None = None
     difference_data: DifferenceCertificate | None = None
+    # Round 8 M2 (OB-R6-02): the decoded condition proposition of a classical
+    # case split, carried as a machine-checked `PropExpr` (never prose scraped from
+    # a branch label) so the discourse generator can re-emit the `Consider two
+    # cases:` structure with an independently re-parseable condition.
+    case_condition: PropExpr | None = None
+    # Round 8 M2 (OB-R6-02): genuine `Nat.rec` induction data (motive instances
+    # computed by capture-avoiding substitution). Propagated through compression
+    # so the discourse generator can re-emit the `By induction on` structure with
+    # machine-checked base/step propositions.
+    induction_data: InductionCertificate | None = None
 
     def to_dict(self) -> dict[str, Any]:
         d: dict[str, Any] = {
@@ -113,6 +173,10 @@ class DerivStep:
             d["normal_form_data"] = self.normal_form_data.to_dict()
         if self.difference_data is not None:
             d["difference_data"] = self.difference_data.to_dict()
+        if self.case_condition is not None:
+            d["case_condition"] = self.case_condition.to_dict()
+        if self.induction_data is not None:
+            d["induction_data"] = self.induction_data.to_dict()
         if self.branches:
             d["branches"] = [
                 {"label": lbl, "steps": [s.to_dict() for s in br]}
@@ -399,6 +463,81 @@ class ProofTermDecompiler:
             opaque_steps=list(self.opaque),
         )
 
+    def _resolve_induction_var(self, target_node: Any, ctx: list[str]) -> str | None:
+        """Resolve the induction variable from a recursor target (bvar -> context name)."""
+        if isinstance(target_node, dict) and target_node.get("k") == "bvar":
+            idx = int(target_node.get("i", 0))
+            if 0 <= idx < len(ctx):
+                return ctx[idx]
+        return None
+
+    def _decode_induction_certificate(
+        self, head: str, args: list[Any], ctx: list[str]
+    ) -> tuple[InductionCertificate, dict[str, Any], dict[str, Any]] | None:
+        """Identify motive/base/step/target of a Nat recursor and compute the genuine
+        base/step propositions by capture-avoiding motive instantiation.
+
+        Returns `None` (honest disclosure) when the shape is not recognizable, the
+        target is not a resolvable local, the motive body does not decode to a
+        proposition, or a sound substitution instance is not expressible.
+        """
+        if len(args) != 4:
+            return None
+        if head in ("Nat.rec", "Nat.casesOn"):
+            motive_node, base_node, step_node, target_node = args
+        else:  # Nat.recOn / Nat.brecOn apply the target first
+            target_node, motive_node, base_node, step_node = args
+        if not (isinstance(motive_node, dict) and motive_node.get("k") == "lam"):
+            return None
+        motive_body = motive_node.get("body")
+        if not isinstance(motive_body, dict):
+            return None
+        ind_var = self._resolve_induction_var(target_node, ctx)
+        if ind_var is None:
+            return None
+        m_name = "m_motive"
+        while m_name in ctx:
+            m_name += "_"
+        try:
+            motive_prop = self.expr_dec.decode_prop(motive_body, [m_name] + ctx)
+            # A motive body the semantic decoder cannot recognize carries no
+            # recoverable proposition; refuse rather than emit opaque instances.
+            if getattr(motive_prop, "pred", "").startswith("opaque:"):
+                return None
+            taken = set(ctx) | free_vars_prop(motive_prop)
+            ind_name = "k"
+            while ind_name in taken:
+                ind_name += "_"
+            ih_name = "ih"
+            while ih_name in taken:
+                ih_name += "_"
+            repl_k = Var(ind_name)
+            base_prop = subst_prop(motive_prop, m_name, IntLit(0))
+            ih_prop = subst_prop(motive_prop, m_name, repl_k)
+            step_prop = subst_prop(motive_prop, m_name, BinOp("add", repl_k, IntLit(1)))
+            motive_at_var = subst_prop(motive_prop, m_name, Var(ind_var))
+        except SubstitutionUnsupported:
+            return None
+        # Conservative honesty gate: claim goal-family induction discourse only when
+        # the motive instance at the induction variable is syntactically the decoded
+        # conclusion. Definitionally-equal-but-syntactically-different motives fall
+        # through to the honest note path (the kernel remains the final arbiter).
+        motive_is_goal = (
+            self.decoded.conclusion is not None
+            and motive_at_var.to_dict() == self.decoded.conclusion.to_dict()
+        )
+        cert = InductionCertificate(
+            induction_var=ind_var,
+            base_prop=base_prop,
+            ih_prop=ih_prop,
+            step_prop=step_prop,
+            ind_name=ind_name,
+            ih_name=ih_name,
+            motive_is_goal=motive_is_goal,
+            motive_head=head,
+        )
+        return cert, base_node, step_node
+
     def _decode_proof_node(
         self,
         node: dict[str, Any] | None,
@@ -500,8 +639,8 @@ class ProofTermDecompiler:
             head = _head_const(node) or ""
             args = node.get("args", [])
 
-            # `Eq.refl` / definitional equality
-            if head == "Eq.refl":
+            # `Eq.refl` / definitional equality (hand-written `rfl` terms extract as `rfl`)
+            if head in ("Eq.refl", "rfl"):
                 val_s = format_expr(self.expr_dec.decode_expr(args[-1], ctx)) if args else ""
                 return [
                     DerivStep(
@@ -629,28 +768,71 @@ class ProofTermDecompiler:
                         is_classical=is_cl,
                         branches=[s1, s2],
                         branch_labels=[f"Case 1: {cond_s}", f"Case 2: ¬({cond_s})"],
+                        case_condition=cond_prop,
                     )
                 ], (ok1 and ok2)
 
-            # `Nat.rec` / `Nat.recOn` / `Nat.brecOn` (structural induction)
+            # `Nat.rec` / `Nat.recOn` / `Nat.brecOn` / `Nat.casesOn` (structural induction)
+            # Round 8 M2 (OB-R6-02): genuine motive-instance decoding. The extracted
+            # motive is beta-instantiated at `0`, `k`, and `k + 1` via capture-avoiding
+            # substitution, and the induction variable is resolved from the recursor
+            # target. When the motive/base/step cannot be identified by shape, the
+            # result is an honest PARTIAL_EXPLANATION disclosure -- never fabricated
+            # branches claimed as exact.
             if head in ("Nat.rec", "Nat.recOn", "Nat.brecOn", "Nat.casesOn"):
+                decoded_ind = self._decode_induction_certificate(head, args, ctx)
+                if decoded_ind is None:
+                    return [
+                        DerivStep(
+                            step_id=self._fresh_step("ind"),
+                            rule="induction",
+                            kind=ReconstructionKind.PARTIAL_EXPLANATION,
+                            scope_id=scope_id,
+                            statement=(
+                                "Structural induction recognized; motive/base/step not recoverable at this depth"
+                            ),
+                            justification=(
+                                f"Natural-number induction (`{head}`) recognized, but its motive, base, and step "
+                                "arguments could not be identified; no branch propositions are claimed."
+                            ),
+                            cited_theorems=[head],
+                        )
+                    ], False
+                cert, base_node, step_node = decoded_ind
                 sc_base, sc_step = self._fresh_scope(), self._fresh_scope()
+                base_steps, ok_base = self._decode_proof_node(base_node, ctx, sc_base, depth + 1)
+                # Step argument is `fun k ih => body`: peel both binders and decode the
+                # body with [ih_name, ind_name] prepended (term bvar 0 = ih, bvar 1 = k).
+                sn = step_node
+                peeled = 0
+                while peeled < 2 and isinstance(sn, dict) and sn.get("k") == "lam":
+                    sn = sn.get("body")
+                    peeled += 1
+                if sn is None:
+                    sn = step_node
+                step_ctx = [cert.ih_name, cert.ind_name] + ctx
+                step_steps, ok_step = self._decode_proof_node(sn, step_ctx, sc_step, depth + 1)
                 return [
                     DerivStep(
                         step_id=self._fresh_step("ind"),
                         rule="induction",
-                        kind=ReconstructionKind.EXACT_TRACE_RECONSTRUCTION,
+                        kind=(
+                            ReconstructionKind.EXACT_TRACE_RECONSTRUCTION
+                            if (ok_base and ok_step)
+                            else ReconstructionKind.PARTIAL_EXPLANATION
+                        ),
                         scope_id=scope_id,
-                        statement="Proof by structural induction on natural number",
-                        justification=f"Natural-number induction (`{head}`) with base case (n = 0) and inductive step (k → k + 1).",
-                        cited_theorems=[head],
-                        branches=[
-                            [DerivStep(self._fresh_step("base"), "have", ReconstructionKind.EXACT_TRACE_RECONSTRUCTION, sc_base, "Base case n = 0 holds", "Verified base branch.")],
-                            [DerivStep(self._fresh_step("step"), "have", ReconstructionKind.EXACT_TRACE_RECONSTRUCTION, sc_step, "Inductive step k → k + 1 holds using IH", "Verified inductive step.")],
-                        ],
-                        branch_labels=["Base case (0)", "Inductive step (k + 1)"],
+                        statement=f"Proof by structural induction on `{cert.induction_var}`",
+                        justification=(
+                            f"Natural-number induction (`{cert.motive_head}`): the base and inductive-step "
+                            "propositions are faithful motive instances, re-derived as kernel-checkable obligations."
+                        ),
+                        cited_theorems=[cert.motive_head],
+                        branches=[base_steps, step_steps],
+                        branch_labels=["Base case (0)", f"Inductive step ({cert.ind_name} + 1)"],
+                        induction_data=cert,
                     )
-                ], True
+                ], (ok_base and ok_step)
 
             # `False.elim` / `absurd`
             if head in ("False.elim", "absurd"):

@@ -67,12 +67,28 @@ Round 6 additions are numbered OB-R6-*.
   non-constant differences, resource caps) are documented in
   `docs/ROUND8_CERTIFICATE_RECONSTRUCTION.md` §9.
 
-- **OB-R6-02 — Case-split branch structure in controlled discourse.**
-  Decompiled `Classical.byCases`/case-split branches are disclosed via derivation
-  notes but are not yet emitted as `Consider two cases: … / Case 1 … / Case 2 …`
-  structures (the forward grammar already accepts them). Round 6 chose disclosure
-  over speculative generation; emitting branch structure from decompiled branches
-  is the concrete follow-up.
+- ~~**OB-R6-02 — Case-split branch structure in controlled discourse.**~~ —
+  **Discharged in Round 8 (M2).** Decompiled classical case splits now emit the
+  explicit controlled structure `Consider two cases: <cond>.` / `Case 1 (h_pos): …`
+  / `Case 2 (h_neg): …`; the condition is the machine-checked `case_condition`
+  `PropExpr` (never prose scraped from a branch label), so the emitted discourse
+  re-parses to the same condition and the DRT scope/discharge gates apply
+  unchanged. Branch-internal traces are deliberately not rendered: branch
+  conclusions are re-derived kernel-checkable obligations, backed by the existing
+  `Morph.Metatheory.scoped_case_split_sound` and `scope_weakening`.
+  Genuine `Nat.rec` induction decoding completes the obligation: the extracted
+  motive is beta-instantiated at `0`, `k`, and `k + 1` by capture-avoiding named
+  substitution (`src/morph/semantics/substitution.py`), the induction variable is
+  resolved from the recursor target, and `By induction on <n>:` /
+  `Base case: …` / `Inductive step (k, ih): …` discourse is emitted behind a
+  motive-is-goal gate plus a motive-instance consistency gate. Unrecognizable
+  recursor shapes yield honest `PARTIAL_EXPLANATION` disclosure — the fabricated
+  placeholder branches of the Round 5–7 decoder are removed. Kernel-verified:
+  `struct_04_case_sign`, `struct_06_ind_add_zero`, `struct_07_ind_zero_add`
+  (all `ROUND_TRIP_VERIFIED`, fully justified, no unresolved obligations);
+  `struct_05_nested_cases` (conjunction of cross-theorem subproofs) keeps the
+  honest disclosure note. Mechanized support: 24 Round 8 M2 regression tests;
+  report `docs/ROUND8_STRUCTURED_DISCOURSE.md`.
 
 - **OB-R6-03 — Live-resolution import-candidate coverage.**
   `lean-mathlib` live resolution tries a small domain-mapped candidate import set

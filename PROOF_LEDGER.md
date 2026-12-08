@@ -200,3 +200,37 @@ paths). Reconstructed chain steps are labeled `CERTIFIED_ALTERNATIVE_DERIVATION`
 of `ring`/`omega` execution histories. Test suite: **112/112 OK** (89 established
 + 23 Round 8); Round 6 `test_05` updated to assert the now-justified difference
 chain. Report: `docs/ROUND8_CERTIFICATE_RECONSTRUCTION.md`.
+
+## Round 8 M2 Structured Case Analysis & Induction — Kernel Round-Trip Verification (actual Lean 4 kernel, 2026-12-08)
+
+`lake build Morphed`: unchanged — **18 modules, 38 jobs**, 0 errors/warnings.
+M2 adds **no new metatheorems**: structural-induction soundness is the kernel's
+`Nat.rec` itself (a MORPH-side restatement would add no guarantee the kernel does
+not enforce); case-split composition remains backed by the existing
+`Morph.Metatheory.scoped_case_split_sound` and `scope_weakening`.
+
+New executable mechanisms (Python, deterministic, LLM-free):
+
+| Mechanism | Location | Role |
+|---|---|---|
+| Capture-avoiding named substitution | `src/morph/semantics/substitution.py` | `Nat.rec` motive instances `motive 0` / `motive k` / `motive (k+1)`; quantifier/lambda capture avoidance; `SubstitutionUnsupported` refusal for untraversable binder types |
+| Genuine induction decoding | `src/morph/reverse/proof_term_decoder.py` (`_decode_induction_certificate`) | recursor shape identification, induction-variable resolution, motive-is-goal gate; unrecognizable shapes disclose honestly (fabricated placeholder branches removed) |
+| Case-split condition carrier | `DerivStep.case_condition` | machine-checked condition `PropExpr`, never prose-scraped |
+| Induction certificate carrier | `DerivStep.induction_data` (`InductionCertificate`) | faithful motive instances + fresh names + motive-is-goal flag, propagated through compression |
+| Discourse integrity gates | `src/morph/linguistics/discourse_generation.py` | motive-is-goal gate + motive-instance consistency gate before any `By induction on` emission |
+
+Kernel round trips (`lean-core` profile; raw sweep in the Round 8 M2 test
+`TestStructuredRoundtrip`):
+
+| Target | Structure | Highest Status | Round-Trip | Explicit Justification |
+|---|---|---|---|---|
+| `struct_04_case_sign` | classical case split | ROUND_TRIP_VERIFIED | PROVED | yes (`Consider two cases` / `Case 1 (h_pos)` / `Case 2 (h_neg)`; OB-R6-02 discharged) |
+| `struct_06_ind_add_zero` | `Nat.rec` induction | ROUND_TRIP_VERIFIED | PROVED | yes (`By induction on n` / `Base case` / `Inductive step (k, ih)`; OB-R6-02 discharged) |
+| `struct_07_ind_zero_add` | `Nat.rec` induction | ROUND_TRIP_VERIFIED | PROVED | yes (same structure; motive `0 + x = x`) |
+| `struct_05_nested_cases` | conjunction of cross-theorem subproofs | (kernel-proved) | PROVED | no — honest disclosure note + `DERIVATION_NOT_EXPRESSED_IN_DISCOURSE` (M4 territory) |
+
+The 10 Round 5 true-round-trip targets were re-verified unchanged after M2
+(10/10 `ROUND_TRIP_VERIFIED`; `benchmarks/round8_roundtrip_results.json`
+preserved from M1 — re-run differs only in `elapsed_s` timings). Test suite:
+**136/136 OK** (112 established + 24 Round 8 M2). Report:
+`docs/ROUND8_STRUCTURED_DISCOURSE.md`.

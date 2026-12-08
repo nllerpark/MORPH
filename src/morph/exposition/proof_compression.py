@@ -82,6 +82,8 @@ def _compress_scope(
                     field_deps=list(st.field_deps),
                     normal_form_data=st.normal_form_data,
                     difference_data=st.difference_data,
+                    case_condition=st.case_condition,
+                    induction_data=st.induction_data,
                 )
             )
         else:
