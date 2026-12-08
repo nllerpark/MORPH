@@ -240,6 +240,8 @@ Cross-round numbers are **not** comparable: different problem sets, models, quan
 - **baseline_pilot** (stage pilot, gate PASSED, 120 cells, compiler 1527c98): llama3.1:8b: A 0/10, B 1/10, C 3/10, E 2/10 · qwen3.5:9b: A 3/10, B 4/10, C 2/10, E 4/10 · qwen3.5:4b: A 0/10, B 0/10, C 2/10, E 0/10
 - **baseline_full** (stage full, gate PASSED (derived from raw rows), 480 cells, compiler 1527c98): llama3.1:8b: A 1/40, B 5/40, C 7/40, E 9/40 · qwen3.5:9b: A 12/40, B 20/40, C 12/40, E 20/40 · qwen3.5:4b: A 1/40, B 0/40, C 6/40, E 3/40
 
+> **Correction (2026-12-09):** previously displayed `[0–0]` 95% confidence intervals were invalid — a reporting-path defect, now fixed. Raw observations and success counts are unchanged; intervals are recomputed from the original data, and a missing or invalid interval now aborts report generation. A new post-hoc complementarity analysis (oracle union — not a demonstrated routing rate) is included in `docs/SMALL_MODEL_RESULTS.md`.
+
 Charts, full tables, denominators, and reproduction commands: [`docs/SMALL_MODEL_RESULTS.md`](docs/SMALL_MODEL_RESULTS.md) (auto-generated). Methodology: [`benchmarks/protocol.md`](benchmarks/protocol.md). Provenance: [`docs/MODEL_PROVENANCE.md`](docs/MODEL_PROVENANCE.md). History: [`docs/BENCHMARK_HISTORY.md`](docs/BENCHMARK_HISTORY.md).
 
 ```bash

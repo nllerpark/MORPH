@@ -132,14 +132,65 @@ def shasum256(path: Path) -> str:
     return "sha256:" + hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def _wilson(k: int, n: int) -> list[float] | None:
-    try:
-        if str(REPO / "benchmarks") not in sys.path:
-            sys.path.insert(0, str(REPO / "benchmarks"))
-        from controlled_experiment import wilson_ci_95  # type: ignore
-        return [round(100.0 * x, 1) for x in wilson_ci_95(k, n)]
-    except Exception:  # noqa: BLE001
-        return None
+_CANON_STATS = None
+
+
+def _canonical_stats():
+    """Lazily import the single canonical statistical definitions from
+    benchmarks/controlled_experiment.py (wilson_ci_95, mcnemar_exact_p).
+
+    An import failure is an explicit report-generation failure: there is no
+    fallback and no silent degradation. (Erratum 2026-12-09: this import used
+    to fail silently and the renderer fell back to [0-0] intervals.)
+    """
+    global _CANON_STATS
+    if _CANON_STATS is None:
+        try:
+            for p in (str(B), str(REPO)):
+                if p not in sys.path:
+                    sys.path.append(p)
+            import controlled_experiment as ce  # type: ignore
+            _CANON_STATS = ce
+        except Exception as exc:  # noqa: BLE001
+            raise RuntimeError(
+                "cannot import canonical statistics (wilson_ci_95, mcnemar_exact_p) "
+                f"from benchmarks/controlled_experiment.py: {exc!r}; report generation "
+                "cannot proceed without valid confidence intervals"
+            ) from exc
+    return _CANON_STATS
+
+
+def _wilson(k: int, n: int) -> list[float]:
+    """95% Wilson score confidence interval for k/n, in percent.
+
+    Single documented statistical definition: benchmarks/controlled_experiment.py
+    ::wilson_ci_95 (z = 1.959963984540054, clamped to [0, 1]); this boundary
+    validates inputs and converts to percentages rounded to one decimal.
+    Invalid denominators (n <= 0) or counts outside [0, n] raise ValueError;
+    a broken canonical import raises RuntimeError. Nothing returns None and
+    nothing falls back to a degenerate zero-width interval.
+    """
+    if (
+        isinstance(k, bool) or isinstance(n, bool)
+        or not isinstance(k, int) or not isinstance(n, int)
+    ):
+        raise ValueError(f"Wilson CI requires integer k, n; got k={k!r}, n={n!r}")
+    if n <= 0:
+        raise ValueError(f"Wilson CI requires a positive denominator; got n={n}")
+    if k < 0 or k > n:
+        raise ValueError(f"Wilson CI requires 0 <= k <= n; got k={k}, n={n}")
+    lo, hi = _canonical_stats().wilson_ci_95(k, n)
+    return [round(100.0 * lo, 1), round(100.0 * hi, 1)]
+
+
+def _ci_valid(ci: Any) -> bool:
+    """A rendered CI must be an ordered pair of percentages within [0, 100]."""
+    return (
+        isinstance(ci, list)
+        and len(ci) == 2
+        and all(isinstance(x, (int, float)) and not isinstance(x, bool) for x in ci)
+        and 0.0 <= ci[0] <= ci[1] <= 100.0
+    )
 
 
 def recompute_suite_v1_run(entry: dict) -> dict:
@@ -152,6 +203,7 @@ def recompute_suite_v1_run(entry: dict) -> dict:
         if line.strip()
     ]
     cells: dict[tuple[str, str, str], dict[str, Any]] = {}
+    fams: dict[str, str] = {}
     for r in rows:
         key = (r["model"], r["arm"], r["id"])
         c = cells.setdefault(
@@ -161,11 +213,13 @@ def recompute_suite_v1_run(entry: dict) -> dict:
                 "attempts": 0, "first_pass": False, "verified": False,
                 "certified_statement": False, "comparable_certified": False,
                 "input_tokens": 0, "output_tokens": 0, "total_tokens": 0,
+                "inference_s": 0.0, "compile_s": 0.0,
                 "api_error": False, "stmt_check_disagreement": False,
                 "final_failure_category": None,
             },
         )
         c["attempts"] += 1
+        fams[r["id"]] = r["family"]
         o = r["outcome"]
         for f in ("first_pass", "verified", "certified_statement", "comparable_certified"):
             c[f] = c[f] or bool(o[f])
@@ -173,6 +227,8 @@ def recompute_suite_v1_run(entry: dict) -> dict:
         c["input_tokens"] += int(resp["prompt_eval_count"])
         c["output_tokens"] += int(resp["eval_count"])
         c["total_tokens"] += int(resp["prompt_eval_count"]) + int(resp["eval_count"])
+        c["inference_s"] += float(resp["wall_s"])
+        c["compile_s"] += float(r.get("compile_s") or (r.get("kernel") or {}).get("compile_s") or 0.0)
         c["api_error"] = c["api_error"] or bool(resp["error"])
         if (r.get("morph") or {}).get("stmt_check_disagreement"):
             c["stmt_check_disagreement"] = True
@@ -192,6 +248,10 @@ def recompute_suite_v1_run(entry: dict) -> dict:
         for f in ("attempts", "input_tokens", "output_tokens", "total_tokens"):
             if int(c[f]) != int(rc.get(f, -1)):
                 fail(f"round07 {rid}: cell {key} field {f}: rows-recomputed {c[f]} != runner cells {rc.get(f)}")
+        for f in ("inference_s", "compile_s"):
+            # The runner stores these rounded to 3 decimals in cells.jsonl.
+            if abs(round(float(c[f]), 3) - round(float(rc.get(f, -1.0)), 3)) > 1e-6:
+                fail(f"round07 {rid}: cell {key} field {f}: rows-recomputed {c[f]} != runner cells {rc.get(f)}")
         for f in ("first_pass", "verified", "certified_statement", "comparable_certified", "api_error"):
             if bool(c[f]) != bool(rc.get(f)):
                 fail(f"round07 {rid}: cell {key} field {f}: rows-recomputed {c[f]} != runner cells {rc.get(f)}")
@@ -205,7 +265,8 @@ def recompute_suite_v1_run(entry: dict) -> dict:
         a = m["arms"].setdefault(
             c["arm"],
             {"n": 0, "first_pass_k": 0, "verified_k": 0, "certified_k": 0,
-             "comparable_k": 0, "total_tokens": 0, "failures": {}},
+             "comparable_k": 0, "total_tokens": 0, "attempts": 0,
+             "inference_s": 0.0, "compile_s": 0.0, "failures": {}},
         )
         a["n"] += 1
         a["first_pass_k"] += int(bool(c["first_pass"]))
@@ -213,13 +274,19 @@ def recompute_suite_v1_run(entry: dict) -> dict:
         a["certified_k"] += int(bool(c["certified_statement"]))
         a["comparable_k"] += int(bool(c["comparable_certified"]))
         a["total_tokens"] += int(c["total_tokens"])
+        a["attempts"] += int(c["attempts"])
+        a["inference_s"] += float(c["inference_s"])
+        a["compile_s"] += float(c["compile_s"])
         fc = c["final_failure_category"]
         if fc and not c["verified"]:
             a["failures"][fc] = a["failures"].get(fc, 0) + 1
     for m in models.values():
         for a in m["arms"].values():
-            a["verified_ci95"] = _wilson(a["verified_k"], a["n"])
-            a["comparable_ci95"] = _wilson(a["comparable_k"], a["n"])
+            # An arm with n == 0 was not run: no interval is defined and the
+            # renderer skips it. Any other CI defect raises and aborts report
+            # generation (erratum 2026-12-09: no silent [0-0] fallback).
+            a["verified_ci95"] = _wilson(a["verified_k"], a["n"]) if a["n"] else None
+            a["comparable_ci95"] = _wilson(a["comparable_k"], a["n"]) if a["n"] else None
     scaling: dict[str, dict[str, Any]] = {}
     for tag, m in models.items():
         arms = m["arms"]
@@ -256,6 +323,13 @@ def recompute_suite_v1_run(entry: dict) -> dict:
             "present_cells": len(cells),
             "criteria": "pilot-gate criteria recomputed from raw rows (full stage writes no gate.json)",
         }
+    verified_ids: dict[str, dict[str, list[str]]] = {}
+    for c in cells.values():
+        if c["verified"]:
+            verified_ids.setdefault(c["model"], {}).setdefault(c["arm"], []).append(c["id"])
+    for arms_ids in verified_ids.values():
+        for ids in arms_ids.values():
+            ids.sort()
     return {
         "run_id": rid,
         "stage": entry.get("stage"),
@@ -269,6 +343,8 @@ def recompute_suite_v1_run(entry: dict) -> dict:
         "disagreements": sum(1 for c in cells.values() if c["stmt_check_disagreement"]),
         "models": models,
         "scaling": scaling,
+        "verified_ids": verified_ids,
+        "families": fams,
         "gate": gate,
     }
 
@@ -576,6 +652,105 @@ def charts_for_rounds(recomputed: dict[str, dict]) -> list[tuple[str, Path]]:
     return written
 
 
+def complementarity_section(rid: str, run: dict) -> list[str]:
+    """Post-hoc descriptive paired-success complementarity analysis.
+
+    Reconstructs the per-problem kernel-verified success sets of the assisted
+    Lean arm (B) and the MORPH discourse arm (E) from a full-stage suite-v1
+    run's raw records, and reports the paired contingency structure, observed
+    costs, and the verification-criteria distinction. Descriptive only: no
+    new inference, no executed routing policy, no significance claim. The
+    union of the two success sets is reported strictly as a post-hoc oracle
+    union, never as a demonstrated adaptive-routing rate.
+    """
+    models = run.get("models") or {}
+    all_vids = run.get("verified_ids") or {}
+    fams = run.get("families") or {}
+    summaries: list[str] = []
+    focus: list[str] = []
+    out = [
+        "",
+        "### Complementary Proof Pathways and the Oracle Routing Ceiling",
+        "",
+        f"Post-hoc **descriptive** analysis of the existing `{rid}` raw records "
+        "(added 2026-12-09; no new inference was run and no routing policy was "
+        "executed). Success sets are per-problem kernel-verified sets "
+        "reconstructed from `rows.jsonl` and cross-checked field-by-field "
+        "against the runner's `cells.jsonl` by this generator.",
+        "",
+    ]
+
+    def famdist(ids) -> str:
+        d: dict[str, int] = {}
+        for i in sorted(ids):
+            key = fams.get(i, "?")
+            d[key] = d.get(key, 0) + 1
+        return ", ".join(f"{k}×{v}" for k, v in sorted(d.items(), key=lambda kv: (-kv[1], kv[0]))) or "—"
+
+    for tag in ("qwen3.5:9b", "llama3.1:8b", "qwen3.5:4b"):
+        m = models.get(tag)
+        if not m:
+            continue
+        arms = m.get("arms") or {}
+        b, e = arms.get("B_assisted_lean"), arms.get("E_morph_discourse")
+        if not b or not e or not b.get("n") or not e.get("n") or b["n"] != e["n"]:
+            continue
+        n = int(b["n"])
+        vids = all_vids.get(tag) or {}
+        bset = set(vids.get("B_assisted_lean", []))
+        eset = set(vids.get("E_morph_discourse", []))
+        both, bonly, eonly = bset & eset, bset - eset, eset - bset
+        neither = n - len(bset | eset)
+        union_n = len(bset | eset)
+        if tag != "qwen3.5:9b":
+            summaries.append(
+                f"- `{tag}` (descriptive): B {len(bset)}/{n}, E {len(eset)}/{n}, "
+                f"both {len(both)}, B-only {len(bonly)}, E-only {len(eonly)}, "
+                f"neither {neither}, post-hoc oracle union {union_n}/{n}."
+            )
+            continue
+        lo_b, hi_b = _wilson(len(bset), n)
+        lo_e, hi_e = _wilson(len(eset), n)
+        lo_u, hi_u = _wilson(union_n, n)
+        p_mc = float(_canonical_stats().mcnemar_exact_p(len(bonly), len(eonly)))
+        focus += [
+            f"For `{tag}` (N={n}), the two arms have identical marginal verified "
+            "rates but substantially different problem-level success sets:",
+            "",
+            "| | E succeeds | E fails |",
+            "|---|---:|---:|",
+            f"| B succeeds | {len(both)} | {len(bonly)} |",
+            f"| B fails | {len(eonly)} | {neither} |",
+            "",
+            f"- B success: {len(bset)}/{n} ({100.0 * len(bset) / n:.1f}%, 95% Wilson [{lo_b:.1f}–{hi_b:.1f}]).",
+            f"- E success: {len(eset)}/{n} ({100.0 * len(eset) / n:.1f}%, 95% Wilson [{lo_e:.1f}–{hi_e:.1f}]).",
+            f"- Intersection: {len(both)}/{n}. B-only success: {len(bonly)}/{n}. E-only success: {len(eonly)}/{n}. Neither: {neither}/{n}.",
+            f"- Union: **{union_n}/{n}** ({100.0 * union_n / n:.1f}%, 95% Wilson [{lo_u:.1f}–{hi_u:.1f}]) — a **post-hoc oracle union**: an upper bound attainable only by running both arms on every problem, or by knowing the outcomes in advance. It is **not** an experimentally demonstrated adaptive-routing success rate.",
+            f"- Paired structure: {len(bonly)} B-only vs {len(eonly)} E-only discordant problems; exact two-sided McNemar p = {p_mc:g}. The observed overlap ({len(both)}) sits near the independence expectation ({len(bset) * len(eset) / n:g}); this is descriptive, with no significance claim in either direction.",
+            f"- Observed family composition — both: {famdist(both)}; B-only: {famdist(bonly)}; E-only: {famdist(eonly)}.",
+            f"- Observed cost (summed over all attempts) — B: {b['attempts']} attempts, {b['total_tokens']} tokens, inference {b['inference_s']:.1f} s, compile {b['compile_s']:.1f} s; E: {e['attempts']} attempts, {e['total_tokens']} tokens, inference {e['inference_s']:.1f} s, compile {e['compile_s']:.1f} s.",
+            f"- Realizing the union without an oracle requires running both arms per problem: {b['total_tokens'] + e['total_tokens']} tokens and {b['inference_s'] + e['inference_s']:.1f} s of summed inference on this suite. Sequential fallback after a failed independent verification is bounded by that sum and saves cost only when the first arm succeeds.",
+            "",
+            "**Verification-criteria distinction.** Arm B's `verified` count is Lean kernel acceptance of the model's raw Lean source plus the independent audit (axiom policy, forbidden tokens/axioms); direct arms carry no MORPH pipeline certification (`certified_statement` is structurally false for them), and statement preservation is recorded separately by the external equivalence checker (`comparable_certified`: "
+            f"{b['comparable_k']}/{n} for B). Arm E's `verified` count is kernel acceptance through the MORPH pipeline (PROVED status); `certified_statement` ({e['certified_k']}/{n}) additionally requires MORPH semantic certification and statement-equivalence certification, and `comparable_certified` ({e['comparable_k']}/{n}) adds the same external checker. Identical marginals therefore do not imply identical criteria: E's verified cells additionally carry MORPH pipeline certification ({e['certified_k']}/{n} observed), which B's verified cells lack by construction.",
+            "",
+            "**Proposed follow-ups (not observed in this run).**",
+            "",
+            "1. Pre-inference route selection: a frozen deterministic policy mapping problem features (family, statement syntax) to one arm, evaluated on held-out problems with the compiler frozen.",
+            "2. Sequential fallback: run one arm; on independent-verification failure, run the other. Worst-case cost is the summed cost above; expected cost depends on the unknown policy.",
+            "3. Learned route selection: would require a training/held-out split and risks benchmark contamination if tuned on this suite.",
+            "4. Held-out routing evaluation: the only way to convert the "
+            f"{union_n}/{n} post-hoc oracle union into a demonstrated operational rate.",
+            "",
+            f"No claim is made here of {100.0 * union_n / n:.0f}% operational performance or of any statistically established routing gain. The marginals are indistinguishable (McNemar p = {p_mc:g}) while the success sets differ substantially: the complementarity is in *which* problems each arm solves, not in *how many*.",
+        ]
+    if summaries:
+        out += summaries + [""]
+    if focus:
+        out += focus + [""]
+    return out
+
+
 # ---------------------------------------------------------------- tables
 
 def fmt_arm_table(round_name: str, rec: dict) -> str:
@@ -721,6 +896,23 @@ def generate_small_model_results(recomputed: dict, manifests: dict, models: dict
         out.append(f"| {arm} | {spec['status']} |")
     r7 = recomputed.get("round07") or {}
     r7_runs = r7.get("runs") or {}
+    if r7_runs:
+        refs = sorted({
+            "compiler `" + (r.get("compiler_commit") or "?")[:7] + "` / harness `"
+            + (r.get("harness_commit") or "?")[:7] + "`"
+            for r in r7_runs.values()
+        })
+        out += [
+            "",
+            "### Correction note (2026-12-09)",
+            "",
+            "- The originally published 95% confidence intervals displayed `[0–0]` for every nonempty group. Cause: a reporting-path defect — the canonical Wilson-interval import failed silently and the renderer fell back to zeros. The defect is fixed in `benchmarks/scripts/report_benchmarks.py`; a missing or invalid interval now aborts report generation instead of rendering a fabricated value. The frozen runner's own `summary.json` records always contained the correct intervals.",
+            "- Raw benchmark observations, success counts, kernel receipts, and certification receipts are **unchanged**; no language model was rerun. This report recomputes every interval from the original raw records.",
+            "- Single documented statistical definition: 95% Wilson score interval (`benchmarks/controlled_experiment.py::wilson_ci_95`, z = 1.959963984540054), reported as percentages rounded to one decimal place; point estimates are displayed at the same precision.",
+            "- The complementarity analysis below (\"Complementary Proof Pathways and the Oracle Routing Ceiling\") is a **new descriptive analysis of existing results**; its union figure is a post-hoc oracle union, not a demonstrated adaptive-routing rate.",
+            "- Frozen references are unchanged: " + "; ".join(refs) + ". No frozen prompt, raw record, compiler artifact, or harness behavior was modified.",
+            "",
+        ]
     if not r7_runs:
         out += ["",
                 "**No suite-v1 model-inference run has been executed yet.** Round 7 results will appear here only after an actual run, with model digest and compiler commit SHA recorded per run. Arms D/F are pending the TeX proof frontend (Round 7 M5) and are reported as blockers, not passes.",
@@ -750,12 +942,18 @@ def generate_small_model_results(recomputed: dict, manifests: dict, models: dict
                     if not a or not a["n"]:
                         continue
                     vk, n = a["verified_k"], a["n"]
-                    ci = a.get("verified_ci95") or [0.0, 0.0]
+                    ci = a.get("verified_ci95")
+                    if not _ci_valid(ci):
+                        fail(
+                            f"round07 {rid}: {tag}/{arm}: missing or invalid 95% Wilson CI "
+                            f"for {vk}/{n}; refusing to render an interval (erratum 2026-12-09)"
+                        )
+                        continue
                     fails = ", ".join(
                         f"{k}×{v}" for k, v in sorted(a["failures"].items(), key=lambda kv: (-kv[1], kv[0]))[:3]
                     ) or "—"
                     out.append(
-                        f"| `{tag}` | {arm} | {vk}/{n} ({100.0 * vk / n:.0f}% [{ci[0]:.0f}–{ci[1]:.0f}]) "
+                        f"| `{tag}` | {arm} | {vk}/{n} ({100.0 * vk / n:.1f}% [{ci[0]:.1f}–{ci[1]:.1f}]) "
                         f"| {a['comparable_k']}/{n} | {a['certified_k']}/{n} | {a['first_pass_k']}/{n} "
                         f"| {a['total_tokens']} | {fails} |"
                     )
@@ -777,6 +975,8 @@ def generate_small_model_results(recomputed: dict, manifests: dict, models: dict
             if chart:
                 rel = "../" + str(chart.relative_to(REPO))
                 out += [f"![{rid} verified by arm]({rel})", ""]
+            if run.get("stage") == "full":
+                out += complementarity_section(rid, run)
     out += ["## 5. Reproduction",
             "",
             "```",
@@ -865,6 +1065,9 @@ def generate_readme_section(recomputed: dict, manifests: dict, models: dict, sui
             f"- **{rid}** (stage {run.get('stage')}, {gate_str}, {run['n_cells']} cells, "
             f"compiler {(run.get('compiler_commit') or '?')[:7]}): " + " · ".join(seg)
         )
+    if r7_runs:
+        lines += ["",
+                  "> **Correction (2026-12-09):** previously displayed `[0–0]` 95% confidence intervals were invalid — a reporting-path defect, now fixed. Raw observations and success counts are unchanged; intervals are recomputed from the original data, and a missing or invalid interval now aborts report generation. A new post-hoc complementarity analysis (oracle union — not a demonstrated routing rate) is included in `docs/SMALL_MODEL_RESULTS.md`."]
     lines += ["",
               "Charts, full tables, denominators, and reproduction commands: [`docs/SMALL_MODEL_RESULTS.md`](docs/SMALL_MODEL_RESULTS.md) (auto-generated). Methodology: [`benchmarks/protocol.md`](benchmarks/protocol.md). Provenance: [`docs/MODEL_PROVENANCE.md`](docs/MODEL_PROVENANCE.md). History: [`docs/BENCHMARK_HISTORY.md`](docs/BENCHMARK_HISTORY.md).",
               "",

@@ -146,6 +146,15 @@ Suite `morph-reference-v1 v1.0.0` frozen 2026-12-08: 40 problems, arms A–F.
 | E_morph_discourse | runnable |
 | F_combined_frontends | pending_implementation |
 
+### Correction note (2026-12-09)
+
+- The originally published 95% confidence intervals displayed `[0–0]` for every nonempty group. Cause: a reporting-path defect — the canonical Wilson-interval import failed silently and the renderer fell back to zeros. The defect is fixed in `benchmarks/scripts/report_benchmarks.py`; a missing or invalid interval now aborts report generation instead of rendering a fabricated value. The frozen runner's own `summary.json` records always contained the correct intervals.
+- Raw benchmark observations, success counts, kernel receipts, and certification receipts are **unchanged**; no language model was rerun. This report recomputes every interval from the original raw records.
+- Single documented statistical definition: 95% Wilson score interval (`benchmarks/controlled_experiment.py::wilson_ci_95`, z = 1.959963984540054), reported as percentages rounded to one decimal place; point estimates are displayed at the same precision.
+- The complementarity analysis below ("Complementary Proof Pathways and the Oracle Routing Ceiling") is a **new descriptive analysis of existing results**; its union figure is a post-hoc oracle union, not a demonstrated adaptive-routing rate.
+- Frozen references are unchanged: compiler `1527c98` / harness `1cb5dcf`; compiler `1527c98` / harness `ce61932`. No frozen prompt, raw record, compiler artifact, or harness behavior was modified.
+
+
 ### Run `baseline_pilot` (stage: pilot)
 
 - Executed 2026-12-08T08:07:07Z · compiler `1527c98` · harness `ce61932` · 120 cells · wall 499.1 s
@@ -155,18 +164,18 @@ Suite `morph-reference-v1 v1.0.0` frozen 2026-12-08: 40 problems, arms A–F.
 
 | Model | Arm | Verified [95% CI] | Comparable-certified | Certified-stmt | First-pass | Tokens | Failure categories |
 |---|---|---|---|---|---|---|---|
-| `llama3.1:8b` | A_direct_lean | 0/10 (0% [0–0]) | 0/10 | 0/10 | 0/10 | 7359 | syntax_error×5, axiom_or_sorry×4, tactic_or_type_failure×1 |
-| `llama3.1:8b` | B_assisted_lean | 1/10 (10% [0–0]) | 1/10 | 0/10 | 1/10 | 5542 | tactic_or_type_failure×5, axiom_or_sorry×2, syntax_error×2 |
-| `llama3.1:8b` | C_morph_python | 3/10 (30% [0–0]) | 3/10 | 3/10 | 1/10 | 12259 | syntax_error×6, tactic_or_type_failure×1 |
-| `llama3.1:8b` | E_morph_discourse | 2/10 (20% [0–0]) | 2/10 | 2/10 | 1/10 | 10269 | syntax_error×5, statement_mismatch×3 |
-| `qwen3.5:9b` | A_direct_lean | 3/10 (30% [0–0]) | 3/10 | 0/10 | 1/10 | 5794 | axiom_or_sorry×5, syntax_error×1, tactic_or_type_failure×1 |
-| `qwen3.5:9b` | B_assisted_lean | 4/10 (40% [0–0]) | 4/10 | 0/10 | 3/10 | 4882 | tactic_or_type_failure×4, axiom_or_sorry×2 |
-| `qwen3.5:9b` | C_morph_python | 2/10 (20% [0–0]) | 2/10 | 2/10 | 1/10 | 11488 | statement_mismatch×3, syntax_error×3, tactic_or_type_failure×2 |
-| `qwen3.5:9b` | E_morph_discourse | 4/10 (40% [0–0]) | 4/10 | 4/10 | 2/10 | 10979 | statement_mismatch×2, syntax_error×2, tactic_or_type_failure×2 |
-| `qwen3.5:4b` | A_direct_lean | 0/10 (0% [0–0]) | 0/10 | 0/10 | 0/10 | 5565 | syntax_error×7, axiom_or_sorry×3 |
-| `qwen3.5:4b` | B_assisted_lean | 0/10 (0% [0–0]) | 0/10 | 0/10 | 0/10 | 5756 | syntax_error×9, axiom_or_sorry×1 |
-| `qwen3.5:4b` | C_morph_python | 2/10 (20% [0–0]) | 2/10 | 2/10 | 0/10 | 13018 | syntax_error×5, statement_mismatch×3 |
-| `qwen3.5:4b` | E_morph_discourse | 0/10 (0% [0–0]) | 0/10 | 0/10 | 0/10 | 12492 | syntax_error×10 |
+| `llama3.1:8b` | A_direct_lean | 0/10 (0.0% [0.0–27.8]) | 0/10 | 0/10 | 0/10 | 7359 | syntax_error×5, axiom_or_sorry×4, tactic_or_type_failure×1 |
+| `llama3.1:8b` | B_assisted_lean | 1/10 (10.0% [1.8–40.4]) | 1/10 | 0/10 | 1/10 | 5542 | tactic_or_type_failure×5, axiom_or_sorry×2, syntax_error×2 |
+| `llama3.1:8b` | C_morph_python | 3/10 (30.0% [10.8–60.3]) | 3/10 | 3/10 | 1/10 | 12259 | syntax_error×6, tactic_or_type_failure×1 |
+| `llama3.1:8b` | E_morph_discourse | 2/10 (20.0% [5.7–51.0]) | 2/10 | 2/10 | 1/10 | 10269 | syntax_error×5, statement_mismatch×3 |
+| `qwen3.5:9b` | A_direct_lean | 3/10 (30.0% [10.8–60.3]) | 3/10 | 0/10 | 1/10 | 5794 | axiom_or_sorry×5, syntax_error×1, tactic_or_type_failure×1 |
+| `qwen3.5:9b` | B_assisted_lean | 4/10 (40.0% [16.8–68.7]) | 4/10 | 0/10 | 3/10 | 4882 | tactic_or_type_failure×4, axiom_or_sorry×2 |
+| `qwen3.5:9b` | C_morph_python | 2/10 (20.0% [5.7–51.0]) | 2/10 | 2/10 | 1/10 | 11488 | statement_mismatch×3, syntax_error×3, tactic_or_type_failure×2 |
+| `qwen3.5:9b` | E_morph_discourse | 4/10 (40.0% [16.8–68.7]) | 4/10 | 4/10 | 2/10 | 10979 | statement_mismatch×2, syntax_error×2, tactic_or_type_failure×2 |
+| `qwen3.5:4b` | A_direct_lean | 0/10 (0.0% [0.0–27.8]) | 0/10 | 0/10 | 0/10 | 5565 | syntax_error×7, axiom_or_sorry×3 |
+| `qwen3.5:4b` | B_assisted_lean | 0/10 (0.0% [0.0–27.8]) | 0/10 | 0/10 | 0/10 | 5756 | syntax_error×9, axiom_or_sorry×1 |
+| `qwen3.5:4b` | C_morph_python | 2/10 (20.0% [5.7–51.0]) | 2/10 | 2/10 | 0/10 | 13018 | syntax_error×5, statement_mismatch×3 |
+| `qwen3.5:4b` | E_morph_discourse | 0/10 (0.0% [0.0–27.8]) | 0/10 | 0/10 | 0/10 | 12492 | syntax_error×10 |
 
 Scaling check (capacity order qwen3.5:4b < llama3.1:8b < qwen3.5:9b), C−A verified-rate delta: qwen3.5:4b: +20 pp; llama3.1:8b: +30 pp; qwen3.5:9b: -10 pp.
 
@@ -184,24 +193,59 @@ The scaling hypothesis (MORPH benefit increases as capacity decreases) is **test
 
 | Model | Arm | Verified [95% CI] | Comparable-certified | Certified-stmt | First-pass | Tokens | Failure categories |
 |---|---|---|---|---|---|---|---|
-| `llama3.1:8b` | A_direct_lean | 1/40 (2% [0–0]) | 1/40 | 0/40 | 1/40 | 28688 | syntax_error×16, axiom_or_sorry×15, tactic_or_type_failure×8 |
-| `llama3.1:8b` | B_assisted_lean | 5/40 (12% [0–0]) | 5/40 | 0/40 | 3/40 | 22073 | tactic_or_type_failure×22, axiom_or_sorry×9, syntax_error×4 |
-| `llama3.1:8b` | C_morph_python | 7/40 (18% [0–0]) | 7/40 | 7/40 | 4/40 | 48580 | syntax_error×27, statement_mismatch×4, tactic_or_type_failure×2 |
-| `llama3.1:8b` | E_morph_discourse | 9/40 (22% [0–0]) | 9/40 | 9/40 | 5/40 | 39165 | syntax_error×20, statement_mismatch×11 |
-| `qwen3.5:9b` | A_direct_lean | 12/40 (30% [0–0]) | 11/40 | 0/40 | 6/40 | 21762 | axiom_or_sorry×14, syntax_error×8, unknown_identifier_or_tactic×4 |
-| `qwen3.5:9b` | B_assisted_lean | 20/40 (50% [0–0]) | 20/40 | 0/40 | 15/40 | 17750 | tactic_or_type_failure×12, axiom_or_sorry×6, syntax_error×1 |
-| `qwen3.5:9b` | C_morph_python | 12/40 (30% [0–0]) | 12/40 | 12/40 | 6/40 | 45854 | statement_mismatch×13, syntax_error×10, tactic_or_type_failure×5 |
-| `qwen3.5:9b` | E_morph_discourse | 20/40 (50% [0–0]) | 20/40 | 20/40 | 9/40 | 43015 | syntax_error×12, tactic_or_type_failure×5, statement_mismatch×3 |
-| `qwen3.5:4b` | A_direct_lean | 1/40 (2% [0–0]) | 1/40 | 0/40 | 1/40 | 21906 | syntax_error×31, axiom_or_sorry×8 |
-| `qwen3.5:4b` | B_assisted_lean | 0/40 (0% [0–0]) | 0/40 | 0/40 | 0/40 | 22178 | syntax_error×36, axiom_or_sorry×3, tactic_or_type_failure×1 |
-| `qwen3.5:4b` | C_morph_python | 6/40 (15% [0–0]) | 6/40 | 6/40 | 1/40 | 51224 | syntax_error×20, statement_mismatch×9, tactic_or_type_failure×5 |
-| `qwen3.5:4b` | E_morph_discourse | 3/40 (8% [0–0]) | 3/40 | 3/40 | 1/40 | 47235 | syntax_error×34, statement_mismatch×2, tactic_or_type_failure×1 |
+| `llama3.1:8b` | A_direct_lean | 1/40 (2.5% [0.4–12.9]) | 1/40 | 0/40 | 1/40 | 28688 | syntax_error×16, axiom_or_sorry×15, tactic_or_type_failure×8 |
+| `llama3.1:8b` | B_assisted_lean | 5/40 (12.5% [5.5–26.1]) | 5/40 | 0/40 | 3/40 | 22073 | tactic_or_type_failure×22, axiom_or_sorry×9, syntax_error×4 |
+| `llama3.1:8b` | C_morph_python | 7/40 (17.5% [8.8–31.9]) | 7/40 | 7/40 | 4/40 | 48580 | syntax_error×27, statement_mismatch×4, tactic_or_type_failure×2 |
+| `llama3.1:8b` | E_morph_discourse | 9/40 (22.5% [12.3–37.5]) | 9/40 | 9/40 | 5/40 | 39165 | syntax_error×20, statement_mismatch×11 |
+| `qwen3.5:9b` | A_direct_lean | 12/40 (30.0% [18.1–45.4]) | 11/40 | 0/40 | 6/40 | 21762 | axiom_or_sorry×14, syntax_error×8, unknown_identifier_or_tactic×4 |
+| `qwen3.5:9b` | B_assisted_lean | 20/40 (50.0% [35.2–64.8]) | 20/40 | 0/40 | 15/40 | 17750 | tactic_or_type_failure×12, axiom_or_sorry×6, syntax_error×1 |
+| `qwen3.5:9b` | C_morph_python | 12/40 (30.0% [18.1–45.4]) | 12/40 | 12/40 | 6/40 | 45854 | statement_mismatch×13, syntax_error×10, tactic_or_type_failure×5 |
+| `qwen3.5:9b` | E_morph_discourse | 20/40 (50.0% [35.2–64.8]) | 20/40 | 20/40 | 9/40 | 43015 | syntax_error×12, tactic_or_type_failure×5, statement_mismatch×3 |
+| `qwen3.5:4b` | A_direct_lean | 1/40 (2.5% [0.4–12.9]) | 1/40 | 0/40 | 1/40 | 21906 | syntax_error×31, axiom_or_sorry×8 |
+| `qwen3.5:4b` | B_assisted_lean | 0/40 (0.0% [0.0–8.8]) | 0/40 | 0/40 | 0/40 | 22178 | syntax_error×36, axiom_or_sorry×3, tactic_or_type_failure×1 |
+| `qwen3.5:4b` | C_morph_python | 6/40 (15.0% [7.1–29.1]) | 6/40 | 6/40 | 1/40 | 51224 | syntax_error×20, statement_mismatch×9, tactic_or_type_failure×5 |
+| `qwen3.5:4b` | E_morph_discourse | 3/40 (7.5% [2.6–19.9]) | 3/40 | 3/40 | 1/40 | 47235 | syntax_error×34, statement_mismatch×2, tactic_or_type_failure×1 |
 
 Scaling check (capacity order qwen3.5:4b < llama3.1:8b < qwen3.5:9b), C−A verified-rate delta: qwen3.5:4b: +12.5 pp; llama3.1:8b: +15 pp; qwen3.5:9b: +0 pp.
 
 The scaling hypothesis (MORPH benefit increases as capacity decreases) is **tested, not assumed**; small-n run, no superiority claim.
 
 ![baseline_full verified by arm](../benchmarks/plots/round07_baseline_full.svg)
+
+
+### Complementary Proof Pathways and the Oracle Routing Ceiling
+
+Post-hoc **descriptive** analysis of the existing `baseline_full` raw records (added 2026-12-09; no new inference was run and no routing policy was executed). Success sets are per-problem kernel-verified sets reconstructed from `rows.jsonl` and cross-checked field-by-field against the runner's `cells.jsonl` by this generator.
+
+- `llama3.1:8b` (descriptive): B 5/40, E 9/40, both 0, B-only 5, E-only 9, neither 26, post-hoc oracle union 14/40.
+- `qwen3.5:4b` (descriptive): B 0/40, E 3/40, both 0, B-only 0, E-only 3, neither 37, post-hoc oracle union 3/40.
+
+For `qwen3.5:9b` (N=40), the two arms have identical marginal verified rates but substantially different problem-level success sets:
+
+| | E succeeds | E fails |
+|---|---:|---:|
+| B succeeds | 8 | 12 |
+| B fails | 12 | 8 |
+
+- B success: 20/40 (50.0%, 95% Wilson [35.2–64.8]).
+- E success: 20/40 (50.0%, 95% Wilson [35.2–64.8]).
+- Intersection: 8/40. B-only success: 12/40. E-only success: 12/40. Neither: 8/40.
+- Union: **32/40** (80.0%, 95% Wilson [65.2–89.5]) — a **post-hoc oracle union**: an upper bound attainable only by running both arms on every problem, or by knowing the outcomes in advance. It is **not** an experimentally demonstrated adaptive-routing success rate.
+- Paired structure: 12 B-only vs 12 E-only discordant problems; exact two-sided McNemar p = 1. The observed overlap (8) sits near the independence expectation (10); this is descriptive, with no significance claim in either direction.
+- Observed family composition — both: int_arith×4, logic×3, rat_arith×1; B-only: exact_cert×6, quantifiers×3, logic×2, int_arith×1; E-only: poly_id×5, rat_arith×3, real_ineq×3, int_arith×1.
+- Observed cost (summed over all attempts) — B: 65 attempts, 17750 tokens, inference 30.4 s, compile 115.4 s; E: 71 attempts, 43015 tokens, inference 57.2 s, compile 69.4 s.
+- Realizing the union without an oracle requires running both arms per problem: 60765 tokens and 87.6 s of summed inference on this suite. Sequential fallback after a failed independent verification is bounded by that sum and saves cost only when the first arm succeeds.
+
+**Verification-criteria distinction.** Arm B's `verified` count is Lean kernel acceptance of the model's raw Lean source plus the independent audit (axiom policy, forbidden tokens/axioms); direct arms carry no MORPH pipeline certification (`certified_statement` is structurally false for them), and statement preservation is recorded separately by the external equivalence checker (`comparable_certified`: 20/40 for B). Arm E's `verified` count is kernel acceptance through the MORPH pipeline (PROVED status); `certified_statement` (20/40) additionally requires MORPH semantic certification and statement-equivalence certification, and `comparable_certified` (20/40) adds the same external checker. Identical marginals therefore do not imply identical criteria: E's verified cells additionally carry MORPH pipeline certification (20/40 observed), which B's verified cells lack by construction.
+
+**Proposed follow-ups (not observed in this run).**
+
+1. Pre-inference route selection: a frozen deterministic policy mapping problem features (family, statement syntax) to one arm, evaluated on held-out problems with the compiler frozen.
+2. Sequential fallback: run one arm; on independent-verification failure, run the other. Worst-case cost is the summed cost above; expected cost depends on the unknown policy.
+3. Learned route selection: would require a training/held-out split and risks benchmark contamination if tuned on this suite.
+4. Held-out routing evaluation: the only way to convert the 32/40 post-hoc oracle union into a demonstrated operational rate.
+
+No claim is made here of 80% operational performance or of any statistically established routing gain. The marginals are indistinguishable (McNemar p = 1) while the success sets differ substantially: the complementarity is in *which* problems each arm solves, not in *how many*.
 
 ## 5. Reproduction
 
