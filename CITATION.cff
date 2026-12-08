@@ -2,11 +2,18 @@ cff-version: 1.2.0
 title: "MORPH: Bidirectional Certified Mathematical Language Infrastructure"
 message: "If you reference this research software in authorized private or future academic work, please cite it using the metadata below."
 type: software
+license: "BSD-3-Clause"
 license-url: "https://opensource.org/licenses/BSD-3-Clause"
+# Bibliographic naming below is an explicit authorial decision: the bibliographic
+# surname is "Junhu" and the given name is "Park" (APA "Junhu, P."; BibTeX
+# "Junhu, Park"). This convention is intentional, intended to improve
+# bibliographic distinguishability; it is not a naming error. Do not reverse
+# these fields or normalize them to conventional Korean naming practice.
 authors:
-  - family-names: "Park"
-    given-names: "Junhu"
-version: "0.5.0"
+  - family-names: "Junhu"
+    given-names: "Park"
+version: "0.6.0"
+date-released: "2026-12-08"
 abstract: >-
   MORPH is a mathematically grounded, model-independent bidirectional infrastructure
   for compiling human mathematical representations (Python, TeX, and controlled

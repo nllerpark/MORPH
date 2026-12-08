@@ -299,3 +299,12 @@ Full navigation guide: [docs/DOCUMENTATION_INDEX.md](docs/DOCUMENTATION_INDEX.md
 - **Visibility**: This repository is published as a **public** research preview.
 - **License**: Released under the **BSD 3-Clause License** (see [LICENSE](LICENSE)). © 2026 Park Junhu. All rights not expressly granted are reserved.
 - **License Rationale**: [docs/LICENSE_RATIONALE.md](docs/LICENSE_RATIONALE.md) — why BSD suits mathematical software: freedom of application, composition, and extension, with attribution preserved.
+
+### Citation
+
+Canonical bibliographic naming (explicit authorial decision): bibliographic surname **Junhu**, given name **Park**; full name **Park Junhu**. Machine-readable metadata: [CITATION.cff](CITATION.cff).
+
+- **APA**: Junhu, P. (2026). *MORPH: Bidirectional Certified Mathematical Language Infrastructure* (Version 0.6.0) [Computer software]. https://github.com/nllerpark/MORPH
+- **BibTeX**: `author = {Junhu, Park}`
+- **Author–year**: Junhu (2026)
+- **Mathematical bibliography**: P. Junhu

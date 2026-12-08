@@ -43,6 +43,13 @@ Versioning tracks private research milestones and does not imply production read
 - **Pre-push verification in the publish worktree**: benchmark-reporting tests **14/14 OK**; `benchmarks/scripts/report_benchmarks.py --check` **42/42** (exit 0); diff against the public baseline confined to exactly four reporting files (`README.md`, `docs/SMALL_MODEL_RESULTS.md`, `benchmarks/scripts/report_benchmarks.py`, `tests/test_benchmark_reporting.py`); no compiler, prompt, raw-record, frozen-manifest, or inference-result changes; no models rerun.
 - **Divergence note**: local `main` (`8036ec8`) and public `main` (`f9b580a`) now carry identical erratum content under different commit SHAs. This is recorded for the consolidated release gate; no force-push and no silent rebase will be performed.
 
+### Author & Citation Metadata Correction (2026-12-09)
+- **CITATION.cff**: bibliographic name fields corrected to the author's canonical convention — `family-names: "Junhu"`, `given-names: "Park"` (APA `Junhu, P.`; BibTeX `author = {Junhu, Park}`; author–year `Junhu (2026)`; mathematical bibliography `P. Junhu`). This is an explicit authorial decision for bibliographic distinguishability, not a naming error; an in-file comment records the convention so downstream tooling does not reorder the fields.
+- **SPDX**: added the `license: "BSD-3-Clause"` identifier alongside the existing license URL; `type: software` retained.
+- **Version sync**: `version` updated `0.5.0` → `0.6.0` with `date-released: 2026-12-08`, matching the published v0.6.0 public research preview (release commit `1bcacbf`). No new release is published by this correction.
+- **README**: canonical citation examples added under §11 (Citation).
+- **Historical records preserved**: release manifests, publication records, audits, and © notices continue to use the full legal name Park Junhu and are unchanged.
+
 ## [v0.6.0] — 2026-12-07 (Round 6: Justification-Preserving Round-Trip, Trust-Boundary Closure & Local-Model Self-Hosting Pilot)
 
 ### Fixed
