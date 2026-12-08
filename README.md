@@ -296,3 +296,4 @@ Full navigation guide: [docs/DOCUMENTATION_INDEX.md](docs/DOCUMENTATION_INDEX.md
 - **Author**: Park Junhu
 - **Visibility**: This repository is published as a **public** research preview.
 - **License**: Released under the **BSD 3-Clause License** (see [LICENSE](LICENSE)). © 2026 Park Junhu. All rights not expressly granted are reserved.
+- **License Rationale**: [docs/LICENSE_RATIONALE.md](docs/LICENSE_RATIONALE.md) — why BSD suits mathematical software: freedom of application, composition, and extension, with attribution preserved.

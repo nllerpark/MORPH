@@ -51,7 +51,7 @@ small-model experiments.
 | Visibility | **public** (flipped from private on final author authorization) |
 | About / description | `MORPH: Toward an LLVM for Mathematics. A certified bidirectional mathematical compiler: Python/TeX/discourse <-> Lean 4. Compiling mathematics instead of training models. Independent research by Park Junhu; developed with local LLMs, verified by Lean.` |
 | Topics | `lean4`, `mathlib`, `formal-methods`, `theorem-proving`, `compilers`, `mathematical-linguistics`, `formal-verification`, `local-llm`, `program-semantics`, `dependent-types`, `proof-assistants`, `type-theory` |
-| License | **BSD 3-Clause** (see [LICENSE](LICENSE)); © 2026 Park Junhu; selected by the author on 2026-12-08 |
+| License | **BSD 3-Clause** (see [LICENSE](LICENSE)); © 2026 Park Junhu; selected by the author on 2026-12-08; rationale: [LICENSE_RATIONALE.md](LICENSE_RATIONALE.md) |
 
 The About description and topics deliberately avoid AI-generated/AI-solved/
 AI-discovered branding. The complete and accurate AI-assistance disclosure is

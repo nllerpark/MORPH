@@ -6,6 +6,7 @@ This index organizes MORPH's documentation across six clearly separated categori
 
 ## 1. User Documentation
 - [README.md](../README.md) — Project overview, bidirectional architecture, quick start, experimental summary, and limitations
+- [LICENSE_RATIONALE.md](LICENSE_RATIONALE.md) — Author's rationale for the BSD 3-Clause license: unrestricted reuse, composition, and extension in mathematical software
 - [installation.md](installation.md) — Reproducible installation, Lean/Mathlib profile setup, and optional Ollama configuration
 - [quickstart.md](quickstart.md) — Walkthrough of verified runnable Examples A–F (`examples/`)
 - [MORPH_SOURCE_SPEC.md](MORPH_SOURCE_SPEC.md) — Full MORPH Python & Discourse source language reference
