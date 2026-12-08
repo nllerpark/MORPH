@@ -18,6 +18,7 @@ Headline numbers are never maintained by hand.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -127,6 +128,133 @@ def count(rows: list[dict], field: str, pred: Callable[[dict], bool] = lambda r:
     return sum(1 for r in rows if r.get(field) is True and pred(r))
 
 
+def shasum256(path: Path) -> str:
+    return "sha256:" + hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _wilson(k: int, n: int) -> list[float] | None:
+    try:
+        if str(REPO / "benchmarks") not in sys.path:
+            sys.path.insert(0, str(REPO / "benchmarks"))
+        from controlled_experiment import wilson_ci_95  # type: ignore
+        return [round(100.0 * x, 1) for x in wilson_ci_95(k, n)]
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def recompute_suite_v1_run(entry: dict) -> dict:
+    """Recompute one suite-v1 run from RAW rows; cross-check the runner's own
+    cells.jsonl aggregation field-by-field. Any mismatch is a consistency failure."""
+    rid = entry.get("run_id", "?")
+    rows = [
+        json.loads(line)
+        for line in (REPO / entry["records"]).read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    cells: dict[tuple[str, str, str], dict[str, Any]] = {}
+    for r in rows:
+        key = (r["model"], r["arm"], r["id"])
+        c = cells.setdefault(
+            key,
+            {
+                "model": r["model"], "arm": r["arm"], "id": r["id"],
+                "attempts": 0, "first_pass": False, "verified": False,
+                "certified_statement": False, "comparable_certified": False,
+                "input_tokens": 0, "output_tokens": 0, "total_tokens": 0,
+                "api_error": False, "stmt_check_disagreement": False,
+                "final_failure_category": None,
+            },
+        )
+        c["attempts"] += 1
+        o = r["outcome"]
+        for f in ("first_pass", "verified", "certified_statement", "comparable_certified"):
+            c[f] = c[f] or bool(o[f])
+        resp = r["response"]
+        c["input_tokens"] += int(resp["prompt_eval_count"])
+        c["output_tokens"] += int(resp["eval_count"])
+        c["total_tokens"] += int(resp["prompt_eval_count"]) + int(resp["eval_count"])
+        c["api_error"] = c["api_error"] or bool(resp["error"])
+        if (r.get("morph") or {}).get("stmt_check_disagreement"):
+            c["stmt_check_disagreement"] = True
+        if not o["verified"]:
+            c["final_failure_category"] = o["failure_category"]
+    runner_cells = [
+        json.loads(line)
+        for line in (REPO / entry["cells"]).read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    rc_map = {(c["model"], c["arm"], c["id"]): c for c in runner_cells}
+    for key, c in cells.items():
+        rc = rc_map.get(key)
+        if rc is None:
+            fail(f"round07 {rid}: cell {key} present in rows but missing from runner cells.jsonl")
+            continue
+        for f in ("attempts", "input_tokens", "output_tokens", "total_tokens"):
+            if int(c[f]) != int(rc.get(f, -1)):
+                fail(f"round07 {rid}: cell {key} field {f}: rows-recomputed {c[f]} != runner cells {rc.get(f)}")
+        for f in ("first_pass", "verified", "certified_statement", "comparable_certified", "api_error"):
+            if bool(c[f]) != bool(rc.get(f)):
+                fail(f"round07 {rid}: cell {key} field {f}: rows-recomputed {c[f]} != runner cells {rc.get(f)}")
+    for key in rc_map:
+        if key not in cells:
+            fail(f"round07 {rid}: cell {key} present in runner cells.jsonl but missing from rows")
+    models: dict[str, dict[str, Any]] = {}
+    for c in cells.values():
+        m = models.setdefault(c["model"], {"n": 0, "arms": {}})
+        m["n"] += 1
+        a = m["arms"].setdefault(
+            c["arm"],
+            {"n": 0, "first_pass_k": 0, "verified_k": 0, "certified_k": 0,
+             "comparable_k": 0, "total_tokens": 0, "failures": {}},
+        )
+        a["n"] += 1
+        a["first_pass_k"] += int(bool(c["first_pass"]))
+        a["verified_k"] += int(bool(c["verified"]))
+        a["certified_k"] += int(bool(c["certified_statement"]))
+        a["comparable_k"] += int(bool(c["comparable_certified"]))
+        a["total_tokens"] += int(c["total_tokens"])
+        fc = c["final_failure_category"]
+        if fc and not c["verified"]:
+            a["failures"][fc] = a["failures"].get(fc, 0) + 1
+    for m in models.values():
+        for a in m["arms"].values():
+            a["verified_ci95"] = _wilson(a["verified_k"], a["n"])
+            a["comparable_ci95"] = _wilson(a["comparable_k"], a["n"])
+    scaling: dict[str, dict[str, Any]] = {}
+    for tag, m in models.items():
+        arms = m["arms"]
+
+        def pv(arm_name: str) -> float | None:
+            a = arms.get(arm_name)
+            return round(100.0 * a["verified_k"] / a["n"], 1) if a and a["n"] else None
+
+        def delta(x: float | None, y: float | None) -> float | None:
+            return round(x - y, 1) if x is not None and y is not None else None
+
+        scaling[tag] = {
+            "C_minus_A": delta(pv("C_morph_python"), pv("A_direct_lean")),
+            "E_minus_A": delta(pv("E_morph_discourse"), pv("A_direct_lean")),
+            "C_minus_B": delta(pv("C_morph_python"), pv("B_assisted_lean")),
+            "E_minus_B": delta(pv("E_morph_discourse"), pv("B_assisted_lean")),
+        }
+    gate = load_json(REPO / entry["gate"]) if entry.get("gate") else None
+    return {
+        "run_id": rid,
+        "stage": entry.get("stage"),
+        "suite_id": entry.get("suite_id"),
+        "compiler_commit": entry.get("compiler_commit"),
+        "harness_commit": entry.get("harness_commit"),
+        "utc": entry.get("utc"),
+        "wall_total_s": entry.get("wall_total_s"),
+        "n_cells": len(cells),
+        "api_errors": sum(1 for c in cells.values() if c["api_error"]),
+        "disagreements": sum(1 for c in cells.values() if c["stmt_check_disagreement"]),
+        "models": models,
+        "scaling": scaling,
+        "gate": gate,
+    }
+
+
 def recompute_round(round_name: str, manifest: dict) -> dict[str, Any]:
     """Recompute every metric a manifest claims, from RAW rows (not summaries)."""
     out: dict[str, Any] = {}
@@ -224,7 +352,27 @@ def recompute_round(round_name: str, manifest: dict) -> dict[str, Any]:
                 "all_verified": rt.get("all_verified"),
             }
     elif round_name == "round07":
-        out["status"] = "in_progress_no_model_runs"
+        runs = manifest.get("suite_v1_runs", [])
+        out["runs"] = {}
+        if not runs:
+            out["status"] = "in_progress_no_model_runs"
+        else:
+            out["status"] = "has_runs"
+            cur_suite = shasum256(B / "frozen" / "reference_suite_v1.json")
+            cur_stmts = shasum256(B / "frozen" / "reference_statements_v1.json")
+            for entry in runs:
+                rid = entry.get("run_id", "?")
+                if entry.get("suite_digest") != cur_suite:
+                    fail(
+                        f"round07 {rid}: frozen suite digest changed since the run "
+                        f"(recorded {entry.get('suite_digest')}, now {cur_suite})"
+                    )
+                if entry.get("statements_digest") != cur_stmts:
+                    fail(
+                        f"round07 {rid}: frozen statements digest changed since the run "
+                        f"(recorded {entry.get('statements_digest')}, now {cur_stmts})"
+                    )
+                out["runs"][rid] = recompute_suite_v1_run(entry)
     else:
         fail(f"{round_name}: no recompute reader implemented")
     return out
@@ -263,6 +411,25 @@ def check_claims(round_name: str, manifest: dict, recomputed: dict) -> list[tupl
                     actual = recomputed["roundtrip_verification"]["roundtrip_verified"]
                 elif metric == "all_verified":
                     actual = recomputed["roundtrip_verification"]["all_verified"]
+            elif round_name == "round07":
+                run = recomputed.get("runs", {}).get(claim.get("run_id"), {})
+                metric = claim.get("metric")
+                model, arm = claim.get("model"), claim.get("arm")
+                if metric == "gate_passed":
+                    actual = (run.get("gate") or {}).get("passed")
+                elif metric == "n_cells":
+                    actual = run.get("n_cells")
+                elif model and arm:
+                    a = ((run.get("models") or {}).get(model) or {}).get("arms", {}).get(arm, {})
+                    actual = a.get(
+                        {
+                            "verified": "verified_k",
+                            "certified": "certified_k",
+                            "comparable": "comparable_k",
+                            "first_pass": "first_pass_k",
+                            "n": "n",
+                        }.get(metric, metric)
+                    )
         except Exception as exc:
             actual = f"resolver error: {exc}"
         good = actual == expected
@@ -366,6 +533,28 @@ def charts_for_rounds(recomputed: dict[str, dict]) -> list[tuple[str, Path]]:
         svg = grouped_bar_svg("Round 6 — kernel-verified (qwen4:35b-a3b-nvfp4, N=10; arms D/E deterministic, not shown)", arms, series, width=560)
         p = PLOTS / "round06_verified.svg"; p.write_text(svg); written.append(("round06", p))
 
+    r7 = recomputed.get("round07")
+    if r7 and r7.get("runs"):
+        for rid, run in r7["runs"].items():
+            arms = ["A_direct_lean", "B_assisted_lean", "C_morph_python", "E_morph_discourse"]
+            tags = [t for t in ("llama3.1:8b", "qwen3.5:9b", "qwen3.5:4b") if t in run["models"]]
+            series = [
+                (
+                    t,
+                    [
+                        pct(run["models"][t]["arms"].get(a, {}).get("verified_k"),
+                            run["models"][t]["arms"].get(a, {}).get("n"))
+                        for a in arms
+                    ],
+                )
+                for t in tags
+            ]
+            svg = grouped_bar_svg(
+                f"Round 7 {rid} - kernel-verified by arm (stage {run['stage']}, {run['n_cells']} cells)",
+                arms, series, width=980,
+            )
+            p = PLOTS / f"round07_{rid}.svg"; p.write_text(svg); written.append((f"round07:{rid}", p))
+
     return written
 
 
@@ -436,6 +625,23 @@ def longitudinal_delta_table(recomputed: dict) -> str:
             dm, dd = rec[morph_arm], rec[direct_arm]
             pm, pd = pct(dm["verified"], dm["n"]), pct(dd["verified"], dd["n"])
             lines.append(f"| {rnd} | qwen4:35b-a3b-nvfp4 | {morph_arm} ({pm:g}%) | {direct_arm} ({pd:g}%) | {round(pm - pd, 1):+g} |")
+    r7 = recomputed.get("round07")
+    if r7 and r7.get("runs"):
+        rid = list(r7["runs"])[-1]
+        run = r7["runs"][rid]
+        for tag in ("llama3.1:8b", "qwen3.5:9b", "qwen3.5:4b"):
+            m = run["models"].get(tag)
+            if not m:
+                continue
+            for morph_arm in ("C_morph_python", "E_morph_discourse"):
+                dm, dd = m["arms"].get(morph_arm), m["arms"].get("A_direct_lean")
+                if not dm or not dd:
+                    continue
+                pm, pd = pct(dm["verified_k"], dm["n"]), pct(dd["verified_k"], dd["n"])
+                if pm is not None and pd is not None:
+                    lines.append(
+                        f"| {rid} | {tag} | {morph_arm} ({pm:g}%) | A_direct_lean ({pd:g}%) | {round(pm - pd, 1):+g} |"
+                    )
     return "\n".join(lines)
 
 
@@ -495,9 +701,64 @@ def generate_small_model_results(recomputed: dict, manifests: dict, models: dict
             "| Arm | Status |", "|---|---|"]
     for arm, spec in suite["arms"].items():
         out.append(f"| {arm} | {spec['status']} |")
-    out += ["",
-            "**No suite-v1 model-inference run has been executed yet.** Round 7 results will appear here only after an actual run, with model digest and compiler commit SHA recorded per run. Arms D/F are pending the TeX proof frontend (Round 7 M5) and are reported as blockers, not passes.",
-            ""]
+    r7 = recomputed.get("round07") or {}
+    r7_runs = r7.get("runs") or {}
+    if not r7_runs:
+        out += ["",
+                "**No suite-v1 model-inference run has been executed yet.** Round 7 results will appear here only after an actual run, with model digest and compiler commit SHA recorded per run. Arms D/F are pending the TeX proof frontend (Round 7 M5) and are reported as blockers, not passes.",
+                ""]
+    else:
+        for rid, run in r7_runs.items():
+            gate = run.get("gate") or {}
+            gate_str = "**PASSED**" if gate.get("passed") else "**FAILED**"
+            wall = run.get("wall_total_s")
+            wall_str = f"{wall} s" if wall is not None else "n/r"
+            out += ["",
+                    f"### Run `{rid}` (stage: {run.get('stage')})",
+                    "",
+                    f"- Executed {run.get('utc')} · compiler `{(run.get('compiler_commit') or '?')[:7]}` · harness `{(run.get('harness_commit') or '?')[:7]}` · {run['n_cells']} cells · wall {wall_str}",
+                    f"- Integrity gate: {gate_str} · api-error cells: {run['api_errors']} · statement-check disagreements: {run['disagreements']}",
+                    "- Arms D/F remain pending implementation; they are recorded as blockers in the frozen suite, never as passes.",
+                    "- Full provenance (model digests, controls, host): `runs/" + str(rid) + "/provenance.json`.",
+                    "",
+                    "| Model | Arm | Verified [95% CI] | Comparable-certified | Certified-stmt | First-pass | Tokens | Failure categories |",
+                    "|---|---|---|---|---|---|---|---|"]
+            for tag in ("llama3.1:8b", "qwen3.5:9b", "qwen3.5:4b"):
+                m = run["models"].get(tag)
+                if not m:
+                    continue
+                for arm in ("A_direct_lean", "B_assisted_lean", "C_morph_python", "E_morph_discourse"):
+                    a = m["arms"].get(arm)
+                    if not a or not a["n"]:
+                        continue
+                    vk, n = a["verified_k"], a["n"]
+                    ci = a.get("verified_ci95") or [0.0, 0.0]
+                    fails = ", ".join(
+                        f"{k}×{v}" for k, v in sorted(a["failures"].items(), key=lambda kv: (-kv[1], kv[0]))[:3]
+                    ) or "—"
+                    out.append(
+                        f"| `{tag}` | {arm} | {vk}/{n} ({100.0 * vk / n:.0f}% [{ci[0]:.0f}–{ci[1]:.0f}]) "
+                        f"| {a['comparable_k']}/{n} | {a['certified_k']}/{n} | {a['first_pass_k']}/{n} "
+                        f"| {a['total_tokens']} | {fails} |"
+                    )
+            sc = run.get("scaling") or {}
+            order = [t for t in ("qwen3.5:4b", "llama3.1:8b", "qwen3.5:9b") if t in sc]
+            if order:
+                seg = []
+                for t in order:
+                    d = sc[t].get("C_minus_A")
+                    seg.append(t + ": " + ("n/a" if d is None else f"{d:+g} pp"))
+                out += ["",
+                        "Scaling check (capacity order qwen3.5:4b < llama3.1:8b < qwen3.5:9b), C−A verified-rate delta: "
+                        + "; ".join(seg) + ".",
+                        "",
+                        "The scaling hypothesis (MORPH benefit increases as capacity decreases) is **tested, not assumed**; "
+                        "small-n run, no superiority claim.",
+                        ""]
+            chart = next((p for name, p in charts if name == f"round07:{rid}"), None)
+            if chart:
+                rel = "../" + str(chart.relative_to(REPO))
+                out += [f"![{rid} verified by arm]({rel})", ""]
     out += ["## 5. Reproduction",
             "",
             "```",
@@ -556,8 +817,35 @@ def generate_readme_section(recomputed: dict, manifests: dict, models: dict, sui
               "",
               "### Frozen longitudinal suite v1 (Round 7+)",
               "",
-              f"`{suite['suite_id']} v{suite['version']}`: 40 problems, 6 arms (A direct, B assisted, C Python, D TeX, E discourse, F combined). Arms D/F pending the TeX proof frontend. **No suite-v1 run executed yet** — results will be generated here with model digest + compiler commit SHA per run.",
-              "",
+              ""]
+    r7 = recomputed.get("round07") or {}
+    r7_runs = r7.get("runs") or {}
+    if not r7_runs:
+        lines += [f"`{suite['suite_id']} v{suite['version']}`: 40 problems, 6 arms (A direct, B assisted, C Python, D TeX, E discourse, F combined). Arms D/F pending the TeX proof frontend. **No suite-v1 run executed yet** — results will be generated here with model digest + compiler commit SHA per run.",
+                  ""]
+    for rid, run in r7_runs.items():
+        gate = run.get("gate") or {}
+        gate_str = "gate PASSED" if gate.get("passed") else "**gate FAILED**"
+        seg = []
+        for tag in ("llama3.1:8b", "qwen3.5:9b", "qwen3.5:4b"):
+            m = run["models"].get(tag)
+            if not m:
+                continue
+            parts = []
+            for arm, label in (
+                ("A_direct_lean", "A"), ("B_assisted_lean", "B"),
+                ("C_morph_python", "C"), ("E_morph_discourse", "E"),
+            ):
+                a = m["arms"].get(arm)
+                if a and a["n"]:
+                    parts.append(f"{label} {a['verified_k']}/{a['n']}")
+            if parts:
+                seg.append(tag + ": " + ", ".join(parts))
+        lines.append(
+            f"- **{rid}** (stage {run.get('stage')}, {gate_str}, {run['n_cells']} cells, "
+            f"compiler {(run.get('compiler_commit') or '?')[:7]}): " + " · ".join(seg)
+        )
+    lines += ["",
               "Charts, full tables, denominators, and reproduction commands: [`docs/SMALL_MODEL_RESULTS.md`](docs/SMALL_MODEL_RESULTS.md) (auto-generated). Methodology: [`benchmarks/protocol.md`](benchmarks/protocol.md). Provenance: [`docs/MODEL_PROVENANCE.md`](docs/MODEL_PROVENANCE.md). History: [`docs/BENCHMARK_HISTORY.md`](docs/BENCHMARK_HISTORY.md).",
               "",
               "```bash",

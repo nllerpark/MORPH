@@ -1,0 +1,261 @@
+{
+  "status": "PROVED",
+  "theorem_name": "T35_thm",
+  "frontend": "python",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": true,
+    "TARGET_ELABORATED": true,
+    "KERNEL_VERIFIED": true,
+    "SEMANTICALLY_CERTIFIED": true,
+    "highest_stage": "SEMANTICALLY_CERTIFIED"
+  },
+  "translation_certificate": {
+    "supported": true,
+    "reason": "Certified within Morph.Cert arithmetic/quantifier fragment.",
+    "binder_map": [],
+    "src_lean": "(.rel .eq (.add (.sq (.natLit 3)) (.sq (.natLit 4))) (.sq (.natLit 5)))",
+    "tgt_lean": "(.rel .eq (.add (.pow2 (.ratVal (3 : Rat))) (.pow2 (.ratVal (4 : Rat)))) (.pow2 (.ratVal (5 : Rat))))",
+    "cert_lean": "{ initialBinders := [], propCert := (.relDirect (.add (.sqToPow2 .natLit) (.sqToPow2 .natLit)) (.sqToPow2 .natLit)) }"
+  },
+  "frontend_cert": {
+    "frontend": "python",
+    "source_sha256": "450c11bdf1f9f5f1a996756b",
+    "ast_debruijn_hash": "e81f3490beb581dd1dbc410d",
+    "ir_debruijn_hash": "e81f3490beb581dd1dbc410d",
+    "transducer_preserves_statement": true,
+    "binder_count": 0,
+    "assumption_count": 0,
+    "tcb_boundary_note": "AST->DeBruijn->IR statement correspondence is hash-verified and backed by `MorphDiscourse.transduceProp_preserves_denotation`; character lexing in the surface frontend remains in the minimal trusted parser boundary."
+  },
+  "discourse_report": null,
+  "attribute_eval": {
+    "ok": true,
+    "num_nodes": 3,
+    "constraints": [],
+    "obligations": [],
+    "diagnostics": []
+  },
+  "dag_compression": {
+    "nodes_before": 2,
+    "nodes_after": 2,
+    "duplicates_removed": 0,
+    "rewritten_refs": 0,
+    "reduction_ratio": 0.0,
+    "ir_bytes_before": 182,
+    "ir_bytes_after": 182
+  },
+  "context_scheduling": {
+    "peak_live_before": 0,
+    "peak_live_after": 0,
+    "peak_reduction": 0,
+    "avg_live_before": 0.0,
+    "avg_live_after": 0.0,
+    "nodes_reordered": 0,
+    "admissibility_preserved": true
+  },
+  "complexity_profile": {
+    "theorem_name": "T35_thm",
+    "math_cost": 1,
+    "source_admin_cost": 2,
+    "target_lean_admin_cost": 11,
+    "admin_transfer_ratio": 5.5,
+    "dep_depth": 1,
+    "dep_width": 2,
+    "peak_live_context": 0,
+    "avg_live_context": 0.0,
+    "total_ir_nodes": 2,
+    "have_nodes": 0,
+    "unique_subproofs": 0,
+    "source_bytes": 120,
+    "ir_bytes": 182,
+    "lean_bytes": 792,
+    "compression_ratio_bytes": 0.152,
+    "source_shannon_bits": 501.832,
+    "lean_shannon_bits": 4054.839,
+    "prism_chain": {
+      "X_source_bytes": 120,
+      "Y_canonical_ir_bytes": 182,
+      "L_lambda_lean_bytes": 792,
+      "T_tau_est_source_tokens": 22,
+      "T_tau_est_lean_tokens": 117,
+      "P_ir_nodes": 2,
+      "C_peak_live_context": 0
+    }
+  },
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "T35_thm",
+    "frontend": "python",
+    "uses_real": false,
+    "statement_hash": "d7e1556e3b36fedde11a5f14a84b8aafcc946a60796121ec77b493c8d0cb578e",
+    "binders": [],
+    "assumptions": [],
+    "conclusion": "((3 ^ 2) + (4 ^ 2)) = (5 ^ 2)",
+    "nodes": [
+      {
+        "op": "morph.certify",
+        "node_id": "cert1",
+        "scope_id": 0,
+        "proof_name": "h1",
+        "prop": "((3 ^ 2) + (4 ^ 2)) = 25",
+        "deps": []
+      },
+      {
+        "op": "morph.certify",
+        "node_id": "cert2",
+        "scope_id": 0,
+        "proof_name": "h2",
+        "prop": "(5 ^ 2) = 25",
+        "deps": []
+      }
+    ],
+    "typeclass_constraints": [],
+    "schedule_order": [
+      "cert1",
+      "cert2"
+    ],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @T35_thm() -> Proof[((3 ^ 2) + (4 ^ 2)) = (5 ^ 2)] {\n  %h1 : Proof[((3 ^ 2) + (4 ^ 2)) = 25] = morph.certify<exact>\n  %h2 : Proof[(5 ^ 2) = 25] = morph.certify<exact>\n}",
+  "lean_code": "-- source fingerprint: 450c11bdf1f9f5f1a996756b807ebecda0826c92c1fa0e198e4cf35776abd494\n-- morph statement hash: d7e1556e3b36fedde11a5f14a84b8aafcc946a60796121ec77b493c8d0cb578e\n-- morph profile: lean-mathlib\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Positivity\nimport Mathlib.Tactic.FieldSimp\nimport Mathlib.Tactic.NormNum\n\nnamespace MorphGenerated\n\ntheorem T35_thm : (((3 ^ 2) + (4 ^ 2)) = (5 ^ 2)) := by\n  have h1 : (((3 ^ 2) + (4 ^ 2)) = 25) := by\n    decide\n  have h2 : ((5 ^ 2) = 25) := by\n    decide\n  nlinarith\n\n#check @T35_thm\n#print axioms T35_thm\n\ntheorem T35_thm_stmt_iff : ((((3 ^ 2) + (4 ^ 2)) = (5 ^ 2))) \u2194 ((((3 ^ 2) + (4 ^ 2)) = (5 ^ 2))) := by\n  first | exact Iff.rfl | rfl | (constructor <;> intro h <;> exact h)\n\nend MorphGenerated\n",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": true,
+    "statement_hash": "d7e1556e3b36fedde11a5f14a84b8aafcc946a60796121ec77b493c8d0cb578e",
+    "proof_hash": "d7e1556e3b36fedde11a5f14a84b8aafcc946a60796121ec77b493c8d0cb578e",
+    "discrepancies": [],
+    "semantic_note": "Exact alpha-canonical AST equivalence verified.",
+    "elaborated_lean_type": "3 ^ 2 + 4 ^ 2 = 5 ^ 2",
+    "independent_audit_passed": true,
+    "equivalence_certified": true,
+    "hazards": []
+  },
+  "axiom_audit": {
+    "theorem_name": "T35_thm",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden_axioms": [],
+    "forbidden_tokens": [],
+    "clean": true
+  },
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: Unused tactic linter: `rfl` does nothing",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 23,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: Unused tactic linter: `(constructor <;> intro h <;> exact h)` does nothing",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 23,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: this tactic is never executed",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 23,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: this tactic is never executed",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 23,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    }
+  ],
+  "source_map": [
+    {
+      "lean_start_line": 12,
+      "lean_end_line": 12,
+      "ir_node_id": "theorem_signature",
+      "role": "signature",
+      "source_span": {
+        "file": "T35_1.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 4,
+        "end_col": 33,
+        "frontend": "python",
+        "snippet": "def T35_thm() -> Prop:"
+      },
+      "description": "theorem T35_thm"
+    },
+    {
+      "lean_start_line": 13,
+      "lean_end_line": 14,
+      "ir_node_id": "cert1",
+      "role": "certify",
+      "source_span": {
+        "file": "T35_1.py",
+        "line": 2,
+        "col": 5,
+        "end_line": 2,
+        "end_col": 36,
+        "frontend": "python",
+        "snippet": "h1 = certify(3**2 + 4**2 == 25)"
+      },
+      "description": "exact computational certificate: ((3 ^ 2) + (4 ^ 2)) = 25"
+    },
+    {
+      "lean_start_line": 15,
+      "lean_end_line": 16,
+      "ir_node_id": "cert2",
+      "role": "certify",
+      "source_span": {
+        "file": "T35_1.py",
+        "line": 3,
+        "col": 5,
+        "end_line": 3,
+        "end_col": 29,
+        "frontend": "python",
+        "snippet": "h2 = certify(5**2 == 25)"
+      },
+      "description": "exact computational certificate: (5 ^ 2) = 25"
+    },
+    {
+      "lean_start_line": 17,
+      "lean_end_line": 17,
+      "ir_node_id": "conclusion",
+      "role": "conclusion",
+      "source_span": {
+        "file": "T35_1.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 4,
+        "end_col": 33,
+        "frontend": "python",
+        "snippet": "def T35_thm() -> Prop:"
+      },
+      "description": "close theorem goal: ((3 ^ 2) + (4 ^ 2)) = (5 ^ 2)"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+Theorem CubeSumIdentity:
+Let n, m, k in Nat.
+Assume h1: n = 3.
+Assume h2: m = 4.
+Assume h3: k = 5.
+Goal: (n^3 + m^3 + k^3) = (6^3).
+Therefore (n^3 + m^3 + k^3) = (6^3).
+QED.

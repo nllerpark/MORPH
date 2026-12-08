@@ -1,0 +1,6 @@
+Theorem Square_of_sum:
+Let a, b in Real.
+Assume h1: a in Real and b in Real.
+Goal: (a + b)^2 = a^2 + 2ab + b^2.
+Therefore (a + b)^2 = (a + b) * (a + b) = a^2 + 2ab + b^2 by algebraic expansion.
+QED.

@@ -216,7 +216,13 @@ def chat(model: str, messages: list[dict[str, str]], controls: dict[str, Any]) -
             result["wall_s"] = round(time.perf_counter() - t0, 3)
             return result
         except urllib.error.HTTPError as exc:
-            if attempt < 3 and "think" in body:
+            detail = ""
+            try:
+                detail = exc.read(4096).decode("utf-8", "replace").lower()
+            except Exception:  # noqa: BLE001
+                pass
+            knob_rejected = exc.code in (400, 422) or (exc.code >= 400 and "think" in detail)
+            if attempt < 3 and "think" in body and knob_rejected:
                 body.pop("think", None)
                 result["think_fallback_used"] = True
                 continue
@@ -230,6 +236,26 @@ def chat(model: str, messages: list[dict[str, str]], controls: dict[str, Any]) -
             result["error"] = f"{type(exc).__name__}: {exc}"
             return result
     return result  # unreachable
+
+
+def probe_model(model: str, controls: dict[str, Any]) -> str | None:
+    """Fail-fast availability probe before a model phase (up to 3 attempts).
+
+    Sends one minimal request under the frozen controls. Returns None when the
+    model serves it; otherwise the last error string. Prevents burning a full
+    suite on a model that cannot load (e.g. runner/GGUF incompatibility).
+    """
+    msgs = [{"role": "user", "content": "Reply with exactly: ok"}]
+    probe_controls = dict(controls)
+    probe_controls["num_predict"] = 4
+    last: str | None = None
+    for _ in range(3):
+        r = chat(model, msgs, probe_controls)
+        if r["error"] is None:
+            return None
+        last = r["error"]
+        time.sleep(3)
+    return last
 
 
 def extract_code(text: str, lang: str) -> tuple[str, str]:
@@ -837,11 +863,11 @@ def summarize(run_id: str, stage: str, cells: list[dict[str, Any]], gate: dict[s
             }
     paired: dict[str, dict[str, Any]] = {}
     for model in models:
-        by_id = {c["id"]: c for c in cells if c["model"] == model}
-        ids = sorted(by_id)
+        by_arm_id = {(c["arm"], c["id"]): c for c in cells if c["model"] == model}
+        ids = sorted({k[1] for k in by_arm_id})
         def disc(arm_x: str, arm_y: str) -> dict[str, Any]:
-            x_only = sum(1 for i in ids if by_id[(model, arm_x, i)]["verified"] and not by_id[(model, arm_y, i)]["verified"])
-            y_only = sum(1 for i in ids if by_id[(model, arm_y, i)]["verified"] and not by_id[(model, arm_x, i)]["verified"])
+            x_only = sum(1 for i in ids if by_arm_id[(arm_x, i)]["verified"] and not by_arm_id[(arm_y, i)]["verified"])
+            y_only = sum(1 for i in ids if by_arm_id[(arm_y, i)]["verified"] and not by_arm_id[(arm_x, i)]["verified"])
             return {"x_only": x_only, "y_only": y_only, "mcnemar_p": mcnemar_exact_p(x_only, y_only)}
         paired[model] = {
             "C_vs_A": disc("C_morph_python", "A_direct_lean"),
@@ -1027,6 +1053,13 @@ def main() -> int:
         model_dir.mkdir(parents=True, exist_ok=True)
         astart = astop_summary()
         print(f"[{run_id}] === model {model} (astop: {astart[:120]})", flush=True)
+        probe_err = probe_model(model, controls)
+        if probe_err is not None:
+            (run_dir / "PROBE_FAILED.json").write_text(
+                json.dumps({"model": model, "error": probe_err, "utc": utc_now()}, indent=2),
+                encoding="utf-8")
+            print(f"[{run_id}] PROBE FAILED for {model}: {probe_err} — aborting before any cells for this model", flush=True)
+            return 2
         first_of_model = True
         for problem in problems:
             tid = problem["id"]
