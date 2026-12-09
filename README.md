@@ -489,7 +489,7 @@ MORPH/
 ├── README.md                    # Project overview & quick start
 ├── CHANGELOG.md                 # Round 1–8 development history (v0.7.0 published)
 ├── CONTRIBUTING.md              # Contribution & verification standards
-├── SECURITY.md                  # Soundness & private research security policy
+├── SECURITY.md                  # Soundness & security policy (BSD downstream policy included)
 ├── CITATION.cff                 # Citation metadata
 ├── PROGRESS.md                  # Chronological round-by-round progress log
 ├── OPEN_OBLIGATIONS.md          # Open formal & engineering obligations

@@ -4,6 +4,8 @@ message: "If you reference this research software in authorized private or futur
 type: software
 license: "BSD-3-Clause"
 license-url: "https://opensource.org/licenses/BSD-3-Clause"
+repository-code: "https://github.com/nllerpark/MORPH"
+url: "https://github.com/nllerpark/MORPH"
 # Bibliographic naming below is an explicit authorial decision: the bibliographic
 # surname is "Junhu" and the given name is "Park" (APA "Junhu, P."; BibTeX
 # "Junhu, Park"). This convention is intentional, intended to improve
