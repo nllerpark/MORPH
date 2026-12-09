@@ -1,0 +1,6 @@
+Theorem square_diff_real:
+Let a, b : Real in ().
+Assume h1: True.
+Goal: (a - b) ^ 2 = a ^ 2 - 2 * a * b + b ^ 2.
+Therefore (a - b) ^ 2 = a ^ 2 - 2 * a * b + b ^ 2.
+QED.

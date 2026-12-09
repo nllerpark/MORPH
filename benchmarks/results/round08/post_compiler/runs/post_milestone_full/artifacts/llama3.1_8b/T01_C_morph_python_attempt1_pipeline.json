@@ -1,0 +1,270 @@
+{
+  "status": "PROVED",
+  "theorem_name": "T01_thm",
+  "frontend": "python",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": true,
+    "TARGET_ELABORATED": true,
+    "KERNEL_VERIFIED": true,
+    "SEMANTICALLY_CERTIFIED": true,
+    "highest_stage": "SEMANTICALLY_CERTIFIED"
+  },
+  "translation_certificate": {
+    "supported": true,
+    "reason": "Certified within Morph.Cert arithmetic/quantifier fragment.",
+    "binder_map": [],
+    "src_lean": "(.forallP \"a\" .rat (.forallP \"b\" .rat (.rel .eq (.sq (.add (.var \"a\") (.var \"b\"))) (.add (.add (.sq (.var \"a\")) (.mul (.mul (.natLit 2) (.var \"a\")) (.var \"b\"))) (.sq (.var \"b\"))))))",
+    "tgt_lean": "(.forallP \"a\" .rat (.forallP \"b\" .rat (.rel .eq (.pow2 (.add (.var \"a\") (.var \"b\"))) (.add (.add (.pow2 (.var \"a\")) (.mul (.mul (.ratVal (2 : Rat)) (.var \"a\")) (.var \"b\"))) (.pow2 (.var \"b\"))))))",
+    "cert_lean": "{ initialBinders := [], propCert := (.forallP .ratToRat (.forallP .ratToRat (.relDirect (.sqToPow2 (.add .var .var)) (.add (.add (.sqToPow2 .var) (.mul (.mul .natLit .var) .var)) (.sqToPow2 .var))))) }"
+  },
+  "matrix_certificate": {
+    "supported": false,
+    "reason": "Theorem uses constructs outside the certified exact 2x2 matrix fragment v1 (Mat2 binders over Int/Nat/Rat entries; entrywise +, -, *; transpose, det, trace; scalar +, *; matrix and scalar equalities; and/or/not/implies/iff; forall binders. Matrix literals, general dimensions, mixed or Real/Complex entry types, scalar literals, subspaces, linear maps, finite sums, and analytic functions are explicitly unsupported.",
+    "elem": "",
+    "binder_map": [],
+    "src_lean": "",
+    "tgt_lean": "",
+    "cert_lean": ""
+  },
+  "frontend_cert": {
+    "frontend": "python",
+    "source_sha256": "fb7e4b65db684acb32641a2f",
+    "ast_debruijn_hash": "b215fc697a26e20130ac9ca4",
+    "ir_debruijn_hash": "b215fc697a26e20130ac9ca4",
+    "transducer_preserves_statement": true,
+    "binder_count": 2,
+    "assumption_count": 0,
+    "tcb_boundary_note": "AST->DeBruijn->IR statement correspondence is hash-verified and backed by `MorphDiscourse.transduceProp_preserves_denotation`; character lexing in the surface frontend remains in the minimal trusted parser boundary."
+  },
+  "discourse_report": null,
+  "attribute_eval": {
+    "ok": true,
+    "num_nodes": 2,
+    "constraints": [],
+    "obligations": [],
+    "diagnostics": []
+  },
+  "dag_compression": {
+    "nodes_before": 1,
+    "nodes_after": 1,
+    "duplicates_removed": 0,
+    "rewritten_refs": 0,
+    "reduction_ratio": 0.0,
+    "ir_bytes_before": 207,
+    "ir_bytes_after": 207
+  },
+  "context_scheduling": {
+    "peak_live_before": 0,
+    "peak_live_after": 0,
+    "peak_reduction": 0,
+    "avg_live_before": 0.0,
+    "avg_live_after": 0.0,
+    "nodes_reordered": 0,
+    "admissibility_preserved": true
+  },
+  "complexity_profile": {
+    "theorem_name": "T01_thm",
+    "math_cost": 4,
+    "source_admin_cost": 2,
+    "target_lean_admin_cost": 13,
+    "admin_transfer_ratio": 6.5,
+    "dep_depth": 1,
+    "dep_width": 1,
+    "peak_live_context": 0,
+    "avg_live_context": 0.0,
+    "total_ir_nodes": 1,
+    "have_nodes": 1,
+    "unique_subproofs": 1,
+    "source_bytes": 99,
+    "ir_bytes": 207,
+    "lean_bytes": 963,
+    "compression_ratio_bytes": 0.103,
+    "source_shannon_bits": 424.419,
+    "lean_shannon_bits": 4768.992,
+    "prism_chain": {
+      "X_source_bytes": 99,
+      "Y_canonical_ir_bytes": 207,
+      "L_lambda_lean_bytes": 963,
+      "T_tau_est_source_tokens": 20,
+      "T_tau_est_lean_tokens": 165,
+      "P_ir_nodes": 1,
+      "C_peak_live_context": 0
+    }
+  },
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "T01_thm",
+    "frontend": "python",
+    "uses_real": true,
+    "statement_hash": "4ce194f5af4038db0237095fa49aa0c78986013dbb1329d5a88a4788f7bc10b4",
+    "binders": [
+      {
+        "name": "a",
+        "ty": "Real"
+      },
+      {
+        "name": "b",
+        "ty": "Real"
+      }
+    ],
+    "assumptions": [],
+    "conclusion": "((a + b) ^ 2) = (((a ^ 2) + ((2 * a) * b)) + (b ^ 2))",
+    "nodes": [
+      {
+        "op": "morph.have",
+        "node_id": "have1",
+        "scope_id": 0,
+        "proof_name": "h",
+        "prop": "((a + b) ^ 2) = (((a ^ 2) + ((2 * a) * b)) + (b ^ 2))",
+        "rule": "auto",
+        "goal_class": "poly_eq",
+        "theorem_ref": null,
+        "theorem_args": [],
+        "witness": null,
+        "deps": []
+      }
+    ],
+    "typeclass_constraints": [],
+    "schedule_order": [
+      "have1"
+    ],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @T01_thm(%a : Real, %b : Real) -> Proof[((a + b) ^ 2) = (((a ^ 2) + ((2 * a) * b)) + (b ^ 2))] {\n  %h : Proof[((a + b) ^ 2) = (((a ^ 2) + ((2 * a) * b)) + (b ^ 2))] = morph.have<auto:poly_eq>\n}",
+  "lean_code": "-- source fingerprint: fb7e4b65db684acb32641a2fa68a10cd46d9843ddfee2281ca4a0ac80a950b4d\n-- morph statement hash: 4ce194f5af4038db0237095fa49aa0c78986013dbb1329d5a88a4788f7bc10b4\n-- morph profile: lean-mathlib\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Positivity\nimport Mathlib.Tactic.FieldSimp\nimport Mathlib.Tactic.NormNum\nimport Mathlib.Data.Real.Basic\n\nnamespace MorphGenerated\n\ntheorem T01_thm (a : \u211d) (b : \u211d) : (((a + b) ^ 2) = (((a ^ 2) + ((2 * a) * b)) + (b ^ 2))) := by\n  have h : (((a + b) ^ 2) = (((a ^ 2) + ((2 * a) * b)) + (b ^ 2))) := by\n    ring\n  exact h\n\n#check @T01_thm\n#print axioms T01_thm\n\ntheorem T01_thm_stmt_iff : ((\u2200 (a : \u211d), (\u2200 (b : \u211d), (((a + b) ^ 2) = (((a ^ 2) + ((2 * a) * b)) + (b ^ 2)))))) \u2194 ((\u2200 (a : \u211d), (\u2200 (b : \u211d), (((a + b) ^ 2) = (((a ^ 2) + ((2 * a) * b)) + (b ^ 2)))))) := by\n  first | exact Iff.rfl | rfl | (constructor <;> intro h <;> exact h)\n\nend MorphGenerated\n",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": true,
+    "statement_hash": "4ce194f5af4038db0237095fa49aa0c78986013dbb1329d5a88a4788f7bc10b4",
+    "proof_hash": "4ce194f5af4038db0237095fa49aa0c78986013dbb1329d5a88a4788f7bc10b4",
+    "discrepancies": [],
+    "semantic_note": "Exact alpha-canonical AST equivalence verified.",
+    "elaborated_lean_type": "\u2200 (a b : \u211d), (a + b) ^ 2 = a ^ 2 + 2 * a * b + b ^ 2",
+    "independent_audit_passed": true,
+    "equivalence_certified": true,
+    "hazards": []
+  },
+  "axiom_audit": {
+    "theorem_name": "T01_thm",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden_axioms": [],
+    "forbidden_tokens": [],
+    "clean": true
+  },
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: ",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 9,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: Unused tactic linter: `rfl` does nothing",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 22,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: Unused tactic linter: `(constructor <;> intro h <;> exact h)` does nothing",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 22,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: this tactic is never executed",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 22,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: this tactic is never executed",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 22,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    }
+  ],
+  "source_map": [
+    {
+      "lean_start_line": 13,
+      "lean_end_line": 13,
+      "ir_node_id": "theorem_signature",
+      "role": "signature",
+      "source_span": {
+        "file": "T01_1.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 3,
+        "end_col": 13,
+        "frontend": "python",
+        "snippet": "def T01_thm(a: Real, b: Real) -> Prop:"
+      },
+      "description": "theorem T01_thm"
+    },
+    {
+      "lean_start_line": 14,
+      "lean_end_line": 15,
+      "ir_node_id": "have1",
+      "role": "have",
+      "source_span": {
+        "file": "T01_1.py",
+        "line": 2,
+        "col": 5,
+        "end_line": 2,
+        "end_col": 48,
+        "frontend": "python",
+        "snippet": "h = have((a + b)**2 == a**2 + 2*a*b + b**2)"
+      },
+      "description": "have h : ((a + b) ^ 2) = (((a ^ 2) + ((2 * a) * b)) + (b ^ 2))"
+    },
+    {
+      "lean_start_line": 16,
+      "lean_end_line": 16,
+      "ir_node_id": "conclusion",
+      "role": "conclusion",
+      "source_span": {
+        "file": "T01_1.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 3,
+        "end_col": 13,
+        "frontend": "python",
+        "snippet": "def T01_thm(a: Real, b: Real) -> Prop:"
+      },
+      "description": "close theorem goal from final proof value"
+    }
+  ]
+}

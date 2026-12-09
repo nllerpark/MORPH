@@ -1,0 +1,90 @@
+{
+  "status": "OPEN",
+  "theorem_name": "unknown",
+  "frontend": "python",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": false,
+    "IR_VALIDATED": false,
+    "TARGET_ELABORATED": false,
+    "KERNEL_VERIFIED": false,
+    "SEMANTICALLY_CERTIFIED": false,
+    "highest_stage": "UNVALIDATED"
+  },
+  "translation_certificate": null,
+  "matrix_certificate": null,
+  "frontend_cert": null,
+  "discourse_report": null,
+  "attribute_eval": null,
+  "dag_compression": null,
+  "context_scheduling": null,
+  "complexity_profile": null,
+  "ir": null,
+  "ir_text": "",
+  "lean_code": "",
+  "lean_file": null,
+  "statement_check": null,
+  "axiom_audit": null,
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "UNSUPPORTED_PROP",
+      "severity": "error",
+      "message": "Expected a mathematical proposition, got `List`.",
+      "span": {
+        "file": "T24_0.py",
+        "line": 3,
+        "col": 31,
+        "end_line": 3,
+        "end_col": 68,
+        "frontend": "python",
+        "snippet": "with case_split(h, proves=[h1 := have(2*a <= a + b, using=[h])]):"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "UNSUPPORTED_STATEMENT",
+      "severity": "error",
+      "message": "Unsupported Python statement `Return` in proof body.",
+      "span": {
+        "file": "T24_0.py",
+        "line": 6,
+        "col": 13,
+        "end_line": 6,
+        "end_col": 22,
+        "frontend": "python",
+        "snippet": "return h2"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "UNSUPPORTED_STATEMENT",
+      "severity": "error",
+      "message": "Unsupported Python statement `Return` in proof body.",
+      "span": {
+        "file": "T24_0.py",
+        "line": 8,
+        "col": 13,
+        "end_line": 8,
+        "end_col": 25,
+        "frontend": "python",
+        "snippet": "return False"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    }
+  ],
+  "source_map": []
+}

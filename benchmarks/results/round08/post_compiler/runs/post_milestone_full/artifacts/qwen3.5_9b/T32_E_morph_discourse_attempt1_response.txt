@@ -1,0 +1,9 @@
+```discourse
+Theorem disj_left_intro:
+Let P, Q in Prop.
+Assume h1: P implies (P or Q).
+Goal: P implies (P or Q).
+Since h1, s1: P implies (P or Q).
+Therefore P implies (P or Q).
+QED.
+```

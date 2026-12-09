@@ -1,0 +1,9 @@
+Theorem nat_monotonicity_inequality:
+Let a, b in Nat.
+Assume h1: a <= b.
+Goal: 3*a + 2 <= 3*b + 5.
+Since h1, s1: 3*a + 2 <= 3*b + 2.
+Since s1 and 2 <= 3, 3*a + 2 <= 3*b + 3.
+Since 3*b + 3 <= 3*b + 5, 3*a + 2 <= 3*b + 5.
+Therefore 3*a + 2 <= 3*b + 5.
+QED.

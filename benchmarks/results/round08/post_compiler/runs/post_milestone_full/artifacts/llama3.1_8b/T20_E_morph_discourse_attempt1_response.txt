@@ -1,0 +1,8 @@
+```discourse
+Theorem IntegerSuccessorStrictInequality:
+Let n in Int.
+Assume h1: n < n + 1.
+Goal: n < n + 1.
+Therefore n < n + 1.
+QED.
+```

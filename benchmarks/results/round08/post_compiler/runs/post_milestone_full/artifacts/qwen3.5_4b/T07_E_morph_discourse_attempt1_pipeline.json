@@ -1,0 +1,161 @@
+{
+  "status": "OPEN",
+  "theorem_name": "nonneg_square",
+  "frontend": "discourse",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": false,
+    "TARGET_ELABORATED": false,
+    "KERNEL_VERIFIED": false,
+    "SEMANTICALLY_CERTIFIED": false,
+    "highest_stage": "SOURCE_VALIDATED"
+  },
+  "translation_certificate": null,
+  "matrix_certificate": null,
+  "frontend_cert": null,
+  "discourse_report": null,
+  "attribute_eval": null,
+  "dag_compression": null,
+  "context_scheduling": null,
+  "complexity_profile": null,
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "nonneg_square",
+    "frontend": "discourse",
+    "uses_real": false,
+    "statement_hash": "892d14ae96e594660a53fc2016c2814573674b143b181d8dba35fde4472ea4ba",
+    "binders": [],
+    "assumptions": [
+      {
+        "name": "h1",
+        "prop": "False"
+      }
+    ],
+    "conclusion": "0 <= (x ^ 2)",
+    "nodes": [],
+    "typeclass_constraints": [],
+    "schedule_order": [],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @nonneg_square(%h1 : Proof[False]) -> Proof[0 <= (x ^ 2)] {\n}",
+  "lean_code": "",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": false,
+    "statement_hash": "3b452fa0e7b6add624e23323380f416836c0c21b1e7eed807c7978d7c59da2da",
+    "proof_hash": "892d14ae96e594660a53fc2016c2814573674b143b181d8dba35fde4472ea4ba",
+    "discrepancies": [
+      "Binder count mismatch: statement declares 1, proof declares 0.",
+      "Assumption count mismatch: statement has 0, proof has 1 (hidden or dropped assumptions forbidden).",
+      "Canonical statement mismatch:\n  statement: forall x : Real, 0 <= (x ^ 2)\n  proof:     (False => 0 <= (x ^ 2))"
+    ],
+    "semantic_note": "",
+    "elaborated_lean_type": null,
+    "independent_audit_passed": false,
+    "equivalence_certified": false,
+    "hazards": []
+  },
+  "axiom_audit": null,
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "UNKNOWN_TYPE",
+      "severity": "error",
+      "message": "Unknown mathematical type `Real in ()`.",
+      "span": {
+        "file": "T07_1.txt",
+        "line": 2,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": "Let x : Real in ()."
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "DISCOURSE_PROP_SYNTAX",
+      "severity": "error",
+      "message": "Could not parse proposition `Since h1, s1: 0 <= x^2`: invalid syntax",
+      "span": {
+        "file": "T07_1.txt",
+        "line": 5,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": "Since h1, s1: 0 <= x^2"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Binder count mismatch: statement declares 1, proof declares 0.",
+      "span": {
+        "file": "T07_1.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    },
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Assumption count mismatch: statement has 0, proof has 1 (hidden or dropped assumptions forbidden).",
+      "span": {
+        "file": "T07_1.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    },
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Canonical statement mismatch:\n  statement: forall x : Real, 0 <= (x ^ 2)\n  proof:     (False => 0 <= (x ^ 2))",
+      "span": {
+        "file": "T07_1.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    }
+  ],
+  "source_map": []
+}

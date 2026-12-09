@@ -1,0 +1,7 @@
+Theorem ConjunctionLeftProjection:
+Let P, Q in Prop.
+Assume h1: P ∧ Q.
+Goal: P.
+Since h1, P ∧ Q, by definition of conjunction.
+Therefore P, by definition of implication.
+QED.

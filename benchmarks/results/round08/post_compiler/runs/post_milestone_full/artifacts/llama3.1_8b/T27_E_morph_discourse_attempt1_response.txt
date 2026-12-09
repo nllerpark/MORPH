@@ -1,0 +1,8 @@
+```discourse
+Theorem Even_double_exists:
+Let n in Nat.
+Assume h1: n in Nat.
+Goal: ∃ m in Nat, m = 2 * n.
+Therefore ∃ m in Nat, ∃ k in Nat, m = 2 * k ∧ m = 2 * n.
+QED.
+```

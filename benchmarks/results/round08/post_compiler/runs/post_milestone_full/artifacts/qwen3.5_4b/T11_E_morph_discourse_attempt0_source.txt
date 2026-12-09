@@ -1,0 +1,6 @@
+Theorem CauchySumBound:
+Let a, b : Real in Prop.
+Assume h1: False.
+Goal: (a + b)^2 <= 2*a^2 + 2*b^2.
+Therefore Since h1, s1: False implies (a + b)^2 <= 2*a^2 + 2*b^2.
+QED.

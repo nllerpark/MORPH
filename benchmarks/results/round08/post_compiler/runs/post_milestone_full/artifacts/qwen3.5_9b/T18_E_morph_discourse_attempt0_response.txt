@@ -1,0 +1,9 @@
+```discourse
+Theorem rational_linear_inequality:
+Let a, b in Rat.
+Assume h1: a <= b.
+Goal: 2a + 1 <= 2b + 1.
+Since h1, s1: 2a <= 2b.
+Therefore 2a + 1 <= 2b + 1.
+QED.
+```

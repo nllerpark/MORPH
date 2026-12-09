@@ -1,0 +1,6 @@
+Theorem NaturalNumberMonotonicity:
+Let a, b in Nat.
+Assume h1: a <= b.
+Goal: 3 * a + 2 <= 3 * b + 5.
+Therefore h1 implies (3 * a + 2 <= 3 * b + 5).
+QED.

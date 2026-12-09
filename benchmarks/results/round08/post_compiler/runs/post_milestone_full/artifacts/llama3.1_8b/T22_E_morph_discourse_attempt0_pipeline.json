@@ -1,0 +1,122 @@
+{
+  "status": "OPEN",
+  "theorem_name": "DoubleNegationIdentity",
+  "frontend": "discourse",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": false,
+    "TARGET_ELABORATED": false,
+    "KERNEL_VERIFIED": false,
+    "SEMANTICALLY_CERTIFIED": false,
+    "highest_stage": "SOURCE_VALIDATED"
+  },
+  "translation_certificate": null,
+  "matrix_certificate": null,
+  "frontend_cert": null,
+  "discourse_report": null,
+  "attribute_eval": null,
+  "dag_compression": null,
+  "context_scheduling": null,
+  "complexity_profile": null,
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "DoubleNegationIdentity",
+    "frontend": "discourse",
+    "uses_real": false,
+    "statement_hash": "ed72357bc5480044e0d45a6d1dd7f806404ac1d44e907817dee5242836f8a2b1",
+    "binders": [
+      {
+        "name": "x",
+        "ty": "Int"
+      }
+    ],
+    "assumptions": [
+      {
+        "name": "h1",
+        "prop": "x in Z"
+      }
+    ],
+    "conclusion": "(-(-x)) = x",
+    "nodes": [
+      {
+        "op": "morph.have",
+        "node_id": "have1",
+        "scope_id": 0,
+        "proof_name": "h_therefore_1",
+        "prop": "(-(-x)) = x",
+        "rule": "auto",
+        "goal_class": "general",
+        "theorem_ref": null,
+        "theorem_args": [],
+        "witness": null,
+        "deps": []
+      }
+    ],
+    "typeclass_constraints": [],
+    "schedule_order": [],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @DoubleNegationIdentity(%x : Int, %h1 : Proof[x in Z]) -> Proof[(-(-x)) = x] {\n  %h_therefore_1 : Proof[(-(-x)) = x] = morph.have<auto:general>\n}",
+  "lean_code": "",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": false,
+    "statement_hash": "e7fedcb91ce43aadd8e7d1431a21fe436d4636fdd8407a0b07ae1febb311d8e4",
+    "proof_hash": "ed72357bc5480044e0d45a6d1dd7f806404ac1d44e907817dee5242836f8a2b1",
+    "discrepancies": [
+      "Assumption count mismatch: statement has 0, proof has 1 (hidden or dropped assumptions forbidden).",
+      "Canonical statement mismatch:\n  statement: forall x : Int, (-(-x)) = x\n  proof:     forall x : Int, (x in Z => (-(-x)) = x)"
+    ],
+    "semantic_note": "",
+    "elaborated_lean_type": null,
+    "independent_audit_passed": false,
+    "equivalence_certified": false,
+    "hazards": []
+  },
+  "axiom_audit": null,
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Assumption count mismatch: statement has 0, proof has 1 (hidden or dropped assumptions forbidden).",
+      "span": {
+        "file": "T22_0.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    },
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Canonical statement mismatch:\n  statement: forall x : Int, (-(-x)) = x\n  proof:     forall x : Int, (x in Z => (-(-x)) = x)",
+      "span": {
+        "file": "T22_0.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    }
+  ],
+  "source_map": []
+}

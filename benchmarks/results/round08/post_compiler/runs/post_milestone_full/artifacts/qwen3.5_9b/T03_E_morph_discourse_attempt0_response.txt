@@ -1,0 +1,8 @@
+```discourse
+Theorem difference_of_squares:
+Let a, b in Real.
+Assume h1: True.
+Goal: (a + b) * (a - b) = a^2 - b^2.
+Therefore (a + b) * (a - b) = a^2 - b^2.
+QED.
+```

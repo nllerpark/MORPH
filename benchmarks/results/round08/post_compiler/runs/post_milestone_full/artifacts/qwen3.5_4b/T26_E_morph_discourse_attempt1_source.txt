@@ -1,0 +1,6 @@
+Theorem successor_witness_existence:
+Let x : Int in ().
+Assume h1: True.
+Goal: exists(y:Int, y = x + 1).
+Therefore Since h1, s1: exists(y:Int, y = x + 1).
+QED.

@@ -1,0 +1,177 @@
+{
+  "status": "OPEN",
+  "theorem_name": "pythagorean_17_144_145",
+  "frontend": "discourse",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": false,
+    "TARGET_ELABORATED": false,
+    "KERNEL_VERIFIED": false,
+    "SEMANTICALLY_CERTIFIED": false,
+    "highest_stage": "SOURCE_VALIDATED"
+  },
+  "translation_certificate": null,
+  "matrix_certificate": null,
+  "frontend_cert": null,
+  "discourse_report": null,
+  "attribute_eval": null,
+  "dag_compression": null,
+  "context_scheduling": null,
+  "complexity_profile": null,
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "pythagorean_17_144_145",
+    "frontend": "discourse",
+    "uses_real": false,
+    "statement_hash": "f237030f34d1457e13ddc2a973aed19aa90b4d8061a03b47fa3e1842c81ece33",
+    "binders": [
+      {
+        "name": "a",
+        "ty": "Nat"
+      },
+      {
+        "name": "b",
+        "ty": "Nat"
+      },
+      {
+        "name": "c",
+        "ty": "Nat"
+      }
+    ],
+    "assumptions": [
+      {
+        "name": "h1",
+        "prop": "((a = 17 and b = 144) and c = 145)"
+      }
+    ],
+    "conclusion": "((a ^ 2) + (b ^ 2)) = (c ^ 2)",
+    "nodes": [
+      {
+        "op": "morph.have",
+        "node_id": "have1",
+        "scope_id": 0,
+        "proof_name": "h_therefore_1",
+        "prop": "((17 ^ 2) + (144 ^ 2)) = (145 ^ 2)",
+        "rule": "auto",
+        "goal_class": "general",
+        "theorem_ref": null,
+        "theorem_args": [],
+        "witness": null,
+        "deps": []
+      },
+      {
+        "op": "morph.certify",
+        "node_id": "cert2",
+        "scope_id": 0,
+        "proof_name": "c1",
+        "prop": "(289 + 20736) = 21025",
+        "deps": []
+      }
+    ],
+    "typeclass_constraints": [],
+    "schedule_order": [],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @pythagorean_17_144_145(%a : Nat, %b : Nat, %c : Nat, %h1 : Proof[((a = 17 and b = 144) and c = 145)]) -> Proof[((a ^ 2) + (b ^ 2)) = (c ^ 2)] {\n  %h_therefore_1 : Proof[((17 ^ 2) + (144 ^ 2)) = (145 ^ 2)] = morph.have<auto:general>\n  %c1 : Proof[(289 + 20736) = 21025] = morph.certify<exact>\n}",
+  "lean_code": "",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": false,
+    "statement_hash": "9d7f3368c6d1c5fa6c01027e7a61f5d5f5c158c14bc91364863a8079d2e0dd68",
+    "proof_hash": "f237030f34d1457e13ddc2a973aed19aa90b4d8061a03b47fa3e1842c81ece33",
+    "discrepancies": [
+      "Binder count mismatch: statement declares 0, proof declares 3.",
+      "Assumption count mismatch: statement has 0, proof has 1 (hidden or dropped assumptions forbidden).",
+      "Canonical statement mismatch:\n  statement: ((17 ^ 2) + (144 ^ 2)) = (145 ^ 2)\n  proof:     forall a : Nat, forall b : Nat, forall c : Nat, (((a = 17 and b = 144) and c = 145) => ((a ^ 2) + (b ^ 2)) = (c ^ 2))"
+    ],
+    "semantic_note": "",
+    "elaborated_lean_type": null,
+    "independent_audit_passed": false,
+    "equivalence_certified": false,
+    "hazards": []
+  },
+  "axiom_audit": null,
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "LAMBEK_PARSE_ERROR",
+      "severity": "error",
+      "message": "No Lambek lexical segmentation matched sentence: `Since 17^2 = 289, 144^2 = 20736, and 145^2 = 21025, we have 289 + 20736 = 21025.`",
+      "span": {
+        "file": "T38_1.txt",
+        "line": 6,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": "Since 17^2 = 289, 144^2 = 20736, and 145^2 = 21025, we have 289 + 20736 = 21025."
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Binder count mismatch: statement declares 0, proof declares 3.",
+      "span": {
+        "file": "T38_1.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    },
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Assumption count mismatch: statement has 0, proof has 1 (hidden or dropped assumptions forbidden).",
+      "span": {
+        "file": "T38_1.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    },
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Canonical statement mismatch:\n  statement: ((17 ^ 2) + (144 ^ 2)) = (145 ^ 2)\n  proof:     forall a : Nat, forall b : Nat, forall c : Nat, (((a = 17 and b = 144) and c = 145) => ((a ^ 2) + (b ^ 2)) = (c ^ 2))",
+      "span": {
+        "file": "T38_1.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    }
+  ],
+  "source_map": []
+}

@@ -1,0 +1,6 @@
+Theorem self_division_equals_one:
+Let a : Rat in Prop := a != 0.
+Assume h1: a != 0.
+Goal: a / a = 1.
+Therefore Since h1, division is defined as multiplication by the inverse, so (a * a⁻¹) = 1, and multiplying both sides by a yields a = a * 1.
+QED.

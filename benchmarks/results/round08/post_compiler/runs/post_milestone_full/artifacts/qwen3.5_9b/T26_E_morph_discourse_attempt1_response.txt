@@ -1,0 +1,9 @@
+```discourse
+Theorem successor_witness_existence:
+Let x in Int.
+Assume h1: True.
+Goal: exists(y, Int, y = x + 1).
+Certify c1: (x + 1) = (x + 1).
+Therefore exists(y, Int, y = x + 1) by witness y := x + 1 and equality c1.
+QED.
+```

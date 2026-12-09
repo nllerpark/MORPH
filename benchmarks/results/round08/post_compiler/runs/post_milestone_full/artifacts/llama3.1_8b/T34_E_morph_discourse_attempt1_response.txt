@@ -1,0 +1,8 @@
+```discourse
+Theorem ConjunctionAssociativity:
+Let P, Q, R in Prop.
+Assume h1: (P ∧ Q) ∧ R.
+Goal: P ∧ (Q ∧ R).
+Therefore P ∧ (Q ∧ R) by definition of conjunction.
+QED.
+```

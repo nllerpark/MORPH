@@ -1,0 +1,208 @@
+{
+  "status": "OPEN",
+  "theorem_name": "T23_thm",
+  "frontend": "python",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": false,
+    "TARGET_ELABORATED": false,
+    "KERNEL_VERIFIED": false,
+    "SEMANTICALLY_CERTIFIED": false,
+    "highest_stage": "SOURCE_VALIDATED"
+  },
+  "translation_certificate": null,
+  "matrix_certificate": null,
+  "frontend_cert": null,
+  "discourse_report": null,
+  "attribute_eval": null,
+  "dag_compression": null,
+  "context_scheduling": null,
+  "complexity_profile": null,
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "T23_thm",
+    "frontend": "python",
+    "uses_real": false,
+    "statement_hash": "0d9f74856d9d2b8a16b98a47542481c46a8d773c2dc92d7a8e96ed1e0bb81e84",
+    "binders": [
+      {
+        "name": "a",
+        "ty": "Nat"
+      },
+      {
+        "name": "b",
+        "ty": "Nat"
+      }
+    ],
+    "assumptions": [
+      {
+        "name": "h",
+        "prop": "a <= b"
+      }
+    ],
+    "conclusion": "ih",
+    "nodes": [
+      {
+        "op": "morph.induction",
+        "node_id": "ind1",
+        "scope_id": 0,
+        "proof_name": "h_ind_1",
+        "target_var": "b",
+        "ind_var": "k",
+        "ih_name": "ih",
+        "base_scope_id": 1,
+        "step_scope_id": 2,
+        "base_nodes": [
+          {
+            "op": "morph.certify",
+            "node_id": "cert2",
+            "scope_id": 1,
+            "proof_name": "h1",
+            "prop": "k = 0",
+            "deps": []
+          },
+          {
+            "op": "morph.have",
+            "node_id": "have3",
+            "scope_id": 1,
+            "proof_name": "h2",
+            "prop": "((3 * k) + 2) <= ((3 * k) + 5)",
+            "rule": "auto",
+            "goal_class": "general",
+            "theorem_ref": null,
+            "theorem_args": [],
+            "witness": null,
+            "deps": [
+              "h1"
+            ]
+          },
+          {
+            "op": "morph.have",
+            "node_id": "have4",
+            "scope_id": 1,
+            "proof_name": "h3",
+            "prop": "((3 * 0) + 2) <= ((3 * 0) + 5)",
+            "rule": "auto",
+            "goal_class": "general",
+            "theorem_ref": null,
+            "theorem_args": [],
+            "witness": null,
+            "deps": [
+              "h2"
+            ]
+          }
+        ],
+        "step_nodes": [
+          {
+            "op": "morph.have",
+            "node_id": "have5",
+            "scope_id": 2,
+            "proof_name": "h4",
+            "prop": "(k + 1) <= b",
+            "rule": "auto",
+            "goal_class": "general",
+            "theorem_ref": null,
+            "theorem_args": [],
+            "witness": null,
+            "deps": [
+              "h"
+            ]
+          },
+          {
+            "op": "morph.have",
+            "node_id": "have6",
+            "scope_id": 2,
+            "proof_name": "h5",
+            "prop": "((3 * (k + 1)) + 2) <= ((3 * (k + 1)) + 5)",
+            "rule": "auto",
+            "goal_class": "general",
+            "theorem_ref": null,
+            "theorem_args": [],
+            "witness": null,
+            "deps": [
+              "ih"
+            ]
+          },
+          {
+            "op": "morph.have",
+            "node_id": "have7",
+            "scope_id": 2,
+            "proof_name": "h6",
+            "prop": "(((3 * k) + 3) + 2) <= (((3 * k) + 3) + 5)",
+            "rule": "auto",
+            "goal_class": "general",
+            "theorem_ref": null,
+            "theorem_args": [],
+            "witness": null,
+            "deps": [
+              "h5"
+            ]
+          },
+          {
+            "op": "morph.have",
+            "node_id": "have8",
+            "scope_id": 2,
+            "proof_name": "h7",
+            "prop": "((3 * k) + 5) <= ((3 * k) + 5)",
+            "rule": "auto",
+            "goal_class": "general",
+            "theorem_ref": null,
+            "theorem_args": [],
+            "witness": null,
+            "deps": [
+              "h6"
+            ]
+          }
+        ],
+        "goal": null,
+        "deps": []
+      }
+    ],
+    "typeclass_constraints": [],
+    "schedule_order": [],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @T23_thm(%a : Nat, %b : Nat, %h : Proof[a <= b]) -> Proof[ih] {\n  %h_ind_1 = morph.induction %b {\n    ^zero:\n      %h1 : Proof[k = 0] = morph.certify<exact>\n      %h2 : Proof[((3 * k) + 2) <= ((3 * k) + 5)] = morph.have<auto:general> using [%h1]\n      %h3 : Proof[((3 * 0) + 2) <= ((3 * 0) + 5)] = morph.have<auto:general> using [%h2]\n    ^succ(%k, %ih):\n      %h4 : Proof[(k + 1) <= b] = morph.have<auto:general> using [%h]\n      %h5 : Proof[((3 * (k + 1)) + 2) <= ((3 * (k + 1)) + 5)] = morph.have<auto:general> using [%ih]\n      %h6 : Proof[(((3 * k) + 3) + 2) <= (((3 * k) + 3) + 5)] = morph.have<auto:general> using [%h5]\n      %h7 : Proof[((3 * k) + 5) <= ((3 * k) + 5)] = morph.have<auto:general> using [%h6]\n  }\n}",
+  "lean_code": "",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": false,
+    "statement_hash": "ed9500b4a70771a745e9cbd2910c278eab31ec9d33b5f8160c83060aaf6ef87a",
+    "proof_hash": "0d9f74856d9d2b8a16b98a47542481c46a8d773c2dc92d7a8e96ed1e0bb81e84",
+    "discrepancies": [
+      "Canonical statement mismatch:\n  statement: forall a : Nat, forall b : Nat, (a <= b => ((3 * a) + 2) <= ((3 * b) + 5))\n  proof:     forall a : Nat, forall b : Nat, (a <= b => ih)"
+    ],
+    "semantic_note": "",
+    "elaborated_lean_type": null,
+    "independent_audit_passed": false,
+    "equivalence_certified": false,
+    "hazards": []
+  },
+  "axiom_audit": null,
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Canonical statement mismatch:\n  statement: forall a : Nat, forall b : Nat, (a <= b => ((3 * a) + 2) <= ((3 * b) + 5))\n  proof:     forall a : Nat, forall b : Nat, (a <= b => ih)",
+      "span": {
+        "file": "T23_0.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 13,
+        "end_col": 14,
+        "frontend": "python",
+        "snippet": "def T23_thm(a: Nat, b: Nat) -> Prop:"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    }
+  ],
+  "source_map": []
+}

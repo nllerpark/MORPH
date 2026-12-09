@@ -1,0 +1,6 @@
+Theorem additive_inverse_existence:
+Let x in Int.
+Assume h1: True.
+Goal: exists(y, Int, x + y = 0).
+Therefore exists(y, Int, x + y = 0) by choosing y := -x, since x + (-x) = 0 holds by definition of additive inverse.
+QED.

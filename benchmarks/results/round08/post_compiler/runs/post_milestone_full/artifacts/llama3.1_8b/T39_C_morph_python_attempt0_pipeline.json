@@ -1,0 +1,243 @@
+{
+  "status": "PROVED",
+  "theorem_name": "T39_thm",
+  "frontend": "python",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": true,
+    "TARGET_ELABORATED": true,
+    "KERNEL_VERIFIED": true,
+    "SEMANTICALLY_CERTIFIED": true,
+    "highest_stage": "SEMANTICALLY_CERTIFIED"
+  },
+  "translation_certificate": {
+    "supported": false,
+    "reason": "Theorem uses constructs outside the certified arithmetic/first-order fragment (e.g., Mathlib spaces, matrices, finite sums, or abstract Prop variables).",
+    "binder_map": [],
+    "src_lean": "",
+    "tgt_lean": "",
+    "cert_lean": ""
+  },
+  "matrix_certificate": {
+    "supported": false,
+    "reason": "Theorem uses constructs outside the certified exact 2x2 matrix fragment v1 (Mat2 binders over Int/Nat/Rat entries; entrywise +, -, *; transpose, det, trace; scalar +, *; matrix and scalar equalities; and/or/not/implies/iff; forall binders. Matrix literals, general dimensions, mixed or Real/Complex entry types, scalar literals, subspaces, linear maps, finite sums, and analytic functions are explicitly unsupported.",
+    "elem": "",
+    "binder_map": [],
+    "src_lean": "",
+    "tgt_lean": "",
+    "cert_lean": ""
+  },
+  "frontend_cert": {
+    "frontend": "python",
+    "source_sha256": "7a109fdba2ceaa0bb8ff077e",
+    "ast_debruijn_hash": "16abd9fa4a5f6a9894f553d2",
+    "ir_debruijn_hash": "16abd9fa4a5f6a9894f553d2",
+    "transducer_preserves_statement": true,
+    "binder_count": 0,
+    "assumption_count": 0,
+    "tcb_boundary_note": "AST->DeBruijn->IR statement correspondence is hash-verified and backed by `MorphDiscourse.transduceProp_preserves_denotation`; character lexing in the surface frontend remains in the minimal trusted parser boundary."
+  },
+  "discourse_report": null,
+  "attribute_eval": {
+    "ok": true,
+    "num_nodes": 2,
+    "constraints": [],
+    "obligations": [],
+    "diagnostics": []
+  },
+  "dag_compression": {
+    "nodes_before": 1,
+    "nodes_after": 1,
+    "duplicates_removed": 0,
+    "rewritten_refs": 0,
+    "reduction_ratio": 0.0,
+    "ir_bytes_before": 160,
+    "ir_bytes_after": 160
+  },
+  "context_scheduling": {
+    "peak_live_before": 0,
+    "peak_live_after": 0,
+    "peak_reduction": 0,
+    "avg_live_before": 0.0,
+    "avg_live_after": 0.0,
+    "nodes_reordered": 0,
+    "admissibility_preserved": true
+  },
+  "complexity_profile": {
+    "theorem_name": "T39_thm",
+    "math_cost": 1,
+    "source_admin_cost": 2,
+    "target_lean_admin_cost": 11,
+    "admin_transfer_ratio": 5.5,
+    "dep_depth": 1,
+    "dep_width": 1,
+    "peak_live_context": 0,
+    "avg_live_context": 0.0,
+    "total_ir_nodes": 1,
+    "have_nodes": 0,
+    "unique_subproofs": 0,
+    "source_bytes": 81,
+    "ir_bytes": 160,
+    "lean_bytes": 800,
+    "compression_ratio_bytes": 0.101,
+    "source_shannon_bits": 348.56,
+    "lean_shannon_bits": 4062.062,
+    "prism_chain": {
+      "X_source_bytes": 81,
+      "Y_canonical_ir_bytes": 160,
+      "L_lambda_lean_bytes": 800,
+      "T_tau_est_source_tokens": 15,
+      "T_tau_est_lean_tokens": 125,
+      "P_ir_nodes": 1,
+      "C_peak_live_context": 0
+    }
+  },
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "T39_thm",
+    "frontend": "python",
+    "uses_real": false,
+    "statement_hash": "e042a4ccc731c9162810c4b5d0d8e8536b910f79e6ec0bdbc930b092f2caac47",
+    "binders": [],
+    "assumptions": [],
+    "conclusion": "(((3 ^ 3) + (4 ^ 3)) + (5 ^ 3)) = (6 ^ 3)",
+    "nodes": [
+      {
+        "op": "morph.certify",
+        "node_id": "cert1",
+        "scope_id": 0,
+        "proof_name": "h1",
+        "prop": "(((3 ^ 3) + (4 ^ 3)) + (5 ^ 3)) = (6 ^ 3)",
+        "deps": []
+      }
+    ],
+    "typeclass_constraints": [],
+    "schedule_order": [
+      "cert1"
+    ],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @T39_thm() -> Proof[(((3 ^ 3) + (4 ^ 3)) + (5 ^ 3)) = (6 ^ 3)] {\n  %h1 : Proof[(((3 ^ 3) + (4 ^ 3)) + (5 ^ 3)) = (6 ^ 3)] = morph.certify<exact>\n}",
+  "lean_code": "-- source fingerprint: 7a109fdba2ceaa0bb8ff077ec6dc2f973e89dfa5edeb04eee3ce80301ae12aa4\n-- morph statement hash: e042a4ccc731c9162810c4b5d0d8e8536b910f79e6ec0bdbc930b092f2caac47\n-- morph profile: lean-mathlib\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Positivity\nimport Mathlib.Tactic.FieldSimp\nimport Mathlib.Tactic.NormNum\n\nnamespace MorphGenerated\n\ntheorem T39_thm : ((((3 ^ 3) + (4 ^ 3)) + (5 ^ 3)) = (6 ^ 3)) := by\n  have h1 : ((((3 ^ 3) + (4 ^ 3)) + (5 ^ 3)) = (6 ^ 3)) := by\n    decide\n  exact h1\n\n#check @T39_thm\n#print axioms T39_thm\n\ntheorem T39_thm_stmt_iff : (((((3 ^ 3) + (4 ^ 3)) + (5 ^ 3)) = (6 ^ 3))) \u2194 (((((3 ^ 3) + (4 ^ 3)) + (5 ^ 3)) = (6 ^ 3))) := by\n  first | exact Iff.rfl | rfl | (constructor <;> intro h <;> exact h)\n\nend MorphGenerated\n",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": true,
+    "statement_hash": "e042a4ccc731c9162810c4b5d0d8e8536b910f79e6ec0bdbc930b092f2caac47",
+    "proof_hash": "e042a4ccc731c9162810c4b5d0d8e8536b910f79e6ec0bdbc930b092f2caac47",
+    "discrepancies": [],
+    "semantic_note": "Exact alpha-canonical AST equivalence verified.",
+    "elaborated_lean_type": "3 ^ 3 + 4 ^ 3 + 5 ^ 3 = 6 ^ 3",
+    "independent_audit_passed": true,
+    "equivalence_certified": true,
+    "hazards": []
+  },
+  "axiom_audit": {
+    "theorem_name": "T39_thm",
+    "axioms": [
+      "propext"
+    ],
+    "forbidden_axioms": [],
+    "forbidden_tokens": [],
+    "clean": true
+  },
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: Unused tactic linter: `rfl` does nothing",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 21,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: Unused tactic linter: `(constructor <;> intro h <;> exact h)` does nothing",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 21,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: this tactic is never executed",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 21,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: this tactic is never executed",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 21,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    }
+  ],
+  "source_map": [
+    {
+      "lean_start_line": 12,
+      "lean_end_line": 12,
+      "ir_node_id": "theorem_signature",
+      "role": "signature",
+      "source_span": {
+        "file": "T39_0.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 3,
+        "end_col": 14,
+        "frontend": "python",
+        "snippet": "def T39_thm() -> Prop:"
+      },
+      "description": "theorem T39_thm"
+    },
+    {
+      "lean_start_line": 13,
+      "lean_end_line": 14,
+      "ir_node_id": "cert1",
+      "role": "certify",
+      "source_span": {
+        "file": "T39_0.py",
+        "line": 2,
+        "col": 5,
+        "end_line": 2,
+        "end_col": 45,
+        "frontend": "python",
+        "snippet": "h1 = certify(3**3 + 4**3 + 5**3 == 6**3)"
+      },
+      "description": "exact computational certificate: (((3 ^ 3) + (4 ^ 3)) + (5 ^ 3)) = (6 ^ 3)"
+    },
+    {
+      "lean_start_line": 15,
+      "lean_end_line": 15,
+      "ir_node_id": "conclusion",
+      "role": "conclusion",
+      "source_span": {
+        "file": "T39_0.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 3,
+        "end_col": 14,
+        "frontend": "python",
+        "snippet": "def T39_thm() -> Prop:"
+      },
+      "description": "close theorem goal from final proof value"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "model": "llama3.1:8b",
+  "error": "URLError: <urlopen error [Errno 1] Operation not permitted>",
+  "utc": "2026-12-09T00:57:43Z"
+}

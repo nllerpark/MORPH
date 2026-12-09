@@ -1,0 +1,290 @@
+{
+  "status": "PROVED",
+  "theorem_name": "double_negation_identity",
+  "frontend": "discourse",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": true,
+    "TARGET_ELABORATED": true,
+    "KERNEL_VERIFIED": true,
+    "SEMANTICALLY_CERTIFIED": true,
+    "highest_stage": "SEMANTICALLY_CERTIFIED"
+  },
+  "translation_certificate": {
+    "supported": true,
+    "reason": "Certified within Morph.Cert arithmetic/quantifier fragment.",
+    "binder_map": [],
+    "src_lean": "(.forallP \"x\" .int (.rel .eq (.neg (.neg (.var \"x\"))) (.var \"x\")))",
+    "tgt_lean": "(.forallP \"x\" .int (.rel .eq (.neg (.neg (.var \"x\"))) (.var \"x\")))",
+    "cert_lean": "{ initialBinders := [], propCert := (.forallP .intToInt (.relDirect (.neg (.neg .var)) .var)) }"
+  },
+  "matrix_certificate": {
+    "supported": false,
+    "reason": "Theorem uses constructs outside the certified exact 2x2 matrix fragment v1 (Mat2 binders over Int/Nat/Rat entries; entrywise +, -, *; transpose, det, trace; scalar +, *; matrix and scalar equalities; and/or/not/implies/iff; forall binders. Matrix literals, general dimensions, mixed or Real/Complex entry types, scalar literals, subspaces, linear maps, finite sums, and analytic functions are explicitly unsupported.",
+    "elem": "",
+    "binder_map": [],
+    "src_lean": "",
+    "tgt_lean": "",
+    "cert_lean": ""
+  },
+  "frontend_cert": {
+    "frontend": "discourse",
+    "source_sha256": "12a4a36ed3857ce1a9eeb1d2",
+    "ast_debruijn_hash": "0ff85ea3ce7164ea18b40a65",
+    "ir_debruijn_hash": "0ff85ea3ce7164ea18b40a65",
+    "transducer_preserves_statement": true,
+    "binder_count": 1,
+    "assumption_count": 0,
+    "tcb_boundary_note": "AST->DeBruijn->IR statement correspondence is hash-verified and backed by `MorphDiscourse.transduceProp_preserves_denotation`; character lexing in the surface frontend remains in the minimal trusted parser boundary."
+  },
+  "discourse_report": {
+    "ok": true,
+    "theorem_name": "double_negation_identity",
+    "drs": {
+      "U": [
+        {
+          "name": "x",
+          "type": "Int",
+          "scope_id": 0,
+          "role": "binder"
+        }
+      ],
+      "C": [],
+      "H": [],
+      "B": [
+        {
+          "scope_id": 0,
+          "kind": "root",
+          "parent_id": null,
+          "active": true
+        }
+      ],
+      "E": [
+        {
+          "name": "h_therefore_1",
+          "prop": "(-(-x)) = x",
+          "scope_id": 0,
+          "rule": "auto",
+          "discharged": false
+        }
+      ],
+      "O": []
+    },
+    "num_derivations": 5,
+    "anaphora": [],
+    "ambiguities": [],
+    "diagnostics": []
+  },
+  "attribute_eval": {
+    "ok": true,
+    "num_nodes": 2,
+    "constraints": [],
+    "obligations": [],
+    "diagnostics": []
+  },
+  "dag_compression": {
+    "nodes_before": 1,
+    "nodes_after": 1,
+    "duplicates_removed": 0,
+    "rewritten_refs": 0,
+    "reduction_ratio": 0.0,
+    "ir_bytes_before": 140,
+    "ir_bytes_after": 140
+  },
+  "context_scheduling": {
+    "peak_live_before": 0,
+    "peak_live_after": 0,
+    "peak_reduction": 0,
+    "avg_live_before": 0.0,
+    "avg_live_after": 0.0,
+    "nodes_reordered": 0,
+    "admissibility_preserved": true
+  },
+  "complexity_profile": {
+    "theorem_name": "double_negation_identity",
+    "math_cost": 3,
+    "source_admin_cost": 2,
+    "target_lean_admin_cost": 12,
+    "admin_transfer_ratio": 6.0,
+    "dep_depth": 1,
+    "dep_width": 1,
+    "peak_live_context": 0,
+    "avg_live_context": 0.0,
+    "total_ir_nodes": 1,
+    "have_nodes": 1,
+    "unique_subproofs": 1,
+    "source_bytes": 90,
+    "ir_bytes": 140,
+    "lean_bytes": 816,
+    "compression_ratio_bytes": 0.11,
+    "source_shannon_bits": 419.325,
+    "lean_shannon_bits": 4161.123,
+    "prism_chain": {
+      "X_source_bytes": 90,
+      "Y_canonical_ir_bytes": 140,
+      "L_lambda_lean_bytes": 816,
+      "T_tau_est_source_tokens": 15,
+      "T_tau_est_lean_tokens": 88,
+      "P_ir_nodes": 1,
+      "C_peak_live_context": 0
+    }
+  },
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "double_negation_identity",
+    "frontend": "discourse",
+    "uses_real": false,
+    "statement_hash": "e7fedcb91ce43aadd8e7d1431a21fe436d4636fdd8407a0b07ae1febb311d8e4",
+    "binders": [
+      {
+        "name": "x",
+        "ty": "Int"
+      }
+    ],
+    "assumptions": [],
+    "conclusion": "(-(-x)) = x",
+    "nodes": [
+      {
+        "op": "morph.have",
+        "node_id": "have1",
+        "scope_id": 0,
+        "proof_name": "h_therefore_1",
+        "prop": "(-(-x)) = x",
+        "rule": "auto",
+        "goal_class": "poly_eq",
+        "theorem_ref": null,
+        "theorem_args": [],
+        "witness": null,
+        "deps": []
+      }
+    ],
+    "typeclass_constraints": [],
+    "schedule_order": [
+      "have1"
+    ],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @double_negation_identity(%x : Int) -> Proof[(-(-x)) = x] {\n  %h_therefore_1 : Proof[(-(-x)) = x] = morph.have<auto:poly_eq>\n}",
+  "lean_code": "-- source fingerprint: 12a4a36ed3857ce1a9eeb1d2e8fcf93a6b0717ad737ac01aa9190dc21c679a8f\n-- morph statement hash: e7fedcb91ce43aadd8e7d1431a21fe436d4636fdd8407a0b07ae1febb311d8e4\n-- morph profile: lean-mathlib\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Positivity\nimport Mathlib.Tactic.FieldSimp\nimport Mathlib.Tactic.NormNum\n\nnamespace MorphGenerated\n\ntheorem double_negation_identity (x : Int) : ((-(-x)) = x) := by\n  have h_therefore_1 : ((-(-x)) = x) := by\n    ring\n  exact h_therefore_1\n\n#check @double_negation_identity\n#print axioms double_negation_identity\n\ntheorem double_negation_identity_stmt_iff : ((\u2200 (x : Int), ((-((-(x)))) = x))) \u2194 ((\u2200 (x : Int), ((-(-x)) = x))) := by\n  first | exact Iff.rfl | rfl | (constructor <;> intro h <;> exact h)\n\nend MorphGenerated\n",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": true,
+    "statement_hash": "e7fedcb91ce43aadd8e7d1431a21fe436d4636fdd8407a0b07ae1febb311d8e4",
+    "proof_hash": "e7fedcb91ce43aadd8e7d1431a21fe436d4636fdd8407a0b07ae1febb311d8e4",
+    "discrepancies": [],
+    "semantic_note": "Exact alpha-canonical AST equivalence verified.",
+    "elaborated_lean_type": "\u2200 (x : \u2124), - -x = x",
+    "independent_audit_passed": true,
+    "equivalence_certified": true,
+    "hazards": []
+  },
+  "axiom_audit": {
+    "theorem_name": "double_negation_identity",
+    "axioms": [
+      "propext"
+    ],
+    "forbidden_axioms": [],
+    "forbidden_tokens": [],
+    "clean": true
+  },
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: Unused tactic linter: `rfl` does nothing",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 21,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: Unused tactic linter: `(constructor <;> intro h <;> exact h)` does nothing",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 21,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: this tactic is never executed",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 21,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: this tactic is never executed",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 21,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    }
+  ],
+  "source_map": [
+    {
+      "lean_start_line": 12,
+      "lean_end_line": 12,
+      "ir_node_id": "theorem_signature",
+      "role": "signature",
+      "source_span": {
+        "file": "T22_1.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "description": "theorem double_negation_identity"
+    },
+    {
+      "lean_start_line": 13,
+      "lean_end_line": 14,
+      "ir_node_id": "have1",
+      "role": "have",
+      "source_span": {
+        "file": "T22_1.txt",
+        "line": 4,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": "Therefore -(-x) = x."
+      },
+      "description": "have h_therefore_1 : (-(-x)) = x"
+    },
+    {
+      "lean_start_line": 15,
+      "lean_end_line": 15,
+      "ir_node_id": "conclusion",
+      "role": "conclusion",
+      "source_span": {
+        "file": "T22_1.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "description": "close theorem goal from final proof value"
+    }
+  ]
+}

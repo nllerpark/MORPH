@@ -1,0 +1,8 @@
+```discourse
+Theorem power_inequality:
+Let n := 10 in Nat.
+Assume h1: True.
+Goal: (2^n) < 1025.
+Therefore (2^10) = 1024, and 1024 < 1025.
+QED.
+```

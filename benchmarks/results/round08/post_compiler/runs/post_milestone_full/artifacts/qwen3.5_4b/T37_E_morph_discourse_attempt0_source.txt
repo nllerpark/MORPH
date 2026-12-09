@@ -1,0 +1,6 @@
+Theorem PythagTriple_8_15_17:
+Let a, b, c : Nat.         # Types: Nat
+Assume h1: a = 8 and b = 15.            # ONLY hypotheses stated in the theorem
+Goal: a^2 + b^2 = c^2 where c = 17.                 # Use ^ for power, = for equality
+Therefore 64 + 225 = 289.             # Or: Since h1, s1: <prop>.  /  Certify c1: <prop>.
+QED.

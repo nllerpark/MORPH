@@ -1,0 +1,5 @@
+Theorem shifted_sum_existence:
+Let x in Int.
+Goal: exists(y, Int, x + y = 5).
+Therefore exists(y, Int, x + y = 5) by choosing y := 5 - x.
+QED.

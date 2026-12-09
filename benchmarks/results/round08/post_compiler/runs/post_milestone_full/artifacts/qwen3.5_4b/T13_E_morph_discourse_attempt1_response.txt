@@ -1,0 +1,4 @@
+```discourse
+Theorem transitivity_real:
+Let a, b, c : Real. Assume h1: a <= b and h2: b <= c. Goal: a <= c. Therefore a <= c. QED.
+```

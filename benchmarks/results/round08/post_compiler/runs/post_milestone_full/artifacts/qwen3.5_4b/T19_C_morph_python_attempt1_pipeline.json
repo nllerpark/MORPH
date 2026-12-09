@@ -1,0 +1,108 @@
+{
+  "status": "OPEN",
+  "theorem_name": "T19_thm",
+  "frontend": "python",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": false,
+    "TARGET_ELABORATED": false,
+    "KERNEL_VERIFIED": false,
+    "SEMANTICALLY_CERTIFIED": false,
+    "highest_stage": "SOURCE_VALIDATED"
+  },
+  "translation_certificate": null,
+  "matrix_certificate": null,
+  "frontend_cert": null,
+  "discourse_report": null,
+  "attribute_eval": null,
+  "dag_compression": null,
+  "context_scheduling": null,
+  "complexity_profile": null,
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "T19_thm",
+    "frontend": "python",
+    "uses_real": false,
+    "statement_hash": "e752a21b899a0819f821f471bc81acb3bf6f80c8c9719e7cff5e221e00049726",
+    "binders": [
+      {
+        "name": "n",
+        "ty": "Int"
+      }
+    ],
+    "assumptions": [
+      {
+        "name": "h",
+        "prop": "((2 * n) + 1) = (2 * n)"
+      }
+    ],
+    "conclusion": "not (h)",
+    "nodes": [],
+    "typeclass_constraints": [],
+    "schedule_order": [],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @T19_thm(%n : Int, %h : Proof[((2 * n) + 1) = (2 * n)]) -> Proof[not (h)] {\n}",
+  "lean_code": "",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": false,
+    "statement_hash": "8926654c5a9480a61ab930e80a752ebc17d4d6685f7750cfd2536a06f493e806",
+    "proof_hash": "e752a21b899a0819f821f471bc81acb3bf6f80c8c9719e7cff5e221e00049726",
+    "discrepancies": [
+      "Assumption count mismatch: statement has 0, proof has 1 (hidden or dropped assumptions forbidden).",
+      "Canonical statement mismatch:\n  statement: forall n : Int, ((2 * n) + 1) != (2 * n)\n  proof:     forall n : Int, (((2 * n) + 1) = (2 * n) => not (h))"
+    ],
+    "semantic_note": "",
+    "elaborated_lean_type": null,
+    "independent_audit_passed": false,
+    "equivalence_certified": false,
+    "hazards": []
+  },
+  "axiom_audit": null,
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Assumption count mismatch: statement has 0, proof has 1 (hidden or dropped assumptions forbidden).",
+      "span": {
+        "file": "T19_1.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 3,
+        "end_col": 18,
+        "frontend": "python",
+        "snippet": "def T19_thm(n: Int) -> Prop:"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    },
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Canonical statement mismatch:\n  statement: forall n : Int, ((2 * n) + 1) != (2 * n)\n  proof:     forall n : Int, (((2 * n) + 1) = (2 * n) => not (h))",
+      "span": {
+        "file": "T19_1.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 3,
+        "end_col": 18,
+        "frontend": "python",
+        "snippet": "def T19_thm(n: Int) -> Prop:"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    }
+  ],
+  "source_map": []
+}

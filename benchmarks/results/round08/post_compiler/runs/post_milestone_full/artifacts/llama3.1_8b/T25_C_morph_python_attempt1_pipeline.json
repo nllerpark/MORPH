@@ -1,0 +1,109 @@
+{
+  "status": "OPEN",
+  "theorem_name": "unknown",
+  "frontend": "python",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": false,
+    "IR_VALIDATED": false,
+    "TARGET_ELABORATED": false,
+    "KERNEL_VERIFIED": false,
+    "SEMANTICALLY_CERTIFIED": false,
+    "highest_stage": "UNVALIDATED"
+  },
+  "translation_certificate": null,
+  "matrix_certificate": null,
+  "frontend_cert": null,
+  "discourse_report": null,
+  "attribute_eval": null,
+  "dag_compression": null,
+  "context_scheduling": null,
+  "complexity_profile": null,
+  "ir": null,
+  "ir_text": "",
+  "lean_code": "",
+  "lean_file": null,
+  "statement_check": null,
+  "axiom_audit": null,
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "UNSUPPORTED_PROP",
+      "severity": "error",
+      "message": "Expected a mathematical proposition, got `Lambda`.",
+      "span": {
+        "file": "T25_1.py",
+        "line": 2,
+        "col": 36,
+        "end_line": 2,
+        "end_col": 50,
+        "frontend": "python",
+        "snippet": "with case_split(x == 0, proves=lambda _: True):"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "UNSUPPORTED_STATEMENT",
+      "severity": "error",
+      "message": "Unsupported Python statement `Return` in proof body.",
+      "span": {
+        "file": "T25_1.py",
+        "line": 5,
+        "col": 13,
+        "end_line": 5,
+        "end_col": 46,
+        "frontend": "python",
+        "snippet": "return exists(y, Int, x + y == 0)"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "UNSUPPORTED_STATEMENT",
+      "severity": "error",
+      "message": "Unsupported Python statement `Return` in proof body.",
+      "span": {
+        "file": "T25_1.py",
+        "line": 7,
+        "col": 13,
+        "end_line": 7,
+        "end_col": 50,
+        "frontend": "python",
+        "snippet": "return exists(-x, Int, x + (-x) == 0)"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "MISSING_CONCLUSION",
+      "severity": "error",
+      "message": "Theorem `T25_thm` has no conclusion (`return <proposition>` or `prove(<proposition>)`).",
+      "span": {
+        "file": "T25_1.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 7,
+        "end_col": 50,
+        "frontend": "python",
+        "snippet": "def T25_thm(x: Int) -> Prop:"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    }
+  ],
+  "source_map": []
+}

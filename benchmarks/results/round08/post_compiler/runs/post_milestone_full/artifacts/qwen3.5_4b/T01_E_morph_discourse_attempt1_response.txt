@@ -1,0 +1,6 @@
+Theorem SquareOfSum:
+Let a, b : Real in ().
+Assume h1: True.
+Goal: (a + b) ^ 2 = a ^ 2 + 2 * a * b + b ^ 2.
+Therefore Since h1, s1: (a + b) ^ 2 = a ^ 2 + 2 * a * b + b ^ 2.
+QED.

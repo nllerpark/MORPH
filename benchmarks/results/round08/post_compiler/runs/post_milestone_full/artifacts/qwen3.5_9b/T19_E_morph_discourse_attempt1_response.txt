@@ -1,0 +1,8 @@
+```discourse
+Theorem odd_ne_even:
+Let n in Int.
+Assume h1: (2 * n) + 1 = (2 * n).
+Goal: False.
+Therefore False.
+QED.
+```

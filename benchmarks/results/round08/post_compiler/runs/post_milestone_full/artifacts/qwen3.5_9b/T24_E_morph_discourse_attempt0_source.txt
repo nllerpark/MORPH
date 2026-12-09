@@ -1,0 +1,7 @@
+Theorem integer_midpoint_inequality:
+Let a, b in Int.
+Assume h1: a <= b.
+Goal: 2*a <= a + b.
+Therefore 2*a = a + a.
+Since h1, a + a <= a + b.
+QED.

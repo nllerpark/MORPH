@@ -1,0 +1,9 @@
+Theorem ConjunctionAssociativity:
+Let P, Q, R in Prop.
+Assume h1: ((P ∧ Q) ∧ R).
+Goal: (P ∧ (Q ∧ R)).
+Since h1, s1: P.
+Since h1, s2: Q.
+Since h1, s3: R.
+Therefore (P ∧ (Q ∧ R)).
+QED.

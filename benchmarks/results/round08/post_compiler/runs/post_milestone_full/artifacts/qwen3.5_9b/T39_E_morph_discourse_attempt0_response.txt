@@ -1,0 +1,8 @@
+```discourse
+Theorem cube_sum_identity:
+Let a, b, c, d in Nat.
+Assume h1: a = 3 and b = 4 and c = 5 and d = 6.
+Goal: a^3 + b^3 + c^3 = d^3.
+Therefore (3)^3 + (4)^3 + (5)^3 = 27 + 64 + 125 = 216 and (6)^3 = 216, so 27 + 64 + 125 = 216 implies a^3 + b^3 + c^3 = d^3.
+QED.
+```

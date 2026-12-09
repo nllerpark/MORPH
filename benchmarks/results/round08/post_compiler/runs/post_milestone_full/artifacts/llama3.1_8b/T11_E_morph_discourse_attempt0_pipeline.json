@@ -1,0 +1,153 @@
+{
+  "status": "OPEN",
+  "theorem_name": "CauchySumBound",
+  "frontend": "discourse",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": false,
+    "TARGET_ELABORATED": false,
+    "KERNEL_VERIFIED": false,
+    "SEMANTICALLY_CERTIFIED": false,
+    "highest_stage": "SOURCE_VALIDATED"
+  },
+  "translation_certificate": null,
+  "matrix_certificate": null,
+  "frontend_cert": null,
+  "discourse_report": null,
+  "attribute_eval": null,
+  "dag_compression": null,
+  "context_scheduling": null,
+  "complexity_profile": null,
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "CauchySumBound",
+    "frontend": "discourse",
+    "uses_real": true,
+    "statement_hash": "69b08ceb2e919e11591878170de144a4e5c97d8908a812e558a5e808c403bc3b",
+    "binders": [
+      {
+        "name": "a",
+        "ty": "Real"
+      },
+      {
+        "name": "b",
+        "ty": "Real"
+      }
+    ],
+    "assumptions": [
+      {
+        "name": "h1",
+        "prop": "(a in Real and b in Real)"
+      }
+    ],
+    "conclusion": "((a + b) ^ 2) <= ((2 * (a ^ 2)) + (2 * (b ^ 2)))",
+    "nodes": [
+      {
+        "op": "morph.have",
+        "node_id": "have1",
+        "scope_id": 0,
+        "proof_name": "h_therefore_1",
+        "prop": "((a + b) ^ 2) <= ((2 * (a ^ 2)) + (2 * (b ^ 2)))",
+        "rule": "auto",
+        "goal_class": "general",
+        "theorem_ref": null,
+        "theorem_args": [],
+        "witness": null,
+        "deps": []
+      },
+      {
+        "op": "morph.certify",
+        "node_id": "cert2",
+        "scope_id": 0,
+        "proof_name": "c1",
+        "prop": "((a + b) ^ 2) <= ((2 * (a ^ 2)) + (2 * (b ^ 2)))",
+        "deps": []
+      }
+    ],
+    "typeclass_constraints": [],
+    "schedule_order": [],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @CauchySumBound(%a : Real, %b : Real, %h1 : Proof[(a in Real and b in Real)]) -> Proof[((a + b) ^ 2) <= ((2 * (a ^ 2)) + (2 * (b ^ 2)))] {\n  %h_therefore_1 : Proof[((a + b) ^ 2) <= ((2 * (a ^ 2)) + (2 * (b ^ 2)))] = morph.have<auto:general>\n  %c1 : Proof[((a + b) ^ 2) <= ((2 * (a ^ 2)) + (2 * (b ^ 2)))] = morph.certify<exact>\n}",
+  "lean_code": "",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": false,
+    "statement_hash": "9f84749f29afc0365bb1d086a3fc06efbb2563e0d51bc56050a22fd46d9513af",
+    "proof_hash": "69b08ceb2e919e11591878170de144a4e5c97d8908a812e558a5e808c403bc3b",
+    "discrepancies": [
+      "Assumption count mismatch: statement has 0, proof has 1 (hidden or dropped assumptions forbidden).",
+      "Canonical statement mismatch:\n  statement: forall a : Real, forall b : Real, ((a + b) ^ 2) <= ((2 * (a ^ 2)) + (2 * (b ^ 2)))\n  proof:     forall a : Real, forall b : Real, ((a in Real and b in Real) => ((a + b) ^ 2) <= ((2 * (a ^ 2)) + (2 * (b ^ 2))))"
+    ],
+    "semantic_note": "",
+    "elaborated_lean_type": null,
+    "independent_audit_passed": false,
+    "equivalence_certified": false,
+    "hazards": []
+  },
+  "axiom_audit": null,
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "UNSUPPORTED_PROP",
+      "severity": "error",
+      "message": "Expected a mathematical proposition, got `Tuple`.",
+      "span": {
+        "file": "T11_0.txt",
+        "line": 6,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": "a in Real and b in Real,"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Assumption count mismatch: statement has 0, proof has 1 (hidden or dropped assumptions forbidden).",
+      "span": {
+        "file": "T11_0.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    },
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Canonical statement mismatch:\n  statement: forall a : Real, forall b : Real, ((a + b) ^ 2) <= ((2 * (a ^ 2)) + (2 * (b ^ 2)))\n  proof:     forall a : Real, forall b : Real, ((a in Real and b in Real) => ((a + b) ^ 2) <= ((2 * (a ^ 2)) + (2 * (b ^ 2))))",
+      "span": {
+        "file": "T11_0.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    }
+  ],
+  "source_map": []
+}

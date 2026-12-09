@@ -1,0 +1,8 @@
+Theorem CauchySumBound:
+Let a, b in Real.
+Goal: (a + b)^2 <= 2*a^2 + 2*b^2.
+Since (a - b)^2 >= 0, we have a^2 - 2*a*b + b^2 >= 0.
+Therefore a^2 + b^2 >= 2*a*b.
+Add a^2 + b^2 to both sides: 2*a^2 + 2*b^2 >= a^2 + 2*a*b + b^2.
+Since (a + b)^2 = a^2 + 2*a*b + b^2, we have 2*a^2 + 2*b^2 >= (a + b)^2.
+QED.

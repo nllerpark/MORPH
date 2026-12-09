@@ -1,0 +1,108 @@
+{
+  "status": "OPEN",
+  "theorem_name": "T22_thm",
+  "frontend": "python",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": false,
+    "TARGET_ELABORATED": false,
+    "KERNEL_VERIFIED": false,
+    "SEMANTICALLY_CERTIFIED": false,
+    "highest_stage": "SOURCE_VALIDATED"
+  },
+  "translation_certificate": null,
+  "matrix_certificate": null,
+  "frontend_cert": null,
+  "discourse_report": null,
+  "attribute_eval": null,
+  "dag_compression": null,
+  "context_scheduling": null,
+  "complexity_profile": null,
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "T22_thm",
+    "frontend": "python",
+    "uses_real": false,
+    "statement_hash": "69381c2abf16583911ec7feb01769fbe2c315203dca6c5bf1f4d618b160bfb73",
+    "binders": [
+      {
+        "name": "x",
+        "ty": "Int"
+      }
+    ],
+    "assumptions": [
+      {
+        "name": "h",
+        "prop": "(-(-x)) = x"
+      }
+    ],
+    "conclusion": "True",
+    "nodes": [],
+    "typeclass_constraints": [],
+    "schedule_order": [],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @T22_thm(%x : Int, %h : Proof[(-(-x)) = x]) -> Proof[True] {\n}",
+  "lean_code": "",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": false,
+    "statement_hash": "e7fedcb91ce43aadd8e7d1431a21fe436d4636fdd8407a0b07ae1febb311d8e4",
+    "proof_hash": "69381c2abf16583911ec7feb01769fbe2c315203dca6c5bf1f4d618b160bfb73",
+    "discrepancies": [
+      "Assumption count mismatch: statement has 0, proof has 1 (hidden or dropped assumptions forbidden).",
+      "Canonical statement mismatch:\n  statement: forall x : Int, (-(-x)) = x\n  proof:     forall x : Int, ((-(-x)) = x => True)"
+    ],
+    "semantic_note": "",
+    "elaborated_lean_type": null,
+    "independent_audit_passed": false,
+    "equivalence_certified": false,
+    "hazards": []
+  },
+  "axiom_audit": null,
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Assumption count mismatch: statement has 0, proof has 1 (hidden or dropped assumptions forbidden).",
+      "span": {
+        "file": "T22_1.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 3,
+        "end_col": 16,
+        "frontend": "python",
+        "snippet": "def T22_thm(x: Int) -> Prop:"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    },
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Canonical statement mismatch:\n  statement: forall x : Int, (-(-x)) = x\n  proof:     forall x : Int, ((-(-x)) = x => True)",
+      "span": {
+        "file": "T22_1.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 3,
+        "end_col": 16,
+        "frontend": "python",
+        "snippet": "def T22_thm(x: Int) -> Prop:"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    }
+  ],
+  "source_map": []
+}

@@ -1,0 +1,129 @@
+{
+  "status": "OPEN",
+  "theorem_name": "T04_thm",
+  "frontend": "python",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": false,
+    "TARGET_ELABORATED": false,
+    "KERNEL_VERIFIED": false,
+    "SEMANTICALLY_CERTIFIED": false,
+    "highest_stage": "SOURCE_VALIDATED"
+  },
+  "translation_certificate": null,
+  "matrix_certificate": null,
+  "frontend_cert": null,
+  "discourse_report": null,
+  "attribute_eval": {
+    "ok": true,
+    "num_nodes": 2,
+    "constraints": [],
+    "obligations": [],
+    "diagnostics": []
+  },
+  "dag_compression": null,
+  "context_scheduling": null,
+  "complexity_profile": null,
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "T04_thm",
+    "frontend": "python",
+    "uses_real": true,
+    "statement_hash": "5a81a85104583cb036dea038760dc55d4245672c90e9a59c1060cc8d7e744e05",
+    "binders": [
+      {
+        "name": "a",
+        "ty": "Real"
+      },
+      {
+        "name": "b",
+        "ty": "Real"
+      }
+    ],
+    "assumptions": [],
+    "conclusion": "(((a + b) ^ 2) + ((a - b) ^ 2)) = ((2 * (a ^ 2)) + (2 * (b ^ 2)))",
+    "nodes": [
+      {
+        "op": "morph.have",
+        "node_id": "have1",
+        "scope_id": 0,
+        "proof_name": "h1",
+        "prop": "(((a + b) ^ 2) + ((a - b) ^ 2)) = ((2 * (a ^ 2)) + (2 * (b ^ 2)))",
+        "rule": "auto",
+        "goal_class": "poly_eq",
+        "theorem_ref": null,
+        "theorem_args": [],
+        "witness": null,
+        "deps": [
+          "a",
+          "b"
+        ]
+      }
+    ],
+    "typeclass_constraints": [],
+    "schedule_order": [
+      "have1"
+    ],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @T04_thm(%a : Real, %b : Real) -> Proof[(((a + b) ^ 2) + ((a - b) ^ 2)) = ((2 * (a ^ 2)) + (2 * (b ^ 2)))] {\n  %h1 : Proof[(((a + b) ^ 2) + ((a - b) ^ 2)) = ((2 * (a ^ 2)) + (2 * (b ^ 2)))] = morph.have<auto:poly_eq> using [%a, %b]\n}",
+  "lean_code": "",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": true,
+    "statement_hash": "5a81a85104583cb036dea038760dc55d4245672c90e9a59c1060cc8d7e744e05",
+    "proof_hash": "5a81a85104583cb036dea038760dc55d4245672c90e9a59c1060cc8d7e744e05",
+    "discrepancies": [],
+    "semantic_note": "Exact alpha-canonical AST equivalence verified.",
+    "elaborated_lean_type": null,
+    "independent_audit_passed": false,
+    "equivalence_certified": false,
+    "hazards": []
+  },
+  "axiom_audit": null,
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "MISSING_HYPOTHESIS",
+      "severity": "error",
+      "message": "Unresolved proof dependency: hypothesis `%a` is not defined in scope.",
+      "span": {
+        "file": "T04_0.py",
+        "line": 2,
+        "col": 5,
+        "end_line": 2,
+        "end_col": 72,
+        "frontend": "python",
+        "snippet": "h1 = have((a + b)**2 + (a - b)**2 == 2*a**2 + 2*b**2, using=[a, b])"
+      },
+      "ir_node_id": "have1",
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Introduce `%a` via `assume(...)` or `have(...)` before referencing it.",
+      "details": {}
+    },
+    {
+      "code": "MISSING_HYPOTHESIS",
+      "severity": "error",
+      "message": "Unresolved proof dependency: hypothesis `%b` is not defined in scope.",
+      "span": {
+        "file": "T04_0.py",
+        "line": 2,
+        "col": 5,
+        "end_line": 2,
+        "end_col": 72,
+        "frontend": "python",
+        "snippet": "h1 = have((a + b)**2 + (a - b)**2 == 2*a**2 + 2*b**2, using=[a, b])"
+      },
+      "ir_node_id": "have1",
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Introduce `%b` via `assume(...)` or `have(...)` before referencing it.",
+      "details": {}
+    }
+  ],
+  "source_map": []
+}

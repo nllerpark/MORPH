@@ -1,0 +1,398 @@
+{
+  "status": "OPEN",
+  "theorem_name": "rational_sum_common_denominator",
+  "frontend": "discourse",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": true,
+    "TARGET_ELABORATED": false,
+    "KERNEL_VERIFIED": false,
+    "SEMANTICALLY_CERTIFIED": false,
+    "highest_stage": "IR_VALIDATED"
+  },
+  "translation_certificate": {
+    "supported": true,
+    "reason": "Certified within Morph.Cert arithmetic/quantifier fragment.",
+    "binder_map": [],
+    "src_lean": "(.forallP \"a\" .rat (.forallP \"b\" .rat (.forallP \"c\" .rat (.impP (.rel .ne (.var \"c\") (.natLit 0)) (.rel .eq (.add (.div (.var \"a\") (.var \"c\")) (.div (.var \"b\") (.var \"c\"))) (.div (.add (.var \"a\") (.var \"b\")) (.var \"c\")))))))",
+    "tgt_lean": "(.forallP \"a\" .rat (.forallP \"b\" .rat (.forallP \"c\" .rat (.impP (.rel .ne (.var \"c\") (.ratVal (0 : Rat))) (.rel .eq (.add (.div (.var \"a\") (.var \"c\")) (.div (.var \"b\") (.var \"c\"))) (.div (.add (.var \"a\") (.var \"b\")) (.var \"c\")))))))",
+    "cert_lean": "{ initialBinders := [], propCert := (.forallP .ratToRat (.forallP .ratToRat (.forallP .ratToRat (.impP (.relDirect .var .natLit) (.relDirect (.add (.div .var .var) (.div .var .var)) (.div (.add .var .var) .var)))))) }"
+  },
+  "matrix_certificate": {
+    "supported": false,
+    "reason": "Theorem uses constructs outside the certified exact 2x2 matrix fragment v1 (Mat2 binders over Int/Nat/Rat entries; entrywise +, -, *; transpose, det, trace; scalar +, *; matrix and scalar equalities; and/or/not/implies/iff; forall binders. Matrix literals, general dimensions, mixed or Real/Complex entry types, scalar literals, subspaces, linear maps, finite sums, and analytic functions are explicitly unsupported.",
+    "elem": "",
+    "binder_map": [],
+    "src_lean": "",
+    "tgt_lean": "",
+    "cert_lean": ""
+  },
+  "frontend_cert": {
+    "frontend": "discourse",
+    "source_sha256": "132d99852f71c7b417307f31",
+    "ast_debruijn_hash": "6766038bed4a1ffde7d1274a",
+    "ir_debruijn_hash": "6766038bed4a1ffde7d1274a",
+    "transducer_preserves_statement": true,
+    "binder_count": 3,
+    "assumption_count": 1,
+    "tcb_boundary_note": "AST->DeBruijn->IR statement correspondence is hash-verified and backed by `MorphDiscourse.transduceProp_preserves_denotation`; character lexing in the surface frontend remains in the minimal trusted parser boundary."
+  },
+  "discourse_report": {
+    "ok": false,
+    "theorem_name": "rational_sum_common_denominator",
+    "drs": {
+      "U": [
+        {
+          "name": "a",
+          "type": "Rat",
+          "scope_id": 0,
+          "role": "binder"
+        },
+        {
+          "name": "b",
+          "type": "Rat",
+          "scope_id": 0,
+          "role": "binder"
+        },
+        {
+          "name": "c",
+          "type": "Rat",
+          "scope_id": 0,
+          "role": "binder"
+        }
+      ],
+      "C": [],
+      "H": [
+        {
+          "name": "h1",
+          "prop": "c != 0",
+          "scope_id": 0,
+          "discharged": false
+        }
+      ],
+      "B": [
+        {
+          "scope_id": 0,
+          "kind": "root",
+          "parent_id": null,
+          "active": true
+        }
+      ],
+      "E": [],
+      "O": []
+    },
+    "num_derivations": 7,
+    "anaphora": [],
+    "ambiguities": [],
+    "diagnostics": [
+      {
+        "code": "DISCOURSE_PROP_SYNTAX",
+        "severity": "error",
+        "message": "Could not parse proposition `(a * c\u207b\u00b9) + (b * c\u207b\u00b9) = ((a + b) * c\u207b\u00b9)`: invalid character '\u207b' (U+207B)",
+        "span": {
+          "file": "T16_0.txt",
+          "line": 5,
+          "col": 1,
+          "end_line": 1,
+          "end_col": 1,
+          "frontend": "discourse",
+          "snippet": "(a * c\u207b\u00b9) + (b * c\u207b\u00b9) = ((a + b) * c\u207b\u00b9)"
+        },
+        "ir_node_id": null,
+        "lean_line": null,
+        "lean_message": null,
+        "repair_hint": null,
+        "details": {}
+      },
+      {
+        "code": "DISCOURSE_PROP_SYNTAX",
+        "severity": "error",
+        "message": "Could not parse proposition `(a * c\u207b\u00b9) + (b * c\u207b\u00b9) = ((a + b) * c\u207b\u00b9)`: invalid character '\u207b' (U+207B)",
+        "span": {
+          "file": "T16_0.txt",
+          "line": 6,
+          "col": 1,
+          "end_line": 1,
+          "end_col": 1,
+          "frontend": "discourse",
+          "snippet": "(a * c\u207b\u00b9) + (b * c\u207b\u00b9) = ((a + b) * c\u207b\u00b9)"
+        },
+        "ir_node_id": null,
+        "lean_line": null,
+        "lean_message": null,
+        "repair_hint": null,
+        "details": {}
+      }
+    ]
+  },
+  "attribute_eval": {
+    "ok": true,
+    "num_nodes": 1,
+    "constraints": [
+      "partial_div_nonzero(c != 0)",
+      "partial_div_nonzero(c != 0)",
+      "partial_div_nonzero(c != 0)"
+    ],
+    "obligations": [],
+    "diagnostics": []
+  },
+  "dag_compression": {
+    "nodes_before": 0,
+    "nodes_after": 0,
+    "duplicates_removed": 0,
+    "rewritten_refs": 0,
+    "reduction_ratio": 0.0,
+    "ir_bytes_before": 147,
+    "ir_bytes_after": 147
+  },
+  "context_scheduling": {
+    "peak_live_before": 0,
+    "peak_live_after": 0,
+    "peak_reduction": 0,
+    "avg_live_before": 0.0,
+    "avg_live_after": 0.0,
+    "nodes_reordered": 0,
+    "admissibility_preserved": true
+  },
+  "complexity_profile": {
+    "theorem_name": "rational_sum_common_denominator",
+    "math_cost": 5,
+    "source_admin_cost": 2,
+    "target_lean_admin_cost": 11,
+    "admin_transfer_ratio": 5.5,
+    "dep_depth": 0,
+    "dep_width": 0,
+    "peak_live_context": 0,
+    "avg_live_context": 0.0,
+    "total_ir_nodes": 0,
+    "have_nodes": 0,
+    "unique_subproofs": 0,
+    "source_bytes": 247,
+    "ir_bytes": 147,
+    "lean_bytes": 987,
+    "compression_ratio_bytes": 0.25,
+    "source_shannon_bits": 1057.763,
+    "lean_shannon_bits": 4879.362,
+    "prism_chain": {
+      "X_source_bytes": 247,
+      "Y_canonical_ir_bytes": 147,
+      "L_lambda_lean_bytes": 987,
+      "T_tau_est_source_tokens": 58,
+      "T_tau_est_lean_tokens": 143,
+      "P_ir_nodes": 0,
+      "C_peak_live_context": 0
+    }
+  },
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "rational_sum_common_denominator",
+    "frontend": "discourse",
+    "uses_real": false,
+    "statement_hash": "497d6c97ba55eccd0d423eb50a8fadab785a515580ace6537b5a8aff463b94f3",
+    "binders": [
+      {
+        "name": "a",
+        "ty": "Rat"
+      },
+      {
+        "name": "b",
+        "ty": "Rat"
+      },
+      {
+        "name": "c",
+        "ty": "Rat"
+      }
+    ],
+    "assumptions": [
+      {
+        "name": "h1",
+        "prop": "c != 0"
+      }
+    ],
+    "conclusion": "((a / c) + (b / c)) = ((a + b) / c)",
+    "nodes": [],
+    "typeclass_constraints": [],
+    "schedule_order": [],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @rational_sum_common_denominator(%a : Rat, %b : Rat, %c : Rat, %h1 : Proof[c != 0]) -> Proof[((a / c) + (b / c)) = ((a + b) / c)] {\n}",
+  "lean_code": "-- source fingerprint: 132d99852f71c7b417307f31d5516bbbec51a722553fab8bb8c4a8ee5ee650a2\n-- morph statement hash: 497d6c97ba55eccd0d423eb50a8fadab785a515580ace6537b5a8aff463b94f3\n-- morph profile: lean-mathlib\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Positivity\nimport Mathlib.Tactic.FieldSimp\nimport Mathlib.Tactic.NormNum\n\nnamespace MorphGenerated\n\ntheorem rational_sum_common_denominator (a : Rat) (b : Rat) (c : Rat) (h1 : (c \u2260 0)) : (((a / c) + (b / c)) = ((a + b) / c)) := by\n  nlinarith\n\n#check @rational_sum_common_denominator\n#print axioms rational_sum_common_denominator\n\ntheorem rational_sum_common_denominator_stmt_iff : ((\u2200 (a : Rat), (\u2200 (b : Rat), (\u2200 (c : Rat), ((c \u2260 0) \u2192 (((a / c) + (b / c)) = ((a + b) / c))))))) \u2194 ((\u2200 (a : Rat), (\u2200 (b : Rat), (\u2200 (c : Rat), ((c \u2260 0) \u2192 (((a / c) + (b / c)) = ((a + b) / c))))))) := by\n  first | exact Iff.rfl | rfl | (constructor <;> intro h <;> exact h)\n\nend MorphGenerated\n",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": true,
+    "statement_hash": "497d6c97ba55eccd0d423eb50a8fadab785a515580ace6537b5a8aff463b94f3",
+    "proof_hash": "497d6c97ba55eccd0d423eb50a8fadab785a515580ace6537b5a8aff463b94f3",
+    "discrepancies": [],
+    "semantic_note": "Exact alpha-canonical AST equivalence verified.",
+    "elaborated_lean_type": "\u2200 (a b c : \u211a), c \u2260 0 \u2192 a / c + b / c = (a + b) / c",
+    "independent_audit_passed": true,
+    "equivalence_certified": false,
+    "hazards": []
+  },
+  "axiom_audit": {
+    "theorem_name": "rational_sum_common_denominator",
+    "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden_axioms": [
+      "sorryAx"
+    ],
+    "forbidden_tokens": [],
+    "clean": false
+  },
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "DISCOURSE_PROP_SYNTAX",
+      "severity": "error",
+      "message": "Could not parse proposition `(a * c\u207b\u00b9) + (b * c\u207b\u00b9) = ((a + b) * c\u207b\u00b9)`: invalid character '\u207b' (U+207B)",
+      "span": {
+        "file": "T16_0.txt",
+        "line": 5,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": "(a * c\u207b\u00b9) + (b * c\u207b\u00b9) = ((a + b) * c\u207b\u00b9)"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "DISCOURSE_PROP_SYNTAX",
+      "severity": "error",
+      "message": "Could not parse proposition `(a * c\u207b\u00b9) + (b * c\u207b\u00b9) = ((a + b) * c\u207b\u00b9)`: invalid character '\u207b' (U+207B)",
+      "span": {
+        "file": "T16_0.txt",
+        "line": 6,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": "(a * c\u207b\u00b9) + (b * c\u207b\u00b9) = ((a + b) * c\u207b\u00b9)"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "error",
+      "message": "Formal verification failed at `close theorem goal: ((a / c) + (b / c)) = ((a + b) / c)`: linarith failed to find a contradiction",
+      "span": {
+        "file": "T16_0.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "ir_node_id": "conclusion",
+      "lean_line": 13,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: Unused tactic linter: `rfl` does nothing",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 19,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: Unused tactic linter: `(constructor <;> intro h <;> exact h)` does nothing",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 19,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: this tactic is never executed",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 19,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: this tactic is never executed",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 19,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "FORBIDDEN_AXIOM",
+      "severity": "error",
+      "message": "Soundness violation: unacceptable axioms used by `rational_sum_common_denominator`: sorryAx.",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    }
+  ],
+  "source_map": [
+    {
+      "lean_start_line": 12,
+      "lean_end_line": 12,
+      "ir_node_id": "theorem_signature",
+      "role": "signature",
+      "source_span": {
+        "file": "T16_0.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "description": "theorem rational_sum_common_denominator"
+    },
+    {
+      "lean_start_line": 13,
+      "lean_end_line": 13,
+      "ir_node_id": "conclusion",
+      "role": "conclusion",
+      "source_span": {
+        "file": "T16_0.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "description": "close theorem goal: ((a / c) + (b / c)) = ((a + b) / c)"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+Theorem four_times_product_bound:
+Let a, b : Real in Prop := 0 <= a ^ 2 + b ^ 2 - 2 * a * b.
+Assume h1: 0 <= a ^ 2 + b ^ 2 - 2 * a * b.
+Goal: 4 * a * b <= (a + b) ^ 2.
+Therefore Since h1, s1: 4 * a * b <= (a + b) ^ 2.
+QED.

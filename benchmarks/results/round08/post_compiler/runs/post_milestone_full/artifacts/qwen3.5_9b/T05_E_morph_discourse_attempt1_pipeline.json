@@ -1,0 +1,313 @@
+{
+  "status": "PROVED",
+  "theorem_name": "diff_sq_sums",
+  "frontend": "discourse",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": true,
+    "TARGET_ELABORATED": true,
+    "KERNEL_VERIFIED": true,
+    "SEMANTICALLY_CERTIFIED": true,
+    "highest_stage": "SEMANTICALLY_CERTIFIED"
+  },
+  "translation_certificate": {
+    "supported": true,
+    "reason": "Certified within Morph.Cert arithmetic/quantifier fragment.",
+    "binder_map": [],
+    "src_lean": "(.forallP \"a\" .rat (.forallP \"b\" .rat (.rel .eq (.sub (.sq (.add (.var \"a\") (.var \"b\"))) (.sq (.sub (.var \"a\") (.var \"b\")))) (.mul (.mul (.natLit 4) (.var \"a\")) (.var \"b\")))))",
+    "tgt_lean": "(.forallP \"a\" .rat (.forallP \"b\" .rat (.rel .eq (.sub (.pow2 (.add (.var \"a\") (.var \"b\"))) (.pow2 (.sub (.var \"a\") (.var \"b\")))) (.mul (.mul (.ratVal (4 : Rat)) (.var \"a\")) (.var \"b\")))))",
+    "cert_lean": "{ initialBinders := [], propCert := (.forallP .ratToRat (.forallP .ratToRat (.relDirect (.sub (.sqToPow2 (.add .var .var)) (.sqToPow2 (.sub .var .var))) (.mul (.mul .natLit .var) .var)))) }"
+  },
+  "matrix_certificate": {
+    "supported": false,
+    "reason": "Theorem uses constructs outside the certified exact 2x2 matrix fragment v1 (Mat2 binders over Int/Nat/Rat entries; entrywise +, -, *; transpose, det, trace; scalar +, *; matrix and scalar equalities; and/or/not/implies/iff; forall binders. Matrix literals, general dimensions, mixed or Real/Complex entry types, scalar literals, subspaces, linear maps, finite sums, and analytic functions are explicitly unsupported.",
+    "elem": "",
+    "binder_map": [],
+    "src_lean": "",
+    "tgt_lean": "",
+    "cert_lean": ""
+  },
+  "frontend_cert": {
+    "frontend": "discourse",
+    "source_sha256": "d30fdf37d189c8de2717c521",
+    "ast_debruijn_hash": "0329d6c8cdfca3f409ca3474",
+    "ir_debruijn_hash": "0329d6c8cdfca3f409ca3474",
+    "transducer_preserves_statement": true,
+    "binder_count": 2,
+    "assumption_count": 0,
+    "tcb_boundary_note": "AST->DeBruijn->IR statement correspondence is hash-verified and backed by `MorphDiscourse.transduceProp_preserves_denotation`; character lexing in the surface frontend remains in the minimal trusted parser boundary."
+  },
+  "discourse_report": {
+    "ok": true,
+    "theorem_name": "diff_sq_sums",
+    "drs": {
+      "U": [
+        {
+          "name": "a",
+          "type": "Real",
+          "scope_id": 0,
+          "role": "binder"
+        },
+        {
+          "name": "b",
+          "type": "Real",
+          "scope_id": 0,
+          "role": "binder"
+        }
+      ],
+      "C": [],
+      "H": [],
+      "B": [
+        {
+          "scope_id": 0,
+          "kind": "root",
+          "parent_id": null,
+          "active": true
+        }
+      ],
+      "E": [
+        {
+          "name": "h_therefore_1",
+          "prop": "(((a + b) ^ 2) - ((a - b) ^ 2)) = ((4 * a) * b)",
+          "scope_id": 0,
+          "rule": "auto",
+          "discharged": false
+        }
+      ],
+      "O": []
+    },
+    "num_derivations": 5,
+    "anaphora": [],
+    "ambiguities": [],
+    "diagnostics": []
+  },
+  "attribute_eval": {
+    "ok": true,
+    "num_nodes": 2,
+    "constraints": [],
+    "obligations": [],
+    "diagnostics": []
+  },
+  "dag_compression": {
+    "nodes_before": 1,
+    "nodes_after": 1,
+    "duplicates_removed": 0,
+    "rewritten_refs": 0,
+    "reduction_ratio": 0.0,
+    "ir_bytes_before": 212,
+    "ir_bytes_after": 212
+  },
+  "context_scheduling": {
+    "peak_live_before": 0,
+    "peak_live_after": 0,
+    "peak_reduction": 0,
+    "avg_live_before": 0.0,
+    "avg_live_after": 0.0,
+    "nodes_reordered": 0,
+    "admissibility_preserved": true
+  },
+  "complexity_profile": {
+    "theorem_name": "diff_sq_sums",
+    "math_cost": 4,
+    "source_admin_cost": 2,
+    "target_lean_admin_cost": 13,
+    "admin_transfer_ratio": 6.5,
+    "dep_depth": 1,
+    "dep_width": 1,
+    "peak_live_context": 0,
+    "avg_live_context": 0.0,
+    "total_ir_nodes": 1,
+    "have_nodes": 1,
+    "unique_subproofs": 1,
+    "source_bytes": 130,
+    "ir_bytes": 212,
+    "lean_bytes": 983,
+    "compression_ratio_bytes": 0.132,
+    "source_shannon_bits": 588.476,
+    "lean_shannon_bits": 4949.791,
+    "prism_chain": {
+      "X_source_bytes": 130,
+      "Y_canonical_ir_bytes": 212,
+      "L_lambda_lean_bytes": 983,
+      "T_tau_est_source_tokens": 36,
+      "T_tau_est_lean_tokens": 157,
+      "P_ir_nodes": 1,
+      "C_peak_live_context": 0
+    }
+  },
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "diff_sq_sums",
+    "frontend": "discourse",
+    "uses_real": true,
+    "statement_hash": "874e0682f91c3d3300a367495fd7e58c53235a73bba26fca986834f6e9632399",
+    "binders": [
+      {
+        "name": "a",
+        "ty": "Real"
+      },
+      {
+        "name": "b",
+        "ty": "Real"
+      }
+    ],
+    "assumptions": [],
+    "conclusion": "(((a + b) ^ 2) - ((a - b) ^ 2)) = ((4 * a) * b)",
+    "nodes": [
+      {
+        "op": "morph.have",
+        "node_id": "have1",
+        "scope_id": 0,
+        "proof_name": "h_therefore_1",
+        "prop": "(((a + b) ^ 2) - ((a - b) ^ 2)) = ((4 * a) * b)",
+        "rule": "auto",
+        "goal_class": "poly_eq",
+        "theorem_ref": null,
+        "theorem_args": [],
+        "witness": null,
+        "deps": []
+      }
+    ],
+    "typeclass_constraints": [],
+    "schedule_order": [
+      "have1"
+    ],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @diff_sq_sums(%a : Real, %b : Real) -> Proof[(((a + b) ^ 2) - ((a - b) ^ 2)) = ((4 * a) * b)] {\n  %h_therefore_1 : Proof[(((a + b) ^ 2) - ((a - b) ^ 2)) = ((4 * a) * b)] = morph.have<auto:poly_eq>\n}",
+  "lean_code": "-- source fingerprint: d30fdf37d189c8de2717c5212e504ee08470c69659edfb1448ff1a87ae47c13e\n-- morph statement hash: 874e0682f91c3d3300a367495fd7e58c53235a73bba26fca986834f6e9632399\n-- morph profile: lean-mathlib\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Positivity\nimport Mathlib.Tactic.FieldSimp\nimport Mathlib.Tactic.NormNum\nimport Mathlib.Data.Real.Basic\n\nnamespace MorphGenerated\n\ntheorem diff_sq_sums (a : \u211d) (b : \u211d) : ((((a + b) ^ 2) - ((a - b) ^ 2)) = ((4 * a) * b)) := by\n  have h_therefore_1 : ((((a + b) ^ 2) - ((a - b) ^ 2)) = ((4 * a) * b)) := by\n    ring\n  exact h_therefore_1\n\n#check @diff_sq_sums\n#print axioms diff_sq_sums\n\ntheorem diff_sq_sums_stmt_iff : ((\u2200 (a : \u211d), (\u2200 (b : \u211d), ((((a + b) ^ 2) - ((a - b) ^ 2)) = ((4 * a) * b))))) \u2194 ((\u2200 (a : \u211d), (\u2200 (b : \u211d), ((((a + b) ^ 2) - ((a - b) ^ 2)) = ((4 * a) * b))))) := by\n  first | exact Iff.rfl | rfl | (constructor <;> intro h <;> exact h)\n\nend MorphGenerated\n",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": true,
+    "statement_hash": "874e0682f91c3d3300a367495fd7e58c53235a73bba26fca986834f6e9632399",
+    "proof_hash": "874e0682f91c3d3300a367495fd7e58c53235a73bba26fca986834f6e9632399",
+    "discrepancies": [],
+    "semantic_note": "Exact alpha-canonical AST equivalence verified.",
+    "elaborated_lean_type": "\u2200 (a b : \u211d), (a + b) ^ 2 - (a - b) ^ 2 = 4 * a * b",
+    "independent_audit_passed": true,
+    "equivalence_certified": true,
+    "hazards": []
+  },
+  "axiom_audit": {
+    "theorem_name": "diff_sq_sums",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden_axioms": [],
+    "forbidden_tokens": [],
+    "clean": true
+  },
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: ",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 9,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: Unused tactic linter: `rfl` does nothing",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 22,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: Unused tactic linter: `(constructor <;> intro h <;> exact h)` does nothing",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 22,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: this tactic is never executed",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 22,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: this tactic is never executed",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 22,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    }
+  ],
+  "source_map": [
+    {
+      "lean_start_line": 13,
+      "lean_end_line": 13,
+      "ir_node_id": "theorem_signature",
+      "role": "signature",
+      "source_span": {
+        "file": "T05_1.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "description": "theorem diff_sq_sums"
+    },
+    {
+      "lean_start_line": 14,
+      "lean_end_line": 15,
+      "ir_node_id": "have1",
+      "role": "have",
+      "source_span": {
+        "file": "T05_1.txt",
+        "line": 4,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": "Therefore (a + b)^2 - (a - b)^2 = 4 * a * b."
+      },
+      "description": "have h_therefore_1 : (((a + b) ^ 2) - ((a - b) ^ 2)) = ((4 * a) * b)"
+    },
+    {
+      "lean_start_line": 16,
+      "lean_end_line": 16,
+      "ir_node_id": "conclusion",
+      "role": "conclusion",
+      "source_span": {
+        "file": "T05_1.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "description": "close theorem goal from final proof value"
+    }
+  ]
+}

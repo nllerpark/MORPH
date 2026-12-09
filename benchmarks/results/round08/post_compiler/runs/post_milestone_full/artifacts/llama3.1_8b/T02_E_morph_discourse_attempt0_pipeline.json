@@ -1,0 +1,221 @@
+{
+  "status": "OPEN",
+  "theorem_name": "unknown",
+  "frontend": "discourse",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": false,
+    "IR_VALIDATED": false,
+    "TARGET_ELABORATED": false,
+    "KERNEL_VERIFIED": false,
+    "SEMANTICALLY_CERTIFIED": false,
+    "highest_stage": "UNVALIDATED"
+  },
+  "translation_certificate": null,
+  "matrix_certificate": null,
+  "frontend_cert": null,
+  "discourse_report": {
+    "ok": false,
+    "theorem_name": null,
+    "drs": {
+      "U": [
+        {
+          "name": "a",
+          "type": "Real",
+          "scope_id": 0,
+          "role": "binder"
+        },
+        {
+          "name": "b",
+          "type": "Real",
+          "scope_id": 0,
+          "role": "binder"
+        }
+      ],
+      "C": [],
+      "H": [],
+      "B": [
+        {
+          "scope_id": 0,
+          "kind": "root",
+          "parent_id": null,
+          "active": true
+        }
+      ],
+      "E": [],
+      "O": []
+    },
+    "num_derivations": 6,
+    "anaphora": [],
+    "ambiguities": [],
+    "diagnostics": [
+      {
+        "code": "UNSUPPORTED_PROP",
+        "severity": "error",
+        "message": "Expected a mathematical proposition, got `Tuple`.",
+        "span": {
+          "file": "T02_0.txt",
+          "line": 3,
+          "col": 1,
+          "end_line": 1,
+          "end_col": 1,
+          "frontend": "discourse",
+          "snippet": "a, b in Real"
+        },
+        "ir_node_id": null,
+        "lean_line": null,
+        "lean_message": null,
+        "repair_hint": null,
+        "details": {}
+      },
+      {
+        "code": "DISCOURSE_PROP_SYNTAX",
+        "severity": "error",
+        "message": "Could not parse proposition `(a - b)^2 = a^2 - 2ab + b^2`: invalid decimal literal",
+        "span": {
+          "file": "T02_0.txt",
+          "line": 4,
+          "col": 1,
+          "end_line": 1,
+          "end_col": 1,
+          "frontend": "discourse",
+          "snippet": "(a - b)^2 = a^2 - 2ab + b^2"
+        },
+        "ir_node_id": null,
+        "lean_line": null,
+        "lean_message": null,
+        "repair_hint": null,
+        "details": {}
+      },
+      {
+        "code": "DISCOURSE_PROP_SYNTAX",
+        "severity": "error",
+        "message": "Could not parse proposition `(a - b)^2 = a^2 - 2ab + b^2`: invalid decimal literal",
+        "span": {
+          "file": "T02_0.txt",
+          "line": 5,
+          "col": 1,
+          "end_line": 1,
+          "end_col": 1,
+          "frontend": "discourse",
+          "snippet": "(a - b)^2 = a^2 - 2ab + b^2"
+        },
+        "ir_node_id": null,
+        "lean_line": null,
+        "lean_message": null,
+        "repair_hint": null,
+        "details": {}
+      },
+      {
+        "code": "MISSING_CONCLUSION",
+        "severity": "error",
+        "message": "Discourse proof has no `Goal:` or `Therefore` conclusion.",
+        "span": {
+          "file": "T02_0.txt",
+          "line": 1,
+          "col": 1,
+          "end_line": 1,
+          "end_col": 1,
+          "frontend": "discourse",
+          "snippet": ""
+        },
+        "ir_node_id": null,
+        "lean_line": null,
+        "lean_message": null,
+        "repair_hint": null,
+        "details": {}
+      }
+    ]
+  },
+  "attribute_eval": null,
+  "dag_compression": null,
+  "context_scheduling": null,
+  "complexity_profile": null,
+  "ir": null,
+  "ir_text": "",
+  "lean_code": "",
+  "lean_file": null,
+  "statement_check": null,
+  "axiom_audit": null,
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "UNSUPPORTED_PROP",
+      "severity": "error",
+      "message": "Expected a mathematical proposition, got `Tuple`.",
+      "span": {
+        "file": "T02_0.txt",
+        "line": 3,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": "a, b in Real"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "DISCOURSE_PROP_SYNTAX",
+      "severity": "error",
+      "message": "Could not parse proposition `(a - b)^2 = a^2 - 2ab + b^2`: invalid decimal literal",
+      "span": {
+        "file": "T02_0.txt",
+        "line": 4,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": "(a - b)^2 = a^2 - 2ab + b^2"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "DISCOURSE_PROP_SYNTAX",
+      "severity": "error",
+      "message": "Could not parse proposition `(a - b)^2 = a^2 - 2ab + b^2`: invalid decimal literal",
+      "span": {
+        "file": "T02_0.txt",
+        "line": 5,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": "(a - b)^2 = a^2 - 2ab + b^2"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "MISSING_CONCLUSION",
+      "severity": "error",
+      "message": "Discourse proof has no `Goal:` or `Therefore` conclusion.",
+      "span": {
+        "file": "T02_0.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    }
+  ],
+  "source_map": []
+}

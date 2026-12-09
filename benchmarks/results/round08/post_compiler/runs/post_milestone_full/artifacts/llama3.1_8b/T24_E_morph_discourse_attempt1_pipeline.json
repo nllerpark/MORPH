@@ -1,0 +1,313 @@
+{
+  "status": "PROVED",
+  "theorem_name": "IntegerMidpointInequality",
+  "frontend": "discourse",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": true,
+    "TARGET_ELABORATED": true,
+    "KERNEL_VERIFIED": true,
+    "SEMANTICALLY_CERTIFIED": true,
+    "highest_stage": "SEMANTICALLY_CERTIFIED"
+  },
+  "translation_certificate": {
+    "supported": true,
+    "reason": "Certified within Morph.Cert arithmetic/quantifier fragment.",
+    "binder_map": [],
+    "src_lean": "(.forallP \"a\" .int (.forallP \"b\" .int (.impP (.rel .le (.var \"a\") (.var \"b\")) (.rel .le (.mul (.natLit 2) (.var \"a\")) (.add (.var \"a\") (.var \"b\"))))))",
+    "tgt_lean": "(.forallP \"a\" .int (.forallP \"b\" .int (.impP (.rel .le (.var \"a\") (.var \"b\")) (.rel .le (.mul (.ratVal (2 : Rat)) (.var \"a\")) (.add (.var \"a\") (.var \"b\"))))))",
+    "cert_lean": "{ initialBinders := [], propCert := (.forallP .intToInt (.forallP .intToInt (.impP (.relDirect .var .var) (.relDirect (.mul .natLit .var) (.add .var .var))))) }"
+  },
+  "matrix_certificate": {
+    "supported": false,
+    "reason": "Theorem uses constructs outside the certified exact 2x2 matrix fragment v1 (Mat2 binders over Int/Nat/Rat entries; entrywise +, -, *; transpose, det, trace; scalar +, *; matrix and scalar equalities; and/or/not/implies/iff; forall binders. Matrix literals, general dimensions, mixed or Real/Complex entry types, scalar literals, subspaces, linear maps, finite sums, and analytic functions are explicitly unsupported.",
+    "elem": "",
+    "binder_map": [],
+    "src_lean": "",
+    "tgt_lean": "",
+    "cert_lean": ""
+  },
+  "frontend_cert": {
+    "frontend": "discourse",
+    "source_sha256": "ac4104ac6c9f0310c838221f",
+    "ast_debruijn_hash": "d57f39978e01f0bc4d7c6d21",
+    "ir_debruijn_hash": "d57f39978e01f0bc4d7c6d21",
+    "transducer_preserves_statement": true,
+    "binder_count": 2,
+    "assumption_count": 1,
+    "tcb_boundary_note": "AST->DeBruijn->IR statement correspondence is hash-verified and backed by `MorphDiscourse.transduceProp_preserves_denotation`; character lexing in the surface frontend remains in the minimal trusted parser boundary."
+  },
+  "discourse_report": {
+    "ok": false,
+    "theorem_name": "IntegerMidpointInequality",
+    "drs": {
+      "U": [
+        {
+          "name": "a",
+          "type": "Int",
+          "scope_id": 0,
+          "role": "binder"
+        },
+        {
+          "name": "b",
+          "type": "Int",
+          "scope_id": 0,
+          "role": "binder"
+        }
+      ],
+      "C": [],
+      "H": [
+        {
+          "name": "h1",
+          "prop": "a <= b",
+          "scope_id": 0,
+          "discharged": false
+        }
+      ],
+      "B": [
+        {
+          "scope_id": 0,
+          "kind": "root",
+          "parent_id": null,
+          "active": true
+        }
+      ],
+      "E": [],
+      "O": []
+    },
+    "num_derivations": 6,
+    "anaphora": [],
+    "ambiguities": [],
+    "diagnostics": [
+      {
+        "code": "DISCOURSE_PROP_SYNTAX",
+        "severity": "error",
+        "message": "Could not parse proposition `h1 \u2192 2 * a \u2264 a + b`: invalid character '\u2192' (U+2192)",
+        "span": {
+          "file": "T24_1.txt",
+          "line": 5,
+          "col": 1,
+          "end_line": 1,
+          "end_col": 1,
+          "frontend": "discourse",
+          "snippet": "h1 \u2192 2 * a \u2264 a + b"
+        },
+        "ir_node_id": null,
+        "lean_line": null,
+        "lean_message": null,
+        "repair_hint": null,
+        "details": {}
+      }
+    ]
+  },
+  "attribute_eval": {
+    "ok": true,
+    "num_nodes": 1,
+    "constraints": [],
+    "obligations": [],
+    "diagnostics": []
+  },
+  "dag_compression": {
+    "nodes_before": 0,
+    "nodes_after": 0,
+    "duplicates_removed": 0,
+    "rewritten_refs": 0,
+    "reduction_ratio": 0.0,
+    "ir_bytes_before": 114,
+    "ir_bytes_after": 114
+  },
+  "context_scheduling": {
+    "peak_live_before": 0,
+    "peak_live_after": 0,
+    "peak_reduction": 0,
+    "avg_live_before": 0.0,
+    "avg_live_after": 0.0,
+    "nodes_reordered": 0,
+    "admissibility_preserved": true
+  },
+  "complexity_profile": {
+    "theorem_name": "IntegerMidpointInequality",
+    "math_cost": 4,
+    "source_admin_cost": 2,
+    "target_lean_admin_cost": 11,
+    "admin_transfer_ratio": 5.5,
+    "dep_depth": 0,
+    "dep_width": 0,
+    "peak_live_context": 0,
+    "avg_live_context": 0.0,
+    "total_ir_nodes": 0,
+    "have_nodes": 0,
+    "unique_subproofs": 0,
+    "source_bytes": 136,
+    "ir_bytes": 114,
+    "lean_bytes": 871,
+    "compression_ratio_bytes": 0.156,
+    "source_shannon_bits": 585.472,
+    "lean_shannon_bits": 4360.555,
+    "prism_chain": {
+      "X_source_bytes": 136,
+      "Y_canonical_ir_bytes": 114,
+      "L_lambda_lean_bytes": 871,
+      "T_tau_est_source_tokens": 31,
+      "T_tau_est_lean_tokens": 114,
+      "P_ir_nodes": 0,
+      "C_peak_live_context": 0
+    }
+  },
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "IntegerMidpointInequality",
+    "frontend": "discourse",
+    "uses_real": false,
+    "statement_hash": "1838c9706161b868cbefb1f3d72d5b756eb0fc3b7f66bdbd5100e32be1c0e0d3",
+    "binders": [
+      {
+        "name": "a",
+        "ty": "Int"
+      },
+      {
+        "name": "b",
+        "ty": "Int"
+      }
+    ],
+    "assumptions": [
+      {
+        "name": "h1",
+        "prop": "a <= b"
+      }
+    ],
+    "conclusion": "(2 * a) <= (a + b)",
+    "nodes": [],
+    "typeclass_constraints": [],
+    "schedule_order": [],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @IntegerMidpointInequality(%a : Int, %b : Int, %h1 : Proof[a <= b]) -> Proof[(2 * a) <= (a + b)] {\n}",
+  "lean_code": "-- source fingerprint: ac4104ac6c9f0310c838221fdb2226b6b9a197dcff6a7fda721f79d2619ce6ba\n-- morph statement hash: 1838c9706161b868cbefb1f3d72d5b756eb0fc3b7f66bdbd5100e32be1c0e0d3\n-- morph profile: lean-mathlib\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Positivity\nimport Mathlib.Tactic.FieldSimp\nimport Mathlib.Tactic.NormNum\n\nnamespace MorphGenerated\n\ntheorem IntegerMidpointInequality (a : Int) (b : Int) (h1 : (a \u2264 b)) : ((2 * a) \u2264 (a + b)) := by\n  nlinarith\n\n#check @IntegerMidpointInequality\n#print axioms IntegerMidpointInequality\n\ntheorem IntegerMidpointInequality_stmt_iff : ((\u2200 (a : Int), (\u2200 (b : Int), ((a \u2264 b) \u2192 ((2 * a) \u2264 (a + b)))))) \u2194 ((\u2200 (a : Int), (\u2200 (b : Int), ((a \u2264 b) \u2192 ((2 * a) \u2264 (a + b)))))) := by\n  first | exact Iff.rfl | rfl | (constructor <;> intro h <;> exact h)\n\nend MorphGenerated\n",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": true,
+    "statement_hash": "1838c9706161b868cbefb1f3d72d5b756eb0fc3b7f66bdbd5100e32be1c0e0d3",
+    "proof_hash": "1838c9706161b868cbefb1f3d72d5b756eb0fc3b7f66bdbd5100e32be1c0e0d3",
+    "discrepancies": [],
+    "semantic_note": "Exact alpha-canonical AST equivalence verified.",
+    "elaborated_lean_type": "\u2200 (a b : \u2124), a \u2264 b \u2192 2 * a \u2264 a + b",
+    "independent_audit_passed": true,
+    "equivalence_certified": true,
+    "hazards": []
+  },
+  "axiom_audit": {
+    "theorem_name": "IntegerMidpointInequality",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden_axioms": [],
+    "forbidden_tokens": [],
+    "clean": true
+  },
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "DISCOURSE_PROP_SYNTAX",
+      "severity": "error",
+      "message": "Could not parse proposition `h1 \u2192 2 * a \u2264 a + b`: invalid character '\u2192' (U+2192)",
+      "span": {
+        "file": "T24_1.txt",
+        "line": 5,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": "h1 \u2192 2 * a \u2264 a + b"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: Unused tactic linter: `rfl` does nothing",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 19,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: Unused tactic linter: `(constructor <;> intro h <;> exact h)` does nothing",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 19,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: this tactic is never executed",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 19,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: this tactic is never executed",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 19,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    }
+  ],
+  "source_map": [
+    {
+      "lean_start_line": 12,
+      "lean_end_line": 12,
+      "ir_node_id": "theorem_signature",
+      "role": "signature",
+      "source_span": {
+        "file": "T24_1.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "description": "theorem IntegerMidpointInequality"
+    },
+    {
+      "lean_start_line": 13,
+      "lean_end_line": 13,
+      "ir_node_id": "conclusion",
+      "role": "conclusion",
+      "source_span": {
+        "file": "T24_1.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "description": "close theorem goal: (2 * a) <= (a + b)"
+    }
+  ]
+}

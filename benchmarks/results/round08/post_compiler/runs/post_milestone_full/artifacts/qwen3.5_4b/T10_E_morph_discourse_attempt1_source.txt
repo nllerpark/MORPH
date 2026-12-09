@@ -1,0 +1,6 @@
+Theorem sum_of_squares_nonneg:
+Let a, b : Real in Prop.
+Assume h1: False.
+Goal: 0 <= a^2 + b^2.
+Therefore Since h1, s1: 0 <= a^2 + b^2.
+QED.

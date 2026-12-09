@@ -1,0 +1,6 @@
+Theorem IntegerSuccessorStrictInequality:
+Let n in Z.
+Assume h1: n in Z.
+Goal: n < n + 1.
+Therefore n < n + 1.
+QED.

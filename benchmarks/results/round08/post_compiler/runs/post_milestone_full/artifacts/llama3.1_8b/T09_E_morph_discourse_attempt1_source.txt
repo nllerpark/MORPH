@@ -1,0 +1,9 @@
+Theorem FourTimesProductBound:
+Let a, b in Real.
+Assume h1: a, b in Real.
+Goal: 4ab <= (a + b)^2.
+Therefore (a + b)^2 = (a + b) * (a + b).
+Therefore (a + b)^2 = a^2 + 2ab + b^2 by algebraic expansion.
+Therefore a^2 + 2ab + b^2 >= 4ab by rearrangement.
+Therefore 4ab <= (a + b)^2.
+QED.

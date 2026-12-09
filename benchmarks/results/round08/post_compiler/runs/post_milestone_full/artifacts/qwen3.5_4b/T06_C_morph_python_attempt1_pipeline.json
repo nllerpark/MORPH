@@ -1,0 +1,112 @@
+{
+  "status": "OPEN",
+  "theorem_name": "T06_thm",
+  "frontend": "python",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": false,
+    "TARGET_ELABORATED": false,
+    "KERNEL_VERIFIED": false,
+    "SEMANTICALLY_CERTIFIED": false,
+    "highest_stage": "SOURCE_VALIDATED"
+  },
+  "translation_certificate": null,
+  "matrix_certificate": null,
+  "frontend_cert": null,
+  "discourse_report": null,
+  "attribute_eval": null,
+  "dag_compression": null,
+  "context_scheduling": null,
+  "complexity_profile": null,
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "T06_thm",
+    "frontend": "python",
+    "uses_real": true,
+    "statement_hash": "65c1da58a940a2a59aa21b1fa55cabd64bbe2eee23d37b1fd350f3e21a5ab38c",
+    "binders": [
+      {
+        "name": "a",
+        "ty": "Real"
+      },
+      {
+        "name": "b",
+        "ty": "Real"
+      }
+    ],
+    "assumptions": [
+      {
+        "name": "h",
+        "prop": "((a + b) ^ 3) = ((((a ^ 3) + ((3 * (a ^ 2)) * b)) + ((3 * a) * (b ^ 2))) + (b ^ 3))"
+      }
+    ],
+    "conclusion": "((a + b) ^ 3) = ((((a ^ 3) + ((3 * (a ^ 2)) * b)) + ((3 * a) * (b ^ 2))) + (b ^ 3))",
+    "nodes": [],
+    "typeclass_constraints": [],
+    "schedule_order": [],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @T06_thm(%a : Real, %b : Real, %h : Proof[((a + b) ^ 3) = ((((a ^ 3) + ((3 * (a ^ 2)) * b)) + ((3 * a) * (b ^ 2))) + (b ^ 3))]) -> Proof[((a + b) ^ 3) = ((((a ^ 3) + ((3 * (a ^ 2)) * b)) + ((3 * a) * (b ^ 2))) + (b ^ 3))] {\n}",
+  "lean_code": "",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": false,
+    "statement_hash": "ff406747f00504a3069dbaecfeed5fea29f0d9961e992d209b352e8d1eb15fd6",
+    "proof_hash": "65c1da58a940a2a59aa21b1fa55cabd64bbe2eee23d37b1fd350f3e21a5ab38c",
+    "discrepancies": [
+      "Assumption count mismatch: statement has 0, proof has 1 (hidden or dropped assumptions forbidden).",
+      "Canonical statement mismatch:\n  statement: forall a : Real, forall b : Real, ((a + b) ^ 3) = ((((a ^ 3) + ((3 * (a ^ 2)) * b)) + ((3 * a) * (b ^ 2))) + (b ^ 3))\n  proof:     forall a : Real, forall b : Real, (((a + b) ^ 3) = ((((a ^ 3) + ((3 * (a ^ 2)) * b)) + ((3 * a) * (b ^ 2))) + (b ^ 3)) => ((a + b) ^ 3) = ((((a ^ 3) + ((3 * (a ^ 2)) * b)) + ((3 * a) * (b ^ 2))) + (b ^ 3)))"
+    ],
+    "semantic_note": "",
+    "elaborated_lean_type": null,
+    "independent_audit_passed": false,
+    "equivalence_certified": false,
+    "hazards": []
+  },
+  "axiom_audit": null,
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Assumption count mismatch: statement has 0, proof has 1 (hidden or dropped assumptions forbidden).",
+      "span": {
+        "file": "T06_1.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 3,
+        "end_col": 13,
+        "frontend": "python",
+        "snippet": "def T06_thm(a: Real, b: Real) -> Prop:"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    },
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Canonical statement mismatch:\n  statement: forall a : Real, forall b : Real, ((a + b) ^ 3) = ((((a ^ 3) + ((3 * (a ^ 2)) * b)) + ((3 * a) * (b ^ 2))) + (b ^ 3))\n  proof:     forall a : Real, forall b : Real, (((a + b) ^ 3) = ((((a ^ 3) + ((3 * (a ^ 2)) * b)) + ((3 * a) * (b ^ 2))) + (b ^ 3)) => ((a + b) ^ 3) = ((((a ^ 3) + ((3 * (a ^ 2)) * b)) + ((3 * a) * (b ^ 2))) + (b ^ 3)))",
+      "span": {
+        "file": "T06_1.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 3,
+        "end_col": 13,
+        "frontend": "python",
+        "snippet": "def T06_thm(a: Real, b: Real) -> Prop:"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    }
+  ],
+  "source_map": []
+}

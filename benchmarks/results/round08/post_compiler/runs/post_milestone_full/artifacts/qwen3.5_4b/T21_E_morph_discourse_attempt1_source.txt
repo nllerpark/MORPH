@@ -1,0 +1,2 @@
+Theorem IntegerMonotonicityAdd:
+Let a, b, c : Int. Assume h1: a <= b. Goal: a + c <= b + c. Therefore Since h1, s1: (a + c) - (b + c) = a - b and a - b <= 0 implies a + c <= b + c. QED.

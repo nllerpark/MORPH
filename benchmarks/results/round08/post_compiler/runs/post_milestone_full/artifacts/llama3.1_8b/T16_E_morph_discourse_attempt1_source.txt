@@ -1,0 +1,6 @@
+Theorem RationalSumOverCommonDenominator:
+Let a, b, c in Rat.         # Rat is the type of rational numbers
+Assume h1: c != 0.         # c is not equal to 0
+Goal: (a/c) + (b/c) = ((a + b)/c).
+Therefore (a/c) + (b/c) = ((a + b)/c).
+QED.

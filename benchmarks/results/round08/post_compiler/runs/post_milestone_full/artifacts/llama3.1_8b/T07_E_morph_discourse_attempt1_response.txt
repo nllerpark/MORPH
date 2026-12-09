@@ -1,0 +1,8 @@
+```discourse
+Theorem Nonnegativity_of_square:
+Let x in Real.
+Assume h1: 0 <= x.
+Goal: 0 <= x^2.
+Therefore 0 <= x^2.
+QED.
+```

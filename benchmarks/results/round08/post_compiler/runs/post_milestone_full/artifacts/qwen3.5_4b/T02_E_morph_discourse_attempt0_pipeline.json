@@ -1,0 +1,131 @@
+{
+  "status": "OPEN",
+  "theorem_name": "square_diff_real",
+  "frontend": "discourse",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": false,
+    "TARGET_ELABORATED": false,
+    "KERNEL_VERIFIED": false,
+    "SEMANTICALLY_CERTIFIED": false,
+    "highest_stage": "SOURCE_VALIDATED"
+  },
+  "translation_certificate": null,
+  "matrix_certificate": null,
+  "frontend_cert": null,
+  "discourse_report": null,
+  "attribute_eval": null,
+  "dag_compression": null,
+  "context_scheduling": null,
+  "complexity_profile": null,
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "square_diff_real",
+    "frontend": "discourse",
+    "uses_real": false,
+    "statement_hash": "9fc4a22f74134eaad39d7411bff1c2b5c271f6eaf5ed6fb7c1bbc4ab1f3883f8",
+    "binders": [],
+    "assumptions": [],
+    "conclusion": "((a - b) ^ 2) = (((a ^ 2) - ((2 * a) * b)) + (b ^ 2))",
+    "nodes": [
+      {
+        "op": "morph.have",
+        "node_id": "have1",
+        "scope_id": 0,
+        "proof_name": "h_therefore_1",
+        "prop": "((a - b) ^ 2) = (((a ^ 2) - ((2 * a) * b)) + (b ^ 2))",
+        "rule": "auto",
+        "goal_class": "general",
+        "theorem_ref": null,
+        "theorem_args": [],
+        "witness": null,
+        "deps": []
+      }
+    ],
+    "typeclass_constraints": [],
+    "schedule_order": [],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @square_diff_real() -> Proof[((a - b) ^ 2) = (((a ^ 2) - ((2 * a) * b)) + (b ^ 2))] {\n  %h_therefore_1 : Proof[((a - b) ^ 2) = (((a ^ 2) - ((2 * a) * b)) + (b ^ 2))] = morph.have<auto:general>\n}",
+  "lean_code": "",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": false,
+    "statement_hash": "25b4ae7dfd8ef1a20fc95033444f6931e200ecc58e36d17f9665985e671d68d1",
+    "proof_hash": "9fc4a22f74134eaad39d7411bff1c2b5c271f6eaf5ed6fb7c1bbc4ab1f3883f8",
+    "discrepancies": [
+      "Binder count mismatch: statement declares 2, proof declares 0.",
+      "Canonical statement mismatch:\n  statement: forall a : Real, forall b : Real, ((a - b) ^ 2) = (((a ^ 2) - ((2 * a) * b)) + (b ^ 2))\n  proof:     ((a - b) ^ 2) = (((a ^ 2) - ((2 * a) * b)) + (b ^ 2))"
+    ],
+    "semantic_note": "",
+    "elaborated_lean_type": null,
+    "independent_audit_passed": false,
+    "equivalence_certified": false,
+    "hazards": []
+  },
+  "axiom_audit": null,
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "UNKNOWN_TYPE",
+      "severity": "error",
+      "message": "Unknown mathematical type `Real in ()`.",
+      "span": {
+        "file": "T02_0.txt",
+        "line": 2,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": "Let a, b : Real in ()."
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Binder count mismatch: statement declares 2, proof declares 0.",
+      "span": {
+        "file": "T02_0.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    },
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Canonical statement mismatch:\n  statement: forall a : Real, forall b : Real, ((a - b) ^ 2) = (((a ^ 2) - ((2 * a) * b)) + (b ^ 2))\n  proof:     ((a - b) ^ 2) = (((a ^ 2) - ((2 * a) * b)) + (b ^ 2))",
+      "span": {
+        "file": "T02_0.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    }
+  ],
+  "source_map": []
+}

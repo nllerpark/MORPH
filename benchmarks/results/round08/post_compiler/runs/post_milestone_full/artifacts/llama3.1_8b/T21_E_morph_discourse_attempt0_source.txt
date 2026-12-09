@@ -1,0 +1,6 @@
+Theorem Integer_Monotonicity_Addition:
+Let a, b, c in Int.
+Assume h1: a <= b.
+Goal: a + c <= b + c.
+Therefore a + c <= b + c.
+QED.

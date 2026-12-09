@@ -1,0 +1,323 @@
+{
+  "status": "OPEN",
+  "theorem_name": "successor_witness_existence",
+  "frontend": "discourse",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": true,
+    "TARGET_ELABORATED": false,
+    "KERNEL_VERIFIED": false,
+    "SEMANTICALLY_CERTIFIED": false,
+    "highest_stage": "IR_VALIDATED"
+  },
+  "translation_certificate": {
+    "supported": true,
+    "reason": "Certified within Morph.Cert arithmetic/quantifier fragment.",
+    "binder_map": [],
+    "src_lean": "(.forallP \"x\" .int (.existsP \"y\" .int (.rel .eq (.var \"y\") (.add (.var \"x\") (.natLit 1)))))",
+    "tgt_lean": "(.forallP \"x\" .int (.existsP \"y\" .int (.rel .eq (.var \"y\") (.add (.var \"x\") (.ratVal (1 : Rat))))))",
+    "cert_lean": "{ initialBinders := [], propCert := (.forallP .intToInt (.existsP .intToInt (.relDirect .var (.add .var .natLit)))) }"
+  },
+  "matrix_certificate": {
+    "supported": false,
+    "reason": "Theorem uses constructs outside the certified exact 2x2 matrix fragment v1 (Mat2 binders over Int/Nat/Rat entries; entrywise +, -, *; transpose, det, trace; scalar +, *; matrix and scalar equalities; and/or/not/implies/iff; forall binders. Matrix literals, general dimensions, mixed or Real/Complex entry types, scalar literals, subspaces, linear maps, finite sums, and analytic functions are explicitly unsupported.",
+    "elem": "",
+    "binder_map": [],
+    "src_lean": "",
+    "tgt_lean": "",
+    "cert_lean": ""
+  },
+  "frontend_cert": {
+    "frontend": "discourse",
+    "source_sha256": "262bf204345b7694990c4c62",
+    "ast_debruijn_hash": "b91dad028b5bd33d0532dfc7",
+    "ir_debruijn_hash": "b91dad028b5bd33d0532dfc7",
+    "transducer_preserves_statement": true,
+    "binder_count": 1,
+    "assumption_count": 0,
+    "tcb_boundary_note": "AST->DeBruijn->IR statement correspondence is hash-verified and backed by `MorphDiscourse.transduceProp_preserves_denotation`; character lexing in the surface frontend remains in the minimal trusted parser boundary."
+  },
+  "discourse_report": {
+    "ok": false,
+    "theorem_name": "successor_witness_existence",
+    "drs": {
+      "U": [
+        {
+          "name": "x",
+          "type": "Int",
+          "scope_id": 0,
+          "role": "binder"
+        }
+      ],
+      "C": [],
+      "H": [],
+      "B": [
+        {
+          "scope_id": 0,
+          "kind": "root",
+          "parent_id": null,
+          "active": true
+        }
+      ],
+      "E": [],
+      "O": []
+    },
+    "num_derivations": 5,
+    "anaphora": [],
+    "ambiguities": [],
+    "diagnostics": [
+      {
+        "code": "DISCOURSE_PROP_SYNTAX",
+        "severity": "error",
+        "message": "Could not parse proposition `exists(y, Int, y = x + 1) by taking y := x + 1`: invalid syntax",
+        "span": {
+          "file": "T26_0.txt",
+          "line": 4,
+          "col": 1,
+          "end_line": 1,
+          "end_col": 1,
+          "frontend": "discourse",
+          "snippet": "exists(y, Int, y = x + 1) by taking y := x + 1"
+        },
+        "ir_node_id": null,
+        "lean_line": null,
+        "lean_message": null,
+        "repair_hint": null,
+        "details": {}
+      }
+    ]
+  },
+  "attribute_eval": {
+    "ok": true,
+    "num_nodes": 1,
+    "constraints": [
+      "binder_domain(y : Int)"
+    ],
+    "obligations": [],
+    "diagnostics": []
+  },
+  "dag_compression": {
+    "nodes_before": 0,
+    "nodes_after": 0,
+    "duplicates_removed": 0,
+    "rewritten_refs": 0,
+    "reduction_ratio": 0.0,
+    "ir_bytes_before": 94,
+    "ir_bytes_after": 94
+  },
+  "context_scheduling": {
+    "peak_live_before": 0,
+    "peak_live_after": 0,
+    "peak_reduction": 0,
+    "avg_live_before": 0.0,
+    "avg_live_after": 0.0,
+    "nodes_reordered": 0,
+    "admissibility_preserved": true
+  },
+  "complexity_profile": {
+    "theorem_name": "successor_witness_existence",
+    "math_cost": 2,
+    "source_admin_cost": 2,
+    "target_lean_admin_cost": 11,
+    "admin_transfer_ratio": 5.5,
+    "dep_depth": 0,
+    "dep_width": 0,
+    "peak_live_context": 0,
+    "avg_live_context": 0.0,
+    "total_ir_nodes": 0,
+    "have_nodes": 0,
+    "unique_subproofs": 0,
+    "source_bytes": 146,
+    "ir_bytes": 94,
+    "lean_bytes": 813,
+    "compression_ratio_bytes": 0.18,
+    "source_shannon_bits": 672.912,
+    "lean_shannon_bits": 4181.066,
+    "prism_chain": {
+      "X_source_bytes": 146,
+      "Y_canonical_ir_bytes": 94,
+      "L_lambda_lean_bytes": 813,
+      "T_tau_est_source_tokens": 30,
+      "T_tau_est_lean_tokens": 96,
+      "P_ir_nodes": 0,
+      "C_peak_live_context": 0
+    }
+  },
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "successor_witness_existence",
+    "frontend": "discourse",
+    "uses_real": false,
+    "statement_hash": "554146692203b6f4c8394a3deb12e62576425bb60e3478812080ef3cf44d6b62",
+    "binders": [
+      {
+        "name": "x",
+        "ty": "Int"
+      }
+    ],
+    "assumptions": [],
+    "conclusion": "exists y : Int, y = (x + 1)",
+    "nodes": [],
+    "typeclass_constraints": [],
+    "schedule_order": [],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @successor_witness_existence(%x : Int) -> Proof[exists y : Int, y = (x + 1)] {\n}",
+  "lean_code": "-- source fingerprint: 262bf204345b7694990c4c620dfe5c856eef1c1dbac3c3d3535a49e637812d57\n-- morph statement hash: 554146692203b6f4c8394a3deb12e62576425bb60e3478812080ef3cf44d6b62\n-- morph profile: lean-mathlib\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Positivity\nimport Mathlib.Tactic.FieldSimp\nimport Mathlib.Tactic.NormNum\n\nnamespace MorphGenerated\n\ntheorem successor_witness_existence (x : Int) : (\u2203 (y : Int), (y = (x + 1))) := by\n  nlinarith\n\n#check @successor_witness_existence\n#print axioms successor_witness_existence\n\ntheorem successor_witness_existence_stmt_iff : ((\u2200 (x : Int), (\u2203 (y : Int), (y = (x + 1))))) \u2194 ((\u2200 (x : Int), (\u2203 (y : Int), (y = (x + 1))))) := by\n  first | exact Iff.rfl | rfl | (constructor <;> intro h <;> exact h)\n\nend MorphGenerated\n",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": true,
+    "statement_hash": "554146692203b6f4c8394a3deb12e62576425bb60e3478812080ef3cf44d6b62",
+    "proof_hash": "554146692203b6f4c8394a3deb12e62576425bb60e3478812080ef3cf44d6b62",
+    "discrepancies": [],
+    "semantic_note": "Exact alpha-canonical AST equivalence verified.",
+    "elaborated_lean_type": "\u2200 (x : \u2124), \u2203 y, y = x + 1",
+    "independent_audit_passed": true,
+    "equivalence_certified": false,
+    "hazards": []
+  },
+  "axiom_audit": {
+    "theorem_name": "successor_witness_existence",
+    "axioms": [
+      "sorryAx"
+    ],
+    "forbidden_axioms": [
+      "sorryAx"
+    ],
+    "forbidden_tokens": [],
+    "clean": false
+  },
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "DISCOURSE_PROP_SYNTAX",
+      "severity": "error",
+      "message": "Could not parse proposition `exists(y, Int, y = x + 1) by taking y := x + 1`: invalid syntax",
+      "span": {
+        "file": "T26_0.txt",
+        "line": 4,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": "exists(y, Int, y = x + 1) by taking y := x + 1"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "error",
+      "message": "Formal verification failed at `close theorem goal: exists y : Int, y = (x + 1)`: linarith failed to find a contradiction",
+      "span": {
+        "file": "T26_0.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "ir_node_id": "conclusion",
+      "lean_line": 13,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: Unused tactic linter: `rfl` does nothing",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 19,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: Unused tactic linter: `(constructor <;> intro h <;> exact h)` does nothing",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 19,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: this tactic is never executed",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 19,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: this tactic is never executed",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 19,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "FORBIDDEN_AXIOM",
+      "severity": "error",
+      "message": "Soundness violation: unacceptable axioms used by `successor_witness_existence`: sorryAx.",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    }
+  ],
+  "source_map": [
+    {
+      "lean_start_line": 12,
+      "lean_end_line": 12,
+      "ir_node_id": "theorem_signature",
+      "role": "signature",
+      "source_span": {
+        "file": "T26_0.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "description": "theorem successor_witness_existence"
+    },
+    {
+      "lean_start_line": 13,
+      "lean_end_line": 13,
+      "ir_node_id": "conclusion",
+      "role": "conclusion",
+      "source_span": {
+        "file": "T26_0.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "description": "close theorem goal: exists y : Int, y = (x + 1)"
+    }
+  ]
+}

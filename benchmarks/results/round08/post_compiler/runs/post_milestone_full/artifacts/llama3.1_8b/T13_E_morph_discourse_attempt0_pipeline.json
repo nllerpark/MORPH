@@ -1,0 +1,345 @@
+{
+  "status": "PROVED",
+  "theorem_name": "RealLinearTransitivity",
+  "frontend": "discourse",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": true,
+    "TARGET_ELABORATED": true,
+    "KERNEL_VERIFIED": true,
+    "SEMANTICALLY_CERTIFIED": true,
+    "highest_stage": "SEMANTICALLY_CERTIFIED"
+  },
+  "translation_certificate": {
+    "supported": true,
+    "reason": "Certified within Morph.Cert arithmetic/quantifier fragment.",
+    "binder_map": [],
+    "src_lean": "(.forallP \"a\" .rat (.forallP \"b\" .rat (.forallP \"c\" .rat (.impP (.rel .le (.var \"a\") (.var \"b\")) (.impP (.rel .le (.var \"b\") (.var \"c\")) (.rel .le (.var \"a\") (.var \"c\")))))))",
+    "tgt_lean": "(.forallP \"a\" .rat (.forallP \"b\" .rat (.forallP \"c\" .rat (.impP (.rel .le (.var \"a\") (.var \"b\")) (.impP (.rel .le (.var \"b\") (.var \"c\")) (.rel .le (.var \"a\") (.var \"c\")))))))",
+    "cert_lean": "{ initialBinders := [], propCert := (.forallP .ratToRat (.forallP .ratToRat (.forallP .ratToRat (.impP (.relDirect .var .var) (.impP (.relDirect .var .var) (.relDirect .var .var)))))) }"
+  },
+  "matrix_certificate": {
+    "supported": false,
+    "reason": "Theorem uses constructs outside the certified exact 2x2 matrix fragment v1 (Mat2 binders over Int/Nat/Rat entries; entrywise +, -, *; transpose, det, trace; scalar +, *; matrix and scalar equalities; and/or/not/implies/iff; forall binders. Matrix literals, general dimensions, mixed or Real/Complex entry types, scalar literals, subspaces, linear maps, finite sums, and analytic functions are explicitly unsupported.",
+    "elem": "",
+    "binder_map": [],
+    "src_lean": "",
+    "tgt_lean": "",
+    "cert_lean": ""
+  },
+  "frontend_cert": {
+    "frontend": "discourse",
+    "source_sha256": "73a3bfb82fb68150a1f8bcd4",
+    "ast_debruijn_hash": "b274f713577db71f468a47df",
+    "ir_debruijn_hash": "b274f713577db71f468a47df",
+    "transducer_preserves_statement": true,
+    "binder_count": 3,
+    "assumption_count": 2,
+    "tcb_boundary_note": "AST->DeBruijn->IR statement correspondence is hash-verified and backed by `MorphDiscourse.transduceProp_preserves_denotation`; character lexing in the surface frontend remains in the minimal trusted parser boundary."
+  },
+  "discourse_report": {
+    "ok": true,
+    "theorem_name": "RealLinearTransitivity",
+    "drs": {
+      "U": [
+        {
+          "name": "a",
+          "type": "Real",
+          "scope_id": 0,
+          "role": "binder"
+        },
+        {
+          "name": "b",
+          "type": "Real",
+          "scope_id": 0,
+          "role": "binder"
+        },
+        {
+          "name": "c",
+          "type": "Real",
+          "scope_id": 0,
+          "role": "binder"
+        }
+      ],
+      "C": [],
+      "H": [
+        {
+          "name": "h1",
+          "prop": "a <= b",
+          "scope_id": 0,
+          "discharged": false
+        },
+        {
+          "name": "h2",
+          "prop": "b <= c",
+          "scope_id": 0,
+          "discharged": false
+        }
+      ],
+      "B": [
+        {
+          "scope_id": 0,
+          "kind": "root",
+          "parent_id": null,
+          "active": true
+        }
+      ],
+      "E": [
+        {
+          "name": "h_therefore_1",
+          "prop": "a <= c",
+          "scope_id": 0,
+          "rule": "auto",
+          "discharged": false
+        }
+      ],
+      "O": []
+    },
+    "num_derivations": 7,
+    "anaphora": [],
+    "ambiguities": [],
+    "diagnostics": []
+  },
+  "attribute_eval": {
+    "ok": true,
+    "num_nodes": 2,
+    "constraints": [],
+    "obligations": [],
+    "diagnostics": []
+  },
+  "dag_compression": {
+    "nodes_before": 1,
+    "nodes_after": 1,
+    "duplicates_removed": 0,
+    "rewritten_refs": 0,
+    "reduction_ratio": 0.0,
+    "ir_bytes_before": 203,
+    "ir_bytes_after": 203
+  },
+  "context_scheduling": {
+    "peak_live_before": 0,
+    "peak_live_after": 0,
+    "peak_reduction": 0,
+    "avg_live_before": 0.0,
+    "avg_live_after": 0.0,
+    "nodes_reordered": 0,
+    "admissibility_preserved": true
+  },
+  "complexity_profile": {
+    "theorem_name": "RealLinearTransitivity",
+    "math_cost": 7,
+    "source_admin_cost": 2,
+    "target_lean_admin_cost": 13,
+    "admin_transfer_ratio": 6.5,
+    "dep_depth": 1,
+    "dep_width": 1,
+    "peak_live_context": 0,
+    "avg_live_context": 0.0,
+    "total_ir_nodes": 1,
+    "have_nodes": 1,
+    "unique_subproofs": 1,
+    "source_bytes": 127,
+    "ir_bytes": 203,
+    "lean_bytes": 1010,
+    "compression_ratio_bytes": 0.126,
+    "source_shannon_bits": 585.409,
+    "lean_shannon_bits": 4859.265,
+    "prism_chain": {
+      "X_source_bytes": 127,
+      "Y_canonical_ir_bytes": 203,
+      "L_lambda_lean_bytes": 1010,
+      "T_tau_est_source_tokens": 27,
+      "T_tau_est_lean_tokens": 138,
+      "P_ir_nodes": 1,
+      "C_peak_live_context": 0
+    }
+  },
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "RealLinearTransitivity",
+    "frontend": "discourse",
+    "uses_real": true,
+    "statement_hash": "e892f35adf8afc946eebd2d763e4f8ff0dbdc26f69c5d9d8c20aef2f79d6d351",
+    "binders": [
+      {
+        "name": "a",
+        "ty": "Real"
+      },
+      {
+        "name": "b",
+        "ty": "Real"
+      },
+      {
+        "name": "c",
+        "ty": "Real"
+      }
+    ],
+    "assumptions": [
+      {
+        "name": "h1",
+        "prop": "a <= b"
+      },
+      {
+        "name": "h2",
+        "prop": "b <= c"
+      }
+    ],
+    "conclusion": "a <= c",
+    "nodes": [
+      {
+        "op": "morph.have",
+        "node_id": "have1",
+        "scope_id": 0,
+        "proof_name": "h_therefore_1",
+        "prop": "a <= c",
+        "rule": "auto",
+        "goal_class": "ordered_ring_ineq",
+        "theorem_ref": null,
+        "theorem_args": [],
+        "witness": null,
+        "deps": []
+      }
+    ],
+    "typeclass_constraints": [],
+    "schedule_order": [
+      "have1"
+    ],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @RealLinearTransitivity(%a : Real, %b : Real, %c : Real, %h1 : Proof[a <= b], %h2 : Proof[b <= c]) -> Proof[a <= c] {\n  %h_therefore_1 : Proof[a <= c] = morph.have<auto:ordered_ring_ineq>\n}",
+  "lean_code": "-- source fingerprint: 73a3bfb82fb68150a1f8bcd452920eaadc47ba72ec50281cbd072bd765b9f039\n-- morph statement hash: e892f35adf8afc946eebd2d763e4f8ff0dbdc26f69c5d9d8c20aef2f79d6d351\n-- morph profile: lean-mathlib\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Positivity\nimport Mathlib.Tactic.FieldSimp\nimport Mathlib.Tactic.NormNum\nimport Mathlib.Data.Real.Basic\n\nnamespace MorphGenerated\n\ntheorem RealLinearTransitivity (a : \u211d) (b : \u211d) (c : \u211d) (h1 : (a \u2264 b)) (h2 : (b \u2264 c)) : (a \u2264 c) := by\n  have h_therefore_1 : (a \u2264 c) := by\n    nlinarith\n  exact h_therefore_1\n\n#check @RealLinearTransitivity\n#print axioms RealLinearTransitivity\n\ntheorem RealLinearTransitivity_stmt_iff : ((\u2200 (a : \u211d), (\u2200 (b : \u211d), (\u2200 (c : \u211d), ((a \u2264 b) \u2192 ((b \u2264 c) \u2192 (a \u2264 c))))))) \u2194 ((\u2200 (a : \u211d), (\u2200 (b : \u211d), (\u2200 (c : \u211d), ((a \u2264 b) \u2192 ((b \u2264 c) \u2192 (a \u2264 c))))))) := by\n  first | exact Iff.rfl | rfl | (constructor <;> intro h <;> exact h)\n\nend MorphGenerated\n",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": true,
+    "statement_hash": "e892f35adf8afc946eebd2d763e4f8ff0dbdc26f69c5d9d8c20aef2f79d6d351",
+    "proof_hash": "e892f35adf8afc946eebd2d763e4f8ff0dbdc26f69c5d9d8c20aef2f79d6d351",
+    "discrepancies": [],
+    "semantic_note": "Exact alpha-canonical AST equivalence verified.",
+    "elaborated_lean_type": "\u2200 (a b c : \u211d), a \u2264 b \u2192 b \u2264 c \u2192 a \u2264 c",
+    "independent_audit_passed": true,
+    "equivalence_certified": true,
+    "hazards": []
+  },
+  "axiom_audit": {
+    "theorem_name": "RealLinearTransitivity",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden_axioms": [],
+    "forbidden_tokens": [],
+    "clean": true
+  },
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: ",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 9,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: Unused tactic linter: `rfl` does nothing",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 22,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: Unused tactic linter: `(constructor <;> intro h <;> exact h)` does nothing",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 22,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: this tactic is never executed",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 22,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: this tactic is never executed",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 22,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    }
+  ],
+  "source_map": [
+    {
+      "lean_start_line": 13,
+      "lean_end_line": 13,
+      "ir_node_id": "theorem_signature",
+      "role": "signature",
+      "source_span": {
+        "file": "T13_0.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "description": "theorem RealLinearTransitivity"
+    },
+    {
+      "lean_start_line": 14,
+      "lean_end_line": 15,
+      "ir_node_id": "have1",
+      "role": "have",
+      "source_span": {
+        "file": "T13_0.txt",
+        "line": 6,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": "Therefore a <= c."
+      },
+      "description": "have h_therefore_1 : a <= c"
+    },
+    {
+      "lean_start_line": 16,
+      "lean_end_line": 16,
+      "ir_node_id": "conclusion",
+      "role": "conclusion",
+      "source_span": {
+        "file": "T13_0.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "description": "close theorem goal from final proof value"
+    }
+  ]
+}

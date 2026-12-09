@@ -1,0 +1,6 @@
+Theorem integer_midpoint_inequality:
+Let a, b : Int.
+Assume h1: a <= b.
+Goal: 2*a <= a + b.
+Therefore Since h1, s1: (a + a) <= a + b by adding a to both sides of h1 and using the closure property of addition on Int.
+QED.

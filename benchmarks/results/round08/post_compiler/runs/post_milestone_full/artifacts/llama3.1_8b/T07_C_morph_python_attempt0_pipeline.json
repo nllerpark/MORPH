@@ -1,0 +1,92 @@
+{
+  "status": "OPEN",
+  "theorem_name": "T07_thm",
+  "frontend": "python",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": false,
+    "TARGET_ELABORATED": false,
+    "KERNEL_VERIFIED": false,
+    "SEMANTICALLY_CERTIFIED": false,
+    "highest_stage": "SOURCE_VALIDATED"
+  },
+  "translation_certificate": null,
+  "matrix_certificate": null,
+  "frontend_cert": null,
+  "discourse_report": null,
+  "attribute_eval": null,
+  "dag_compression": null,
+  "context_scheduling": null,
+  "complexity_profile": null,
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "T07_thm",
+    "frontend": "python",
+    "uses_real": true,
+    "statement_hash": "51daf6b2a273c65913478b0f1e6c8af1bc3a3e03d340a651a677b6bbc816d9e5",
+    "binders": [
+      {
+        "name": "x",
+        "ty": "Real"
+      }
+    ],
+    "assumptions": [],
+    "conclusion": "0 <= (x * x)",
+    "nodes": [
+      {
+        "op": "morph.certify",
+        "node_id": "cert1",
+        "scope_id": 0,
+        "proof_name": "h",
+        "prop": "0 <= (x * x)",
+        "deps": []
+      }
+    ],
+    "typeclass_constraints": [],
+    "schedule_order": [],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @T07_thm(%x : Real) -> Proof[0 <= (x * x)] {\n  %h : Proof[0 <= (x * x)] = morph.certify<exact>\n}",
+  "lean_code": "",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": false,
+    "statement_hash": "3b452fa0e7b6add624e23323380f416836c0c21b1e7eed807c7978d7c59da2da",
+    "proof_hash": "51daf6b2a273c65913478b0f1e6c8af1bc3a3e03d340a651a677b6bbc816d9e5",
+    "discrepancies": [
+      "Canonical statement mismatch:\n  statement: forall x : Real, 0 <= (x ^ 2)\n  proof:     forall x : Real, 0 <= (x * x)"
+    ],
+    "semantic_note": "",
+    "elaborated_lean_type": null,
+    "independent_audit_passed": false,
+    "equivalence_certified": false,
+    "hazards": []
+  },
+  "axiom_audit": null,
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Canonical statement mismatch:\n  statement: forall x : Real, 0 <= (x ^ 2)\n  proof:     forall x : Real, 0 <= (x * x)",
+      "span": {
+        "file": "T07_0.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 3,
+        "end_col": 13,
+        "frontend": "python",
+        "snippet": "def T07_thm(x: Real) -> Prop:"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    }
+  ],
+  "source_map": []
+}

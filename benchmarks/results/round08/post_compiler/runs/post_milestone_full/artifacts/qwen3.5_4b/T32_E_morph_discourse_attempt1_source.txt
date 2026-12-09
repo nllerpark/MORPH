@@ -1,0 +1,6 @@
+Theorem disj_left_intro:
+Let P, Q : Prop.
+Assume h1: P.
+Goal: P or Q.
+Therefore Since h1, exists(y, Prop, y = P), s1: P implies (P or Q).
+QED.

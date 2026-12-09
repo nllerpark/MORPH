@@ -1,0 +1,71 @@
+{
+  "status": "OPEN",
+  "theorem_name": "unknown",
+  "frontend": "python",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": false,
+    "IR_VALIDATED": false,
+    "TARGET_ELABORATED": false,
+    "KERNEL_VERIFIED": false,
+    "SEMANTICALLY_CERTIFIED": false,
+    "highest_stage": "UNVALIDATED"
+  },
+  "translation_certificate": null,
+  "matrix_certificate": null,
+  "frontend_cert": null,
+  "discourse_report": null,
+  "attribute_eval": null,
+  "dag_compression": null,
+  "context_scheduling": null,
+  "complexity_profile": null,
+  "ir": null,
+  "ir_text": "",
+  "lean_code": "",
+  "lean_file": null,
+  "statement_check": null,
+  "axiom_audit": null,
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "INVALID_CASE_BRANCH",
+      "severity": "error",
+      "message": "Expected `case_pos()` or `case_neg()`, got `induction`.",
+      "span": {
+        "file": "T29_1.py",
+        "line": 4,
+        "col": 9,
+        "end_line": 8,
+        "end_col": 28,
+        "frontend": "python",
+        "snippet": "with induction(x) as (k, ih):"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "MISSING_CONCLUSION",
+      "severity": "error",
+      "message": "Theorem `T29_thm` has no conclusion (`return <proposition>` or `prove(<proposition>)`).",
+      "span": {
+        "file": "T29_1.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 8,
+        "end_col": 28,
+        "frontend": "python",
+        "snippet": "def T29_thm() -> Prop:"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    }
+  ],
+  "source_map": []
+}

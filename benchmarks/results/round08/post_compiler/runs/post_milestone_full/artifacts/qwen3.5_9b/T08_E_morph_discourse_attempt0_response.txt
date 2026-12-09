@@ -1,0 +1,10 @@
+```discourse
+Theorem TwoVariableAMGM:
+Let a, b in Real.
+Assume h1: True.
+Goal: 2*a*b <= a^2 + b^2.
+Therefore (a - b)^2 >= 0.
+Since (a - b)^2 = a^2 - 2*a*b + b^2, we have a^2 + b^2 - 2*a*b >= 0.
+Thus 2*a*b <= a^2 + b^2.
+QED.
+```

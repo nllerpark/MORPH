@@ -1,0 +1,6 @@
+Theorem PythagoreanTriple_5_12_13:
+Let a, b, c : Nat.         # Types: Nat
+Assume h1: 5 = a and 12 = b and 13 = c.            # ONLY hypotheses stated in the theorem
+Goal: 5^2 + 12^2 = 13^2.                 # Use ^ for power, = for equality
+Therefore 25 + 144 = 169.             # Or: Since h1, s1: <prop>.  /  Certify c1: <prop>.
+QED.

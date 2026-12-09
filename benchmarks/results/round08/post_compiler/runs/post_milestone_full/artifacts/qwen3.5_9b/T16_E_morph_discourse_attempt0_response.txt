@@ -1,0 +1,9 @@
+```discourse
+Theorem rational_sum_common_denominator:
+Let a, b, c in Rat.
+Assume h1: c != 0.
+Goal: (a / c) + (b / c) = (a + b) / c.
+Since h1, s1: (a * c⁻¹) + (b * c⁻¹) = ((a + b) * c⁻¹).
+Therefore (a * c⁻¹) + (b * c⁻¹) = ((a + b) * c⁻¹).
+QED.
+```

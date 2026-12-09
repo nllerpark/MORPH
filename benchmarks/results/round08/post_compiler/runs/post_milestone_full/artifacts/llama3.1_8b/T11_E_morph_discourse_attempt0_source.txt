@@ -1,0 +1,8 @@
+Theorem CauchySumBound:
+Let a, b in Real.
+Assume h1: a in Real and b in Real.
+Goal: (a + b)^2 <= 2*a^2 + 2*b^2.
+Therefore (a + b)^2 <= 2*a^2 + 2*b^2.
+Since h1, s1: a in Real and b in Real,
+Certify c1: (a + b)^2 <= 2*a^2 + 2*b^2.
+QED.

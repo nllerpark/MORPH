@@ -1,0 +1,6 @@
+Theorem pythagorean_8_15_17:
+Let a, b, c in Nat.
+Assume h1: a = 8 and b = 15 and c = 17.
+Goal: a^2 + b^2 = c^2.
+Therefore (8)^2 + (15)^2 = (17)^2 by substitution into h1, which simplifies to 64 + 225 = 289, and since 289 = 289, the equality holds.
+QED.

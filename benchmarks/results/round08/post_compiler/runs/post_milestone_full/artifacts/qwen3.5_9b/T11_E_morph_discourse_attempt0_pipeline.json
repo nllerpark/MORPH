@@ -1,0 +1,172 @@
+{
+  "status": "OPEN",
+  "theorem_name": "CauchySumBound",
+  "frontend": "discourse",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": false,
+    "TARGET_ELABORATED": false,
+    "KERNEL_VERIFIED": false,
+    "SEMANTICALLY_CERTIFIED": false,
+    "highest_stage": "SOURCE_VALIDATED"
+  },
+  "translation_certificate": null,
+  "matrix_certificate": null,
+  "frontend_cert": null,
+  "discourse_report": null,
+  "attribute_eval": null,
+  "dag_compression": null,
+  "context_scheduling": null,
+  "complexity_profile": null,
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "CauchySumBound",
+    "frontend": "discourse",
+    "uses_real": true,
+    "statement_hash": "08088209ed32fa3639a3b1ec660e6828eb0412513af49784dee5cfb9d6030adc",
+    "binders": [
+      {
+        "name": "a",
+        "ty": "Real"
+      },
+      {
+        "name": "b",
+        "ty": "Real"
+      }
+    ],
+    "assumptions": [
+      {
+        "name": "h1",
+        "prop": "True"
+      }
+    ],
+    "conclusion": "((a + b) ^ 2) <= ((2 * (a ^ 2)) + (2 * (b ^ 2)))",
+    "nodes": [
+      {
+        "op": "morph.have",
+        "node_id": "have1",
+        "scope_id": 0,
+        "proof_name": "h_therefore_1",
+        "prop": "((a + b) ^ 2) = (((a ^ 2) + ((2 * a) * b)) + (b ^ 2))",
+        "rule": "auto",
+        "goal_class": "general",
+        "theorem_ref": null,
+        "theorem_args": [],
+        "witness": null,
+        "deps": []
+      },
+      {
+        "op": "morph.certify",
+        "node_id": "cert2",
+        "scope_id": 0,
+        "proof_name": "c1",
+        "prop": "(((a ^ 2) + ((2 * a) * b)) + (b ^ 2)) <= (((a ^ 2) + ((a ^ 2) + (b ^ 2))) + (b ^ 2))",
+        "deps": []
+      }
+    ],
+    "typeclass_constraints": [],
+    "schedule_order": [],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @CauchySumBound(%a : Real, %b : Real, %h1 : Proof[True]) -> Proof[((a + b) ^ 2) <= ((2 * (a ^ 2)) + (2 * (b ^ 2)))] {\n  %h_therefore_1 : Proof[((a + b) ^ 2) = (((a ^ 2) + ((2 * a) * b)) + (b ^ 2))] = morph.have<auto:general>\n  %c1 : Proof[(((a ^ 2) + ((2 * a) * b)) + (b ^ 2)) <= (((a ^ 2) + ((a ^ 2) + (b ^ 2))) + (b ^ 2))] = morph.certify<exact>\n}",
+  "lean_code": "",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": false,
+    "statement_hash": "9f84749f29afc0365bb1d086a3fc06efbb2563e0d51bc56050a22fd46d9513af",
+    "proof_hash": "08088209ed32fa3639a3b1ec660e6828eb0412513af49784dee5cfb9d6030adc",
+    "discrepancies": [
+      "Assumption count mismatch: statement has 0, proof has 1 (hidden or dropped assumptions forbidden).",
+      "Canonical statement mismatch:\n  statement: forall a : Real, forall b : Real, ((a + b) ^ 2) <= ((2 * (a ^ 2)) + (2 * (b ^ 2)))\n  proof:     forall a : Real, forall b : Real, (True => ((a + b) ^ 2) <= ((2 * (a ^ 2)) + (2 * (b ^ 2))))"
+    ],
+    "semantic_note": "",
+    "elaborated_lean_type": null,
+    "independent_audit_passed": false,
+    "equivalence_certified": false,
+    "hazards": []
+  },
+  "axiom_audit": null,
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "LAMBEK_PARSE_ERROR",
+      "severity": "error",
+      "message": "No Lambek lexical segmentation matched sentence: `Since a^2 >= 0 and b^2 >= 0, we have 2*a*b <= a^2 + b^2.`",
+      "span": {
+        "file": "T11_0.txt",
+        "line": 6,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": "Since a^2 >= 0 and b^2 >= 0, we have 2*a*b <= a^2 + b^2."
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "LAMBEK_PARSE_ERROR",
+      "severity": "error",
+      "message": "No Lambek lexical segmentation matched sentence: `Simplify c1 to (a + b)^2 <= 2*a^2 + 2*b^2.`",
+      "span": {
+        "file": "T11_0.txt",
+        "line": 8,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": "Simplify c1 to (a + b)^2 <= 2*a^2 + 2*b^2."
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Assumption count mismatch: statement has 0, proof has 1 (hidden or dropped assumptions forbidden).",
+      "span": {
+        "file": "T11_0.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    },
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Canonical statement mismatch:\n  statement: forall a : Real, forall b : Real, ((a + b) ^ 2) <= ((2 * (a ^ 2)) + (2 * (b ^ 2)))\n  proof:     forall a : Real, forall b : Real, (True => ((a + b) ^ 2) <= ((2 * (a ^ 2)) + (2 * (b ^ 2))))",
+      "span": {
+        "file": "T11_0.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    }
+  ],
+  "source_map": []
+}

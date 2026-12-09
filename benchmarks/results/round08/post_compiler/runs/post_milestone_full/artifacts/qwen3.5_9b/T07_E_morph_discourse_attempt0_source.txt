@@ -1,0 +1,6 @@
+Theorem NonnegativityOfSquare:
+Let x in Real.
+Goal: 0 <= x^2.
+Since x = y * z implies y * z = x, and specifically x = x * 1, we have x^2 = x * x. By the property of real numbers that the product of any real number with itself is nonnegative, we certify c1: 0 <= x * x. Since x^2 = x * x, it follows that 0 <= x^2.
+Therefore 0 <= x^2.
+QED.

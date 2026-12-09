@@ -1,0 +1,270 @@
+{
+  "status": "PROVED",
+  "theorem_name": "T37_thm",
+  "frontend": "python",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": true,
+    "TARGET_ELABORATED": true,
+    "KERNEL_VERIFIED": true,
+    "SEMANTICALLY_CERTIFIED": true,
+    "highest_stage": "SEMANTICALLY_CERTIFIED"
+  },
+  "translation_certificate": {
+    "supported": true,
+    "reason": "Certified within Morph.Cert arithmetic/quantifier fragment.",
+    "binder_map": [],
+    "src_lean": "(.rel .eq (.add (.sq (.natLit 8)) (.sq (.natLit 15))) (.sq (.natLit 17)))",
+    "tgt_lean": "(.rel .eq (.add (.pow2 (.ratVal (8 : Rat))) (.pow2 (.ratVal (15 : Rat)))) (.pow2 (.ratVal (17 : Rat))))",
+    "cert_lean": "{ initialBinders := [], propCert := (.relDirect (.add (.sqToPow2 .natLit) (.sqToPow2 .natLit)) (.sqToPow2 .natLit)) }"
+  },
+  "matrix_certificate": {
+    "supported": false,
+    "reason": "Theorem uses constructs outside the certified exact 2x2 matrix fragment v1 (Mat2 binders over Int/Nat/Rat entries; entrywise +, -, *; transpose, det, trace; scalar +, *; matrix and scalar equalities; and/or/not/implies/iff; forall binders. Matrix literals, general dimensions, mixed or Real/Complex entry types, scalar literals, subspaces, linear maps, finite sums, and analytic functions are explicitly unsupported.",
+    "elem": "",
+    "binder_map": [],
+    "src_lean": "",
+    "tgt_lean": "",
+    "cert_lean": ""
+  },
+  "frontend_cert": {
+    "frontend": "python",
+    "source_sha256": "319fc40cea565473eed88196",
+    "ast_debruijn_hash": "35355c493b120d0d638852c1",
+    "ir_debruijn_hash": "35355c493b120d0d638852c1",
+    "transducer_preserves_statement": true,
+    "binder_count": 0,
+    "assumption_count": 0,
+    "tcb_boundary_note": "AST->DeBruijn->IR statement correspondence is hash-verified and backed by `MorphDiscourse.transduceProp_preserves_denotation`; character lexing in the surface frontend remains in the minimal trusted parser boundary."
+  },
+  "discourse_report": null,
+  "attribute_eval": {
+    "ok": true,
+    "num_nodes": 3,
+    "constraints": [],
+    "obligations": [],
+    "diagnostics": []
+  },
+  "dag_compression": {
+    "nodes_before": 2,
+    "nodes_after": 2,
+    "duplicates_removed": 0,
+    "rewritten_refs": 0,
+    "reduction_ratio": 0.0,
+    "ir_bytes_before": 188,
+    "ir_bytes_after": 188
+  },
+  "context_scheduling": {
+    "peak_live_before": 0,
+    "peak_live_after": 0,
+    "peak_reduction": 0,
+    "avg_live_before": 0.0,
+    "avg_live_after": 0.0,
+    "nodes_reordered": 0,
+    "admissibility_preserved": true
+  },
+  "complexity_profile": {
+    "theorem_name": "T37_thm",
+    "math_cost": 1,
+    "source_admin_cost": 2,
+    "target_lean_admin_cost": 11,
+    "admin_transfer_ratio": 5.5,
+    "dep_depth": 1,
+    "dep_width": 2,
+    "peak_live_context": 0,
+    "avg_live_context": 0.0,
+    "total_ir_nodes": 2,
+    "have_nodes": 0,
+    "unique_subproofs": 0,
+    "source_bytes": 126,
+    "ir_bytes": 188,
+    "lean_bytes": 802,
+    "compression_ratio_bytes": 0.157,
+    "source_shannon_bits": 542.143,
+    "lean_shannon_bits": 4120.332,
+    "prism_chain": {
+      "X_source_bytes": 126,
+      "Y_canonical_ir_bytes": 188,
+      "L_lambda_lean_bytes": 802,
+      "T_tau_est_source_tokens": 22,
+      "T_tau_est_lean_tokens": 117,
+      "P_ir_nodes": 2,
+      "C_peak_live_context": 0
+    }
+  },
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "T37_thm",
+    "frontend": "python",
+    "uses_real": false,
+    "statement_hash": "f10d2b22f6e4f1247b95cab23ed6520e77613d07c9aa1e263c6803cf2677f0fa",
+    "binders": [],
+    "assumptions": [],
+    "conclusion": "((8 ^ 2) + (15 ^ 2)) = (17 ^ 2)",
+    "nodes": [
+      {
+        "op": "morph.certify",
+        "node_id": "cert1",
+        "scope_id": 0,
+        "proof_name": "h1",
+        "prop": "((8 ^ 2) + (15 ^ 2)) = 289",
+        "deps": []
+      },
+      {
+        "op": "morph.certify",
+        "node_id": "cert2",
+        "scope_id": 0,
+        "proof_name": "h2",
+        "prop": "(17 ^ 2) = 289",
+        "deps": []
+      }
+    ],
+    "typeclass_constraints": [],
+    "schedule_order": [
+      "cert1",
+      "cert2"
+    ],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @T37_thm() -> Proof[((8 ^ 2) + (15 ^ 2)) = (17 ^ 2)] {\n  %h1 : Proof[((8 ^ 2) + (15 ^ 2)) = 289] = morph.certify<exact>\n  %h2 : Proof[(17 ^ 2) = 289] = morph.certify<exact>\n}",
+  "lean_code": "-- source fingerprint: 319fc40cea565473eed88196381d994a6fc6e4cf55cbf468a759b044f56aed08\n-- morph statement hash: f10d2b22f6e4f1247b95cab23ed6520e77613d07c9aa1e263c6803cf2677f0fa\n-- morph profile: lean-mathlib\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Positivity\nimport Mathlib.Tactic.FieldSimp\nimport Mathlib.Tactic.NormNum\n\nnamespace MorphGenerated\n\ntheorem T37_thm : (((8 ^ 2) + (15 ^ 2)) = (17 ^ 2)) := by\n  have h1 : (((8 ^ 2) + (15 ^ 2)) = 289) := by\n    decide\n  have h2 : ((17 ^ 2) = 289) := by\n    decide\n  nlinarith\n\n#check @T37_thm\n#print axioms T37_thm\n\ntheorem T37_thm_stmt_iff : ((((8 ^ 2) + (15 ^ 2)) = (17 ^ 2))) \u2194 ((((8 ^ 2) + (15 ^ 2)) = (17 ^ 2))) := by\n  first | exact Iff.rfl | rfl | (constructor <;> intro h <;> exact h)\n\nend MorphGenerated\n",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": true,
+    "statement_hash": "f10d2b22f6e4f1247b95cab23ed6520e77613d07c9aa1e263c6803cf2677f0fa",
+    "proof_hash": "f10d2b22f6e4f1247b95cab23ed6520e77613d07c9aa1e263c6803cf2677f0fa",
+    "discrepancies": [],
+    "semantic_note": "Exact alpha-canonical AST equivalence verified.",
+    "elaborated_lean_type": "8 ^ 2 + 15 ^ 2 = 17 ^ 2",
+    "independent_audit_passed": true,
+    "equivalence_certified": true,
+    "hazards": []
+  },
+  "axiom_audit": {
+    "theorem_name": "T37_thm",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden_axioms": [],
+    "forbidden_tokens": [],
+    "clean": true
+  },
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: Unused tactic linter: `rfl` does nothing",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 23,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: Unused tactic linter: `(constructor <;> intro h <;> exact h)` does nothing",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 23,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: this tactic is never executed",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 23,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    },
+    {
+      "code": "LEAN_VERIFICATION_ERROR",
+      "severity": "warning",
+      "message": "Formal verification failed at `unknown`: this tactic is never executed",
+      "span": null,
+      "ir_node_id": null,
+      "lean_line": 23,
+      "lean_message": null,
+      "repair_hint": "Inspect the targeted IR node and provide the missing mathematical justification or assumption.",
+      "details": {}
+    }
+  ],
+  "source_map": [
+    {
+      "lean_start_line": 12,
+      "lean_end_line": 12,
+      "ir_node_id": "theorem_signature",
+      "role": "signature",
+      "source_span": {
+        "file": "T37_1.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 4,
+        "end_col": 35,
+        "frontend": "python",
+        "snippet": "def T37_thm() -> Prop:"
+      },
+      "description": "theorem T37_thm"
+    },
+    {
+      "lean_start_line": 13,
+      "lean_end_line": 14,
+      "ir_node_id": "cert1",
+      "role": "certify",
+      "source_span": {
+        "file": "T37_1.py",
+        "line": 2,
+        "col": 5,
+        "end_line": 2,
+        "end_col": 38,
+        "frontend": "python",
+        "snippet": "h1 = certify(8**2 + 15**2 == 289)"
+      },
+      "description": "exact computational certificate: ((8 ^ 2) + (15 ^ 2)) = 289"
+    },
+    {
+      "lean_start_line": 15,
+      "lean_end_line": 16,
+      "ir_node_id": "cert2",
+      "role": "certify",
+      "source_span": {
+        "file": "T37_1.py",
+        "line": 3,
+        "col": 5,
+        "end_line": 3,
+        "end_col": 31,
+        "frontend": "python",
+        "snippet": "h2 = certify(17**2 == 289)"
+      },
+      "description": "exact computational certificate: (17 ^ 2) = 289"
+    },
+    {
+      "lean_start_line": 17,
+      "lean_end_line": 17,
+      "ir_node_id": "conclusion",
+      "role": "conclusion",
+      "source_span": {
+        "file": "T37_1.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 4,
+        "end_col": 35,
+        "frontend": "python",
+        "snippet": "def T37_thm() -> Prop:"
+      },
+      "description": "close theorem goal: ((8 ^ 2) + (15 ^ 2)) = (17 ^ 2)"
+    }
+  ]
+}

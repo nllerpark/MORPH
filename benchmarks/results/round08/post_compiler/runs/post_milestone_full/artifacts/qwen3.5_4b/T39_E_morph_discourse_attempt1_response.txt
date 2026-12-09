@@ -1,0 +1,6 @@
+Theorem cube_sum_identity:
+Let n : Nat in Prop.         # Types: Nat, Int, Rat, Real, Prop (omit if no variables)
+Assume h1: 3 = 3 and 4 = 4 and 5 = 5.            # ONLY hypotheses stated in the theorem
+Goal: 3^3 + 4^3 + 5^3 = 6^3.                 # Use ^ for power, = for equality, <=, >=, !=, and, or, implies(P,Q), exists(y,T,P)
+Therefore h1: 27 + 64 + 125 = 216.             # Or: Since h1, s1: <prop>.  /  Certify c1: <prop>.
+QED.

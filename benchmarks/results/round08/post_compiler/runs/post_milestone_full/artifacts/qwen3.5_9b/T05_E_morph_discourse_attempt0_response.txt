@@ -1,0 +1,8 @@
+```discourse
+Theorem diff_sq_sums:
+Let a, b in Real.
+Assume h1: True.
+Goal: (a + b)^2 - (a - b)^2 = 4 * a * b.
+Therefore (a + b)^2 - (a - b)^2 = 4 * a * b.
+QED.
+```

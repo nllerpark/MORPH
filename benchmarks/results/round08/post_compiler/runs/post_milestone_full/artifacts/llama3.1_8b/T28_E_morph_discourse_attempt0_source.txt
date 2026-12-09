@@ -1,0 +1,6 @@
+Theorem ShiftedSumExistence:
+Let x in Z.
+Assume h1: x in Z.
+Goal: ∃y in Z, x + y = 5.
+Therefore ∃y in Z, x + (5 - x) = 5.
+QED.

@@ -1,0 +1,5 @@
+```python
+def T33_thm() -> Prop:
+    h1 = assume((lambda p, q: (p implies q) implies (q implies r)) implies (p implies r))
+    with case_pos() as hp:
+        h2 = have((hp(0) implies (hp(1) implies (hp(2) implies (hp(3) implies (hp(4) implies (hp(5) implies (hp(6) implies (hp(7) implies (hp(8) implies (hp(9) implies (hp(10) implies (hp(11) implies (hp(12) implies (hp(13) implies (hp(14) implies (hp(15) implies (hp(16) implies (hp(17) implies (hp(18) implies (hp(19) implies (hp(20) implies (hp(21) implies (hp(22) implies (hp(23) implies (hp(24) implies (hp(25) implies (hp(26) implies (hp(27) implies (hp(28) implies (hp(29) implies (hp(30) implies (hp(31) implies (hp(32) implies (hp(33) implies (hp(34) implies (hp(35) implies (hp(36) implies (hp(37) implies (hp(38) implies (hp(39) implies (hp(40) implies (hp(41) implies (hp(42) implies (hp(43) implies (hp(44) implies (hp(45) implies (hp(46) implies (hp(47) implies (

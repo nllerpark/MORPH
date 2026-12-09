@@ -1,0 +1,95 @@
+{
+  "status": "OPEN",
+  "theorem_name": "T35_thm",
+  "frontend": "python",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": false,
+    "TARGET_ELABORATED": false,
+    "KERNEL_VERIFIED": false,
+    "SEMANTICALLY_CERTIFIED": false,
+    "highest_stage": "SOURCE_VALIDATED"
+  },
+  "translation_certificate": null,
+  "matrix_certificate": null,
+  "frontend_cert": null,
+  "discourse_report": null,
+  "attribute_eval": null,
+  "dag_compression": null,
+  "context_scheduling": null,
+  "complexity_profile": null,
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "T35_thm",
+    "frontend": "python",
+    "uses_real": false,
+    "statement_hash": "9f2e79024d2ad7b6e77be8d0712d4973008c676ac07ad8001152f2010a21830a",
+    "binders": [],
+    "assumptions": [],
+    "conclusion": "(((3 ^ 2) + (4 ^ 2)) = 25 and (5 ^ 2) = 25)",
+    "nodes": [
+      {
+        "op": "morph.certify",
+        "node_id": "cert1",
+        "scope_id": 0,
+        "proof_name": "h1",
+        "prop": "((3 ^ 2) + (4 ^ 2)) = 25",
+        "deps": []
+      },
+      {
+        "op": "morph.certify",
+        "node_id": "cert2",
+        "scope_id": 0,
+        "proof_name": "h2",
+        "prop": "(5 ^ 2) = 25",
+        "deps": []
+      }
+    ],
+    "typeclass_constraints": [],
+    "schedule_order": [],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @T35_thm() -> Proof[(((3 ^ 2) + (4 ^ 2)) = 25 and (5 ^ 2) = 25)] {\n  %h1 : Proof[((3 ^ 2) + (4 ^ 2)) = 25] = morph.certify<exact>\n  %h2 : Proof[(5 ^ 2) = 25] = morph.certify<exact>\n}",
+  "lean_code": "",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": false,
+    "statement_hash": "d7e1556e3b36fedde11a5f14a84b8aafcc946a60796121ec77b493c8d0cb578e",
+    "proof_hash": "9f2e79024d2ad7b6e77be8d0712d4973008c676ac07ad8001152f2010a21830a",
+    "discrepancies": [
+      "Canonical statement mismatch:\n  statement: ((3 ^ 2) + (4 ^ 2)) = (5 ^ 2)\n  proof:     (((3 ^ 2) + (4 ^ 2)) = 25 and (5 ^ 2) = 25)"
+    ],
+    "semantic_note": "",
+    "elaborated_lean_type": null,
+    "independent_audit_passed": false,
+    "equivalence_certified": false,
+    "hazards": []
+  },
+  "axiom_audit": null,
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Canonical statement mismatch:\n  statement: ((3 ^ 2) + (4 ^ 2)) = (5 ^ 2)\n  proof:     (((3 ^ 2) + (4 ^ 2)) = 25 and (5 ^ 2) = 25)",
+      "span": {
+        "file": "T35_0.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 4,
+        "end_col": 21,
+        "frontend": "python",
+        "snippet": "def T35_thm() -> Prop:"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    }
+  ],
+  "source_map": []
+}

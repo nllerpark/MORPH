@@ -1,0 +1,197 @@
+{
+  "status": "OPEN",
+  "theorem_name": "T13_thm",
+  "frontend": "python",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": false,
+    "TARGET_ELABORATED": false,
+    "KERNEL_VERIFIED": false,
+    "SEMANTICALLY_CERTIFIED": false,
+    "highest_stage": "SOURCE_VALIDATED"
+  },
+  "translation_certificate": null,
+  "matrix_certificate": null,
+  "frontend_cert": null,
+  "discourse_report": null,
+  "attribute_eval": null,
+  "dag_compression": null,
+  "context_scheduling": null,
+  "complexity_profile": null,
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "T13_thm",
+    "frontend": "python",
+    "uses_real": true,
+    "statement_hash": "6ba38769b626df96a746f61912b8e17c2a82fd07fac21d61ecc5dc088d42a660",
+    "binders": [
+      {
+        "name": "a",
+        "ty": "Real"
+      },
+      {
+        "name": "b",
+        "ty": "Real"
+      },
+      {
+        "name": "c",
+        "ty": "Real"
+      }
+    ],
+    "assumptions": [
+      {
+        "name": "h1",
+        "prop": "a <= b"
+      },
+      {
+        "name": "h2",
+        "prop": "b <= c"
+      }
+    ],
+    "conclusion": "(h3 or h7)",
+    "nodes": [
+      {
+        "op": "morph.case_split",
+        "node_id": "cases1",
+        "scope_id": 0,
+        "proof_name": "h_cases_1",
+        "condition": "a = b",
+        "pos_name": "hp_eq",
+        "neg_name": "hp_neq",
+        "then_scope_id": 1,
+        "else_scope_id": 2,
+        "then_nodes": [
+          {
+            "op": "morph.have",
+            "node_id": "have2",
+            "scope_id": 1,
+            "proof_name": "h3",
+            "prop": "a <= c",
+            "rule": "auto",
+            "goal_class": "general",
+            "theorem_ref": null,
+            "theorem_args": [],
+            "witness": null,
+            "deps": [
+              "hp_eq",
+              "h2"
+            ]
+          }
+        ],
+        "else_nodes": [
+          {
+            "op": "morph.have",
+            "node_id": "have3",
+            "scope_id": 2,
+            "proof_name": "h4",
+            "prop": "a < b",
+            "rule": "auto",
+            "goal_class": "general",
+            "theorem_ref": null,
+            "theorem_args": [],
+            "witness": null,
+            "deps": [
+              "hp_neq",
+              "h1"
+            ]
+          },
+          {
+            "op": "morph.have",
+            "node_id": "have4",
+            "scope_id": 2,
+            "proof_name": "h5",
+            "prop": "b < c",
+            "rule": "auto",
+            "goal_class": "general",
+            "theorem_ref": null,
+            "theorem_args": [],
+            "witness": null,
+            "deps": [
+              "h4",
+              "h2"
+            ]
+          },
+          {
+            "op": "morph.have",
+            "node_id": "have5",
+            "scope_id": 2,
+            "proof_name": "h6",
+            "prop": "a < c",
+            "rule": "auto",
+            "goal_class": "general",
+            "theorem_ref": null,
+            "theorem_args": [],
+            "witness": null,
+            "deps": [
+              "h4",
+              "h2"
+            ]
+          },
+          {
+            "op": "morph.have",
+            "node_id": "have6",
+            "scope_id": 2,
+            "proof_name": "h7",
+            "prop": "a <= c",
+            "rule": "auto",
+            "goal_class": "general",
+            "theorem_ref": null,
+            "theorem_args": [],
+            "witness": null,
+            "deps": [
+              "h6"
+            ]
+          }
+        ],
+        "goal": "a <= c",
+        "deps": []
+      }
+    ],
+    "typeclass_constraints": [],
+    "schedule_order": [],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @T13_thm(%a : Real, %b : Real, %c : Real, %h1 : Proof[a <= b], %h2 : Proof[b <= c]) -> Proof[(h3 or h7)] {\n  %h_cases_1 = morph.case_split (a = b) {\n    ^pos(%hp_eq):\n      %h3 : Proof[a <= c] = morph.have<auto:general> using [%hp_eq, %h2]\n    ^neg(%hp_neq):\n      %h4 : Proof[a < b] = morph.have<auto:general> using [%hp_neq, %h1]\n      %h5 : Proof[b < c] = morph.have<auto:general> using [%h4, %h2]\n      %h6 : Proof[a < c] = morph.have<auto:general> using [%h4, %h2]\n      %h7 : Proof[a <= c] = morph.have<auto:general> using [%h6]\n  }\n}",
+  "lean_code": "",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": false,
+    "statement_hash": "e892f35adf8afc946eebd2d763e4f8ff0dbdc26f69c5d9d8c20aef2f79d6d351",
+    "proof_hash": "6ba38769b626df96a746f61912b8e17c2a82fd07fac21d61ecc5dc088d42a660",
+    "discrepancies": [
+      "Canonical statement mismatch:\n  statement: forall a : Real, forall b : Real, forall c : Real, (a <= b => (b <= c => a <= c))\n  proof:     forall a : Real, forall b : Real, forall c : Real, (a <= b => (b <= c => (h3 or h7)))"
+    ],
+    "semantic_note": "",
+    "elaborated_lean_type": null,
+    "independent_audit_passed": false,
+    "equivalence_certified": false,
+    "hazards": []
+  },
+  "axiom_audit": null,
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Canonical statement mismatch:\n  statement: forall a : Real, forall b : Real, forall c : Real, (a <= b => (b <= c => a <= c))\n  proof:     forall a : Real, forall b : Real, forall c : Real, (a <= b => (b <= c => (h3 or h7)))",
+      "span": {
+        "file": "T13_0.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 14,
+        "end_col": 20,
+        "frontend": "python",
+        "snippet": "def T13_thm(a: Real, b: Real, c: Real) -> Prop:"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    }
+  ],
+  "source_map": []
+}

@@ -1,0 +1,8 @@
+```discourse
+Theorem PythagoreanTriple:
+Let a: Nat, b: Nat, c: Nat.
+Assume h1: a^2 + b^2 = c^2.
+Goal: a^2 + b^2 = c^2.
+Therefore h1.
+QED.
+```

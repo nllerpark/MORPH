@@ -1,0 +1,140 @@
+{
+  "status": "OPEN",
+  "theorem_name": "ConjunctionLeftProjection",
+  "frontend": "discourse",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": false,
+    "TARGET_ELABORATED": false,
+    "KERNEL_VERIFIED": false,
+    "SEMANTICALLY_CERTIFIED": false,
+    "highest_stage": "SOURCE_VALIDATED"
+  },
+  "translation_certificate": null,
+  "matrix_certificate": null,
+  "frontend_cert": null,
+  "discourse_report": null,
+  "attribute_eval": null,
+  "dag_compression": null,
+  "context_scheduling": null,
+  "complexity_profile": null,
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "ConjunctionLeftProjection",
+    "frontend": "discourse",
+    "uses_real": false,
+    "statement_hash": "fa3cae7cb0a86475916922879c53fe7332991678c69b7b35b0ce0a9206225503",
+    "binders": [
+      {
+        "name": "P",
+        "ty": "Prop"
+      },
+      {
+        "name": "Q",
+        "ty": "Prop"
+      }
+    ],
+    "assumptions": [],
+    "conclusion": "P",
+    "nodes": [
+      {
+        "op": "morph.have",
+        "node_id": "have1",
+        "scope_id": 0,
+        "proof_name": "h_therefore_1",
+        "prop": "P",
+        "rule": "auto",
+        "goal_class": "general",
+        "theorem_ref": null,
+        "theorem_args": [],
+        "witness": null,
+        "deps": []
+      }
+    ],
+    "typeclass_constraints": [],
+    "schedule_order": [],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @ConjunctionLeftProjection(%P : Prop, %Q : Prop) -> Proof[P] {\n  %h_therefore_1 : Proof[P] = morph.have<auto:general>\n}",
+  "lean_code": "",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": false,
+    "statement_hash": "18b5b157ab98d902bd13a6817664f10e96909a63ca3182d4aa5a71ddc6dd169f",
+    "proof_hash": "fa3cae7cb0a86475916922879c53fe7332991678c69b7b35b0ce0a9206225503",
+    "discrepancies": [
+      "Assumption count mismatch: statement has 1, proof has 0 (hidden or dropped assumptions forbidden).",
+      "Canonical statement mismatch:\n  statement: forall P : Prop, forall Q : Prop, ((P and Q) => P)\n  proof:     forall P : Prop, forall Q : Prop, P"
+    ],
+    "semantic_note": "",
+    "elaborated_lean_type": null,
+    "independent_audit_passed": false,
+    "equivalence_certified": false,
+    "hazards": []
+  },
+  "axiom_audit": null,
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "DISCOURSE_PROP_SYNTAX",
+      "severity": "error",
+      "message": "Could not parse proposition `P \u2227 Q`: invalid character '\u2227' (U+2227)",
+      "span": {
+        "file": "T31_0.txt",
+        "line": 3,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": "P \u2227 Q"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Assumption count mismatch: statement has 1, proof has 0 (hidden or dropped assumptions forbidden).",
+      "span": {
+        "file": "T31_0.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    },
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Canonical statement mismatch:\n  statement: forall P : Prop, forall Q : Prop, ((P and Q) => P)\n  proof:     forall P : Prop, forall Q : Prop, P",
+      "span": {
+        "file": "T31_0.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    }
+  ],
+  "source_map": []
+}

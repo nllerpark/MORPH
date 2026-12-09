@@ -1,0 +1,147 @@
+{
+  "status": "OPEN",
+  "theorem_name": "unknown",
+  "frontend": "python",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": false,
+    "IR_VALIDATED": false,
+    "TARGET_ELABORATED": false,
+    "KERNEL_VERIFIED": false,
+    "SEMANTICALLY_CERTIFIED": false,
+    "highest_stage": "UNVALIDATED"
+  },
+  "translation_certificate": null,
+  "matrix_certificate": null,
+  "frontend_cert": null,
+  "discourse_report": null,
+  "attribute_eval": null,
+  "dag_compression": null,
+  "context_scheduling": null,
+  "complexity_profile": null,
+  "ir": null,
+  "ir_text": "",
+  "lean_code": "",
+  "lean_file": null,
+  "statement_check": null,
+  "axiom_audit": null,
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "INVALID_DEP",
+      "severity": "error",
+      "message": "Proof dependencies must be hypothesis names.",
+      "span": {
+        "file": "T05_0.py",
+        "line": 2,
+        "col": 55,
+        "end_line": 2,
+        "end_col": 122,
+        "frontend": "python",
+        "snippet": "h = have((a + b)**2 - (a - b)**2 == 4*a*b, using=[certify((a + b)**2 - (a - b)**2 == (a + b + a - b)*(a + b - a + b))])"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "INVALID_DEP",
+      "severity": "error",
+      "message": "Proof dependencies must be hypothesis names.",
+      "span": {
+        "file": "T05_0.py",
+        "line": 3,
+        "col": 38,
+        "end_line": 3,
+        "end_col": 61,
+        "frontend": "python",
+        "snippet": "h1 = have(4*a*b == 4*a*b, using=[certify(4*a*b == 4*a*b)])"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "UNSUPPORTED_PROP",
+      "severity": "error",
+      "message": "Expected a mathematical proposition, got `List`.",
+      "span": {
+        "file": "T05_0.py",
+        "line": 4,
+        "col": 62,
+        "end_line": 4,
+        "end_col": 69,
+        "frontend": "python",
+        "snippet": "with case_split((a + b)**2 - (a - b)**2 == 4*a*b, proves=[h, h1]):"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "UNSUPPORTED_STATEMENT",
+      "severity": "error",
+      "message": "Unsupported Python statement `Return` in proof body.",
+      "span": {
+        "file": "T05_0.py",
+        "line": 7,
+        "col": 13,
+        "end_line": 7,
+        "end_col": 22,
+        "frontend": "python",
+        "snippet": "return h2"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "UNSUPPORTED_STATEMENT",
+      "severity": "error",
+      "message": "Unsupported Python statement `Return` in proof body.",
+      "span": {
+        "file": "T05_0.py",
+        "line": 10,
+        "col": 13,
+        "end_line": 10,
+        "end_col": 22,
+        "frontend": "python",
+        "snippet": "return h3"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "UNSUPPORTED_PROP_CALL",
+      "severity": "error",
+      "message": "Unsupported proposition constructor `have`.",
+      "span": {
+        "file": "T05_0.py",
+        "line": 11,
+        "col": 12,
+        "end_line": 11,
+        "end_col": 50,
+        "frontend": "python",
+        "snippet": "return have((a + b)**2 - (a - b)**2 == 4*a*b)"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    }
+  ],
+  "source_map": []
+}

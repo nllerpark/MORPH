@@ -1,0 +1,149 @@
+{
+  "status": "OPEN",
+  "theorem_name": "Sum_of_Squares_Nonneg",
+  "frontend": "discourse",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": false,
+    "TARGET_ELABORATED": false,
+    "KERNEL_VERIFIED": false,
+    "SEMANTICALLY_CERTIFIED": false,
+    "highest_stage": "SOURCE_VALIDATED"
+  },
+  "translation_certificate": null,
+  "matrix_certificate": null,
+  "frontend_cert": null,
+  "discourse_report": null,
+  "attribute_eval": null,
+  "dag_compression": null,
+  "context_scheduling": null,
+  "complexity_profile": null,
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "Sum_of_Squares_Nonneg",
+    "frontend": "discourse",
+    "uses_real": true,
+    "statement_hash": "12a7ed73b5f6db7a57baf0963bbe996c93a2e0b2f887a378a2612414e3143c8c",
+    "binders": [
+      {
+        "name": "a",
+        "ty": "Real"
+      },
+      {
+        "name": "b",
+        "ty": "Real"
+      }
+    ],
+    "assumptions": [
+      {
+        "name": "h1",
+        "prop": "a in Real"
+      },
+      {
+        "name": "h2",
+        "prop": "b in Real"
+      }
+    ],
+    "conclusion": "0 <= ((a ^ 2) + (b ^ 2))",
+    "nodes": [
+      {
+        "op": "morph.have",
+        "node_id": "have1",
+        "scope_id": 0,
+        "proof_name": "h_therefore_1",
+        "prop": "0 <= ((a ^ 2) + (b ^ 2))",
+        "rule": "auto",
+        "goal_class": "general",
+        "theorem_ref": null,
+        "theorem_args": [],
+        "witness": null,
+        "deps": []
+      }
+    ],
+    "typeclass_constraints": [],
+    "schedule_order": [],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @Sum_of_Squares_Nonneg(%a : Real, %b : Real, %h1 : Proof[a in Real], %h2 : Proof[b in Real]) -> Proof[0 <= ((a ^ 2) + (b ^ 2))] {\n  %h_therefore_1 : Proof[0 <= ((a ^ 2) + (b ^ 2))] = morph.have<auto:general>\n}",
+  "lean_code": "",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": false,
+    "statement_hash": "d82c1e19c9935dbdfc74a8d257bceb21d8398f6c759040633d8c73f90da1ba09",
+    "proof_hash": "12a7ed73b5f6db7a57baf0963bbe996c93a2e0b2f887a378a2612414e3143c8c",
+    "discrepancies": [
+      "Assumption count mismatch: statement has 0, proof has 2 (hidden or dropped assumptions forbidden).",
+      "Canonical statement mismatch:\n  statement: forall a : Real, forall b : Real, 0 <= ((a ^ 2) + (b ^ 2))\n  proof:     forall a : Real, forall b : Real, (a in Real => (b in Real => 0 <= ((a ^ 2) + (b ^ 2))))"
+    ],
+    "semantic_note": "",
+    "elaborated_lean_type": null,
+    "independent_audit_passed": false,
+    "equivalence_certified": false,
+    "hazards": []
+  },
+  "axiom_audit": null,
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "DISCOURSE_PROP_SYNTAX",
+      "severity": "error",
+      "message": "Could not parse proposition `a^2 >= 0 and b^2 >= 0 by h1 and h2`: invalid syntax",
+      "span": {
+        "file": "T10_0.txt",
+        "line": 6,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": "a^2 >= 0 and b^2 >= 0 by h1 and h2"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Assumption count mismatch: statement has 0, proof has 2 (hidden or dropped assumptions forbidden).",
+      "span": {
+        "file": "T10_0.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    },
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Canonical statement mismatch:\n  statement: forall a : Real, forall b : Real, 0 <= ((a ^ 2) + (b ^ 2))\n  proof:     forall a : Real, forall b : Real, (a in Real => (b in Real => 0 <= ((a ^ 2) + (b ^ 2))))",
+      "span": {
+        "file": "T10_0.txt",
+        "line": 1,
+        "col": 1,
+        "end_line": 1,
+        "end_col": 1,
+        "frontend": "discourse",
+        "snippet": ""
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    }
+  ],
+  "source_map": []
+}

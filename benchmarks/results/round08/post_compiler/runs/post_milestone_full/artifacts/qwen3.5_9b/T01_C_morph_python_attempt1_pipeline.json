@@ -1,0 +1,112 @@
+{
+  "status": "OPEN",
+  "theorem_name": "T01_thm",
+  "frontend": "python",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": true,
+    "IR_VALIDATED": false,
+    "TARGET_ELABORATED": false,
+    "KERNEL_VERIFIED": false,
+    "SEMANTICALLY_CERTIFIED": false,
+    "highest_stage": "SOURCE_VALIDATED"
+  },
+  "translation_certificate": null,
+  "matrix_certificate": null,
+  "frontend_cert": null,
+  "discourse_report": null,
+  "attribute_eval": null,
+  "dag_compression": null,
+  "context_scheduling": null,
+  "complexity_profile": null,
+  "ir": {
+    "dialect": "morph.v1",
+    "theorem_name": "T01_thm",
+    "frontend": "python",
+    "uses_real": true,
+    "statement_hash": "2e3487515f0e0da7fde887f9a05abf83985d5c6654fae7e42d2cee9a0624835b",
+    "binders": [
+      {
+        "name": "a",
+        "ty": "Real"
+      },
+      {
+        "name": "b",
+        "ty": "Real"
+      }
+    ],
+    "assumptions": [
+      {
+        "name": "h",
+        "prop": "((a + b) ^ 2) = (((a * a) + ((2 * a) * b)) + (b * b))"
+      }
+    ],
+    "conclusion": "((a + b) ^ 2) = (((a * a) + ((2 * a) * b)) + (b * b))",
+    "nodes": [],
+    "typeclass_constraints": [],
+    "schedule_order": [],
+    "metavars": [],
+    "obligations": []
+  },
+  "ir_text": "morph.theorem @T01_thm(%a : Real, %b : Real, %h : Proof[((a + b) ^ 2) = (((a * a) + ((2 * a) * b)) + (b * b))]) -> Proof[((a + b) ^ 2) = (((a * a) + ((2 * a) * b)) + (b * b))] {\n}",
+  "lean_code": "",
+  "lean_file": null,
+  "statement_check": {
+    "preserved": false,
+    "statement_hash": "4ce194f5af4038db0237095fa49aa0c78986013dbb1329d5a88a4788f7bc10b4",
+    "proof_hash": "2e3487515f0e0da7fde887f9a05abf83985d5c6654fae7e42d2cee9a0624835b",
+    "discrepancies": [
+      "Assumption count mismatch: statement has 0, proof has 1 (hidden or dropped assumptions forbidden).",
+      "Canonical statement mismatch:\n  statement: forall a : Real, forall b : Real, ((a + b) ^ 2) = (((a ^ 2) + ((2 * a) * b)) + (b ^ 2))\n  proof:     forall a : Real, forall b : Real, (((a + b) ^ 2) = (((a * a) + ((2 * a) * b)) + (b * b)) => ((a + b) ^ 2) = (((a * a) + ((2 * a) * b)) + (b * b)))"
+    ],
+    "semantic_note": "",
+    "elaborated_lean_type": null,
+    "independent_audit_passed": false,
+    "equivalence_certified": false,
+    "hazards": []
+  },
+  "axiom_audit": null,
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Assumption count mismatch: statement has 0, proof has 1 (hidden or dropped assumptions forbidden).",
+      "span": {
+        "file": "T01_1.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 3,
+        "end_col": 53,
+        "frontend": "python",
+        "snippet": "def T01_thm(a: Real, b: Real) -> Prop:"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    },
+    {
+      "code": "STATEMENT_MISMATCH",
+      "severity": "error",
+      "message": "Statement preservation check failed: Canonical statement mismatch:\n  statement: forall a : Real, forall b : Real, ((a + b) ^ 2) = (((a ^ 2) + ((2 * a) * b)) + (b ^ 2))\n  proof:     forall a : Real, forall b : Real, (((a + b) ^ 2) = (((a * a) + ((2 * a) * b)) + (b * b)) => ((a + b) ^ 2) = (((a * a) + ((2 * a) * b)) + (b * b)))",
+      "span": {
+        "file": "T01_1.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 3,
+        "end_col": 53,
+        "frontend": "python",
+        "snippet": "def T01_thm(a: Real, b: Real) -> Prop:"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": "Ensure binders, assumptions, quantifiers, and conclusion match the original theorem statement exactly.",
+      "details": {}
+    }
+  ],
+  "source_map": []
+}

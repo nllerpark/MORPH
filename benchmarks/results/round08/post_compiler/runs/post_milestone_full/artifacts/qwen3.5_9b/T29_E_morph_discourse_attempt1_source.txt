@@ -1,0 +1,7 @@
+Theorem RealAdditiveInverseExistence:
+Let x in Real.
+Assume h1: True.
+Goal: exists(y, Real, x + y = 0).
+Since h1, s1: -x is the additive inverse of x in Real.
+Therefore exists(y, Real, x + y = 0) by choosing y := -x and applying s1.
+QED.

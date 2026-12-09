@@ -1,0 +1,5 @@
+Theorem sum_squares_nonneg:
+Let a, b in Real.
+Goal: 0 <= a^2 + b^2.
+Therefore 0 <= a^2 + b^2.
+QED.

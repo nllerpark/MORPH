@@ -1,0 +1,90 @@
+{
+  "status": "OPEN",
+  "theorem_name": "unknown",
+  "frontend": "python",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": false,
+    "IR_VALIDATED": false,
+    "TARGET_ELABORATED": false,
+    "KERNEL_VERIFIED": false,
+    "SEMANTICALLY_CERTIFIED": false,
+    "highest_stage": "UNVALIDATED"
+  },
+  "translation_certificate": null,
+  "matrix_certificate": null,
+  "frontend_cert": null,
+  "discourse_report": null,
+  "attribute_eval": null,
+  "dag_compression": null,
+  "context_scheduling": null,
+  "complexity_profile": null,
+  "ir": null,
+  "ir_text": "",
+  "lean_code": "",
+  "lean_file": null,
+  "statement_check": null,
+  "axiom_audit": null,
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "UNSUPPORTED_WITH",
+      "severity": "error",
+      "message": "Unsupported `with case_pos(...)` construct.",
+      "span": {
+        "file": "T15_0.py",
+        "line": 3,
+        "col": 5,
+        "end_line": 7,
+        "end_col": 18,
+        "frontend": "python",
+        "snippet": "with case_pos() as hp:"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "UNSUPPORTED_WITH",
+      "severity": "error",
+      "message": "Unsupported `with case_neg(...)` construct.",
+      "span": {
+        "file": "T15_0.py",
+        "line": 8,
+        "col": 5,
+        "end_line": 12,
+        "end_col": 18,
+        "frontend": "python",
+        "snippet": "with case_neg() as hn:"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "MISSING_CONCLUSION",
+      "severity": "error",
+      "message": "Theorem `T15_thm` has no conclusion (`return <proposition>` or `prove(<proposition>)`).",
+      "span": {
+        "file": "T15_0.py",
+        "line": 1,
+        "col": 1,
+        "end_line": 12,
+        "end_col": 18,
+        "frontend": "python",
+        "snippet": "def T15_thm(a: Rat) -> Prop:"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    }
+  ],
+  "source_map": []
+}

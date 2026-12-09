@@ -1,0 +1,71 @@
+{
+  "status": "OPEN",
+  "theorem_name": "unknown",
+  "frontend": "python",
+  "profile": "lean-mathlib",
+  "trust_stages": {
+    "SOURCE_VALIDATED": false,
+    "IR_VALIDATED": false,
+    "TARGET_ELABORATED": false,
+    "KERNEL_VERIFIED": false,
+    "SEMANTICALLY_CERTIFIED": false,
+    "highest_stage": "UNVALIDATED"
+  },
+  "translation_certificate": null,
+  "matrix_certificate": null,
+  "frontend_cert": null,
+  "discourse_report": null,
+  "attribute_eval": null,
+  "dag_compression": null,
+  "context_scheduling": null,
+  "complexity_profile": null,
+  "ir": null,
+  "ir_text": "",
+  "lean_code": "",
+  "lean_file": null,
+  "statement_check": null,
+  "axiom_audit": null,
+  "repairs_applied": [],
+  "obligations": [],
+  "diagnostics": [
+    {
+      "code": "INVALID_DEP",
+      "severity": "error",
+      "message": "Proof dependencies must be hypothesis names.",
+      "span": {
+        "file": "T04_0.py",
+        "line": 2,
+        "col": 66,
+        "end_line": 2,
+        "end_col": 78,
+        "frontend": "python",
+        "snippet": "h1 = have((a + b)**2 + (a - b)**2 == 2*a**2 + 2*b**2, using=[assume(True)])"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    },
+    {
+      "code": "UNSUPPORTED_WITH",
+      "severity": "error",
+      "message": "Unsupported `with case_pos(...)` construct.",
+      "span": {
+        "file": "T04_0.py",
+        "line": 3,
+        "col": 5,
+        "end_line": 7,
+        "end_col": 17,
+        "frontend": "python",
+        "snippet": "with case_pos() as hp:"
+      },
+      "ir_node_id": null,
+      "lean_line": null,
+      "lean_message": null,
+      "repair_hint": null,
+      "details": {}
+    }
+  ],
+  "source_map": []
+}

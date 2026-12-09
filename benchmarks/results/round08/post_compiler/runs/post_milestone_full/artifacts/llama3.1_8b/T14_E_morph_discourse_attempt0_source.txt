@@ -1,0 +1,7 @@
+Theorem RightDivisionCancellation:
+
+Let a, b in Rat.
+Assume h1: b != 0.
+Goal: (a / b) * b = a.
+Therefore (a / b) * b = a.
+QED.

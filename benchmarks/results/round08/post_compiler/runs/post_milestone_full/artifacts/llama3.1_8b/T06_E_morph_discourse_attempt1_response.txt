@@ -1,0 +1,12 @@
+```discourse
+Theorem BinomialCubeExpansion:
+Let a, b in Real.
+Assume h1: a + b != 0.
+Goal: (a + b)^3 = a^3 + 3*a^2*b + 3*a*b^2 + b^3.
+Therefore (a + b)^3 = (a + b) * (a + b) * (a + b).
+Since h1, s1: (a + b)^3 = (a + b) * (a + b) * (a + b).
+Since h1, s2: (a + b) * (a + b) = a^2 + 2*a*b + b^2.
+Since h1, s3: (a + b) * (a^2 + 2*a*b + b^2) = a^3 + 3*a^2*b + 3*a*b^2 + b^3.
+Therefore (a + b)^3 = a^3 + 3*a^2*b + 3*a*b^2 + b^3.
+QED.
+```

@@ -1,0 +1,9 @@
+```discourse
+Theorem integer_successor_strict_inequality:
+Let n in Int.
+Assume h1: True.
+Goal: n < n + 1.
+Since h1, by definition of successor on integers, n < n + 1 holds.
+Therefore n < n + 1.
+QED.
+```

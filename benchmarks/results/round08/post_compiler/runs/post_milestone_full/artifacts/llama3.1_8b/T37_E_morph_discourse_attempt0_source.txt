@@ -1,0 +1,6 @@
+Theorem PythagoreanTriple:
+Let a: Nat, b: Nat, c: Nat.
+Assume h1: a = 8 ∧ b = 15 ∧ c = 17.
+Goal: a^2 + b^2 = c^2.
+Therefore a^2 + b^2 = c^2.
+QED.

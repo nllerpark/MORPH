@@ -1,0 +1,4 @@
+def T09_thm(a: Real, b: Real) -> Prop:
+    h = assume(4*a*b <= (a+b)**2)
+    with induction(n=0):
+        return certify((a+b)**2 - 4*a*b == (a-b)**2 >= 0)

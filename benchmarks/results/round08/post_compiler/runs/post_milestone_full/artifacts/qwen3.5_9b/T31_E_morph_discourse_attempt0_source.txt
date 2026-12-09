@@ -1,0 +1,6 @@
+Theorem conj_left_proj:
+Let P, Q in Prop.
+Assume h1: P and Q.
+Goal: P.
+Therefore P.
+QED.
