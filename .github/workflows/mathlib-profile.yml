@@ -1,0 +1,77 @@
+name: Mathlib profile (experimental)
+
+# Experimental, manually dispatched (workflow_dispatch only).
+#
+# Purpose: reproduce the lean-mathlib profile from scratch on a GitHub runner
+# by building a minimal consumer workspace pinned to the exact Mathlib
+# revision used by the local lean-mathlib profile:
+#
+#   - Mathlib input rev : v4.35.0-rc2
+#   - Mathlib full rev  : 065356127b1dc0016f66b7283ce0ce2c4055aa55
+#   - Toolchain         : leanprover/lean4:v4.35.0-rc2
+#
+# It then runs the Mathlib-dependent regression tests (justification
+# round trips, certificate round trips, environment-backed semantic linker)
+# with MORPH_MATHLIB_DIR pointing at the freshly built workspace.
+#
+# HONEST STATUS: this workflow has NOT yet been executed on GitHub. The local
+# equivalent configuration (MORPH_MATHLIB_DIR -> a prebuilt workspace with the
+# layout produced below) is verified; the from-scratch consumer-workspace
+# reproduction here is a documented best-effort path and must be treated as
+# unverified until its first successful run. The deterministic lean-core
+# verification workflow is the authoritative CI gate.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mathlib:
+    name: Mathlib-dependent regression tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan (Lean toolchain manager)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Create consumer workspace pinned to Mathlib v4.35.0-rc2
+        run: |
+          mkdir -p morph-mathlib-env
+          cd morph-mathlib-env
+          printf 'leanprover/lean4:v4.35.0-rc2\n' > lean-toolchain
+          cat > lakefile.toml << 'TOML'
+          name = "morph-mathlib-env"
+
+          [[require]]
+          name = "mathlib"
+          scope = "leanprover-community"
+          rev = "v4.35.0-rc2"
+          TOML
+          lake exe cache get
+
+      - name: Run Mathlib-dependent regression tests
+        env:
+          MORPH_MATHLIB_DIR: ${{ github.workspace }}/morph-mathlib-env
+        run: |
+          python3 -m unittest -v \
+            tests.test_round6_justification_roundtrip \
+            tests.test_round8_mathlib_linker \
+            tests.test_round8_certificate_reconstruction
+
+      - name: Job summary
+        if: always()
+        run: |
+          {
+            echo "### Mathlib profile (experimental)"
+            echo "- Workspace: morph-mathlib-env (Mathlib v4.35.0-rc2 = 065356127b1dc0016f66b7283ce0ce2c4055aa55)"
+            echo "- Toolchain: leanprover/lean4:v4.35.0-rc2"
+            echo "- Status: experimental; first-run verification pending"
+          } >> "$GITHUB_STEP_SUMMARY"

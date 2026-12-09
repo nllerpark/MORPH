@@ -7,9 +7,12 @@ from pathlib import Path
 
 from benchmarks.research_math_suite import RESEARCH_BENCHMARKS
 from src.morph.diagnostics import ProofStatus
+from src.morph.env_config import discover_mathlib_workspace
 from src.morph.pipeline import MorphCompiler
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+
+_MATHLIB_READY = discover_mathlib_workspace(REPO_ROOT) is not None
 
 
 class TestRound3CertifiedAndResearch(unittest.TestCase):
@@ -66,6 +69,7 @@ def ergo_rat(a: Rat, b: Rat) -> Prop:
         assert res2.translation_certificate is not None
         self.assertTrue(res2.translation_certificate.supported)
 
+    @unittest.skipUnless(_MATHLIB_READY, "prebuilt local Mathlib workspace unavailable")
     def test_all_10_research_mathlib_benchmarks_R1_through_R10(self) -> None:
         for case in RESEARCH_BENCHMARKS:
             with self.subTest(benchmark=f"{case.id}: {case.area}"):

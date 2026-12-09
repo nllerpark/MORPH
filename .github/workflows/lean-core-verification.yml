@@ -1,0 +1,92 @@
+name: Lean core verification
+
+# Deterministic verification of the MORPH Lean metatheory and the executable
+# compiler. No LLM server is required at any step.
+#
+# Toolchain policy: the repository pins `leanprover/lean4:v4.36.0` in the
+# top-level `lean-toolchain` file; elan resolves it automatically. This
+# workflow deliberately uses no third-party Lean actions and no unverified
+# action inputs: the toolchain is installed with the official elan installer
+# and the build is driven by the repository's own `lakefile.lean`.
+#
+# Mathlib-dependent regression tests self-skip when no prebuilt Mathlib
+# workspace is discoverable (MORPH_MATHLIB_DIR unset). The experimental
+# Mathlib profile is reproduced separately in `mathlib-profile.yml`
+# (workflow_dispatch only).
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Metatheory build, axiom audit, regression suite
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan (Lean toolchain manager)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Show pinned toolchain
+        run: |
+          cat lean-toolchain
+          elan show
+          lake --version
+
+      - name: Build Lean metatheory (warnings treated as failures)
+        run: |
+          set -o pipefail
+          lake build Morphed 2>&1 | tee /tmp/lake-build.log
+          if grep -E '^[^ ]+\.lean:[0-9]+:[0-9]+: (warning|error)' /tmp/lake-build.log; then
+            echo "::error::Lean build emitted warnings or errors"
+            exit 1
+          fi
+          tail -n 2 /tmp/lake-build.log
+
+      - name: Per-declaration transitive axiom audit
+        run: python3 benchmarks/scripts/audit_axioms.py
+
+      - name: Python regression suite (no LLM server; Mathlib tests self-skip)
+        run: |
+          python3 -m unittest discover -s tests -p 'test_*.py' -v 2>&1 | tee /tmp/unittest.log
+          tail -n 4 /tmp/unittest.log
+
+      - name: Benchmark report consistency checks
+        run: python3 benchmarks/scripts/report_benchmarks.py --check
+
+      - name: Deterministic forward compilation (Python frontend)
+        run: ./morph verify examples/forward/am_gm_python.py --statement examples/forward/am_gm.tex
+
+      - name: Deterministic discourse compilation (controlled mathematical discourse)
+        run: ./morph verify examples/forward/anaphora_chain.morph
+
+      - name: Deterministic TeX proof-environment compilation (M5a)
+        run: ./morph verify examples/forward/tex_proof_am_gm.tex --frontend tex --profile lean-core
+
+      - name: Deterministic reverse compilation (exposition level)
+        run: ./morph decompile examples/reverse/human_proofs.lean --theorem human_exists_witness --level exposition --format tex
+
+      - name: Deterministic justification-preserving round trip
+        run: ./morph roundtrip examples/bidirectional/linear_chain.lean --theorem chain_bound
+
+      - name: Job summary
+        if: always()
+        run: |
+          {
+            echo "### Lean core verification"
+            echo "- Pinned toolchain: \`$(cat lean-toolchain)\`"
+            echo "- Lean: \`$(lean --version | head -1)\`"
+            echo "- Axiom audit: transitive dependencies restricted to propext / Quot.sound / Classical.choice; sorryAx rejected"
+            echo "- Regression: \`$(grep -E '^Ran [0-9]+ tests' /tmp/unittest.log | tail -1)\`"
+          } >> "$GITHUB_STEP_SUMMARY"

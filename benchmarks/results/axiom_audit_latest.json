@@ -1,0 +1,657 @@
+{
+  "declarations_audited": 142,
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "profiles": {
+    "(none)": [
+      "Morph.Arithmetic.normal_form_chain_sound",
+      "Morph.Bidirectional.forward_non_injective_info_loss",
+      "Morph.Bidirectional.prism_det_exposition_sufficiency",
+      "Morph.Bidirectional.statistical_sufficiency_not_proof_validity",
+      "Morph.Complexity.certified_representation_transfer",
+      "Morph.Decomp.compositional_decompilation",
+      "Morph.Discourse.introAssumption_preserves_wf",
+      "Morph.Discourse.introEntity_preserves_wf",
+      "Morph.ExpComp.shortest_not_clearest_tradeoff",
+      "Morph.Linguistics.compile_preserves_id",
+      "Morph.Linguistics.compositionality_ldiv",
+      "Morph.Linguistics.compositionality_rdiv",
+      "Morph.Linguistics.grammatical_not_logically_valid",
+      "Morph.Linguistics.sem_comp_assoc",
+      "Morph.Linguistics.sem_comp_id",
+      "Morph.Linguistics.sem_id_comp",
+      "Morph.Mat2.add_def",
+      "Morph.Mat2.mul_def",
+      "Morph.Mat2.transpose_transpose",
+      "Morph.MatCert.evalMat2_eq_denoteMat",
+      "Morph.MatCert.evalMat2_eq_of_denote_eq",
+      "Morph.MatCert.mat2OfMx4_mxAdd",
+      "Morph.MatCert.mat2OfMx4_mxDet",
+      "Morph.MatCert.mat2OfMx4_mxMul",
+      "Morph.MatCert.mat2OfMx4_mxSub",
+      "Morph.MatCert.mat2OfMx4_mxTrace",
+      "Morph.MatCert.mat2OfMx4_mxTranspose",
+      "Morph.Metatheory.frontend_independence",
+      "Morph.Metatheory.scope_weakening",
+      "Morph.Metatheory.statement_preservation",
+      "Morph.Reverse.unsupported_never_approximated",
+      "Morph.Scheduling.bubble_to_front",
+      "Morph.Scheduling.independent_symm",
+      "Morph.Scheduling.swapChain_cons",
+      "Morph.Scheduling.swapChain_trans",
+      "Morph.SemGen.discourse_non_uniqueness",
+      "Morph.exact_decide",
+      "tr_preserves_type"
+    ],
+    "Quot.sound, propext": [
+      "Morph.Arithmetic.difference_certificate_eq",
+      "Morph.Arithmetic.difference_certificate_ge",
+      "Morph.Arithmetic.difference_certificate_gt",
+      "Morph.Arithmetic.difference_certificate_le",
+      "Morph.Arithmetic.difference_certificate_lt",
+      "Morph.Arithmetic.difference_certificate_ne",
+      "Morph.Cert.validateTyCert_sound",
+      "Morph.Complexity.admin_transfer_and_separation",
+      "Morph.Complexity.dag_sharing_sound",
+      "Morph.Complexity.dedupProofs_length_le",
+      "Morph.Discourse.emptyDRS_wf",
+      "Morph.Information.fin_pigeonhole",
+      "Morph.Information.mdl_amortized_dominance",
+      "Morph.Information.mdl_overhead_counterexample",
+      "Morph.Metatheory.envMatches_cons",
+      "Morph.Metatheory.morphed_type_soundness",
+      "Morph.Reverse.decode_encode_expr",
+      "Morph.Reverse.forward_reverse_semantic_stability",
+      "Morph.finSumNat_add"
+    ],
+    "propext": [
+      "Morph.Bidirectional.reverse_forward_verification",
+      "Morph.Cert.lookup_mem_of_some",
+      "Morph.Complexity.mem_dedupProofs_iff",
+      "Morph.Decomp.decompile_scope_preservation",
+      "Morph.Decomp.proof_decompilation_soundness",
+      "Morph.Decomp.recompileND_sound",
+      "Morph.ExpComp.elimUnusedSteps_length_le",
+      "Morph.ExpComp.elimUnused_sound",
+      "Morph.ExpComp.eqChain_compression_sound",
+      "Morph.MatCert.evalScal2_eq_denoteScal",
+      "Morph.MatCert.lookup_mem_of_some",
+      "Morph.MatCert.mat2_ext",
+      "Morph.Scheduling.admissible_of_append_head",
+      "Morph.Scheduling.mem_split_list",
+      "Morph.Scheduling.perm_remove_head",
+      "Morph.Scheduling.valid_under_admissible_schedule",
+      "Morph.SemGen.interp_genPhrase",
+      "Morph.SemGen.parse_genDiscourseProof",
+      "Morph.SemGen.semantic_generation_soundness",
+      "Morph.le_of_lt",
+      "Morph.lt_of_le_of_ne",
+      "Morph.ne_zero_of_pos",
+      "Morphed.eval_int",
+      "preserves_comp",
+      "representation_boundary_integrity",
+      "tr_preserves_eval"
+    ],
+    "Classical.choice, Quot.sound, propext": [
+      "Morph.Bidirectional.quotient_roundtrip_id",
+      "Morph.Bidirectional.roundTripProp_semEquiv",
+      "Morph.Cert.envAgrees_cons",
+      "Morph.Cert.envAgrees_identity",
+      "Morph.Cert.validateExprCert_sound",
+      "Morph.Cert.validatePropCert_sound",
+      "Morph.Cert.validateStmtCert_sound",
+      "Morph.Complexity.complexity_transfer_lower_bound",
+      "Morph.Complexity.context_pressure_scheduling_reduction",
+      "Morph.Discourse.attr_div_sound",
+      "Morph.Discourse.deriveEstablished_preserves_wf",
+      "Morph.Discourse.discharged_hyp_inaccessible",
+      "Morph.Discourse.transduceExpr_preserves_denotation",
+      "Morph.Discourse.transduceProp_preserves_denotation",
+      "Morph.Information.det_preservation_implies_zero_risk_loss",
+      "Morph.Information.sufficiency_not_logical_validity",
+      "Morph.Information.zero_distortion_cardinality_bound",
+      "Morph.Just.chain_premises_kernel_discharged",
+      "Morph.Just.loose_fragment_not_inferential",
+      "Morph.Just.sos_chain_inference_preserving",
+      "Morph.Mat2.det_mul",
+      "Morph.Mat2.det_transpose",
+      "Morph.Mat2.trace_add",
+      "Morph.Mat2.trace_mul_comm",
+      "Morph.MatCert.matEnvAgrees_cons",
+      "Morph.MatCert.validateMatExprCert_sound",
+      "Morph.MatCert.validateMatPropCert_sound",
+      "Morph.MatCert.validateMatStmtCert_sound",
+      "Morph.MatCert.validateScalExprCert_sound",
+      "Morph.Metatheory.ctxHolds_restrict",
+      "Morph.Metatheory.independent_swap_sound",
+      "Morph.Metatheory.scoped_case_split_sound",
+      "Morph.Metatheory.validBlock_sound",
+      "Morph.Reverse.decodeLeanExpr_sound",
+      "Morph.Reverse.reverse_statement_soundness",
+      "Morph.Scheduling.adjSwap_mem",
+      "Morph.Scheduling.adjacent_swap_preserves_admissible",
+      "Morph.Scheduling.connected_by_independent_swaps",
+      "Morph.Scheduling.exists_admissible_schedule",
+      "Morph.Scheduling.global_scheduling_invariance",
+      "Morph.Scheduling.scoped_block_scheduling_invariance",
+      "Morph.Scheduling.swapChain_preserves_admissible",
+      "Morph.add_sq_expand",
+      "Morph.am_gm_two",
+      "Morph.div_mul_cancel",
+      "Morph.div_pos_of_pos",
+      "Morph.finSumNat_const",
+      "Morph.four_mul_le_add_sq",
+      "Morph.gauss_sum_nat",
+      "Morph.int_am_gm_two",
+      "Morph.int_sq_nonneg",
+      "Morph.inv_pos_of_pos",
+      "Morph.mul_nonneg_of_nonneg",
+      "Morph.mul_self_nonneg",
+      "Morph.ordered_field_nonvacuous",
+      "Morph.pos_mul_pos",
+      "Morph.sq_nonneg",
+      "Morph.sub_sq_expand",
+      "Morph.sum_sq_nonneg"
+    ]
+  },
+  "per_declaration": {
+    "Morph.Arithmetic.normal_form_chain_sound": [],
+    "Morph.Arithmetic.difference_certificate_lt": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.Arithmetic.difference_certificate_le": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.Arithmetic.difference_certificate_gt": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.Arithmetic.difference_certificate_ge": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.Arithmetic.difference_certificate_eq": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.Arithmetic.difference_certificate_ne": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.Bidirectional.reverse_forward_verification": [
+      "propext"
+    ],
+    "Morph.Bidirectional.roundTripProp_semEquiv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.Bidirectional.quotient_roundtrip_id": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.Bidirectional.forward_non_injective_info_loss": [],
+    "Morph.Bidirectional.prism_det_exposition_sufficiency": [],
+    "Morph.Bidirectional.statistical_sufficiency_not_proof_validity": [],
+    "Morph.Cert.validateTyCert_sound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.Cert.lookup_mem_of_some": [
+      "propext"
+    ],
+    "Morph.Cert.envAgrees_cons": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.Cert.envAgrees_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.Cert.validateExprCert_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.Cert.validatePropCert_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.Cert.validateStmtCert_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.Discourse.emptyDRS_wf": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.Discourse.introEntity_preserves_wf": [],
+    "Morph.Discourse.introAssumption_preserves_wf": [],
+    "Morph.Discourse.deriveEstablished_preserves_wf": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.Discourse.discharged_hyp_inaccessible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.Discourse.attr_div_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.Discourse.transduceExpr_preserves_denotation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.Discourse.transduceProp_preserves_denotation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.ExpComp.elimUnusedSteps_length_le": [
+      "propext"
+    ],
+    "Morph.ExpComp.elimUnused_sound": [
+      "propext"
+    ],
+    "Morph.ExpComp.eqChain_compression_sound": [
+      "propext"
+    ],
+    "Morph.ExpComp.shortest_not_clearest_tradeoff": [],
+    "Morph.Information.det_preservation_implies_zero_risk_loss": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.Information.sufficiency_not_logical_validity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.Information.fin_pigeonhole": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.Information.zero_distortion_cardinality_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.Information.mdl_amortized_dominance": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.Information.mdl_overhead_counterexample": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.Just.sos_chain_inference_preserving": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.Just.chain_premises_kernel_discharged": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.Just.loose_fragment_not_inferential": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.Linguistics.compositionality_rdiv": [],
+    "Morph.Linguistics.compositionality_ldiv": [],
+    "Morph.Linguistics.grammatical_not_logically_valid": [],
+    "Morph.Linguistics.sem_id_comp": [],
+    "Morph.Linguistics.sem_comp_id": [],
+    "Morph.Linguistics.sem_comp_assoc": [],
+    "Morph.Linguistics.compile_preserves_id": [],
+    "Morph.MatCert.lookup_mem_of_some": [
+      "propext"
+    ],
+    "Morph.MatCert.matEnvAgrees_cons": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.MatCert.validateMatExprCert_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.MatCert.validateScalExprCert_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.MatCert.validateMatPropCert_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.MatCert.validateMatStmtCert_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.MatCert.mat2OfMx4_mxAdd": [],
+    "Morph.MatCert.mat2OfMx4_mxSub": [],
+    "Morph.MatCert.mat2OfMx4_mxMul": [],
+    "Morph.MatCert.mat2OfMx4_mxTranspose": [],
+    "Morph.MatCert.mat2OfMx4_mxTrace": [],
+    "Morph.MatCert.mat2OfMx4_mxDet": [],
+    "Morph.MatCert.mat2_ext": [
+      "propext"
+    ],
+    "Morph.MatCert.evalMat2_eq_denoteMat": [],
+    "Morph.MatCert.evalScal2_eq_denoteScal": [
+      "propext"
+    ],
+    "Morph.MatCert.evalMat2_eq_of_denote_eq": [],
+    "Morph.Metatheory.envMatches_cons": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.Metatheory.morphed_type_soundness": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.Metatheory.ctxHolds_restrict": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.Metatheory.validBlock_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.Metatheory.scoped_case_split_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.Metatheory.scope_weakening": [],
+    "Morph.Metatheory.independent_swap_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.Metatheory.frontend_independence": [],
+    "Morph.Metatheory.statement_preservation": [],
+    "Morph.Decomp.proof_decompilation_soundness": [
+      "propext"
+    ],
+    "Morph.Decomp.recompileND_sound": [
+      "propext"
+    ],
+    "Morph.Decomp.compositional_decompilation": [],
+    "Morph.Decomp.decompile_scope_preservation": [
+      "propext"
+    ],
+    "Morph.Complexity.certified_representation_transfer": [],
+    "Morph.Complexity.admin_transfer_and_separation": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.Complexity.complexity_transfer_lower_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.Complexity.context_pressure_scheduling_reduction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.Complexity.dedupProofs_length_le": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.Complexity.mem_dedupProofs_iff": [
+      "propext"
+    ],
+    "Morph.Complexity.dag_sharing_sound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.Reverse.decodeLeanExpr_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.Reverse.reverse_statement_soundness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.Reverse.decode_encode_expr": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.Reverse.forward_reverse_semantic_stability": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.Reverse.unsupported_never_approximated": [],
+    "Morph.sub_sq_expand": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.add_sq_expand": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.div_mul_cancel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.le_of_lt": [
+      "propext"
+    ],
+    "Morph.lt_of_le_of_ne": [
+      "propext"
+    ],
+    "Morph.ne_zero_of_pos": [
+      "propext"
+    ],
+    "Morph.mul_nonneg_of_nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.mul_self_nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.sq_nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.am_gm_two": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.four_mul_le_add_sq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.sum_sq_nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.pos_mul_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.inv_pos_of_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.div_pos_of_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.ordered_field_nonvacuous": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.int_sq_nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.int_am_gm_two": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.gauss_sum_nat": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.finSumNat_add": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.finSumNat_const": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.Mat2.mul_def": [],
+    "Morph.Mat2.add_def": [],
+    "Morph.Mat2.det_mul": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.Mat2.trace_add": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.Mat2.trace_mul_comm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.Mat2.transpose_transpose": [],
+    "Morph.Mat2.det_transpose": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.exact_decide": [],
+    "Morph.Scheduling.independent_symm": [],
+    "Morph.Scheduling.swapChain_trans": [],
+    "Morph.Scheduling.swapChain_cons": [],
+    "Morph.Scheduling.adjSwap_mem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.Scheduling.adjacent_swap_preserves_admissible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.Scheduling.mem_split_list": [
+      "propext"
+    ],
+    "Morph.Scheduling.admissible_of_append_head": [
+      "propext"
+    ],
+    "Morph.Scheduling.bubble_to_front": [],
+    "Morph.Scheduling.perm_remove_head": [
+      "propext"
+    ],
+    "Morph.Scheduling.swapChain_preserves_admissible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.Scheduling.connected_by_independent_swaps": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.Scheduling.exists_admissible_schedule": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.Scheduling.valid_under_admissible_schedule": [
+      "propext"
+    ],
+    "Morph.Scheduling.global_scheduling_invariance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.Scheduling.scoped_block_scheduling_invariance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Morph.SemGen.interp_genPhrase": [
+      "propext"
+    ],
+    "Morph.SemGen.parse_genDiscourseProof": [
+      "propext"
+    ],
+    "Morph.SemGen.semantic_generation_soundness": [
+      "propext"
+    ],
+    "Morph.SemGen.discourse_non_uniqueness": [],
+    "Morphed.eval_int": [
+      "propext"
+    ],
+    "preserves_comp": [
+      "propext"
+    ],
+    "representation_boundary_integrity": [
+      "propext"
+    ],
+    "tr_preserves_type": [],
+    "tr_preserves_eval": [
+      "propext"
+    ]
+  },
+  "findings": {
+    "sorry_or_admit": [],
+    "custom_axiom_decl": [],
+    "unsafe": [],
+    "implemented_by": [],
+    "native_decide": []
+  },
+  "audit": "PASSED"
+}

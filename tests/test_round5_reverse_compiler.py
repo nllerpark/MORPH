@@ -21,11 +21,14 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from src.morph.env_config import discover_mathlib_workspace
 from src.morph.exposition.synchronization import audit_exposition_file
 from src.morph.reverse.reverse_pipeline import MorphReverseCompiler
 from src.morph.reverse.status import ReconstructionKind, ReverseStatus
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+
+_MATHLIB_READY = discover_mathlib_workspace(REPO_ROOT) is not None
 
 
 HUMAN_WRITTEN_LEAN = r"""
@@ -94,6 +97,7 @@ class TestRound5ReverseCompiler(unittest.TestCase):
         self.assertEqual(r_dec.derivation.primary_kind, ReconstructionKind.COMPUTATIONAL_CERTIFICATE)
         self.assertTrue(r_dec.derivation.uses_computational)
 
+    @unittest.skipUnless(_MATHLIB_READY, "prebuilt local Mathlib workspace unavailable")
     def test_02_real_mathlib_declaration_extraction_and_tex(self) -> None:
         """Real prebuilt Mathlib declarations (`sq_nonneg`, `add_comm`) extract & emit TeX cleanly."""
         res = self.rev_mathlib.decompile_module_theorems(

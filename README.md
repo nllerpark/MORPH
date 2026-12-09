@@ -398,6 +398,20 @@ MORPH enforces strict multi-stage verification and never conflates source verifi
 - **Reverse 12-state status lattice**: Distinguishes `LEAN_KERNEL_VERIFIED`, `STATEMENT_EXTRACTED`, `STATEMENT_SEMANTICALLY_CERTIFIED`, `PROOF_TERM_EXTRACTED`, `DERIVATION_RECONSTRUCTED`, `DERIVATION_CERTIFIED`, `CONTROLLED_DISCOURSE_GENERATED`, `EXPOSITION_SEMANTICALLY_CERTIFIED`, `ROUND_TRIP_VERIFIED`, `PARTIAL_EXPOSITION`, `OPAQUE_THEOREM_REFERENCE`, and `UNSUPPORTED`.
 - **Remaining Trusted Computing Base (TCB)**: Lean 4's kernel, character-level surface lexing/parsing (`ast.parse`, TeX tokenizer, discourse tokenizer), and Python orchestration outside `MorphCertValidator.lean`'s mechanized scalar fragment. See [docs/verification_model.md](docs/verification_model.md).
 
+### Public Verification (CI)
+
+Deterministic GitHub Actions verification — **no LLM server is required at any step**:
+
+- **Lean core verification** (`.github/workflows/lean-core-verification.yml`; push/PR to `main`): pinned toolchain (`lean-toolchain` → `leanprover/lean4:v4.36.0`, resolved by elan; no third-party Lean actions, no unverified action inputs) with warning/error enforcement, per-declaration transitive axiom audit (all 142 top-level theorem/lemma declarations; allowlist `propext` / `Quot.sound` / `Classical.choice`; `sorryAx` and unauthorized axioms rejected), the complete Python regression suite (Mathlib-dependent tests self-skip when no local Mathlib workspace is present), benchmark report consistency checks, and deterministic forward / discourse / TeX-proof / reverse / round-trip demonstrations.
+- **Mathlib profile** (`.github/workflows/mathlib-profile.yml`; manual `workflow_dispatch` only): experimental reproduction of the `lean-mathlib` profile against a consumer workspace pinned to Mathlib `v4.35.0-rc2` (full rev `065356127b1dc0016f66b7283ce0ce2c4055aa55`) with toolchain `leanprover/lean4:v4.35.0-rc2`. **Status: experimental — not yet executed on GitHub**; the local equivalent configuration (prebuilt workspace via `MORPH_MATHLIB_DIR`) is verified.
+- Per-declaration axiom table: [docs/AXIOM_AUDIT.md](docs/AXIOM_AUDIT.md) (regenerate: `python3 benchmarks/scripts/audit_axioms.py --markdown docs/AXIOM_AUDIT.md --json benchmarks/results/axiom_audit_latest.json`).
+
+Badges activate when the workflows first run on the default branch (i.e., upon publication of the consolidated release):
+
+![Lean core verification](https://github.com/nllerpark/MORPH/actions/workflows/lean-core-verification.yml/badge.svg)
+
+![Mathlib profile (experimental)](https://github.com/nllerpark/MORPH/actions/workflows/mathlib-profile.yml/badge.svg)
+
 ---
 
 ## 9. Experimental Results Summary
@@ -475,7 +489,9 @@ MORPH/
 ├── OPEN_OBLIGATIONS.md          # Open formal & engineering obligations
 ├── PROOF_LEDGER.md              # Verified theorem & benchmark ledger
 ├── lakefile.lean                # Lean 4 package configuration (19 modules)
+├── lean-toolchain               # Pinned Lean toolchain (leanprover/lean4:v4.36.0)
 ├── morph                        # Executable CLI entry point
+├── .github/workflows/           # Public deterministic CI (Lean core verification; experimental Mathlib profile)
 ├── src/
 │   ├── lean/                    # 19 machine-checked Lean 4 metatheory modules
 │   └── morph/                   # Forward compiler, linguistics, semantics, information, reverse compiler & exposition

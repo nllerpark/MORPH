@@ -23,6 +23,7 @@ This index organizes MORPH's documentation across six clearly separated categori
 
 ## 3. Mathematical Theory & Machine-Checked Metatheory
 - [THEOREM_INVENTORY.md](THEOREM_INVENTORY.md) — Navigable inventory of all 19 Lean 4 metatheory modules, axioms, and implementation correspondence
+- [AXIOM_AUDIT.md](AXIOM_AUDIT.md) — Repo-wide per-declaration transitive axiom audit table (142 declarations; regenerate via `benchmarks/scripts/audit_axioms.py`)
 - [MATHEMATICAL_FOUNDATIONS.md](MATHEMATICAL_FOUNDATIONS.md) — Unified formal foundations across Rounds 1–8, incl. the integrated mathematical-compiler framework map
 - [PROOF_LEDGER.md](../PROOF_LEDGER.md) — Chronological ledger of all verified Lean theorems and benchmark proofs
 - [ROUND6_BIDIRECTIONAL_THEOREMS.md](ROUND6_BIDIRECTIONAL_THEOREMS.md) — Round 6 properties A–F mapping + `MorphJustification` J1–J3 (emitted-chain soundness, premise discharge, fragment-gate necessity)
