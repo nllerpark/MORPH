@@ -3,7 +3,7 @@
 All notable research and engineering milestones of MORPH are documented in this file.
 Versioning tracks private research milestones and does not imply production readiness or complete mathematical coverage.
 
-## [Unreleased] — Round 8 (in progress): Higher-Order Semantics & Certificate Reconstruction
+## [v0.7.0] — 2026-12-09 (Round 8: Higher-Order Semantics & Certificate Reconstruction)
 
 ### M1 — Arithmetic Certificate Reconstruction (OB-R6-01 discharged, 2026-12-08)
 - **Ring normal-form chains**: hypothesis-free equations over genuine commutative-ring binders (`Int`/`Rat`/`Real`/`Complex`) now emit explicit discourse chains `Have h_nf_lhs: L = N.` / `Have h_nf_rhs: R = N.` / `Since h_nf_lhs, h_nf_rhs, h_final: L = R.`, computed by an exact integer-polynomial engine (coefficient-exact comparison; Lean's `ring` never invoked).

@@ -12,8 +12,8 @@ license-url: "https://opensource.org/licenses/BSD-3-Clause"
 authors:
   - family-names: "Junhu"
     given-names: "Park"
-version: "0.6.0"
-date-released: "2026-12-08"
+version: "0.7.0"
+date-released: "2026-12-09"
 abstract: >-
   MORPH is a mathematically grounded, model-independent bidirectional infrastructure
   for compiling human mathematical representations (Python, TeX, and controlled

@@ -338,5 +338,5 @@ top of the frozen baseline:
   errors/warnings**; full regression suite **250/250 OK** (243 + 7 Round 8
   reporting tests); report consistency check **42/42** historical claims plus
   round08 protocol identity; obligations discharged OB-R6-01/OB-R6-02/OB-R6-03,
-  OB-R4-02 advanced (matrix instance); consolidated `v0.7.0` candidate
-  prepared — **unpublished pending explicit author authorization**.
+  OB-R4-02 advanced (matrix instance); consolidated `v0.7.0` prepared and
+  **authorized for publication by the author 2026-12-09**.

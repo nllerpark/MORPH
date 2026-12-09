@@ -205,5 +205,13 @@ discharged via impossibility result. Details: `OPEN_OBLIGATIONS.md`.
 4. Bump version metadata (`CITATION.cff`, CHANGELOG `v0.7.0` section) per the existing
    convention; tag `v0.7.0`; publish.
 
+**Addendum (2026-12-09)**: The author reviewed this report and explicitly authorized
+publication. Steps 2–4 were executed: public `main` (`f9b580a`) was merged into local
+`main` (merge commit `2de252c`; normal push, no force-push, no history rewrite); the
+rerun results were already integrated in §4.2 with `report_benchmarks.py --check`
+green; version metadata was bumped to `v0.7.0` (`CITATION.cff`, CHANGELOG, README);
+tag `v0.7.0` was created on the release HEAD and pushed together with `main`. This
+report remains the historical readiness record for the release.
+
 **Nothing in steps 2–4 has been executed. No tag exists for `v0.7.0`. No push beyond the
 erratum `f9b580a` has occurred.**

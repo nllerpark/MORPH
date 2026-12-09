@@ -24,7 +24,7 @@ discourse, LaTeX, and Markdown).
 
 **Author**: Park Junhu  
 **License**: BSD 3-Clause (see [LICENSE](LICENSE))  
-**Development Status**: Public research preview `v0.6.0` published; consolidated `v0.7.0` candidate in preparation (Rounds 1–8; Round 7 frozen small-model baseline completed at `869ec68`; active research software, not production-ready).
+**Development Status**: `v0.7.0` released 2026-12-09 (Rounds 1–8; Round 7 frozen small-model baseline completed at `869ec68`; post-compiler frozen rerun integrated; active research software, not production-ready).
 
 ---
 
@@ -487,7 +487,7 @@ See [docs/limitations.md](docs/limitations.md) and [OPEN_OBLIGATIONS.md](OPEN_OB
 ```text
 MORPH/
 ├── README.md                    # Project overview & quick start
-├── CHANGELOG.md                 # Round 1–8 development history (v0.6.0 published)
+├── CHANGELOG.md                 # Round 1–8 development history (v0.7.0 published)
 ├── CONTRIBUTING.md              # Contribution & verification standards
 ├── SECURITY.md                  # Soundness & private research security policy
 ├── CITATION.cff                 # Citation metadata
@@ -523,7 +523,7 @@ Full navigation guide: [docs/DOCUMENTATION_INDEX.md](docs/DOCUMENTATION_INDEX.md
 
 Canonical bibliographic naming (explicit authorial decision): bibliographic surname **Junhu**, given name **Park**; full name **Park Junhu**. Machine-readable metadata: [CITATION.cff](CITATION.cff).
 
-- **APA**: Junhu, P. (2026). *MORPH: Bidirectional Certified Mathematical Language Infrastructure* (Version 0.6.0) [Computer software]. https://github.com/nllerpark/MORPH
+- **APA**: Junhu, P. (2026). *MORPH: Bidirectional Certified Mathematical Language Infrastructure* (Version 0.7.0) [Computer software]. https://github.com/nllerpark/MORPH
 - **BibTeX**: `author = {Junhu, Park}`
 - **Author–year**: Junhu (2026)
 - **Mathematical bibliography**: P. Junhu
