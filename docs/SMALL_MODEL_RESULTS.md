@@ -247,7 +247,41 @@ For `qwen3.5:9b` (N=40), the two arms have identical marginal verified rates but
 
 No claim is made here of 80% operational performance or of any statistically established routing gain. The marginals are indistinguishable (McNemar p = 1) while the success sets differ substantially: the complementarity is in *which* problems each arm solves, not in *how many*.
 
-## 5. Reproduction
+
+## 5. Post-milestone longitudinal rerun (Round 8)
+
+Frozen Round 7 `baseline_full` (compiler `1527c98`) vs the post-milestone rerun of the same frozen suite. Same 40 problem IDs, same frozen suite/statements digests, same prompts and sampling controls; the rerun harness imports the frozen runner module verbatim. Arms D/F remain pending (blocked in the frozen suite) and were not run: no placeholder numbers exist.
+
+**This is a longitudinal comparison on the frozen development suite, not a held-out evaluation.** The frozen suite was used during compiler development (Rounds 7-8); an independent held-out evaluation would require newly frozen problems.
+
+### Rerun `post_milestone_full`
+
+- Executed 2026-12-09T03:06:37Z - compiler `3092b44` - harness `3092b44` - 480 cells - wall 1974.5 s (frozen: 1711.9 s)
+- Integrity gate: **PASSED** (derived from raw rows) - api-error cells: 0 - statement-check disagreements: 0
+
+| Model | Arm | Frozen verified | Rerun verified [95% CI] | Delta (pp) | McNemar b/c | exact p | Certified f-r | Comparable-cert f-r | Tokens f-r | Inference s f-r |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `llama3.1:8b` | A_direct_lean | 1/40 (2.5%) | 1/40 (2.5%, [0.4-12.9]) | +0.0 | 0/0 | 1 | 0-0 | 1-1 | 28688-28688 | 105.1-147.1 |
+| `llama3.1:8b` | B_assisted_lean | 5/40 (12.5%) | 5/40 (12.5%, [5.5-26.1]) | +0.0 | 0/0 | 1 | 0-0 | 5-5 | 22073-22073 | 51.6-70.2 |
+| `llama3.1:8b` | C_morph_python | 7/40 (17.5%) | 7/40 (17.5%, [8.8-31.9]) | +0.0 | 0/0 | 1 | 7-7 | 7-7 | 48580-48580 | 95.4-138.3 |
+| `llama3.1:8b` | E_morph_discourse | 9/40 (22.5%) | 9/40 (22.5%, [12.3-37.5]) | +0.0 | 0/0 | 1 | 9-9 | 9-9 | 39165-39165 | 68.9-97.1 |
+| `qwen3.5:9b` | A_direct_lean | 12/40 (30.0%) | 10/40 (25.0%, [14.2-40.2]) | -5.0 | 3/1 | 0.625 | 0-0 | 11-9 | 21762-22640 | 48.9-66.8 |
+| `qwen3.5:9b` | B_assisted_lean | 20/40 (50.0%) | 20/40 (50.0%, [35.2-64.8]) | +0.0 | 0/0 | 1 | 0-0 | 20-20 | 17750-17787 | 30.4-37.9 |
+| `qwen3.5:9b` | C_morph_python | 12/40 (30.0%) | 8/40 (20.0%, [10.5-34.8]) | -10.0 | 6/2 | 0.289062 | 12-8 | 12-8 | 45854-48141 | 46.6-64.1 |
+| `qwen3.5:9b` | E_morph_discourse | 20/40 (50.0%) | 21/40 (52.5%, [37.5-67.1]) | +2.5 | 2/3 | 1 | 20-21 | 20-21 | 43015-40415 | 57.2-64.4 |
+| `qwen3.5:4b` | A_direct_lean | 1/40 (2.5%) | 1/40 (2.5%, [0.4-12.9]) | +0.0 | 0/0 | 1 | 0-0 | 1-1 | 21906-21856 | 45.7-43.7 |
+| `qwen3.5:4b` | B_assisted_lean | 0/40 (0.0%) | 0/40 (0.0%, [0.0-8.8]) | +0.0 | 0/0 | 1 | 0-0 | 0-0 | 22178-22110 | 42.2-39.8 |
+| `qwen3.5:4b` | C_morph_python | 6/40 (15.0%) | 6/40 (15.0%, [7.1-29.1]) | +0.0 | 0/0 | 1 | 6-6 | 6-6 | 51224-50866 | 63.7-57.8 |
+| `qwen3.5:4b` | E_morph_discourse | 3/40 (7.5%) | 3/40 (7.5%, [2.6-19.9]) | +0.0 | 0/0 | 1 | 3-3 | 3-3 | 47235-46739 | 60.1-57.0 |
+
+- Run-level tokens: frozen 409430 - rerun 409060. Wall clock: 1711.9 s - 1974.5 s.
+- McNemar convention: b = problems kernel-verified in the frozen baseline but not in the rerun; c = verified in the rerun but not in the frozen baseline. Exact two-sided binomial p from the canonical `mcnemar_exact_p`. n = 40 per cell: small-sample pilot; no statistical superiority claim is made from these deltas.
+- `Certified f-r` and `Comparable-cert f-r` report the independently certified statement-preservation counts (frozen - rerun) per cell; direct arms carry no MORPH pipeline certification by construction.
+- The B-vs-E complementarity analysis (post-hoc oracle union) of the frozen baseline remains in section 4; the same descriptive analysis can be recomputed on the rerun records but is not the headline of this round.
+
+![post_milestone_full longitudinal](../benchmarks/plots/round08_post_milestone_full_longitudinal.svg)
+
+## 6. Reproduction
 
 ```
 python3 benchmarks/scripts/freeze_reference_suite.py     # regenerate frozen suite (byte-identical given same sources)

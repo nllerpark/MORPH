@@ -171,8 +171,15 @@ def validate_post_milestone_manifest(name: str, m: dict, suite: dict) -> None:
     pending = m.get("pending_arms") or []
     if not pending:
         fail(f"{name}: pending_arms empty; arms D/F must remain explicitly pending until a protocol amendment")
-    if m.get("frozen_baseline_preserved") is not True:
-        fail(f"{name}: frozen_baseline_preserved is not true")
+    fb = m.get("frozen_baseline_preserved")
+    if isinstance(fb, dict):
+        if fb.get("modified") is not False:
+            fail(f"{name}: frozen_baseline_preserved.modified is not false")
+        rel = fb.get("path")
+        if not rel or not (REPO / rel).exists():
+            fail(f"{name}: frozen baseline path missing on disk: {rel}")
+    elif fb is not True:
+        fail(f"{name}: frozen_baseline_preserved is neither true nor a preservation record")
     runs = m.get("runs") or []
     if not runs:
         fail(f"{name}: no runs recorded")

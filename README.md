@@ -453,6 +453,12 @@ Cross-round numbers are **not** comparable: different problem sets, models, quan
 
 > **Correction (2026-12-09):** previously displayed `[0–0]` 95% confidence intervals were invalid — a reporting-path defect, now fixed. Raw observations and success counts are unchanged; intervals are recomputed from the original data, and a missing or invalid interval now aborts report generation. A new post-hoc complementarity analysis (oracle union — not a demonstrated routing rate) is included in `docs/SMALL_MODEL_RESULTS.md`.
 
+### Post-milestone longitudinal rerun (Round 8)
+
+- **post_milestone_full** (stage full, 480 cells, compiler `3092b44`; frozen-rerun kernel-verified per 40): llama3.1:8b: A 1-1, B 5-5, C 7-7, E 9-9 - qwen3.5:9b: A 12-10, B 20-20, C 12-8, E 20-21 - qwen3.5:4b: A 1-1, B 0-0, C 6-6, E 3-3
+
+> Longitudinal comparison on the frozen development suite (not held-out). Arms D/F remain pending; no placeholder numbers. Paired deltas, McNemar tests, and full tables: [`docs/SMALL_MODEL_RESULTS.md`](docs/SMALL_MODEL_RESULTS.md) section 5.
+
 Charts, full tables, denominators, and reproduction commands: [`docs/SMALL_MODEL_RESULTS.md`](docs/SMALL_MODEL_RESULTS.md) (auto-generated). Methodology: [`benchmarks/protocol.md`](benchmarks/protocol.md). Provenance: [`docs/MODEL_PROVENANCE.md`](docs/MODEL_PROVENANCE.md). History: [`docs/BENCHMARK_HISTORY.md`](docs/BENCHMARK_HISTORY.md).
 
 ```bash
