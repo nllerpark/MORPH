@@ -314,8 +314,29 @@ top of the frozen baseline:
   Round 7 manifest metadata resolution, `benchmarks/results/round08/CORRECTIONS.md`
   (M4 commit-amendment provenance), canonical "off-the-shelf local models
   without MORPH-specific fine-tuning" phrasing.
+* **Public CI verification** (`8868cdc`): pinned `lean-toolchain`
+  (v4.36.0); `benchmarks/scripts/audit_axioms.py` per-declaration transitive
+  axiom audit — **142/142 PASS** (only `{propext, Quot.sound, Classical.choice}`;
+  profiles 59× classical / 38× none / 26× propext / 19× Quot.sound+propext);
+  `lean-core-verification.yml` (build with warning/error enforcement + audit +
+  full suite + report check + 5 deterministic demos, no LLM required) and
+  dispatch-only experimental `mathlib-profile.yml` (pinned Mathlib
+  v4.35.0-rc2 via `lake exe cache get`); five Mathlib-dependent test methods
+  gated after clean-checkout simulation; `docs/AXIOM_AUDIT.md` generated.
+* **Post-milestone frozen benchmark rerun** (runner `3092b44`, reporting
+  `63da155`): identical frozen protocol re-executed at Round 8 HEAD —
+  **480/480 cells**, gate PASSED, wall 1974.5 s. Frozen → rerun
+  kernel-verified /40: llama3.1:8b A 1→1, B 5→5, C 7→7, E 9→9 (bit-identical);
+  qwen3.5:9b A 12→10, B 20→20, C 12→8, E 20→21 (backend nondeterminism under
+  fixed controls); qwen3.5:4b A 1→1, B 0→0, C 6→6, E 3→3 (bit-identical).
+  Paired exact McNemar all non-significant (p ≥ 0.289): no superiority or
+  degradation claimed in either direction. Longitudinal development-suite
+  comparison — **not** a held-out evaluation. Arms D/F remain pending with no
+  placeholder numbers. Headline numbers generated exclusively by
+  `report_benchmarks.py` (module 21/21 OK; `--check` 42/42 + round08 identity).
 * **Round 8 verification**: `lake build Morphed` **19 modules, 40 jobs, 0
-  errors/warnings**; full regression suite **243/243 OK**; report consistency
-  check **42/42**; obligations discharged OB-R6-01/OB-R6-02/OB-R6-03,
+  errors/warnings**; full regression suite **250/250 OK** (243 + 7 Round 8
+  reporting tests); report consistency check **42/42** historical claims plus
+  round08 protocol identity; obligations discharged OB-R6-01/OB-R6-02/OB-R6-03,
   OB-R4-02 advanced (matrix instance); consolidated `v0.7.0` candidate
   prepared — **unpublished pending explicit author authorization**.
