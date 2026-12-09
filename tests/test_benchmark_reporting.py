@@ -212,5 +212,188 @@ class CheckMode(unittest.TestCase):
         self.assertIn("All schema and consistency checks passed", proc.stdout)
 
 
+class PostMilestoneManifestValidation(unittest.TestCase):
+    """Round 8 post-milestone rerun manifest validator (synthetic)."""
+
+    def _frozen_run_entry(self):
+        man = json.loads((REPO / "benchmarks" / "results" / "round07" / "manifest.json").read_text())
+        for e in man["suite_v1_runs"]:
+            if e.get("run_id") == "baseline_full":
+                return e
+        self.fail("frozen baseline_full entry not found")
+
+    def _good_manifest(self, suite):
+        entry = self._frozen_run_entry()
+        return {
+            "manifest_kind": "post_milestone_longitudinal_rerun",
+            "suite_id": suite["suite_id"],
+            "suite_digest": RB.shasum256(REPO / "benchmarks" / "frozen" / "reference_suite_v1.json"),
+            "statements_digest": RB.shasum256(REPO / "benchmarks" / "frozen" / "reference_statements_v1.json"),
+            "models": ["llama3.1:8b"],
+            "problems_n": 40,
+            "problem_ids": [p["id"] for p in suite["problems"]],
+            "arms": ["A_direct_lean", "B_assisted_lean", "C_morph_python", "E_morph_discourse"],
+            "pending_arms": ["D_morph_tex", "F_combined_frontends"],
+            "frozen_baseline_preserved": True,
+            "runs": [{
+                "run_id": "synthetic_run",
+                "stage": "full",
+                "suite_digest": RB.shasum256(REPO / "benchmarks" / "frozen" / "reference_suite_v1.json"),
+                "statements_digest": RB.shasum256(REPO / "benchmarks" / "frozen" / "reference_statements_v1.json"),
+                "compiler_commit": "0123456789abcdef0123456789abcdef01234567",
+                "harness_commit": "0123456789abcdef0123456789abcdef01234567",
+                "records": entry["records"],
+                "cells": entry["cells"],
+                "summary": entry["summary"],
+                "provenance": entry["provenance"],
+            }],
+        }
+
+    def test_valid_manifest_records_no_failure(self):
+        suite = RB.load_json(REPO / "benchmarks" / "frozen" / "reference_suite_v1.json")
+        man = self._good_manifest(suite)
+        before = len(RB.FAILURES)
+        RB.validate_post_milestone_manifest("synthetic", man, suite)
+        self.assertEqual(len(RB.FAILURES), before, RB.FAILURES[before:])
+
+    def test_suite_digest_drift_is_rejected(self):
+        suite = RB.load_json(REPO / "benchmarks" / "frozen" / "reference_suite_v1.json")
+        man = self._good_manifest(suite)
+        man["suite_digest"] = "sha256:" + "0" * 64
+        before = len(RB.FAILURES)
+        RB.validate_post_milestone_manifest("synthetic", man, suite)
+        self.assertGreater(len(RB.FAILURES), before)
+        self.assertTrue(any("protocol identity broken" in f for f in RB.FAILURES[before:]))
+
+    def test_empty_pending_arms_rejected(self):
+        suite = RB.load_json(REPO / "benchmarks" / "frozen" / "reference_suite_v1.json")
+        man = self._good_manifest(suite)
+        man["pending_arms"] = []
+        before = len(RB.FAILURES)
+        RB.validate_post_milestone_manifest("synthetic", man, suite)
+        self.assertGreater(len(RB.FAILURES), before)
+
+    def test_missing_run_artifacts_rejected(self):
+        suite = RB.load_json(REPO / "benchmarks" / "frozen" / "reference_suite_v1.json")
+        man = self._good_manifest(suite)
+        man["runs"][0]["records"] = "benchmarks/results/round08/does_not_exist/rows.jsonl"
+        before = len(RB.FAILURES)
+        RB.validate_post_milestone_manifest("synthetic", man, suite)
+        self.assertGreater(len(RB.FAILURES), before)
+        self.assertTrue(any("records artifact missing" in f for f in RB.FAILURES[before:]))
+
+
+class PostMilestoneLongitudinalSynthetic(unittest.TestCase):
+    """Synthetic frozen-vs-rerun longitudinal table (known McNemar/Wilson values)."""
+
+    ARMS = ("A_direct_lean", "B_assisted_lean", "C_morph_python", "E_morph_discourse")
+
+    def _run(self, k_map, id_map):
+        models = {}
+        armsd = {}
+        for arm in self.ARMS:
+            n, k = 40, k_map[arm]
+            armsd[arm] = {
+                "n": n, "first_pass_k": k, "verified_k": k,
+                "certified_k": k if arm in ("C_morph_python", "E_morph_discourse") else 0,
+                "comparable_k": k if arm in ("B_assisted_lean", "C_morph_python", "E_morph_discourse") else 0,
+                "total_tokens": 100 * k, "attempts": k,
+                "inference_s": 1.0 * k, "compile_s": 0.5 * k, "failures": {},
+                "verified_ci95": RB._wilson(k, n), "comparable_ci95": RB._wilson(k, n),
+            }
+        models["qwen3.5:9b"] = {"n": 160, "arms": armsd}
+        return {
+            "run_id": "synthetic_full", "stage": "full", "suite_id": "morph-reference-v1",
+            "compiler_commit": "0" * 40, "harness_commit": "0" * 40,
+            "utc": "2026-12-09T00:00:00Z", "wall_total_s": 100.0,
+            "n_cells": 160, "api_errors": 0, "disagreements": 0,
+            "models": models, "scaling": {},
+            "verified_ids": {"qwen3.5:9b": {arm: sorted(id_map[arm]) for arm in self.ARMS}},
+            "families": {},
+            "gate": {"passed": True, "derived_from_raw_rows": True},
+        }
+
+    def _recomputed(self):
+        frozen = self._run(
+            {"A_direct_lean": 10, "B_assisted_lean": 20, "C_morph_python": 12, "E_morph_discourse": 15},
+            {"A_direct_lean": [f"p{i:02d}" for i in range(10)],
+             "B_assisted_lean": [f"p{i:02d}" for i in range(20)],
+             "C_morph_python": [f"p{i:02d}" for i in range(12)],
+             "E_morph_discourse": [f"p{i:02d}" for i in range(15)]},
+        )
+        rerun = self._run(
+            {"A_direct_lean": 10, "B_assisted_lean": 20, "C_morph_python": 12, "E_morph_discourse": 20},
+            {"A_direct_lean": [f"p{i:02d}" for i in range(10)],
+             "B_assisted_lean": [f"p{i:02d}" for i in range(20)],
+             "C_morph_python": [f"p{i:02d}" for i in range(12)],
+             "E_morph_discourse": [f"p{i:02d}" for i in range(10, 30)]},
+        )
+        return {"round07": {"runs": {"baseline_full": frozen}},
+                RB.POST_MILESTONE_KEY: {"runs": {"synthetic_full": rerun}}}
+
+    def test_table_values_and_labels(self):
+        sec = RB.longitudinal_rerun_section(self._recomputed(), [])
+        text = "\n".join(sec)
+        self.assertIn("## 5. Post-milestone longitudinal rerun (Round 8)", text)
+        self.assertIn("not a held-out evaluation", text)
+        # Arm E: frozen 15/40 (p00-p14), rerun 20/40 (p10-p29).
+        # McNemar b = |frozen\rerun| = 10 (p00-p09), c = |rerun\frozen| = 15 (p15-p29).
+        e_rows = [ln for ln in sec if "E_morph_discourse" in ln and ln.startswith("|")]
+        self.assertEqual(len(e_rows), 1)
+        self.assertIn("15/40 (37.5%)", e_rows[0])
+        self.assertIn("20/40 (50.0%, [35.2-64.8])", e_rows[0])
+        self.assertIn("| +12.5 |", e_rows[0])
+        self.assertIn("| 10/15 |", e_rows[0])
+        # Arm A: identical success sets -> b = c = 0, p = 1.
+        a_rows = [ln for ln in sec if "A_direct_lean" in ln and ln.startswith("|")]
+        self.assertEqual(len(a_rows), 1)
+        self.assertIn("| +0.0 | 0/0 | 1 |", a_rows[0])
+        # No placeholder numbers for pending arms D/F.
+        self.assertNotIn("D_morph_tex", text)
+        self.assertNotIn("F_combined_frontends", text)
+
+    def test_missing_frozen_baseline_fails_explicitly(self):
+        rec = {RB.POST_MILESTONE_KEY: {"runs": {"synthetic_full": self._run(
+            {"A_direct_lean": 0, "B_assisted_lean": 0, "C_morph_python": 0, "E_morph_discourse": 0},
+            {arm: [] for arm in self.ARMS})}}}
+        before = len(RB.FAILURES)
+        sec = RB.longitudinal_rerun_section(rec, [])
+        self.assertEqual(sec, [])
+        self.assertGreater(len(RB.FAILURES), before)
+        self.assertTrue(any("baseline_full" in f for f in RB.FAILURES[before:]))
+
+
+@unittest.skipUnless(
+    RB.POST_MILESTONE_MANIFEST.exists(),
+    "round08 post-milestone rerun not completed yet",
+)
+class PostMilestoneRealRun(unittest.TestCase):
+    """Activated automatically once the rerun manifest exists."""
+
+    def test_recompute_and_protocol_identity(self):
+        suite = RB.load_json(REPO / "benchmarks" / "frozen" / "reference_suite_v1.json")
+        man = RB.load_json(RB.POST_MILESTONE_MANIFEST)
+        before = len(RB.FAILURES)
+        RB.validate_post_milestone_manifest("round08", man, suite)
+        self.assertEqual(len(RB.FAILURES), before, RB.FAILURES[before:])
+        rec = RB.recompute_round(RB.POST_MILESTONE_KEY, man)
+        runs = rec["runs"]
+        self.assertEqual(len(runs), 1)
+        run = next(iter(runs.values()))
+        self.assertEqual(run["stage"], "full")
+        self.assertEqual(run["n_cells"], 480)
+        self.assertEqual(run["api_errors"], 0)
+        self.assertTrue(run["gate"]["passed"])
+        self.assertEqual(len(run["models"]), 3)
+        for tag, m in run["models"].items():
+            self.assertEqual(len(m["arms"]), 4)
+            for arm, a in m["arms"].items():
+                self.assertEqual(a["n"], 40, f"{tag}/{arm}")
+                self.assertTrue(RB._ci_valid(a["verified_ci95"]), f"{tag}/{arm}")
+        r7 = RB.recompute_round("round07", RB.load_json(REPO / "benchmarks" / "results" / "round07" / "manifest.json"))
+        sec = RB.longitudinal_rerun_section({"round07": r7, RB.POST_MILESTONE_KEY: rec}, [])
+        self.assertTrue(any("## 5. Post-milestone longitudinal rerun" in ln for ln in sec))
+
+
 if __name__ == "__main__":
     unittest.main()

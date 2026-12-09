@@ -33,6 +33,9 @@ README = REPO / "README.md"
 BEGIN_MARKER = "<!-- BEGIN AUTO-GENERATED: SMALL MODEL BENCHMARKS (scripts/report_benchmarks.py) -->"
 END_MARKER = "<!-- END AUTO-GENERATED: SMALL MODEL BENCHMARKS -->"
 
+POST_MILESTONE_KEY = "round08_post_compiler"
+POST_MILESTONE_MANIFEST = B / "results" / "round08" / "post_compiler" / "manifest.json"
+
 MODEL_COLORS = {
     "llama3.1:8b": "#4C78A8",
     "qwen3.5:9b": "#F58518",
@@ -40,6 +43,8 @@ MODEL_COLORS = {
     "qwen4:35b-a3b-nvfp4": "#B279A2",
     "qwen4:35b-a3b-mlx-bf16": "#B279A2",
     "gemma4:26b": "#E45756",
+    "frozen (Round 7)": "#6B9AC4",
+    "rerun (Round 8)": "#E45756",
 }
 DEFAULT_COLOR = "#9D9D9D"
 
@@ -75,6 +80,10 @@ def load_records() -> dict[str, Any]:
     validate_suite(suite)
     for name, m in manifests.items():
         validate_manifest(name, m)
+    if POST_MILESTONE_MANIFEST.exists():
+        pm = load_json(POST_MILESTONE_MANIFEST)
+        validate_post_milestone_manifest(POST_MILESTONE_KEY, pm, suite)
+        manifests[POST_MILESTONE_KEY] = pm
     return {"models": models, "suite": suite, "manifests": manifests}
 
 
@@ -120,6 +129,68 @@ def validate_manifest(name: str, m: dict) -> None:
     if m.get("status") == "completed_historical" and not m.get("historical_document_claims"):
         fail(f"{name}: completed round without historical_document_claims")
     ok(f"{name}: manifest valid")
+
+
+def validate_post_milestone_manifest(name: str, m: dict, suite: dict) -> None:
+    """Validator for the Round 8 post-milestone longitudinal rerun manifest.
+
+    This manifest family (manifest_kind == post_milestone_longitudinal_rerun)
+    deliberately lives outside results/round*/manifest.json and carries no
+    schema_version field of its own. Instead it enforces full protocol
+    identity with the frozen Round 7 suite: identical suite and statements
+    digests, identical 40 problem IDs, the same four runnable arms, explicitly
+    recorded pending arms, and on-disk raw artifacts for every run.
+    """
+    if m.get("manifest_kind") != "post_milestone_longitudinal_rerun":
+        fail(f"{name}: manifest_kind != post_milestone_longitudinal_rerun")
+    if m.get("schema_version", 1) != 1:
+        fail(f"{name}: unexpected schema_version {m.get('schema_version')!r}")
+    if m.get("suite_id") != suite.get("suite_id"):
+        fail(f"{name}: suite_id {m.get('suite_id')!r} != frozen {suite.get('suite_id')!r}")
+    cur_suite = shasum256(B / "frozen" / "reference_suite_v1.json")
+    cur_stmts = shasum256(B / "frozen" / "reference_statements_v1.json")
+    if m.get("suite_digest") != cur_suite:
+        fail(
+            f"{name}: protocol identity broken: recorded suite_digest "
+            f"{m.get('suite_digest')} != current frozen {cur_suite}"
+        )
+    if m.get("statements_digest") != cur_stmts:
+        fail(
+            f"{name}: protocol identity broken: recorded statements_digest "
+            f"{m.get('statements_digest')} != current frozen {cur_stmts}"
+        )
+    if not m.get("models"):
+        fail(f"{name}: no models recorded")
+    if m.get("problems_n") != len(suite.get("problems", [])):
+        fail(f"{name}: problems_n != frozen suite size")
+    if m.get("problem_ids") != [p["id"] for p in suite.get("problems", [])]:
+        fail(f"{name}: problem_ids differ from the frozen suite")
+    expected_arms = ["A_direct_lean", "B_assisted_lean", "C_morph_python", "E_morph_discourse"]
+    if m.get("arms") != expected_arms:
+        fail(f"{name}: arms {m.get('arms')} != runnable arms {expected_arms}")
+    pending = m.get("pending_arms") or []
+    if not pending:
+        fail(f"{name}: pending_arms empty; arms D/F must remain explicitly pending until a protocol amendment")
+    if m.get("frozen_baseline_preserved") is not True:
+        fail(f"{name}: frozen_baseline_preserved is not true")
+    runs = m.get("runs") or []
+    if not runs:
+        fail(f"{name}: no runs recorded")
+    for entry in runs:
+        rid = entry.get("run_id", "?")
+        if entry.get("stage") != "full":
+            fail(f"{name}/{rid}: stage != full")
+        if entry.get("suite_digest") != cur_suite or entry.get("statements_digest") != cur_stmts:
+            fail(f"{name}/{rid}: run-level protocol identity broken")
+        for field in ("records", "cells", "summary", "provenance"):
+            rel = entry.get(field)
+            if not rel or not (REPO / rel).exists():
+                fail(f"{name}/{rid}: {field} artifact missing on disk: {rel}")
+        for field in ("compiler_commit", "harness_commit"):
+            v = entry.get(field) or ""
+            if len(v) < 7:
+                fail(f"{name}/{rid}: {field} missing or too short")
+    ok(f"{name}: post-milestone rerun manifest valid (protocol identity to the frozen suite verified)")
 
 
 # ---------------------------------------------------------------- recompute
@@ -193,7 +264,7 @@ def _ci_valid(ci: Any) -> bool:
     )
 
 
-def recompute_suite_v1_run(entry: dict) -> dict:
+def recompute_suite_v1_run(entry: dict, label: str = "round07") -> dict:
     """Recompute one suite-v1 run from RAW rows; cross-check the runner's own
     cells.jsonl aggregation field-by-field. Any mismatch is a consistency failure."""
     rid = entry.get("run_id", "?")
@@ -243,21 +314,21 @@ def recompute_suite_v1_run(entry: dict) -> dict:
     for key, c in cells.items():
         rc = rc_map.get(key)
         if rc is None:
-            fail(f"round07 {rid}: cell {key} present in rows but missing from runner cells.jsonl")
+            fail(f"{label} {rid}: cell {key} present in rows but missing from runner cells.jsonl")
             continue
         for f in ("attempts", "input_tokens", "output_tokens", "total_tokens"):
             if int(c[f]) != int(rc.get(f, -1)):
-                fail(f"round07 {rid}: cell {key} field {f}: rows-recomputed {c[f]} != runner cells {rc.get(f)}")
+                fail(f"{label} {rid}: cell {key} field {f}: rows-recomputed {c[f]} != runner cells {rc.get(f)}")
         for f in ("inference_s", "compile_s"):
             # The runner stores these rounded to 3 decimals in cells.jsonl.
             if abs(round(float(c[f]), 3) - round(float(rc.get(f, -1.0)), 3)) > 1e-6:
-                fail(f"round07 {rid}: cell {key} field {f}: rows-recomputed {c[f]} != runner cells {rc.get(f)}")
+                fail(f"{label} {rid}: cell {key} field {f}: rows-recomputed {c[f]} != runner cells {rc.get(f)}")
         for f in ("first_pass", "verified", "certified_statement", "comparable_certified", "api_error"):
             if bool(c[f]) != bool(rc.get(f)):
-                fail(f"round07 {rid}: cell {key} field {f}: rows-recomputed {c[f]} != runner cells {rc.get(f)}")
+                fail(f"{label} {rid}: cell {key} field {f}: rows-recomputed {c[f]} != runner cells {rc.get(f)}")
     for key in rc_map:
         if key not in cells:
-            fail(f"round07 {rid}: cell {key} present in runner cells.jsonl but missing from rows")
+            fail(f"{label} {rid}: cell {key} present in runner cells.jsonl but missing from rows")
     models: dict[str, dict[str, Any]] = {}
     for c in cells.values():
         m = models.setdefault(c["model"], {"n": 0, "arms": {}})
@@ -467,6 +538,26 @@ def recompute_round(round_name: str, manifest: dict) -> dict[str, Any]:
                         f"(recorded {entry.get('statements_digest')}, now {cur_stmts})"
                     )
                 out["runs"][rid] = recompute_suite_v1_run(entry)
+    elif round_name == POST_MILESTONE_KEY:
+        runs = manifest.get("runs", [])
+        out["runs"] = {}
+        cur_suite = shasum256(B / "frozen" / "reference_suite_v1.json")
+        cur_stmts = shasum256(B / "frozen" / "reference_statements_v1.json")
+        if not runs:
+            fail(f"{POST_MILESTONE_KEY}: no runs recorded")
+        for entry in runs:
+            rid = entry.get("run_id", "?")
+            if entry.get("suite_digest") != cur_suite:
+                fail(
+                    f"{POST_MILESTONE_KEY} {rid}: frozen suite digest changed since the run "
+                    f"(recorded {entry.get('suite_digest')}, now {cur_suite})"
+                )
+            if entry.get("statements_digest") != cur_stmts:
+                fail(
+                    f"{POST_MILESTONE_KEY} {rid}: frozen statements digest changed since the run "
+                    f"(recorded {entry.get('statements_digest')}, now {cur_stmts})"
+                )
+            out["runs"][rid] = recompute_suite_v1_run(entry, label=f"round08 {rid}")
     else:
         fail(f"{round_name}: no recompute reader implemented")
     return out
@@ -649,6 +740,39 @@ def charts_for_rounds(recomputed: dict[str, dict]) -> list[tuple[str, Path]]:
             )
             p = PLOTS / f"round07_{rid}.svg"; p.write_text(svg); written.append((f"round07:{rid}", p))
 
+    r8 = recomputed.get(POST_MILESTONE_KEY)
+    r7c = recomputed.get("round07")
+    if r8 and r8.get("runs") and (r7c or {}).get("runs", {}).get("baseline_full"):
+        frozen = r7c["runs"]["baseline_full"]
+        for rid, run in r8["runs"].items():
+            if run.get("stage") != "full":
+                continue
+            arms = ["A_direct_lean", "B_assisted_lean", "C_morph_python", "E_morph_discourse"]
+            groups: list[str] = []
+            frozen_vals: list[float | None] = []
+            rerun_vals: list[float | None] = []
+            for tag in ("llama3.1:8b", "qwen3.5:9b", "qwen3.5:4b"):
+                fm = (frozen.get("models") or {}).get(tag)
+                rm = run["models"].get(tag)
+                if not fm or not rm:
+                    continue
+                for arm in arms:
+                    fa, ra = fm["arms"].get(arm), rm["arms"].get(arm)
+                    if not fa or not ra or not fa["n"] or not ra["n"]:
+                        continue
+                    groups.append(f"{tag}-{arm[0]}")
+                    frozen_vals.append(pct(fa["verified_k"], fa["n"]))
+                    rerun_vals.append(pct(ra["verified_k"], ra["n"]))
+            svg = grouped_bar_svg(
+                "Round 8 - post-milestone rerun vs frozen baseline, kernel-verified % (40 problems, 3 models, 4 arms)",
+                groups,
+                [("frozen (Round 7)", frozen_vals), ("rerun (Round 8)", rerun_vals)],
+                width=1180,
+            )
+            p = PLOTS / f"round08_{rid}_longitudinal.svg"
+            p.write_text(svg)
+            written.append((f"{POST_MILESTONE_KEY}:{rid}", p))
+
     return written
 
 
@@ -748,6 +872,115 @@ def complementarity_section(rid: str, run: dict) -> list[str]:
         out += summaries + [""]
     if focus:
         out += focus + [""]
+    return out
+
+
+def longitudinal_rerun_section(recomputed: dict, charts: list[tuple[str, Path]]) -> list[str]:
+    """Round 8 post-milestone longitudinal comparison.
+
+    Frozen Round 7 baseline_full vs the post-milestone rerun of the same
+    frozen suite, per model x arm, recomputed from raw rows only. Protocol
+    identity (suite digest, statements digest, 40 problem IDs, prompts,
+    sampling controls) is enforced by the runner and re-validated by
+    validate_post_milestone_manifest / recompute_round. Arms D/F were not run
+    and are reported as pending, never as placeholder numbers. This is a
+    longitudinal comparison on the frozen development suite -- NOT a held-out
+    evaluation.
+    """
+    r7 = (recomputed.get("round07") or {}).get("runs") or {}
+    frozen = r7.get("baseline_full")
+    r8_runs = (recomputed.get(POST_MILESTONE_KEY) or {}).get("runs") or {}
+    if not r8_runs:
+        return []
+    if not frozen:
+        fail("round08: frozen round07 baseline_full run missing; longitudinal comparison cannot be produced")
+        return []
+    arms = ("A_direct_lean", "B_assisted_lean", "C_morph_python", "E_morph_discourse")
+    stats = _canonical_stats()
+    out = ["", "## 5. Post-milestone longitudinal rerun (Round 8)", "",
+           "Frozen Round 7 `baseline_full` (compiler `" + (frozen.get("compiler_commit") or "?")[:7]
+           + "`) vs the post-milestone rerun of the same frozen suite. Same 40 problem IDs, same frozen "
+           "suite/statements digests, same prompts and sampling controls; the rerun harness imports the "
+           "frozen runner module verbatim. Arms D/F remain pending (blocked in the frozen suite) and were "
+           "not run: no placeholder numbers exist.",
+           "",
+           "**This is a longitudinal comparison on the frozen development suite, not a held-out evaluation.** "
+           "The frozen suite was used during compiler development (Rounds 7-8); an independent held-out "
+           "evaluation would require newly frozen problems.",
+           ""]
+    for rid, run in r8_runs.items():
+        if run.get("stage") != "full":
+            continue
+        gate = run.get("gate") or {}
+        gate_str = "**PASSED**" if gate.get("passed") else "**FAILED**"
+        if gate.get("derived_from_raw_rows"):
+            gate_str += " (derived from raw rows)"
+        out += [
+            f"### Rerun `{rid}`",
+            "",
+            f"- Executed {run.get('utc')} - compiler `{(run.get('compiler_commit') or '?')[:7]}` - "
+            f"harness `{(run.get('harness_commit') or '?')[:7]}` - {run['n_cells']} cells - wall "
+            f"{run.get('wall_total_s')} s (frozen: {frozen.get('wall_total_s')} s)",
+            f"- Integrity gate: {gate_str} - api-error cells: {run['api_errors']} - statement-check "
+            f"disagreements: {run['disagreements']}",
+            "",
+            "| Model | Arm | Frozen verified | Rerun verified [95% CI] | Delta (pp) | McNemar b/c | exact p "
+            "| Certified f-r | Comparable-cert f-r | Tokens f-r | Inference s f-r |",
+            "|---|---|---|---|---|---|---|---|---|---|---|",
+        ]
+        fvids = frozen.get("verified_ids") or {}
+        rvids = run.get("verified_ids") or {}
+        for tag in ("llama3.1:8b", "qwen3.5:9b", "qwen3.5:4b"):
+            fm = (frozen.get("models") or {}).get(tag)
+            rm = run["models"].get(tag)
+            if not fm or not rm:
+                continue
+            for arm in arms:
+                fa, ra = fm["arms"].get(arm), rm["arms"].get(arm)
+                if not fa or not ra or not fa["n"] or not ra["n"]:
+                    continue
+                fset = set((fvids.get(tag) or {}).get(arm, []))
+                rset = set((rvids.get(tag) or {}).get(arm, []))
+                b_frozen_only = len(fset - rset)
+                c_rerun_only = len(rset - fset)
+                p_mc = float(stats.mcnemar_exact_p(b_frozen_only, c_rerun_only))
+                pf = 100.0 * fa["verified_k"] / fa["n"]
+                pr = 100.0 * ra["verified_k"] / ra["n"]
+                ci = ra.get("verified_ci95")
+                if not _ci_valid(ci):
+                    fail(
+                        f"round08 {rid}: {tag}/{arm}: missing or invalid 95% Wilson CI for "
+                        f"{ra['verified_k']}/{ra['n']}; refusing to render an interval"
+                    )
+                    continue
+                out.append(
+                    f"| `{tag}` | {arm} | {fa['verified_k']}/{fa['n']} ({pf:.1f}%) "
+                    f"| {ra['verified_k']}/{ra['n']} ({pr:.1f}%, [{ci[0]:.1f}-{ci[1]:.1f}]) "
+                    f"| {pr - pf:+.1f} | {b_frozen_only}/{c_rerun_only} | {p_mc:g} "
+                    f"| {fa['certified_k']}-{ra['certified_k']} | {fa['comparable_k']}-{ra['comparable_k']} "
+                    f"| {fa['total_tokens']}-{ra['total_tokens']} | {fa['inference_s']:.1f}-{ra['inference_s']:.1f} |"
+                )
+        f_tok = sum(a["total_tokens"] for m in (frozen.get("models") or {}).values() for a in m["arms"].values())
+        r_tok = sum(a["total_tokens"] for m in run["models"].values() for a in m["arms"].values())
+        out += [
+            "",
+            f"- Run-level tokens: frozen {f_tok} - rerun {r_tok}. Wall clock: "
+            f"{frozen.get('wall_total_s')} s - {run.get('wall_total_s')} s.",
+            "- McNemar convention: b = problems kernel-verified in the frozen baseline but not in the "
+            "rerun; c = verified in the rerun but not in the frozen baseline. Exact two-sided binomial p "
+            "from the canonical `mcnemar_exact_p`. n = 40 per cell: small-sample pilot; no statistical "
+            "superiority claim is made from these deltas.",
+            "- `Certified f-r` and `Comparable-cert f-r` report the independently certified "
+            "statement-preservation counts (frozen - rerun) per cell; direct arms carry no MORPH pipeline "
+            "certification by construction.",
+            "- The B-vs-E complementarity analysis (post-hoc oracle union) of the frozen baseline remains "
+            "in section 4; the same descriptive analysis can be recomputed on the rerun records but is not "
+            "the headline of this round.",
+        ]
+        chart = next((p for name, p in charts if name == f"{POST_MILESTONE_KEY}:{rid}"), None)
+        if chart:
+            rel = "../" + str(chart.relative_to(REPO))
+            out += ["", f"![{rid} longitudinal]({rel})", ""]
     return out
 
 
@@ -977,7 +1210,8 @@ def generate_small_model_results(recomputed: dict, manifests: dict, models: dict
                 out += [f"![{rid} verified by arm]({rel})", ""]
             if run.get("stage") == "full":
                 out += complementarity_section(rid, run)
-    out += ["## 5. Reproduction",
+    out += longitudinal_rerun_section(recomputed, charts)
+    out += ["## 6. Reproduction",
             "",
             "```",
             "python3 benchmarks/scripts/freeze_reference_suite.py     # regenerate frozen suite (byte-identical given same sources)",
@@ -1068,6 +1302,40 @@ def generate_readme_section(recomputed: dict, manifests: dict, models: dict, sui
     if r7_runs:
         lines += ["",
                   "> **Correction (2026-12-09):** previously displayed `[0–0]` 95% confidence intervals were invalid — a reporting-path defect, now fixed. Raw observations and success counts are unchanged; intervals are recomputed from the original data, and a missing or invalid interval now aborts report generation. A new post-hoc complementarity analysis (oracle union — not a demonstrated routing rate) is included in `docs/SMALL_MODEL_RESULTS.md`."]
+    r8 = recomputed.get(POST_MILESTONE_KEY) or {}
+    r8_runs = r8.get("runs") or {}
+    if r8_runs:
+        r7r = (recomputed.get("round07") or {}).get("runs") or {}
+        frozen = r7r.get("baseline_full")
+        if frozen:
+            lines += ["", "### Post-milestone longitudinal rerun (Round 8)", ""]
+            for rid, run in r8_runs.items():
+                seg = []
+                for tag in ("llama3.1:8b", "qwen3.5:9b", "qwen3.5:4b"):
+                    fm = (frozen.get("models") or {}).get(tag)
+                    rm = run["models"].get(tag)
+                    if not fm or not rm:
+                        continue
+                    parts = []
+                    for arm, label in (
+                        ("A_direct_lean", "A"), ("B_assisted_lean", "B"),
+                        ("C_morph_python", "C"), ("E_morph_discourse", "E"),
+                    ):
+                        fa, ra = fm["arms"].get(arm), rm["arms"].get(arm)
+                        if fa and ra and fa["n"] and ra["n"]:
+                            parts.append(f"{label} {fa['verified_k']}-{ra['verified_k']}")
+                    if parts:
+                        seg.append(tag + ": " + ", ".join(parts))
+                lines.append(
+                    f"- **{rid}** (stage {run.get('stage')}, {run['n_cells']} cells, compiler "
+                    f"`{(run.get('compiler_commit') or '?')[:7]}`; frozen-rerun kernel-verified per 40): "
+                    + " - ".join(seg)
+                )
+            lines += ["",
+                      "> Longitudinal comparison on the frozen development suite (not held-out). Arms D/F "
+                      "remain pending; no placeholder numbers. Paired deltas, McNemar tests, and full "
+                      "tables: [`docs/SMALL_MODEL_RESULTS.md`](docs/SMALL_MODEL_RESULTS.md) section 5."]
+
     lines += ["",
               "Charts, full tables, denominators, and reproduction commands: [`docs/SMALL_MODEL_RESULTS.md`](docs/SMALL_MODEL_RESULTS.md) (auto-generated). Methodology: [`benchmarks/protocol.md`](benchmarks/protocol.md). Provenance: [`docs/MODEL_PROVENANCE.md`](docs/MODEL_PROVENANCE.md). History: [`docs/BENCHMARK_HISTORY.md`](docs/BENCHMARK_HISTORY.md).",
               "",
