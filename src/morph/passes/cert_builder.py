@@ -207,7 +207,7 @@ def build_translation_certificate(
 
 
 # ---------------------------------------------------------------------------
-# Round 8 M3: certified exact 2x2 matrix fragment (Morph.MatCert)
+# certified exact 2x2 matrix fragment (Morph.MatCert)
 # ---------------------------------------------------------------------------
 
 # Exact entry types with kernel-computable arithmetic instances in lean-core.

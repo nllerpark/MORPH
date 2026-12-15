@@ -86,7 +86,7 @@ class CompilationResult:
     matrix_certificate: MatrixCertificateBundle | None = None
     repairs_applied: list[LocalRepairAction] = field(default_factory=list)
     lean_file: str | None = None
-    # Round 4 structured linguistics, semantics, compression & complexity reports
+    #  structured linguistics, semantics, compression & complexity reports
     discourse_report: DiscourseAnalysisReport | None = None
     attribute_eval: AttributeEvalResult | None = None
     frontend_cert: FrontendTransducerCertificate | None = None
@@ -194,7 +194,7 @@ class MorphCompiler:
                 }
                 if any(d.code in strict_codes for d in drep.diagnostics):
                     return None, drep.diagnostics
-                # Fallback to legacy controlled discourse parser for any Round 1 syntax edge case
+                # Fallback to legacy controlled discourse parser for any  syntax edge case
                 res_leg = parse_discourse(source, filename=filename)
                 if res_leg.theorem is not None:
                     return res_leg.theorem, res_leg.diagnostics
@@ -382,7 +382,7 @@ class MorphCompiler:
                 trust_stages=trust,
             )
 
-        # 5c. Round 4 Attribute Grammar & Semantic Constraint Propagation
+        # 5c.  Attribute Grammar & Semantic Constraint Propagation
         attr_eval: AttributeEvalResult | None = None
         if self.enable_attribute_constraints:
             attr_eval = evaluate_ir_attributes(ir, strict_division=True)
@@ -420,7 +420,7 @@ class MorphCompiler:
                 attribute_eval=attr_eval,
             )
 
-        # 6a. Round 4 Common Subproof Sharing (Proof DAG Compression) & Context-Pressure Scheduling
+        # 6a.  Common Subproof Sharing (Proof DAG Compression) & Context-Pressure Scheduling
         dag_stats: DAGCompressionStats | None = None
         if self.enable_proof_sharing:
             dag_stats = compress_proof_dag(ir)
@@ -429,7 +429,7 @@ class MorphCompiler:
         if self.enable_context_scheduling:
             sched_stats = schedule_for_context_pressure(ir)
 
-        # 6b. Round 4 Binding-Aware De Bruijn Frontend Transducer Certificate
+        # 6b.  Binding-Aware De Bruijn Frontend Transducer Certificate
         fe_cert: FrontendTransducerCertificate | None = None
         if self.enable_frontend_cert:
             fe_cert = build_frontend_transducer_certificate(proof_source, proof_ast, ir)

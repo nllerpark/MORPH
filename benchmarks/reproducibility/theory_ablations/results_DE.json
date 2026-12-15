@@ -1,0 +1,3298 @@
+{
+  "schema": "morph-theory-cached-llm-and-general-v1",
+  "family_D_cached_pilot_llm": {
+    "by_frontend": {
+      "discourse": {
+        "n": 9,
+        "base_proved": 0,
+        "full_proved": 2,
+        "gained": 2,
+        "lost": 0,
+        "base_parsed": 4,
+        "full_parsed": 4
+      },
+      "python": {
+        "n": 12,
+        "base_proved": 0,
+        "full_proved": 0,
+        "gained": 0,
+        "lost": 0,
+        "base_parsed": 2,
+        "full_parsed": 2
+      },
+      "tex": {
+        "n": 12,
+        "base_proved": 0,
+        "full_proved": 0,
+        "gained": 0,
+        "lost": 0,
+        "base_parsed": 1,
+        "full_parsed": 2
+      }
+    },
+    "rows": [
+      {
+        "id": "morph_release_revised_capture_v5/llama3.1_8b__alg-01__morph_discourse__pass1",
+        "model": "llama3.1:8b",
+        "case_id": "alg-01",
+        "arm": "morph_discourse",
+        "pass": 1,
+        "baseline": {
+          "id": "morph_release_revised_capture_v5/llama3.1_8b__alg-01__morph_discourse__pass1",
+          "frontend": "discourse",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LAMBEK_PARSE_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 1.606
+        },
+        "current_full": {
+          "id": "morph_release_revised_capture_v5/llama3.1_8b__alg-01__morph_discourse__pass1",
+          "frontend": "discourse",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LAMBEK_PARSE_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "FORBIDDEN_AXIOM"
+          ],
+          "elapsed_s": 31.615
+        }
+      },
+      {
+        "id": "morph_release_revised_capture_v5/llama3.1_8b__alg-01__morph_discourse__pass2",
+        "model": "llama3.1:8b",
+        "case_id": "alg-01",
+        "arm": "morph_discourse",
+        "pass": 2,
+        "baseline": {
+          "id": "morph_release_revised_capture_v5/llama3.1_8b__alg-01__morph_discourse__pass2",
+          "frontend": "discourse",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LAMBEK_PARSE_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 1.986
+        },
+        "current_full": {
+          "id": "morph_release_revised_capture_v5/llama3.1_8b__alg-01__morph_discourse__pass2",
+          "frontend": "discourse",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LAMBEK_PARSE_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "FORBIDDEN_AXIOM"
+          ],
+          "elapsed_s": 27.552
+        }
+      },
+      {
+        "id": "morph_release_revised_capture_v5/llama3.1_8b__alg-01__morph_python__pass1",
+        "model": "llama3.1:8b",
+        "case_id": "alg-01",
+        "arm": "morph_python",
+        "pass": 1,
+        "baseline": {
+          "id": "morph_release_revised_capture_v5/llama3.1_8b__alg-01__morph_python__pass1",
+          "frontend": "python",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 1.842
+        },
+        "current_full": {
+          "id": "morph_release_revised_capture_v5/llama3.1_8b__alg-01__morph_python__pass1",
+          "frontend": "python",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "UNRESOLVED_INFERENCE",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "FORBIDDEN_AXIOM"
+          ],
+          "elapsed_s": 8.426
+        }
+      },
+      {
+        "id": "morph_release_revised_capture_v5/llama3.1_8b__alg-01__morph_python__pass2",
+        "model": "llama3.1:8b",
+        "case_id": "alg-01",
+        "arm": "morph_python",
+        "pass": 2,
+        "baseline": {
+          "id": "morph_release_revised_capture_v5/llama3.1_8b__alg-01__morph_python__pass2",
+          "frontend": "python",
+          "parsed": false,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": false,
+          "diagnostic_codes": [
+            "PYTHON_SYNTAX_ERROR"
+          ],
+          "elapsed_s": 0.001
+        },
+        "current_full": {
+          "id": "morph_release_revised_capture_v5/llama3.1_8b__alg-01__morph_python__pass2",
+          "frontend": "python",
+          "parsed": false,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": false,
+          "diagnostic_codes": [
+            "PYTHON_SYNTAX_ERROR"
+          ],
+          "elapsed_s": 0.001
+        }
+      },
+      {
+        "id": "morph_release_revised_capture_v5/llama3.1_8b__alg-01__morph_tex__pass1",
+        "model": "llama3.1:8b",
+        "case_id": "alg-01",
+        "arm": "morph_tex",
+        "pass": 1,
+        "baseline": {
+          "id": "morph_release_revised_capture_v5/llama3.1_8b__alg-01__morph_tex__pass1",
+          "frontend": "tex",
+          "parsed": false,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": false,
+          "diagnostic_codes": [
+            "DISCOURSE_PROP_SYNTAX",
+            "MISSING_CONCLUSION"
+          ],
+          "elapsed_s": 0.002
+        },
+        "current_full": {
+          "id": "morph_release_revised_capture_v5/llama3.1_8b__alg-01__morph_tex__pass1",
+          "frontend": "tex",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "FORBIDDEN_AXIOM"
+          ],
+          "elapsed_s": 39.205
+        }
+      },
+      {
+        "id": "morph_release_revised_capture_v5/llama3.1_8b__alg-01__morph_tex__pass2",
+        "model": "llama3.1:8b",
+        "case_id": "alg-01",
+        "arm": "morph_tex",
+        "pass": 2,
+        "baseline": {
+          "id": "morph_release_revised_capture_v5/llama3.1_8b__alg-01__morph_tex__pass2",
+          "frontend": "tex",
+          "parsed": false,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": false,
+          "diagnostic_codes": [
+            "DISCOURSE_PROP_SYNTAX",
+            "MISSING_CONCLUSION"
+          ],
+          "elapsed_s": 0.001
+        },
+        "current_full": {
+          "id": "morph_release_revised_capture_v5/llama3.1_8b__alg-01__morph_tex__pass2",
+          "frontend": "tex",
+          "parsed": false,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": false,
+          "diagnostic_codes": [
+            "TEX_PROOF_GOAL_MISMATCH"
+          ],
+          "elapsed_s": 0.002
+        }
+      },
+      {
+        "id": "morph_release_revised_capture_v5/qwen3.5_4b__alg-01__morph_discourse__pass1",
+        "model": "qwen3.5:4b",
+        "case_id": "alg-01",
+        "arm": "morph_discourse",
+        "pass": 1,
+        "baseline": {
+          "id": "morph_release_revised_capture_v5/qwen3.5_4b__alg-01__morph_discourse__pass1",
+          "frontend": "discourse",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LAMBEK_PARSE_ERROR",
+            "LAMBEK_PARSE_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 1.83
+        },
+        "current_full": {
+          "id": "morph_release_revised_capture_v5/qwen3.5_4b__alg-01__morph_discourse__pass1",
+          "frontend": "discourse",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LAMBEK_PARSE_ERROR",
+            "LAMBEK_PARSE_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 8.783
+        }
+      },
+      {
+        "id": "morph_release_revised_capture_v5/qwen3.5_4b__alg-01__morph_python__pass1",
+        "model": "qwen3.5:4b",
+        "case_id": "alg-01",
+        "arm": "morph_python",
+        "pass": 1,
+        "baseline": {
+          "id": "morph_release_revised_capture_v5/qwen3.5_4b__alg-01__morph_python__pass1",
+          "frontend": "python",
+          "parsed": false,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": false,
+          "diagnostic_codes": [
+            "PYTHON_SYNTAX_ERROR"
+          ],
+          "elapsed_s": 0.001
+        },
+        "current_full": {
+          "id": "morph_release_revised_capture_v5/qwen3.5_4b__alg-01__morph_python__pass1",
+          "frontend": "python",
+          "parsed": false,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": false,
+          "diagnostic_codes": [
+            "PYTHON_SYNTAX_ERROR"
+          ],
+          "elapsed_s": 0.001
+        }
+      },
+      {
+        "id": "morph_release_revised_capture_v5/qwen3.5_4b__alg-01__morph_python__pass2",
+        "model": "qwen3.5:4b",
+        "case_id": "alg-01",
+        "arm": "morph_python",
+        "pass": 2,
+        "baseline": {
+          "id": "morph_release_revised_capture_v5/qwen3.5_4b__alg-01__morph_python__pass2",
+          "frontend": "python",
+          "parsed": false,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": false,
+          "diagnostic_codes": [
+            "PYTHON_SYNTAX_ERROR"
+          ],
+          "elapsed_s": 0.0
+        },
+        "current_full": {
+          "id": "morph_release_revised_capture_v5/qwen3.5_4b__alg-01__morph_python__pass2",
+          "frontend": "python",
+          "parsed": false,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": false,
+          "diagnostic_codes": [
+            "PYTHON_SYNTAX_ERROR"
+          ],
+          "elapsed_s": 0.0
+        }
+      },
+      {
+        "id": "morph_release_revised_capture_v5/qwen3.5_4b__alg-01__morph_tex__pass1",
+        "model": "qwen3.5:4b",
+        "case_id": "alg-01",
+        "arm": "morph_tex",
+        "pass": 1,
+        "baseline": {
+          "id": "morph_release_revised_capture_v5/qwen3.5_4b__alg-01__morph_tex__pass1",
+          "frontend": "tex",
+          "parsed": false,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": false,
+          "diagnostic_codes": [
+            "UNRECOGNIZED_DISCOURSE",
+            "UNRECOGNIZED_DISCOURSE",
+            "MISSING_CONCLUSION"
+          ],
+          "elapsed_s": 0.001
+        },
+        "current_full": {
+          "id": "morph_release_revised_capture_v5/qwen3.5_4b__alg-01__morph_tex__pass1",
+          "frontend": "tex",
+          "parsed": false,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": false,
+          "diagnostic_codes": [
+            "UNRECOGNIZED_DISCOURSE",
+            "UNRECOGNIZED_DISCOURSE",
+            "MISSING_CONCLUSION"
+          ],
+          "elapsed_s": 0.001
+        }
+      },
+      {
+        "id": "morph_release_revised_capture_v5/qwen3.5_4b__alg-01__morph_tex__pass2",
+        "model": "qwen3.5:4b",
+        "case_id": "alg-01",
+        "arm": "morph_tex",
+        "pass": 2,
+        "baseline": {
+          "id": "morph_release_revised_capture_v5/qwen3.5_4b__alg-01__morph_tex__pass2",
+          "frontend": "tex",
+          "parsed": false,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": false,
+          "diagnostic_codes": [
+            "UNRECOGNIZED_DISCOURSE",
+            "UNRECOGNIZED_DISCOURSE",
+            "UNRECOGNIZED_DISCOURSE"
+          ],
+          "elapsed_s": 0.001
+        },
+        "current_full": {
+          "id": "morph_release_revised_capture_v5/qwen3.5_4b__alg-01__morph_tex__pass2",
+          "frontend": "tex",
+          "parsed": false,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": false,
+          "diagnostic_codes": [
+            "UNRECOGNIZED_DISCOURSE",
+            "UNRECOGNIZED_DISCOURSE",
+            "UNRECOGNIZED_DISCOURSE"
+          ],
+          "elapsed_s": 0.001
+        }
+      },
+      {
+        "id": "morph_release_revised_capture_v5/qwen3.5_9b__alg-01__morph_discourse__pass1",
+        "model": "qwen3.5:9b",
+        "case_id": "alg-01",
+        "arm": "morph_discourse",
+        "pass": 1,
+        "baseline": {
+          "id": "morph_release_revised_capture_v5/qwen3.5_9b__alg-01__morph_discourse__pass1",
+          "frontend": "discourse",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 2.057
+        },
+        "current_full": {
+          "id": "morph_release_revised_capture_v5/qwen3.5_9b__alg-01__morph_discourse__pass1",
+          "frontend": "discourse",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 10.12
+        }
+      },
+      {
+        "id": "morph_release_revised_capture_v5/qwen3.5_9b__alg-01__morph_python__pass1",
+        "model": "qwen3.5:9b",
+        "case_id": "alg-01",
+        "arm": "morph_python",
+        "pass": 1,
+        "baseline": {
+          "id": "morph_release_revised_capture_v5/qwen3.5_9b__alg-01__morph_python__pass1",
+          "frontend": "python",
+          "parsed": false,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": false,
+          "diagnostic_codes": [
+            "UNSUPPORTED_PROP_CALL",
+            "MISSING_CONCLUSION"
+          ],
+          "elapsed_s": 0.001
+        },
+        "current_full": {
+          "id": "morph_release_revised_capture_v5/qwen3.5_9b__alg-01__morph_python__pass1",
+          "frontend": "python",
+          "parsed": false,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": false,
+          "diagnostic_codes": [
+            "UNSUPPORTED_PROP_CALL",
+            "MISSING_CONCLUSION"
+          ],
+          "elapsed_s": 0.001
+        }
+      },
+      {
+        "id": "morph_release_revised_capture_v5/qwen3.5_9b__alg-01__morph_python__pass2",
+        "model": "qwen3.5:9b",
+        "case_id": "alg-01",
+        "arm": "morph_python",
+        "pass": 2,
+        "baseline": {
+          "id": "morph_release_revised_capture_v5/qwen3.5_9b__alg-01__morph_python__pass2",
+          "frontend": "python",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 3.154
+        },
+        "current_full": {
+          "id": "morph_release_revised_capture_v5/qwen3.5_9b__alg-01__morph_python__pass2",
+          "frontend": "python",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "FORBIDDEN_AXIOM"
+          ],
+          "elapsed_s": 8.892
+        }
+      },
+      {
+        "id": "morph_release_revised_capture_v5/qwen3.5_9b__alg-01__morph_tex__pass1",
+        "model": "qwen3.5:9b",
+        "case_id": "alg-01",
+        "arm": "morph_tex",
+        "pass": 1,
+        "baseline": {
+          "id": "morph_release_revised_capture_v5/qwen3.5_9b__alg-01__morph_tex__pass1",
+          "frontend": "tex",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 5.001
+        },
+        "current_full": {
+          "id": "morph_release_revised_capture_v5/qwen3.5_9b__alg-01__morph_tex__pass1",
+          "frontend": "tex",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "FORBIDDEN_AXIOM"
+          ],
+          "elapsed_s": 41.423
+        }
+      },
+      {
+        "id": "morph_release_revised_capture_v5/qwen3.5_9b__alg-01__morph_tex__pass2",
+        "model": "qwen3.5:9b",
+        "case_id": "alg-01",
+        "arm": "morph_tex",
+        "pass": 2,
+        "baseline": {
+          "id": "morph_release_revised_capture_v5/qwen3.5_9b__alg-01__morph_tex__pass2",
+          "frontend": "tex",
+          "parsed": false,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": false,
+          "diagnostic_codes": [
+            "UNRECOGNIZED_DISCOURSE",
+            "UNRECOGNIZED_DISCOURSE"
+          ],
+          "elapsed_s": 0.006
+        },
+        "current_full": {
+          "id": "morph_release_revised_capture_v5/qwen3.5_9b__alg-01__morph_tex__pass2",
+          "frontend": "tex",
+          "parsed": false,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": false,
+          "diagnostic_codes": [
+            "UNRECOGNIZED_DISCOURSE",
+            "UNRECOGNIZED_DISCOURSE"
+          ],
+          "elapsed_s": 0.008
+        }
+      },
+      {
+        "id": "morph_release_corrected_capture_v4/llama3.1_8b__alg-01__morph_discourse__pass2",
+        "model": "llama3.1:8b",
+        "case_id": "alg-01",
+        "arm": "morph_discourse",
+        "pass": 2,
+        "baseline": {
+          "id": "morph_release_corrected_capture_v4/llama3.1_8b__alg-01__morph_discourse__pass2",
+          "frontend": "discourse",
+          "parsed": false,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": false,
+          "diagnostic_codes": [
+            "LAMBEK_PARSE_ERROR",
+            "LAMBEK_PARSE_ERROR",
+            "LAMBEK_PARSE_ERROR",
+            "DISCOURSE_PROP_SYNTAX",
+            "LAMBEK_PARSE_ERROR",
+            "MISSING_CONCLUSION"
+          ],
+          "elapsed_s": 0.023
+        },
+        "current_full": {
+          "id": "morph_release_corrected_capture_v4/llama3.1_8b__alg-01__morph_discourse__pass2",
+          "frontend": "discourse",
+          "parsed": false,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": false,
+          "diagnostic_codes": [
+            "LAMBEK_PARSE_ERROR",
+            "LAMBEK_PARSE_ERROR",
+            "LAMBEK_PARSE_ERROR",
+            "DISCOURSE_PROP_SYNTAX",
+            "LAMBEK_PARSE_ERROR",
+            "MISSING_CONCLUSION"
+          ],
+          "elapsed_s": 0.025
+        }
+      },
+      {
+        "id": "morph_release_corrected_capture_v4/llama3.1_8b__alg-01__morph_python__pass1",
+        "model": "llama3.1:8b",
+        "case_id": "alg-01",
+        "arm": "morph_python",
+        "pass": 1,
+        "baseline": {
+          "id": "morph_release_corrected_capture_v4/llama3.1_8b__alg-01__morph_python__pass1",
+          "frontend": "python",
+          "parsed": false,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": false,
+          "diagnostic_codes": [
+            "PYTHON_SYNTAX_ERROR"
+          ],
+          "elapsed_s": 0.0
+        },
+        "current_full": {
+          "id": "morph_release_corrected_capture_v4/llama3.1_8b__alg-01__morph_python__pass1",
+          "frontend": "python",
+          "parsed": false,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": false,
+          "diagnostic_codes": [
+            "PYTHON_SYNTAX_ERROR"
+          ],
+          "elapsed_s": 0.001
+        }
+      },
+      {
+        "id": "morph_release_corrected_capture_v4/llama3.1_8b__alg-01__morph_python__pass2",
+        "model": "llama3.1:8b",
+        "case_id": "alg-01",
+        "arm": "morph_python",
+        "pass": 2,
+        "baseline": {
+          "id": "morph_release_corrected_capture_v4/llama3.1_8b__alg-01__morph_python__pass2",
+          "frontend": "python",
+          "parsed": false,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": false,
+          "diagnostic_codes": [
+            "PYTHON_SYNTAX_ERROR"
+          ],
+          "elapsed_s": 0.0
+        },
+        "current_full": {
+          "id": "morph_release_corrected_capture_v4/llama3.1_8b__alg-01__morph_python__pass2",
+          "frontend": "python",
+          "parsed": false,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": false,
+          "diagnostic_codes": [
+            "PYTHON_SYNTAX_ERROR"
+          ],
+          "elapsed_s": 0.0
+        }
+      },
+      {
+        "id": "morph_release_corrected_capture_v4/llama3.1_8b__alg-01__morph_tex__pass1",
+        "model": "llama3.1:8b",
+        "case_id": "alg-01",
+        "arm": "morph_tex",
+        "pass": 1,
+        "baseline": {
+          "id": "morph_release_corrected_capture_v4/llama3.1_8b__alg-01__morph_tex__pass1",
+          "frontend": "tex",
+          "parsed": false,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": false,
+          "diagnostic_codes": [
+            "UNSUPPORTED_TEX_MACRO",
+            "UNSUPPORTED_TEX_MACRO",
+            "UNSUPPORTED_PROPOSITION_FORM",
+            "UNSUPPORTED_PROPOSITION_FORM",
+            "UNSUPPORTED_TEX_MACRO"
+          ],
+          "elapsed_s": 0.001
+        },
+        "current_full": {
+          "id": "morph_release_corrected_capture_v4/llama3.1_8b__alg-01__morph_tex__pass1",
+          "frontend": "tex",
+          "parsed": false,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": false,
+          "diagnostic_codes": [
+            "UNSUPPORTED_TEX_MACRO",
+            "UNSUPPORTED_TEX_MACRO",
+            "UNSUPPORTED_PROPOSITION_FORM",
+            "UNSUPPORTED_PROPOSITION_FORM",
+            "UNSUPPORTED_TEX_MACRO"
+          ],
+          "elapsed_s": 0.001
+        }
+      },
+      {
+        "id": "morph_release_corrected_capture_v4/llama3.1_8b__alg-01__morph_tex__pass2",
+        "model": "llama3.1:8b",
+        "case_id": "alg-01",
+        "arm": "morph_tex",
+        "pass": 2,
+        "baseline": {
+          "id": "morph_release_corrected_capture_v4/llama3.1_8b__alg-01__morph_tex__pass2",
+          "frontend": "tex",
+          "parsed": false,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": false,
+          "diagnostic_codes": [
+            "DISCOURSE_PROP_SYNTAX",
+            "UNRECOGNIZED_DISCOURSE",
+            "UNRECOGNIZED_DISCOURSE",
+            "UNRECOGNIZED_DISCOURSE",
+            "MISSING_CONCLUSION"
+          ],
+          "elapsed_s": 0.001
+        },
+        "current_full": {
+          "id": "morph_release_corrected_capture_v4/llama3.1_8b__alg-01__morph_tex__pass2",
+          "frontend": "tex",
+          "parsed": false,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": false,
+          "diagnostic_codes": [
+            "UNRECOGNIZED_DISCOURSE",
+            "UNRECOGNIZED_DISCOURSE",
+            "UNRECOGNIZED_DISCOURSE"
+          ],
+          "elapsed_s": 0.001
+        }
+      },
+      {
+        "id": "morph_release_corrected_capture_v4/qwen3.5_4b__alg-01__morph_discourse__pass1",
+        "model": "qwen3.5:4b",
+        "case_id": "alg-01",
+        "arm": "morph_discourse",
+        "pass": 1,
+        "baseline": {
+          "id": "morph_release_corrected_capture_v4/qwen3.5_4b__alg-01__morph_discourse__pass1",
+          "frontend": "discourse",
+          "parsed": false,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": false,
+          "diagnostic_codes": [
+            "LAMBEK_PARSE_ERROR",
+            "LAMBEK_PARSE_ERROR",
+            "LAMBEK_PARSE_ERROR",
+            "DISCOURSE_PROP_SYNTAX",
+            "LAMBEK_PARSE_ERROR",
+            "MISSING_CONCLUSION"
+          ],
+          "elapsed_s": 0.001
+        },
+        "current_full": {
+          "id": "morph_release_corrected_capture_v4/qwen3.5_4b__alg-01__morph_discourse__pass1",
+          "frontend": "discourse",
+          "parsed": false,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": false,
+          "diagnostic_codes": [
+            "LAMBEK_PARSE_ERROR",
+            "LAMBEK_PARSE_ERROR",
+            "LAMBEK_PARSE_ERROR",
+            "DISCOURSE_PROP_SYNTAX",
+            "LAMBEK_PARSE_ERROR",
+            "MISSING_CONCLUSION"
+          ],
+          "elapsed_s": 0.001
+        }
+      },
+      {
+        "id": "morph_release_corrected_capture_v4/qwen3.5_4b__alg-01__morph_discourse__pass2",
+        "model": "qwen3.5:4b",
+        "case_id": "alg-01",
+        "arm": "morph_discourse",
+        "pass": 2,
+        "baseline": {
+          "id": "morph_release_corrected_capture_v4/qwen3.5_4b__alg-01__morph_discourse__pass2",
+          "frontend": "discourse",
+          "parsed": false,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": false,
+          "diagnostic_codes": [
+            "LAMBEK_PARSE_ERROR",
+            "LAMBEK_PARSE_ERROR",
+            "LAMBEK_PARSE_ERROR",
+            "DISCOURSE_PROP_SYNTAX",
+            "LAMBEK_PARSE_ERROR",
+            "MISSING_CONCLUSION"
+          ],
+          "elapsed_s": 0.001
+        },
+        "current_full": {
+          "id": "morph_release_corrected_capture_v4/qwen3.5_4b__alg-01__morph_discourse__pass2",
+          "frontend": "discourse",
+          "parsed": false,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": false,
+          "diagnostic_codes": [
+            "LAMBEK_PARSE_ERROR",
+            "LAMBEK_PARSE_ERROR",
+            "LAMBEK_PARSE_ERROR",
+            "DISCOURSE_PROP_SYNTAX",
+            "LAMBEK_PARSE_ERROR",
+            "MISSING_CONCLUSION"
+          ],
+          "elapsed_s": 0.001
+        }
+      },
+      {
+        "id": "morph_release_corrected_capture_v4/qwen3.5_4b__alg-01__morph_python__pass1",
+        "model": "qwen3.5:4b",
+        "case_id": "alg-01",
+        "arm": "morph_python",
+        "pass": 1,
+        "baseline": {
+          "id": "morph_release_corrected_capture_v4/qwen3.5_4b__alg-01__morph_python__pass1",
+          "frontend": "python",
+          "parsed": false,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": false,
+          "diagnostic_codes": [
+            "UNKNOWN_JUSTIFICATION_RULE"
+          ],
+          "elapsed_s": 0.001
+        },
+        "current_full": {
+          "id": "morph_release_corrected_capture_v4/qwen3.5_4b__alg-01__morph_python__pass1",
+          "frontend": "python",
+          "parsed": false,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": false,
+          "diagnostic_codes": [
+            "UNKNOWN_JUSTIFICATION_RULE"
+          ],
+          "elapsed_s": 0.001
+        }
+      },
+      {
+        "id": "morph_release_corrected_capture_v4/qwen3.5_4b__alg-01__morph_python__pass2",
+        "model": "qwen3.5:4b",
+        "case_id": "alg-01",
+        "arm": "morph_python",
+        "pass": 2,
+        "baseline": {
+          "id": "morph_release_corrected_capture_v4/qwen3.5_4b__alg-01__morph_python__pass2",
+          "frontend": "python",
+          "parsed": false,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": false,
+          "diagnostic_codes": [
+            "UNKNOWN_JUSTIFICATION_RULE"
+          ],
+          "elapsed_s": 0.0
+        },
+        "current_full": {
+          "id": "morph_release_corrected_capture_v4/qwen3.5_4b__alg-01__morph_python__pass2",
+          "frontend": "python",
+          "parsed": false,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": false,
+          "diagnostic_codes": [
+            "UNKNOWN_JUSTIFICATION_RULE"
+          ],
+          "elapsed_s": 0.0
+        }
+      },
+      {
+        "id": "morph_release_corrected_capture_v4/qwen3.5_4b__alg-01__morph_tex__pass1",
+        "model": "qwen3.5:4b",
+        "case_id": "alg-01",
+        "arm": "morph_tex",
+        "pass": 1,
+        "baseline": {
+          "id": "morph_release_corrected_capture_v4/qwen3.5_4b__alg-01__morph_tex__pass1",
+          "frontend": "tex",
+          "parsed": false,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": false,
+          "diagnostic_codes": [
+            "DISCOURSE_PROP_SYNTAX",
+            "UNRECOGNIZED_DISCOURSE",
+            "UNRECOGNIZED_DISCOURSE",
+            "UNRECOGNIZED_DISCOURSE",
+            "UNRECOGNIZED_DISCOURSE",
+            "MISSING_CONCLUSION"
+          ],
+          "elapsed_s": 0.001
+        },
+        "current_full": {
+          "id": "morph_release_corrected_capture_v4/qwen3.5_4b__alg-01__morph_tex__pass1",
+          "frontend": "tex",
+          "parsed": false,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": false,
+          "diagnostic_codes": [
+            "UNRECOGNIZED_DISCOURSE",
+            "UNRECOGNIZED_DISCOURSE",
+            "UNRECOGNIZED_DISCOURSE",
+            "UNRECOGNIZED_DISCOURSE"
+          ],
+          "elapsed_s": 0.001
+        }
+      },
+      {
+        "id": "morph_release_corrected_capture_v4/qwen3.5_4b__alg-01__morph_tex__pass2",
+        "model": "qwen3.5:4b",
+        "case_id": "alg-01",
+        "arm": "morph_tex",
+        "pass": 2,
+        "baseline": {
+          "id": "morph_release_corrected_capture_v4/qwen3.5_4b__alg-01__morph_tex__pass2",
+          "frontend": "tex",
+          "parsed": false,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": false,
+          "diagnostic_codes": [
+            "DISCOURSE_PROP_SYNTAX",
+            "UNRECOGNIZED_DISCOURSE",
+            "UNRECOGNIZED_DISCOURSE",
+            "UNRECOGNIZED_DISCOURSE",
+            "MISSING_CONCLUSION"
+          ],
+          "elapsed_s": 0.001
+        },
+        "current_full": {
+          "id": "morph_release_corrected_capture_v4/qwen3.5_4b__alg-01__morph_tex__pass2",
+          "frontend": "tex",
+          "parsed": false,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": false,
+          "diagnostic_codes": [
+            "UNRECOGNIZED_DISCOURSE",
+            "UNRECOGNIZED_DISCOURSE",
+            "UNRECOGNIZED_DISCOURSE"
+          ],
+          "elapsed_s": 0.001
+        }
+      },
+      {
+        "id": "morph_release_corrected_capture_v4/qwen3.5_9b__alg-01__morph_discourse__pass1",
+        "model": "qwen3.5:9b",
+        "case_id": "alg-01",
+        "arm": "morph_discourse",
+        "pass": 1,
+        "baseline": {
+          "id": "morph_release_corrected_capture_v4/qwen3.5_9b__alg-01__morph_discourse__pass1",
+          "frontend": "discourse",
+          "parsed": false,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": false,
+          "diagnostic_codes": [
+            "LAMBEK_PARSE_ERROR",
+            "LAMBEK_PARSE_ERROR",
+            "LAMBEK_PARSE_ERROR",
+            "DISCOURSE_PROP_SYNTAX",
+            "LAMBEK_PARSE_ERROR",
+            "MISSING_CONCLUSION"
+          ],
+          "elapsed_s": 0.001
+        },
+        "current_full": {
+          "id": "morph_release_corrected_capture_v4/qwen3.5_9b__alg-01__morph_discourse__pass1",
+          "frontend": "discourse",
+          "parsed": false,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": false,
+          "diagnostic_codes": [
+            "LAMBEK_PARSE_ERROR",
+            "LAMBEK_PARSE_ERROR",
+            "LAMBEK_PARSE_ERROR",
+            "DISCOURSE_PROP_SYNTAX",
+            "LAMBEK_PARSE_ERROR",
+            "MISSING_CONCLUSION"
+          ],
+          "elapsed_s": 0.001
+        }
+      },
+      {
+        "id": "morph_release_corrected_capture_v4/qwen3.5_9b__alg-01__morph_discourse__pass2",
+        "model": "qwen3.5:9b",
+        "case_id": "alg-01",
+        "arm": "morph_discourse",
+        "pass": 2,
+        "baseline": {
+          "id": "morph_release_corrected_capture_v4/qwen3.5_9b__alg-01__morph_discourse__pass2",
+          "frontend": "discourse",
+          "parsed": false,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": false,
+          "diagnostic_codes": [
+            "LAMBEK_PARSE_ERROR",
+            "LAMBEK_PARSE_ERROR",
+            "LAMBEK_PARSE_ERROR",
+            "DISCOURSE_PROP_SYNTAX",
+            "DISCOURSE_PROP_SYNTAX",
+            "LAMBEK_PARSE_ERROR",
+            "MISSING_CONCLUSION"
+          ],
+          "elapsed_s": 0.001
+        },
+        "current_full": {
+          "id": "morph_release_corrected_capture_v4/qwen3.5_9b__alg-01__morph_discourse__pass2",
+          "frontend": "discourse",
+          "parsed": false,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": false,
+          "diagnostic_codes": [
+            "LAMBEK_PARSE_ERROR",
+            "LAMBEK_PARSE_ERROR",
+            "LAMBEK_PARSE_ERROR",
+            "DISCOURSE_PROP_SYNTAX",
+            "DISCOURSE_PROP_SYNTAX",
+            "LAMBEK_PARSE_ERROR",
+            "MISSING_CONCLUSION"
+          ],
+          "elapsed_s": 0.001
+        }
+      },
+      {
+        "id": "morph_release_corrected_capture_v4/qwen3.5_9b__alg-01__morph_python__pass1",
+        "model": "qwen3.5:9b",
+        "case_id": "alg-01",
+        "arm": "morph_python",
+        "pass": 1,
+        "baseline": {
+          "id": "morph_release_corrected_capture_v4/qwen3.5_9b__alg-01__morph_python__pass1",
+          "frontend": "python",
+          "parsed": false,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": false,
+          "diagnostic_codes": [
+            "PYTHON_SYNTAX_ERROR"
+          ],
+          "elapsed_s": 0.0
+        },
+        "current_full": {
+          "id": "morph_release_corrected_capture_v4/qwen3.5_9b__alg-01__morph_python__pass1",
+          "frontend": "python",
+          "parsed": false,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": false,
+          "diagnostic_codes": [
+            "PYTHON_SYNTAX_ERROR"
+          ],
+          "elapsed_s": 0.0
+        }
+      },
+      {
+        "id": "morph_release_corrected_capture_v4/qwen3.5_9b__alg-01__morph_python__pass2",
+        "model": "qwen3.5:9b",
+        "case_id": "alg-01",
+        "arm": "morph_python",
+        "pass": 2,
+        "baseline": {
+          "id": "morph_release_corrected_capture_v4/qwen3.5_9b__alg-01__morph_python__pass2",
+          "frontend": "python",
+          "parsed": false,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": false,
+          "diagnostic_codes": [
+            "PYTHON_SYNTAX_ERROR"
+          ],
+          "elapsed_s": 0.0
+        },
+        "current_full": {
+          "id": "morph_release_corrected_capture_v4/qwen3.5_9b__alg-01__morph_python__pass2",
+          "frontend": "python",
+          "parsed": false,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": false,
+          "diagnostic_codes": [
+            "PYTHON_SYNTAX_ERROR"
+          ],
+          "elapsed_s": 0.001
+        }
+      },
+      {
+        "id": "morph_release_corrected_capture_v4/qwen3.5_9b__alg-01__morph_tex__pass1",
+        "model": "qwen3.5:9b",
+        "case_id": "alg-01",
+        "arm": "morph_tex",
+        "pass": 1,
+        "baseline": {
+          "id": "morph_release_corrected_capture_v4/qwen3.5_9b__alg-01__morph_tex__pass1",
+          "frontend": "tex",
+          "parsed": false,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": false,
+          "diagnostic_codes": [
+            "DISCOURSE_PROP_SYNTAX",
+            "UNRECOGNIZED_DISCOURSE",
+            "UNRECOGNIZED_DISCOURSE",
+            "UNRECOGNIZED_DISCOURSE",
+            "UNRECOGNIZED_DISCOURSE",
+            "UNRECOGNIZED_DISCOURSE",
+            "MISSING_CONCLUSION"
+          ],
+          "elapsed_s": 0.006
+        },
+        "current_full": {
+          "id": "morph_release_corrected_capture_v4/qwen3.5_9b__alg-01__morph_tex__pass1",
+          "frontend": "tex",
+          "parsed": false,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": false,
+          "diagnostic_codes": [
+            "UNRECOGNIZED_DISCOURSE",
+            "UNRECOGNIZED_DISCOURSE",
+            "UNRECOGNIZED_DISCOURSE",
+            "UNRECOGNIZED_DISCOURSE",
+            "UNRECOGNIZED_DISCOURSE"
+          ],
+          "elapsed_s": 0.009
+        }
+      },
+      {
+        "id": "morph_release_corrected_capture_v4/qwen3.5_9b__alg-01__morph_tex__pass2",
+        "model": "qwen3.5:9b",
+        "case_id": "alg-01",
+        "arm": "morph_tex",
+        "pass": 2,
+        "baseline": {
+          "id": "morph_release_corrected_capture_v4/qwen3.5_9b__alg-01__morph_tex__pass2",
+          "frontend": "tex",
+          "parsed": false,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": false,
+          "diagnostic_codes": [
+            "UNRECOGNIZED_DISCOURSE",
+            "UNRECOGNIZED_DISCOURSE",
+            "UNRECOGNIZED_DISCOURSE",
+            "UNRECOGNIZED_DISCOURSE"
+          ],
+          "elapsed_s": 0.001
+        },
+        "current_full": {
+          "id": "morph_release_corrected_capture_v4/qwen3.5_9b__alg-01__morph_tex__pass2",
+          "frontend": "tex",
+          "parsed": false,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": false,
+          "diagnostic_codes": [
+            "UNRECOGNIZED_DISCOURSE",
+            "UNRECOGNIZED_DISCOURSE",
+            "UNRECOGNIZED_DISCOURSE",
+            "UNRECOGNIZED_DISCOURSE"
+          ],
+          "elapsed_s": 0.002
+        }
+      }
+    ]
+  },
+  "historical_exact_v2": {
+    "round3/baseline/llama3.1_8b": {
+      "n": 40,
+      "first_exact": 11,
+      "final_exact": 14
+    },
+    "round3/baseline/qwen3.5_9b": {
+      "n": 40,
+      "first_exact": 19,
+      "final_exact": 29
+    },
+    "round3/candidate/llama3.1_8b": {
+      "n": 40,
+      "first_exact": 11,
+      "final_exact": 14
+    },
+    "round3/candidate/qwen3.5_9b": {
+      "n": 40,
+      "first_exact": 19,
+      "final_exact": 29
+    },
+    "round4/baseline/llama3.1_8b": {
+      "n": 20,
+      "first_exact": 3,
+      "final_exact": 4
+    },
+    "round4/baseline/qwen3.5_9b": {
+      "n": 20,
+      "first_exact": 5,
+      "final_exact": 14
+    },
+    "round4/candidate/llama3.1_8b": {
+      "n": 20,
+      "first_exact": 3,
+      "final_exact": 4
+    },
+    "round4/candidate/qwen3.5_9b": {
+      "n": 20,
+      "first_exact": 5,
+      "final_exact": 14
+    }
+  },
+  "family_E_general_140_probes": {
+    "status": "completed",
+    "by_frontend": {
+      "python": {
+        "n": 24,
+        "base_proved": 0,
+        "full_proved": 24,
+        "gained": 24,
+        "lost": 0
+      },
+      "discourse": {
+        "n": 23,
+        "base_proved": 0,
+        "full_proved": 23,
+        "gained": 23,
+        "lost": 0
+      },
+      "tex": {
+        "n": 15,
+        "base_proved": 0,
+        "full_proved": 15,
+        "gained": 15,
+        "lost": 0
+      }
+    },
+    "rows": [
+      {
+        "id": "arithmetic_14__python",
+        "domain": "arithmetic",
+        "frontend": "python",
+        "baseline": {
+          "id": "arithmetic_14__python",
+          "frontend": "python",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 3.358
+        },
+        "current_full": {
+          "id": "arithmetic_14__python",
+          "frontend": "python",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 12.451
+        }
+      },
+      {
+        "id": "arithmetic_14__discourse",
+        "domain": "arithmetic",
+        "frontend": "discourse",
+        "baseline": {
+          "id": "arithmetic_14__discourse",
+          "frontend": "discourse",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 4.224
+        },
+        "current_full": {
+          "id": "arithmetic_14__discourse",
+          "frontend": "discourse",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 12.799
+        }
+      },
+      {
+        "id": "arithmetic_14__tex",
+        "domain": "arithmetic",
+        "frontend": "tex",
+        "baseline": {
+          "id": "arithmetic_14__tex",
+          "frontend": "tex",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 3.862
+        },
+        "current_full": {
+          "id": "arithmetic_14__tex",
+          "frontend": "tex",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 13.124
+        }
+      },
+      {
+        "id": "arithmetic_15__python",
+        "domain": "arithmetic",
+        "frontend": "python",
+        "baseline": {
+          "id": "arithmetic_15__python",
+          "frontend": "python",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 3.068
+        },
+        "current_full": {
+          "id": "arithmetic_15__python",
+          "frontend": "python",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 13.937
+        }
+      },
+      {
+        "id": "arithmetic_15__discourse",
+        "domain": "arithmetic",
+        "frontend": "discourse",
+        "baseline": {
+          "id": "arithmetic_15__discourse",
+          "frontend": "discourse",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 2.422
+        },
+        "current_full": {
+          "id": "arithmetic_15__discourse",
+          "frontend": "discourse",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 14.418
+        }
+      },
+      {
+        "id": "arithmetic_15__tex",
+        "domain": "arithmetic",
+        "frontend": "tex",
+        "baseline": {
+          "id": "arithmetic_15__tex",
+          "frontend": "tex",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 2.002
+        },
+        "current_full": {
+          "id": "arithmetic_15__tex",
+          "frontend": "tex",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 11.039
+        }
+      },
+      {
+        "id": "arithmetic_16__python",
+        "domain": "arithmetic",
+        "frontend": "python",
+        "baseline": {
+          "id": "arithmetic_16__python",
+          "frontend": "python",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 2.179
+        },
+        "current_full": {
+          "id": "arithmetic_16__python",
+          "frontend": "python",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 7.475
+        }
+      },
+      {
+        "id": "arithmetic_16__discourse",
+        "domain": "arithmetic",
+        "frontend": "discourse",
+        "baseline": {
+          "id": "arithmetic_16__discourse",
+          "frontend": "discourse",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 2.034
+        },
+        "current_full": {
+          "id": "arithmetic_16__discourse",
+          "frontend": "discourse",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 7.418
+        }
+      },
+      {
+        "id": "arithmetic_16__tex",
+        "domain": "arithmetic",
+        "frontend": "tex",
+        "baseline": {
+          "id": "arithmetic_16__tex",
+          "frontend": "tex",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 2.066
+        },
+        "current_full": {
+          "id": "arithmetic_16__tex",
+          "frontend": "tex",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 12.163
+        }
+      },
+      {
+        "id": "arithmetic_20__python",
+        "domain": "arithmetic",
+        "frontend": "python",
+        "baseline": {
+          "id": "arithmetic_20__python",
+          "frontend": "python",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 2.511
+        },
+        "current_full": {
+          "id": "arithmetic_20__python",
+          "frontend": "python",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 31.048
+        }
+      },
+      {
+        "id": "arithmetic_20__discourse",
+        "domain": "arithmetic",
+        "frontend": "discourse",
+        "baseline": {
+          "id": "arithmetic_20__discourse",
+          "frontend": "discourse",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 2.15
+        },
+        "current_full": {
+          "id": "arithmetic_20__discourse",
+          "frontend": "discourse",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 30.547
+        }
+      },
+      {
+        "id": "arithmetic_20__tex",
+        "domain": "arithmetic",
+        "frontend": "tex",
+        "baseline": {
+          "id": "arithmetic_20__tex",
+          "frontend": "tex",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 2.294
+        },
+        "current_full": {
+          "id": "arithmetic_20__tex",
+          "frontend": "tex",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 36.473
+        }
+      },
+      {
+        "id": "algebra_07__python",
+        "domain": "algebra",
+        "frontend": "python",
+        "baseline": {
+          "id": "algebra_07__python",
+          "frontend": "python",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 2.283
+        },
+        "current_full": {
+          "id": "algebra_07__python",
+          "frontend": "python",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 7.16
+        }
+      },
+      {
+        "id": "algebra_07__discourse",
+        "domain": "algebra",
+        "frontend": "discourse",
+        "baseline": {
+          "id": "algebra_07__discourse",
+          "frontend": "discourse",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 2.013
+        },
+        "current_full": {
+          "id": "algebra_07__discourse",
+          "frontend": "discourse",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 5.383
+        }
+      },
+      {
+        "id": "algebra_07__tex",
+        "domain": "algebra",
+        "frontend": "tex",
+        "baseline": {
+          "id": "algebra_07__tex",
+          "frontend": "tex",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 2.008
+        },
+        "current_full": {
+          "id": "algebra_07__tex",
+          "frontend": "tex",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 4.803
+        }
+      },
+      {
+        "id": "algebra_08__python",
+        "domain": "algebra",
+        "frontend": "python",
+        "baseline": {
+          "id": "algebra_08__python",
+          "frontend": "python",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 1.945
+        },
+        "current_full": {
+          "id": "algebra_08__python",
+          "frontend": "python",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 6.353
+        }
+      },
+      {
+        "id": "algebra_08__discourse",
+        "domain": "algebra",
+        "frontend": "discourse",
+        "baseline": {
+          "id": "algebra_08__discourse",
+          "frontend": "discourse",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 1.661
+        },
+        "current_full": {
+          "id": "algebra_08__discourse",
+          "frontend": "discourse",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 9.665
+        }
+      },
+      {
+        "id": "algebra_08__tex",
+        "domain": "algebra",
+        "frontend": "tex",
+        "baseline": {
+          "id": "algebra_08__tex",
+          "frontend": "tex",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 1.476
+        },
+        "current_full": {
+          "id": "algebra_08__tex",
+          "frontend": "tex",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 10.047
+        }
+      },
+      {
+        "id": "algebra_09__python",
+        "domain": "algebra",
+        "frontend": "python",
+        "baseline": {
+          "id": "algebra_09__python",
+          "frontend": "python",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 1.515
+        },
+        "current_full": {
+          "id": "algebra_09__python",
+          "frontend": "python",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 6.098
+        }
+      },
+      {
+        "id": "algebra_09__discourse",
+        "domain": "algebra",
+        "frontend": "discourse",
+        "baseline": {
+          "id": "algebra_09__discourse",
+          "frontend": "discourse",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 2.666
+        },
+        "current_full": {
+          "id": "algebra_09__discourse",
+          "frontend": "discourse",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 6.247
+        }
+      },
+      {
+        "id": "algebra_09__tex",
+        "domain": "algebra",
+        "frontend": "tex",
+        "baseline": {
+          "id": "algebra_09__tex",
+          "frontend": "tex",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 3.117
+        },
+        "current_full": {
+          "id": "algebra_09__tex",
+          "frontend": "tex",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 6.281
+        }
+      },
+      {
+        "id": "algebra_10__python",
+        "domain": "algebra",
+        "frontend": "python",
+        "baseline": {
+          "id": "algebra_10__python",
+          "frontend": "python",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 2.984
+        },
+        "current_full": {
+          "id": "algebra_10__python",
+          "frontend": "python",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 7.074
+        }
+      },
+      {
+        "id": "algebra_10__tex",
+        "domain": "algebra",
+        "frontend": "tex",
+        "baseline": {
+          "id": "algebra_10__tex",
+          "frontend": "tex",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 3.593
+        },
+        "current_full": {
+          "id": "algebra_10__tex",
+          "frontend": "tex",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 4.889
+        }
+      },
+      {
+        "id": "analysis_01__python",
+        "domain": "analysis",
+        "frontend": "python",
+        "baseline": {
+          "id": "analysis_01__python",
+          "frontend": "python",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 2.796
+        },
+        "current_full": {
+          "id": "analysis_01__python",
+          "frontend": "python",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 4.523
+        }
+      },
+      {
+        "id": "analysis_01__discourse",
+        "domain": "analysis",
+        "frontend": "discourse",
+        "baseline": {
+          "id": "analysis_01__discourse",
+          "frontend": "discourse",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 2.948
+        },
+        "current_full": {
+          "id": "analysis_01__discourse",
+          "frontend": "discourse",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 5.503
+        }
+      },
+      {
+        "id": "analysis_01__tex",
+        "domain": "analysis",
+        "frontend": "tex",
+        "baseline": {
+          "id": "analysis_01__tex",
+          "frontend": "tex",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 3.421
+        },
+        "current_full": {
+          "id": "analysis_01__tex",
+          "frontend": "tex",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 7.425
+        }
+      },
+      {
+        "id": "analysis_02__python",
+        "domain": "analysis",
+        "frontend": "python",
+        "baseline": {
+          "id": "analysis_02__python",
+          "frontend": "python",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 3.115
+        },
+        "current_full": {
+          "id": "analysis_02__python",
+          "frontend": "python",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 6.08
+        }
+      },
+      {
+        "id": "analysis_02__discourse",
+        "domain": "analysis",
+        "frontend": "discourse",
+        "baseline": {
+          "id": "analysis_02__discourse",
+          "frontend": "discourse",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 3.204
+        },
+        "current_full": {
+          "id": "analysis_02__discourse",
+          "frontend": "discourse",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 5.291
+        }
+      },
+      {
+        "id": "analysis_02__tex",
+        "domain": "analysis",
+        "frontend": "tex",
+        "baseline": {
+          "id": "analysis_02__tex",
+          "frontend": "tex",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 2.765
+        },
+        "current_full": {
+          "id": "analysis_02__tex",
+          "frontend": "tex",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 7.338
+        }
+      },
+      {
+        "id": "analysis_03__python",
+        "domain": "analysis",
+        "frontend": "python",
+        "baseline": {
+          "id": "analysis_03__python",
+          "frontend": "python",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 3.039
+        },
+        "current_full": {
+          "id": "analysis_03__python",
+          "frontend": "python",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 7.617
+        }
+      },
+      {
+        "id": "analysis_03__discourse",
+        "domain": "analysis",
+        "frontend": "discourse",
+        "baseline": {
+          "id": "analysis_03__discourse",
+          "frontend": "discourse",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 2.98
+        },
+        "current_full": {
+          "id": "analysis_03__discourse",
+          "frontend": "discourse",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 5.938
+        }
+      },
+      {
+        "id": "analysis_03__tex",
+        "domain": "analysis",
+        "frontend": "tex",
+        "baseline": {
+          "id": "analysis_03__tex",
+          "frontend": "tex",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 3.06
+        },
+        "current_full": {
+          "id": "analysis_03__tex",
+          "frontend": "tex",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 5.428
+        }
+      },
+      {
+        "id": "analysis_04__python",
+        "domain": "analysis",
+        "frontend": "python",
+        "baseline": {
+          "id": "analysis_04__python",
+          "frontend": "python",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 3.651
+        },
+        "current_full": {
+          "id": "analysis_04__python",
+          "frontend": "python",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 5.82
+        }
+      },
+      {
+        "id": "analysis_04__discourse",
+        "domain": "analysis",
+        "frontend": "discourse",
+        "baseline": {
+          "id": "analysis_04__discourse",
+          "frontend": "discourse",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 4.319
+        },
+        "current_full": {
+          "id": "analysis_04__discourse",
+          "frontend": "discourse",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 6.488
+        }
+      },
+      {
+        "id": "analysis_04__tex",
+        "domain": "analysis",
+        "frontend": "tex",
+        "baseline": {
+          "id": "analysis_04__tex",
+          "frontend": "tex",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 4.01
+        },
+        "current_full": {
+          "id": "analysis_04__tex",
+          "frontend": "tex",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 6.574
+        }
+      },
+      {
+        "id": "analysis_05__python",
+        "domain": "analysis",
+        "frontend": "python",
+        "baseline": {
+          "id": "analysis_05__python",
+          "frontend": "python",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 4.293
+        },
+        "current_full": {
+          "id": "analysis_05__python",
+          "frontend": "python",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 5.52
+        }
+      },
+      {
+        "id": "analysis_05__discourse",
+        "domain": "analysis",
+        "frontend": "discourse",
+        "baseline": {
+          "id": "analysis_05__discourse",
+          "frontend": "discourse",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 3.206
+        },
+        "current_full": {
+          "id": "analysis_05__discourse",
+          "frontend": "discourse",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 5.769
+        }
+      },
+      {
+        "id": "analysis_05__tex",
+        "domain": "analysis",
+        "frontend": "tex",
+        "baseline": {
+          "id": "analysis_05__tex",
+          "frontend": "tex",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 3.275
+        },
+        "current_full": {
+          "id": "analysis_05__tex",
+          "frontend": "tex",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 6.984
+        }
+      },
+      {
+        "id": "analysis_06__python",
+        "domain": "analysis",
+        "frontend": "python",
+        "baseline": {
+          "id": "analysis_06__python",
+          "frontend": "python",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 2.792
+        },
+        "current_full": {
+          "id": "analysis_06__python",
+          "frontend": "python",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 6.518
+        }
+      },
+      {
+        "id": "analysis_06__discourse",
+        "domain": "analysis",
+        "frontend": "discourse",
+        "baseline": {
+          "id": "analysis_06__discourse",
+          "frontend": "discourse",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 2.964
+        },
+        "current_full": {
+          "id": "analysis_06__discourse",
+          "frontend": "discourse",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 6.322
+        }
+      },
+      {
+        "id": "analysis_06__tex",
+        "domain": "analysis",
+        "frontend": "tex",
+        "baseline": {
+          "id": "analysis_06__tex",
+          "frontend": "tex",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 2.64
+        },
+        "current_full": {
+          "id": "analysis_06__tex",
+          "frontend": "tex",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 6.792
+        }
+      },
+      {
+        "id": "analysis_07__python",
+        "domain": "analysis",
+        "frontend": "python",
+        "baseline": {
+          "id": "analysis_07__python",
+          "frontend": "python",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 3.563
+        },
+        "current_full": {
+          "id": "analysis_07__python",
+          "frontend": "python",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 12.058
+        }
+      },
+      {
+        "id": "analysis_07__discourse",
+        "domain": "analysis",
+        "frontend": "discourse",
+        "baseline": {
+          "id": "analysis_07__discourse",
+          "frontend": "discourse",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 3.289
+        },
+        "current_full": {
+          "id": "analysis_07__discourse",
+          "frontend": "discourse",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 11.631
+        }
+      },
+      {
+        "id": "analysis_07__tex",
+        "domain": "analysis",
+        "frontend": "tex",
+        "baseline": {
+          "id": "analysis_07__tex",
+          "frontend": "tex",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 3.294
+        },
+        "current_full": {
+          "id": "analysis_07__tex",
+          "frontend": "tex",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 11.494
+        }
+      },
+      {
+        "id": "logic_01__python",
+        "domain": "logic",
+        "frontend": "python",
+        "baseline": {
+          "id": "logic_01__python",
+          "frontend": "python",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 3.139
+        },
+        "current_full": {
+          "id": "logic_01__python",
+          "frontend": "python",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 7.741
+        }
+      },
+      {
+        "id": "logic_01__discourse",
+        "domain": "logic",
+        "frontend": "discourse",
+        "baseline": {
+          "id": "logic_01__discourse",
+          "frontend": "discourse",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 2.826
+        },
+        "current_full": {
+          "id": "logic_01__discourse",
+          "frontend": "discourse",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 6.871
+        }
+      },
+      {
+        "id": "logic_02__python",
+        "domain": "logic",
+        "frontend": "python",
+        "baseline": {
+          "id": "logic_02__python",
+          "frontend": "python",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 2.605
+        },
+        "current_full": {
+          "id": "logic_02__python",
+          "frontend": "python",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 5.53
+        }
+      },
+      {
+        "id": "logic_02__discourse",
+        "domain": "logic",
+        "frontend": "discourse",
+        "baseline": {
+          "id": "logic_02__discourse",
+          "frontend": "discourse",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 2.483
+        },
+        "current_full": {
+          "id": "logic_02__discourse",
+          "frontend": "discourse",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 5.417
+        }
+      },
+      {
+        "id": "logic_03__python",
+        "domain": "logic",
+        "frontend": "python",
+        "baseline": {
+          "id": "logic_03__python",
+          "frontend": "python",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 2.762
+        },
+        "current_full": {
+          "id": "logic_03__python",
+          "frontend": "python",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 5.941
+        }
+      },
+      {
+        "id": "logic_03__discourse",
+        "domain": "logic",
+        "frontend": "discourse",
+        "baseline": {
+          "id": "logic_03__discourse",
+          "frontend": "discourse",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 2.918
+        },
+        "current_full": {
+          "id": "logic_03__discourse",
+          "frontend": "discourse",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 6.069
+        }
+      },
+      {
+        "id": "logic_04__python",
+        "domain": "logic",
+        "frontend": "python",
+        "baseline": {
+          "id": "logic_04__python",
+          "frontend": "python",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 3.164
+        },
+        "current_full": {
+          "id": "logic_04__python",
+          "frontend": "python",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 5.585
+        }
+      },
+      {
+        "id": "logic_04__discourse",
+        "domain": "logic",
+        "frontend": "discourse",
+        "baseline": {
+          "id": "logic_04__discourse",
+          "frontend": "discourse",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 2.919
+        },
+        "current_full": {
+          "id": "logic_04__discourse",
+          "frontend": "discourse",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 5.214
+        }
+      },
+      {
+        "id": "logic_05__python",
+        "domain": "logic",
+        "frontend": "python",
+        "baseline": {
+          "id": "logic_05__python",
+          "frontend": "python",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 3.441
+        },
+        "current_full": {
+          "id": "logic_05__python",
+          "frontend": "python",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 5.342
+        }
+      },
+      {
+        "id": "logic_05__discourse",
+        "domain": "logic",
+        "frontend": "discourse",
+        "baseline": {
+          "id": "logic_05__discourse",
+          "frontend": "discourse",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 2.835
+        },
+        "current_full": {
+          "id": "logic_05__discourse",
+          "frontend": "discourse",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 6.753
+        }
+      },
+      {
+        "id": "logic_06__python",
+        "domain": "logic",
+        "frontend": "python",
+        "baseline": {
+          "id": "logic_06__python",
+          "frontend": "python",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 2.033
+        },
+        "current_full": {
+          "id": "logic_06__python",
+          "frontend": "python",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 7.641
+        }
+      },
+      {
+        "id": "logic_06__discourse",
+        "domain": "logic",
+        "frontend": "discourse",
+        "baseline": {
+          "id": "logic_06__discourse",
+          "frontend": "discourse",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 1.658
+        },
+        "current_full": {
+          "id": "logic_06__discourse",
+          "frontend": "discourse",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 6.202
+        }
+      },
+      {
+        "id": "logic_07__python",
+        "domain": "logic",
+        "frontend": "python",
+        "baseline": {
+          "id": "logic_07__python",
+          "frontend": "python",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 1.908
+        },
+        "current_full": {
+          "id": "logic_07__python",
+          "frontend": "python",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 5.462
+        }
+      },
+      {
+        "id": "logic_07__discourse",
+        "domain": "logic",
+        "frontend": "discourse",
+        "baseline": {
+          "id": "logic_07__discourse",
+          "frontend": "discourse",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 1.925
+        },
+        "current_full": {
+          "id": "logic_07__discourse",
+          "frontend": "discourse",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 6.008
+        }
+      },
+      {
+        "id": "logic_08__python",
+        "domain": "logic",
+        "frontend": "python",
+        "baseline": {
+          "id": "logic_08__python",
+          "frontend": "python",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 2.104
+        },
+        "current_full": {
+          "id": "logic_08__python",
+          "frontend": "python",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 6.394
+        }
+      },
+      {
+        "id": "logic_08__discourse",
+        "domain": "logic",
+        "frontend": "discourse",
+        "baseline": {
+          "id": "logic_08__discourse",
+          "frontend": "discourse",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 1.918
+        },
+        "current_full": {
+          "id": "logic_08__discourse",
+          "frontend": "discourse",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 5.453
+        }
+      },
+      {
+        "id": "logic_10__python",
+        "domain": "logic",
+        "frontend": "python",
+        "baseline": {
+          "id": "logic_10__python",
+          "frontend": "python",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 2.003
+        },
+        "current_full": {
+          "id": "logic_10__python",
+          "frontend": "python",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 5.563
+        }
+      },
+      {
+        "id": "logic_10__discourse",
+        "domain": "logic",
+        "frontend": "discourse",
+        "baseline": {
+          "id": "logic_10__discourse",
+          "frontend": "discourse",
+          "parsed": true,
+          "status": "OPEN",
+          "proved": false,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 2.602
+        },
+        "current_full": {
+          "id": "logic_10__discourse",
+          "frontend": "discourse",
+          "parsed": true,
+          "status": "PROVED",
+          "proved": true,
+          "statement_preserved": true,
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "elapsed_s": 6.529
+        }
+      }
+    ]
+  }
+}

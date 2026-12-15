@@ -1,9 +1,0 @@
-{
-  "expected_cells": 120,
-  "present_cells": 120,
-  "missing_cells": [],
-  "api_errors": [],
-  "unclassified_failures": [],
-  "passed": true,
-  "criteria": "every (model, arm, problem) cell present; zero API errors; every nonempty artifact classified"
-}

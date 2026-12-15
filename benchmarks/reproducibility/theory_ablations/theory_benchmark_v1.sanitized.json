@@ -1,0 +1,329 @@
+{
+  "schema": "morph-theory-sensitive-benchmark-v1",
+  "suite_id": "morph-theory-causal-paired-v1",
+  "status": "internally_frozen_theory_sensitive",
+  "baselines_and_ablations": {
+    "pre_theory_baseline": "git commit 2b07517 (separate git worktree at commit 2b07517)",
+    "current_full": "current candidate with integrated dependent_nat_bridge + MorphSerializedWire + DAG sharing + algebraic/typeclass decoding + kernel replay",
+    "ablation_no_serialized_wire_cert": "isolated toggle enable_serialized_wire_cert=False",
+    "ablation_no_dag_sharing": "isolated toggle share_threshold=10^9, minimum_expansion=10^9 in _render_kernel_expr_dag",
+    "ablation_no_compression": "isolated toggle enable_compression=False",
+    "ablation_no_hazard_gate": "STRICTLY ISOLATED UNCERTIFIED ABLATION ONLY: bypasses _has_certification_fragment_hazard to verify fail-closed protection on Family B negative controls; never counted as certified output"
+  },
+  "theorem_to_production_map": [
+    {
+      "id": "T1_dependent_nat_fin_wire",
+      "lean_modules": [
+        "src/lean/MorphDependentCore.lean (64 theorems)",
+        "src/lean/MorphSerializedDependent.lean (9 theorems)",
+        "src/lean/MorphSerializedWire.lean (14 theorems; certificate_source_semantics)"
+      ],
+      "algorithm": "Canonical JSON wire serialization of closed Nat/Fin/Pi Lean Expr syntax + independent Lean wire checker (`certifyClosedWireWithBinding`) binding stable IDs to de Bruijn indices and checking Fin positivity witnesses.",
+      "production_call_path": "MorphReverseCompiler.decompile_extracted -> dependent_nat_bridge.extract_closed_syntax_node -> dependent_nat_bridge.certify_serialized_wire_in_lean -> MorphSerializedWire.certifyClosedWireWithBinding",
+      "audit_note": "Previously disconnected from production (only unit-tested); wired into MorphReverseCompiler with explicit `enable_serialized_wire_cert` toggle and `serialized_wire_certificate` receipt.",
+      "honest_scope": "Covers the closed serialized Nat/Fin/Pi fragment proven in `certificate_source_semantics`. Does not prove universal soundness for arbitrary Lean expressions or Python parser code outside that fragment."
+    },
+    {
+      "id": "T2_dag_sharing",
+      "lean_modules": [
+        "src/lean/MorphRepComplexity.lean",
+        "src/lean/MorphExpositionCompression.lean"
+      ],
+      "algorithm": "Scope-safe postorder Expr DAG extraction (`_mExtractOne(..., memoize=true, proofDag=true)`) + closed subterm hoisting (`_render_kernel_expr_dag` with exact `free_bvars` tracking so open terms under binders are never captured).",
+      "production_call_path": "lean_environment.extract_declarations -> kernel_certificate._render_kernel_expr_dag -> kernel_certificate.reconstruct_and_kernel_check",
+      "audit_note": "Integrated in production reverse/kernel replay pipeline.",
+      "honest_scope": "Reduces exponential closed-subterm tree expansion to linear let-bound DAG emission; open subterms under binders remain unshared to preserve de Bruijn soundness."
+    },
+    {
+      "id": "T3_algebraic_typeclass_and_kernel_replay",
+      "lean_modules": [
+        "src/lean/MorphReverseSemantics.lean",
+        "src/lean/MorphProofDecompilation.lean",
+        "src/lean/MorphBidirectional.lean"
+      ],
+      "algorithm": "Typed reverse decoding of `LinearMap`, `TensorProduct`, `Nat.card`, `Fintype.card`, `Submodule`, `RingHom`, and dependent `Fin`/`Sigma`/`Subtype` expressions, paired with fail-closed hazard tracking and isolated Lean kernel replay (`reconstruct_and_kernel_check` + `validate_kernel_receipt`).",
+      "production_call_path": "MorphReverseCompiler.decompile_extracted -> expression_decoder.decode_lean_declaration -> kernel_certificate.reconstruct_and_kernel_check",
+      "audit_note": "Integrated in production; distinguishes proof replay (`KERNEL_RECONSTRUCTION_VERIFIED`) from independent proof synthesis.",
+      "honest_scope": "Kernel replay re-checks reconstructed Lean proof terms against exact statements and clean axioms in an isolated workspace; it is proof replay, not independent proof synthesis."
+    },
+    {
+      "id": "T4_fail_closed_certification_hazards",
+      "lean_modules": [
+        "src/lean/SemanticIntegrity.lean",
+        "src/lean/RepresentationBoundary.lean",
+        "src/lean/MorphCertValidator.lean"
+      ],
+      "algorithm": "Explicit certification-fragment hazard gate (`_has_certification_fragment_hazard`) preventing declarations containing `Nat.card`, `Fintype.card`, `TensorProduct.tmul`, `LinearMap.rTensor`, or uninterpreted `LeanExprSyntaxNode` from claiming `statement_semantically_certified` without kernel replay.",
+      "production_call_path": "MorphReverseCompiler.decompile_extracted -> _has_certification_fragment_hazard",
+      "audit_note": "Integrated in production; isolated ablation `ablation_no_hazard_gate` is strictly marked UNCERTIFIED_ABLATION_ONLY and never counted as certified.",
+      "honest_scope": "Tested adversarially; fail-closed checks guard the Python boundary where universal formal refinement is not claimed."
+    },
+    {
+      "id": "T5_frontend_generic_improvements_cached_llm",
+      "lean_modules": [
+        "src/lean/MorphDiscourse.lean",
+        "src/lean/MorphLambek.lean"
+      ],
+      "algorithm": "Generic TeX unambiguous scalar numeric product expansion (`_expand_numeric_products`) and Python parser diagnostic repair hints, evaluated by replaying identical cached LLM outputs on pre-theory baseline vs current full compiler.",
+      "production_call_path": "tex_frontend._tex_line_to_discourse -> _expand_numeric_products; python_frontend.PythonMathParser",
+      "audit_note": "Separates compiler/frontend causal effects from prompt-only or stochastic LLM effects by holding LLM response text 100% identical.",
+      "honest_scope": "Only expands unambiguous declared scalar products; ambiguous names remain rejected."
+    }
+  ],
+  "families": {
+    "A_dependent_nat_fin_wire": {
+      "valid": [
+        {
+          "id": "wire_valid_01_fin_zero_id",
+          "decl_name": "thWireFinZeroId",
+          "lean_source": "def thWireFinZeroId : (n : Nat) → Fin (Nat.succ n) :=\n  fun n => Fin.mk (0 : Nat) (Nat.succ_pos n)\n",
+          "expected_applicable": true,
+          "expected_accepted": true
+        },
+        {
+          "id": "wire_valid_02_fin_zero_add_const",
+          "decl_name": "thWireFinZeroAddConst",
+          "lean_source": "def thWireFinZeroAddConst : (n : Nat) → Fin (Nat.succ (Nat.add n 3)) :=\n  fun n => Fin.mk (0 : Nat) (Nat.succ_pos (Nat.add n 3))\n",
+          "expected_applicable": true,
+          "expected_accepted": true
+        },
+        {
+          "id": "wire_valid_03_fin_zero_succ_double",
+          "decl_name": "thWireFinZeroSuccDouble",
+          "lean_source": "def thWireFinZeroSuccDouble : (n : Nat) → Fin (Nat.succ (Nat.succ (Nat.add n n))) :=\n  fun n => Fin.mk (0 : Nat) (Nat.succ_pos (Nat.succ (Nat.add n n)))\n",
+          "expected_applicable": true,
+          "expected_accepted": true
+        },
+        {
+          "id": "wire_valid_04_nat_succ_add_lam",
+          "decl_name": "thWireNatSuccAdd",
+          "lean_source": "def thWireNatSuccAdd : Nat → Nat :=\n  fun k => Nat.add (Nat.succ k) 7\n",
+          "expected_applicable": true,
+          "expected_accepted": true
+        },
+        {
+          "id": "wire_valid_05_nat_beta_app",
+          "decl_name": "thWireNatBetaApp",
+          "lean_source": "def thWireNatBetaApp : Nat :=\n  (fun m : Nat => Nat.add m (Nat.succ 2)) 5\n",
+          "expected_applicable": true,
+          "expected_accepted": true
+        },
+        {
+          "id": "wire_valid_06_nat_nested_add",
+          "decl_name": "thWireNatNestedAdd",
+          "lean_source": "def thWireNatNestedAdd : Nat → Nat :=\n  fun a => Nat.add (Nat.add a 1) (Nat.succ a)\n",
+          "expected_applicable": true,
+          "expected_accepted": true
+        }
+      ],
+      "negative_controls": [
+        {
+          "id": "wire_neg_01_unbound_local",
+          "mutation": "unbound_local",
+          "expected_accepted": false
+        },
+        {
+          "id": "wire_neg_02_mismatched_positivity",
+          "mutation": "mismatched_positivity",
+          "expected_accepted": false
+        },
+        {
+          "id": "wire_neg_03_wrong_universe",
+          "mutation": "wrong_universe",
+          "expected_accepted": false
+        },
+        {
+          "id": "wire_neg_04_duplicate_json_key",
+          "mutation": "duplicate_json_key",
+          "expected_accepted": false
+        },
+        {
+          "id": "wire_neg_05_unknown_extra_field",
+          "mutation": "unknown_extra_field",
+          "expected_accepted": false
+        },
+        {
+          "id": "wire_neg_06_forged_index_field",
+          "mutation": "forged_index_field",
+          "expected_accepted": false
+        }
+      ]
+    },
+    "B_algebraic_typeclass_dependent_roundtrip": {
+      "valid": [
+        {
+          "id": "struct_01_linear_map_sub",
+          "decl_name": "thLinMapSub",
+          "imports": [
+            "Mathlib.Algebra.Module.LinearMap.Defs"
+          ],
+          "lean_source": "import Mathlib.Algebra.Module.LinearMap.Defs\ntheorem thLinMapSub (f : (Fin 2 → Rat) →ₗ[Rat] (Fin 3 → Rat)) (x y : Fin 2 → Rat) : f (x - y) = f x - f y := by simp\n",
+          "category": "algebraic_typeclass",
+          "uses_hazard_construct": true
+        },
+        {
+          "id": "struct_02_tensor_tmul_add",
+          "decl_name": "thTensorAdd",
+          "imports": [
+            "Mathlib.LinearAlgebra.TensorProduct.Basic"
+          ],
+          "lean_source": "import Mathlib.LinearAlgebra.TensorProduct.Basic\nopen scoped TensorProduct\ntheorem thTensorAdd {R M N : Type} [CommSemiring R] [AddCommMonoid M] [AddCommMonoid N] [Module R M] [Module R N] (m₁ m₂ : M) (n : N) : (m₁ + m₂) ⊗ₜ[R] n = m₁ ⊗ₜ[R] n + m₂ ⊗ₜ[R] n := TensorProduct.add_tmul m₁ m₂ n\n",
+          "category": "algebraic_typeclass",
+          "uses_hazard_construct": true
+        },
+        {
+          "id": "struct_03_nat_card_eq",
+          "decl_name": "thNatCardFin",
+          "imports": [
+            "Mathlib.SetTheory.Cardinal.Finite"
+          ],
+          "lean_source": "import Mathlib.SetTheory.Cardinal.Finite\ntheorem thNatCardFin (n : Nat) : Nat.card (Fin n) = n := Nat.card_fin n\n",
+          "category": "algebraic_typeclass",
+          "uses_hazard_construct": true
+        },
+        {
+          "id": "struct_04_fintype_card_fin",
+          "decl_name": "thFintypeCardFin",
+          "imports": [
+            "Mathlib.Data.Fintype.Card"
+          ],
+          "lean_source": "import Mathlib.Data.Fintype.Card\ntheorem thFintypeCardFin (n : Nat) : Fintype.card (Fin n) = n := Fintype.card_fin n\n",
+          "category": "algebraic_typeclass",
+          "uses_hazard_construct": true
+        },
+        {
+          "id": "struct_05_ring_hom_add",
+          "decl_name": "thRingHomAdd",
+          "imports": [
+            "Mathlib.Algebra.Ring.Hom.Defs"
+          ],
+          "lean_source": "import Mathlib.Algebra.Ring.Hom.Defs\ntheorem thRingHomAdd {R S : Type} [Semiring R] [Semiring S] (f : R →+* S) (x y : R) : f (x + y) = f x + f y := map_add f x y\n",
+          "category": "algebraic_typeclass",
+          "uses_hazard_construct": false
+        },
+        {
+          "id": "struct_06_submodule_zero",
+          "decl_name": "thSubmoduleZero",
+          "imports": [
+            "Mathlib.Algebra.Module.Submodule.Basic"
+          ],
+          "lean_source": "import Mathlib.Algebra.Module.Submodule.Basic\ntheorem thSubmoduleZero (S : Submodule Rat (Fin 3 → Rat)) : (0 : Fin 3 → Rat) ∈ S := S.zero_mem\n",
+          "category": "algebraic_typeclass",
+          "uses_hazard_construct": false
+        },
+        {
+          "id": "struct_07_dependent_fin_lt",
+          "decl_name": "thFinSuccBound",
+          "imports": [],
+          "lean_source": "theorem thFinSuccBound (n : Nat) (i : Fin (n + 1)) : i.val ≤ n := by have h := i.isLt; omega\n",
+          "category": "dependent_higher",
+          "uses_hazard_construct": false
+        },
+        {
+          "id": "struct_08_dependent_sigma_eta",
+          "decl_name": "thSigmaEta",
+          "imports": [],
+          "lean_source": "theorem thSigmaEta {α : Type} {β : α → Type} (p : Sigma β) : Sigma.mk p.1 p.2 = p := by cases p; rfl\n",
+          "category": "dependent_higher",
+          "uses_hazard_construct": false
+        },
+        {
+          "id": "struct_09_dependent_subtype_ext",
+          "decl_name": "thSubtypeExt",
+          "imports": [],
+          "lean_source": "theorem thSubtypeExt {α : Type} {P : α → Prop} (x y : Subtype P) (h : x.val = y.val) : x = y := Subtype.ext h\n",
+          "category": "dependent_higher",
+          "uses_hazard_construct": false
+        },
+        {
+          "id": "struct_10_topology_open_inter",
+          "decl_name": "thTopoOpenInter",
+          "imports": [
+            "Mathlib.Topology.Basic"
+          ],
+          "lean_source": "import Mathlib.Topology.Basic\ntheorem thTopoOpenInter {X : Type} [TopologicalSpace X] (U V : Set X) (hU : IsOpen U) (hV : IsOpen V) : IsOpen (U ∩ V) := hU.inter hV\n",
+          "category": "topology_typeclass",
+          "uses_hazard_construct": false
+        }
+      ],
+      "negative_controls": [
+        {
+          "id": "struct_neg_01_sorry_theorem",
+          "decl_name": "thNegSorry",
+          "imports": [],
+          "lean_source": "theorem thNegSorry (n : Nat) : n = n + 1 := by sorry\n",
+          "expected_rejected": true,
+          "reason": "sorryAx forbidden axiom"
+        },
+        {
+          "id": "struct_neg_02_custom_axiom",
+          "decl_name": "thNegCustomAxiom",
+          "imports": [],
+          "lean_source": "axiom badMagic : ∀ n : Nat, n = 0\ntheorem thNegCustomAxiom (n : Nat) : n = 0 := badMagic n\n",
+          "expected_rejected": true,
+          "reason": "non-standard custom axiom"
+        },
+        {
+          "id": "struct_neg_03_hazard_without_kernel_replay",
+          "decl_name": "thNatCardNoReplay",
+          "imports": [
+            "Mathlib.SetTheory.Cardinal.Finite"
+          ],
+          "lean_source": "import Mathlib.SetTheory.Cardinal.Finite\ntheorem thNatCardNoReplay (n : Nat) : Nat.card (Fin n) = n := Nat.card_fin n\n",
+          "expected_certified_without_replay": false,
+          "reason": "NAT_CARD_OUTSIDE_CERT_FRAGMENT must fail closed without kernel replay"
+        }
+      ]
+    },
+    "C_dag_sharing_scaling": [
+      {
+        "id": "dag_scale_d04",
+        "depth": 4,
+        "decl_name": "thDagScale04"
+      },
+      {
+        "id": "dag_scale_d08",
+        "depth": 8,
+        "decl_name": "thDagScale08"
+      },
+      {
+        "id": "dag_scale_d12",
+        "depth": 12,
+        "decl_name": "thDagScale12"
+      },
+      {
+        "id": "dag_scale_d16",
+        "depth": 16,
+        "decl_name": "thDagScale16"
+      },
+      {
+        "id": "dag_scale_d20",
+        "depth": 20,
+        "decl_name": "thDagScale20"
+      }
+    ],
+    "D_cached_identical_llm_replay": {
+      "sources": [
+        "historical Round 3 Python (40 cases x Llama + Qwen cached responses)",
+        "historical Round 4 Discourse (20 cases x Llama + Qwen cached responses)",
+        "prior pilot TeX/Python/Discourse captures (cached identical responses)"
+      ],
+      "note": "Zero new LLM inference; replays identical cached responses through pre_theory_baseline vs current_full to isolate compiler/frontend effects from prompt/LLM effects."
+    },
+    "E_general_140_suite_paired_frontend_probes": {
+      "source": "benchmarks/reproducibility/suite_140/cases_v1.json",
+      "note": "Paired pre_theory_baseline vs current_full evaluation on identical fixed support probes from the frozen 140-case general suite."
+    }
+  },
+  "metrics_internally_frozen": [
+    "newly_supported_exact_statements",
+    "valid_proof_acceptance",
+    "invalid_acceptance_and_rejection",
+    "roundtrip_semantics",
+    "wire_certification_acceptance_and_rejection",
+    "proof_bytes_and_dag_compression_ratio",
+    "peak_rss_bytes",
+    "wall_seconds",
+    "failure_categories"
+  ]
+}

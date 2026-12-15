@@ -1,4 +1,0 @@
-```python
-def t25_thm(x: Int) -> Prop:
-    return exists(y, Int, x + y == 0)
-```

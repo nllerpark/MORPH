@@ -1,0 +1,2090 @@
+{
+  "schema": "morph-benchmark-cases-v1",
+  "suite_id": "morph-expanded-140-v1",
+  "status": "externally_sourced_unestablished_independence",
+  "provenance": {
+    "status": "externally_sourced_unestablished_independence",
+    "construction": "New Lean statements were authored around topic families in external mathematics texts and course notes. These are topical sources; the rows are not quotations or copied exercises. Reference proof witnesses stay outside model prompts.",
+    "independence": "Source selection does not use internal MORPH fixtures or scores. Independence from model training, commonly known mathematical identities, and prior development examples with related ideas is unestablished. Do not call this a held-out evaluation.",
+    "reference_proof_check": "140/140 kernel-verified in pinned Lean 4.35.0 + Mathlib 56a00585 with zero sorry/errors/warnings; proofs excluded from model prompts.",
+    "sources": {
+      "arithmetic": {
+        "title": "Abhinav Kumar, Theory of Numbers, MIT OCW",
+        "url": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+        "scope": "Lectures 1–4 on divisibility, Diophantine equations, GCD, primes and congruences."
+      },
+      "algebra": {
+        "title": "Thomas W. Judson, Abstract Algebra: Theory and Applications",
+        "url": "https://twjudson.github.io/aata.html",
+        "scope": "Groups, rings, integral domains, fields and homomorphisms."
+      },
+      "linear_algebra": {
+        "title": "Jim Hefferon, Linear Algebra",
+        "url": "https://hefferon.net/linearalgebra/",
+        "scope": "Vector spaces, linear maps, matrix operations and determinants."
+      },
+      "analysis": {
+        "title": "Casey Rodriguez, Real Analysis, MIT OCW",
+        "url": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+        "scope": "Real inequalities and absolute values, sequences, metric notions and continuity."
+      },
+      "logic": {
+        "title": "forall x: Calgary, Open Logic Project",
+        "url": "https://forallx.openlogicproject.org/html/",
+        "scope": "Natural deduction for truth-functional and first-order logic with identity."
+      },
+      "topology": {
+        "title": "James Munkres, Introduction to Topology, MIT OCW",
+        "url": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/pages/lecture-notes/",
+        "scope": "Open and closed sets, closure, continuous maps, Hausdorff spaces and compactness."
+      },
+      "dependent_higher": {
+        "title": "The Univalent Foundations Program, Homotopy Type Theory",
+        "url": "https://homotopytypetheory.org/book/",
+        "scope": "Chapter 1 on dependent functions, dependent pairs and inductive data. The suite uses Lean's standard foundations."
+      }
+    }
+  },
+  "controls": [
+    {
+      "case_id": "analysis_01",
+      "arm": "direct_lean",
+      "source": "import Mathlib.Data.Real.Basic\nimport Mathlib.Tactic.Positivity\ntheorem exp_analysis_01 : ∀ x : ℝ, 0 ≤ (x-3)^2 := by intro x; positivity"
+    },
+    {
+      "case_id": "analysis_01",
+      "arm": "search_assisted_lean",
+      "source": "import Mathlib.Data.Real.Basic\nimport Mathlib.Tactic.Positivity\ntheorem exp_analysis_01 : ∀ x : ℝ, 0 ≤ (x-3)^2 := by intro x; positivity"
+    },
+    {
+      "case_id": "analysis_01",
+      "arm": "morph_python",
+      "source": "def exp_analysis_01(x: Real) -> Prop:\n    h = have(0 <= (x - 3) ** 2)\n    return h\n"
+    },
+    {
+      "case_id": "analysis_01",
+      "arm": "morph_discourse",
+      "source": "Theorem exp_analysis_01:\nLet x in Real.\nGoal: 0 <= (x - 3)^2.\nHave h: 0 <= (x - 3)^2.\nQED.\n"
+    },
+    {
+      "case_id": "analysis_01",
+      "arm": "morph_tex",
+      "source": "\\begin{theorem}[exp_analysis_01]\n\\forall x \\in \\mathbb{R}, 0 \\le (x - 3)^2\n\\end{theorem}\n\\begin{proof}\nHave h: 0 <= (x - 3)^2.\nQED.\n\\end{proof}\n"
+    }
+  ],
+  "cases": [
+    {
+      "id": "arithmetic_01",
+      "domain": "arithmetic",
+      "topic": "divisibility",
+      "name": "exp_arithmetic_01",
+      "title": "arithmetic 01 (divisibility)",
+      "problem": "Prove the following arithmetic proposition about divisibility.",
+      "expected_type": "∀ n : Nat, 9 ∣ 27 * n",
+      "checker_imports": [],
+      "retrieval": "Use Lean/Mathlib divisibility definitions (`Dvd.dvd`, `dvd_add`, `Nat.dvd_of_mod_eq_zero`) or `decide`/`ring`.",
+      "support_probes": {}
+    },
+    {
+      "id": "arithmetic_02",
+      "domain": "arithmetic",
+      "topic": "divisibility",
+      "name": "exp_arithmetic_02",
+      "title": "arithmetic 02 (divisibility)",
+      "problem": "Prove the following arithmetic proposition about divisibility.",
+      "expected_type": "∀ n : Nat, 5 ∣ n → 5 ∣ 2*n+15",
+      "checker_imports": [],
+      "retrieval": "Use Lean/Mathlib divisibility definitions (`Dvd.dvd`, `dvd_add`, `Nat.dvd_of_mod_eq_zero`) or `decide`/`ring`.",
+      "support_probes": {}
+    },
+    {
+      "id": "arithmetic_03",
+      "domain": "arithmetic",
+      "topic": "divisibility",
+      "name": "exp_arithmetic_03",
+      "title": "arithmetic 03 (divisibility)",
+      "problem": "Prove the following arithmetic proposition about divisibility.",
+      "expected_type": "∀ a b : Nat, 7 ∣ a → 7 ∣ b → 7 ∣ a+b",
+      "checker_imports": [],
+      "retrieval": "Use Lean/Mathlib divisibility definitions (`Dvd.dvd`, `dvd_add`, `Nat.dvd_of_mod_eq_zero`) or `decide`/`ring`.",
+      "support_probes": {}
+    },
+    {
+      "id": "arithmetic_04",
+      "domain": "arithmetic",
+      "topic": "divisibility",
+      "name": "exp_arithmetic_04",
+      "title": "arithmetic 04 (divisibility)",
+      "problem": "Prove the following arithmetic proposition about divisibility.",
+      "expected_type": "¬ (12 : Nat) ∣ 50",
+      "checker_imports": [],
+      "retrieval": "Use Lean/Mathlib divisibility definitions (`Dvd.dvd`, `dvd_add`, `Nat.dvd_of_mod_eq_zero`) or `decide`/`ring`.",
+      "support_probes": {}
+    },
+    {
+      "id": "arithmetic_05",
+      "domain": "arithmetic",
+      "topic": "congruence",
+      "name": "exp_arithmetic_05",
+      "title": "arithmetic 05 (congruence)",
+      "problem": "Prove the following arithmetic proposition about congruence.",
+      "expected_type": "∀ n : Nat, (n + 18) % 6 = n % 6",
+      "checker_imports": [],
+      "retrieval": "Use modular arithmetic lemmas (`Nat.mod_lt`, `Int.add_emod`) or linear integer/natural arithmetic (`omega`).",
+      "support_probes": {}
+    },
+    {
+      "id": "arithmetic_06",
+      "domain": "arithmetic",
+      "topic": "congruence",
+      "name": "exp_arithmetic_06",
+      "title": "arithmetic 06 (congruence)",
+      "problem": "Prove the following arithmetic proposition about congruence.",
+      "expected_type": "∀ n : Nat, (7*n+4) % 7 = 4",
+      "checker_imports": [],
+      "retrieval": "Use modular arithmetic lemmas (`Nat.mod_lt`, `Int.add_emod`) or linear integer/natural arithmetic (`omega`).",
+      "support_probes": {}
+    },
+    {
+      "id": "arithmetic_07",
+      "domain": "arithmetic",
+      "topic": "congruence",
+      "name": "exp_arithmetic_07",
+      "title": "arithmetic 07 (congruence)",
+      "problem": "Prove the following arithmetic proposition about congruence.",
+      "expected_type": "∀ n : Int, (n+35) % 5 = n % 5",
+      "checker_imports": [],
+      "retrieval": "Use modular arithmetic lemmas (`Nat.mod_lt`, `Int.add_emod`) or linear integer/natural arithmetic (`omega`).",
+      "support_probes": {}
+    },
+    {
+      "id": "arithmetic_08",
+      "domain": "arithmetic",
+      "topic": "congruence",
+      "name": "exp_arithmetic_08",
+      "title": "arithmetic 08 (congruence)",
+      "problem": "Prove the following arithmetic proposition about congruence.",
+      "expected_type": "∀ n : Nat, n % 9 < 9",
+      "checker_imports": [],
+      "retrieval": "Use modular arithmetic lemmas (`Nat.mod_lt`, `Int.add_emod`) or linear integer/natural arithmetic (`omega`).",
+      "support_probes": {}
+    },
+    {
+      "id": "arithmetic_09",
+      "domain": "arithmetic",
+      "topic": "divisibility",
+      "name": "exp_arithmetic_09",
+      "title": "arithmetic 09 (divisibility)",
+      "problem": "Prove the following arithmetic proposition about divisibility.",
+      "expected_type": "∀ n : Nat, n % 4 = 0 → 4 ∣ n",
+      "checker_imports": [],
+      "retrieval": "Use Lean/Mathlib divisibility definitions (`Dvd.dvd`, `dvd_add`, `Nat.dvd_of_mod_eq_zero`) or `decide`/`ring`.",
+      "support_probes": {}
+    },
+    {
+      "id": "arithmetic_10",
+      "domain": "arithmetic",
+      "topic": "gcd",
+      "name": "exp_arithmetic_10",
+      "title": "arithmetic 10 (gcd)",
+      "problem": "Prove the following arithmetic proposition about gcd.",
+      "expected_type": "Nat.gcd 84 126 = 42",
+      "checker_imports": [],
+      "retrieval": "Use `Nat.gcd` / `Nat.Coprime` definitions and decidable arithmetic.",
+      "support_probes": {}
+    },
+    {
+      "id": "arithmetic_11",
+      "domain": "arithmetic",
+      "topic": "gcd",
+      "name": "exp_arithmetic_11",
+      "title": "arithmetic 11 (gcd)",
+      "problem": "Prove the following arithmetic proposition about gcd.",
+      "expected_type": "Nat.Coprime 35 64",
+      "checker_imports": [
+        "Mathlib.Data.Nat.GCD.Basic"
+      ],
+      "retrieval": "Use `Nat.gcd` / `Nat.Coprime` definitions and decidable arithmetic.",
+      "support_probes": {}
+    },
+    {
+      "id": "arithmetic_12",
+      "domain": "arithmetic",
+      "topic": "primes",
+      "name": "exp_arithmetic_12",
+      "title": "arithmetic 12 (primes)",
+      "problem": "Prove the following arithmetic proposition about primes.",
+      "expected_type": "Nat.Prime 113",
+      "checker_imports": [
+        "Mathlib.Data.Nat.Prime.Basic"
+      ],
+      "retrieval": "Use `Mathlib.Data.Nat.Prime.Basic` (`Nat.Prime`) and decidable evaluation.",
+      "support_probes": {}
+    },
+    {
+      "id": "arithmetic_13",
+      "domain": "arithmetic",
+      "topic": "primes",
+      "name": "exp_arithmetic_13",
+      "title": "arithmetic 13 (primes)",
+      "problem": "Prove the following arithmetic proposition about primes.",
+      "expected_type": "¬ Nat.Prime 143",
+      "checker_imports": [
+        "Mathlib.Data.Nat.Prime.Basic"
+      ],
+      "retrieval": "Use `Mathlib.Data.Nat.Prime.Basic` (`Nat.Prime`) and decidable evaluation.",
+      "support_probes": {}
+    },
+    {
+      "id": "arithmetic_14",
+      "domain": "arithmetic",
+      "topic": "integer-order",
+      "name": "exp_arithmetic_14",
+      "title": "arithmetic 14 (integer-order)",
+      "problem": "Prove the following arithmetic proposition about integer order.",
+      "expected_type": "∀ k : Int, 4*k - 7 < 4*k + 9",
+      "checker_imports": [],
+      "retrieval": "Use linear integer/natural arithmetic (`omega` or `linarith`).",
+      "support_probes": {
+        "python": "def exp_arithmetic_14(k: Int) -> Prop:\n    h = have(4 * k - 7 < 4 * k + 9)\n    return h\n",
+        "discourse": "Theorem exp_arithmetic_14:\nLet k in Int.\nGoal: 4*k - 7 < 4*k + 9.\nHave h: 4*k - 7 < 4*k + 9.\nQED.\n",
+        "tex": "\\begin{theorem}[exp_arithmetic_14]\n\\forall k \\in \\mathbb{Z}, 4k - 7 < 4k + 9\n\\end{theorem}\n\\begin{proof}\nHave h: 4*k - 7 < 4*k + 9.\nQED.\n\\end{proof}\n"
+      },
+      "statement_source": "\\forall k \\in \\mathbb{Z}, 4k - 7 < 4k + 9"
+    },
+    {
+      "id": "arithmetic_15",
+      "domain": "arithmetic",
+      "topic": "integer-order",
+      "name": "exp_arithmetic_15",
+      "title": "arithmetic 15 (integer-order)",
+      "problem": "Prove the following arithmetic proposition about integer order.",
+      "expected_type": "∀ a b : Int, a+3 ≤ b → 3*a+8 ≤ 3*b",
+      "checker_imports": [],
+      "retrieval": "Use linear integer/natural arithmetic (`omega` or `linarith`).",
+      "support_probes": {
+        "python": "def exp_arithmetic_15(a: Int, b: Int) -> Prop:\n    h1 = assume(a + 3 <= b)\n    h2 = have(3 * a + 8 <= 3 * b, using=[h1])\n    return h2\n",
+        "discourse": "Theorem exp_arithmetic_15:\nLet a, b in Int.\nAssume h1: a + 3 <= b.\nGoal: 3*a + 8 <= 3*b.\nSince h1, h2: 3*a + 8 <= 3*b.\nQED.\n",
+        "tex": "\\begin{theorem}[exp_arithmetic_15]\n\\forall a, b \\in \\mathbb{Z}, a + 3 \\le b \\to 3a + 8 \\le 3b\n\\end{theorem}\n\\begin{proof}\nHave h2: 3*a + 8 <= 3*b.\nQED.\n\\end{proof}\n"
+      },
+      "statement_source": "\\forall a, b \\in \\mathbb{Z}, a + 3 \\le b \\to 3a + 8 \\le 3b"
+    },
+    {
+      "id": "arithmetic_16",
+      "domain": "arithmetic",
+      "topic": "integer-order",
+      "name": "exp_arithmetic_16",
+      "title": "arithmetic 16 (integer-order)",
+      "problem": "Prove the following arithmetic proposition about integer order.",
+      "expected_type": "∀ a b : Nat, 2*a ≤ 2*b + 1 → a ≤ b",
+      "checker_imports": [],
+      "retrieval": "Use linear integer/natural arithmetic (`omega` or `linarith`).",
+      "support_probes": {
+        "python": "def exp_arithmetic_16(a: Nat, b: Nat) -> Prop:\n    h1 = assume(2 * a <= 2 * b + 1)\n    h2 = have(a <= b, using=[h1])\n    return h2\n",
+        "discourse": "Theorem exp_arithmetic_16:\nLet a, b in Nat.\nAssume h1: 2*a <= 2*b + 1.\nGoal: a <= b.\nSince h1, h2: a <= b.\nQED.\n",
+        "tex": "\\begin{theorem}[exp_arithmetic_16]\n\\forall a, b \\in \\mathbb{N}, 2a \\le 2b + 1 \\to a \\le b\n\\end{theorem}\n\\begin{proof}\nHave h2: a <= b.\nQED.\n\\end{proof}\n"
+      },
+      "statement_source": "\\forall a, b \\in \\mathbb{N}, 2a \\le 2b + 1 \\to a \\le b"
+    },
+    {
+      "id": "arithmetic_17",
+      "domain": "arithmetic",
+      "topic": "diophantine",
+      "name": "exp_arithmetic_17",
+      "title": "arithmetic 17 (diophantine)",
+      "problem": "Prove the following arithmetic proposition about diophantine.",
+      "expected_type": "∀ n : Int, ∃ k : Int, 7*k + 4 = 7*n - 10",
+      "checker_imports": [],
+      "retrieval": "Construct an explicit witness and discharge the arithmetic side condition with `omega`.",
+      "support_probes": {}
+    },
+    {
+      "id": "arithmetic_18",
+      "domain": "arithmetic",
+      "topic": "diophantine",
+      "name": "exp_arithmetic_18",
+      "title": "arithmetic 18 (diophantine)",
+      "problem": "Prove the following arithmetic proposition about diophantine.",
+      "expected_type": "∀ n : Nat, ∃ a b : Nat, n = 3*a+b ∧ b < 3",
+      "checker_imports": [],
+      "retrieval": "Construct an explicit witness and discharge the arithmetic side condition with `omega`.",
+      "support_probes": {}
+    },
+    {
+      "id": "arithmetic_19",
+      "domain": "arithmetic",
+      "topic": "parity",
+      "name": "exp_arithmetic_19",
+      "title": "arithmetic 19 (parity)",
+      "problem": "Prove the following arithmetic proposition about parity.",
+      "expected_type": "∀ n : Int, (2*n+7) % 2 = 1",
+      "checker_imports": [],
+      "retrieval": "Use modular arithmetic (`omega`).",
+      "support_probes": {}
+    },
+    {
+      "id": "arithmetic_20",
+      "domain": "arithmetic",
+      "topic": "cancellation",
+      "name": "exp_arithmetic_20",
+      "title": "arithmetic 20 (cancellation)",
+      "problem": "Prove the following arithmetic proposition about cancellation.",
+      "expected_type": "∀ m n : Nat, m + 11 = n + 11 → m = n",
+      "checker_imports": [],
+      "retrieval": "Use additive cancellation (`Nat.add_right_cancel` or `omega`).",
+      "support_probes": {
+        "python": "def exp_arithmetic_20(m: Nat, n: Nat) -> Prop:\n    h1 = assume(m + 11 == n + 11)\n    h2 = have(m == n, using=[h1])\n    return h2\n",
+        "discourse": "Theorem exp_arithmetic_20:\nLet m, n in Nat.\nAssume h1: m + 11 = n + 11.\nGoal: m = n.\nSince h1, h2: m = n.\nQED.\n",
+        "tex": "\\begin{theorem}[exp_arithmetic_20]\n\\forall m, n \\in \\mathbb{N}, m + 11 = n + 11 \\to m = n\n\\end{theorem}\n\\begin{proof}\nHave h2: m = n.\nQED.\n\\end{proof}\n"
+      },
+      "statement_source": "\\forall m, n \\in \\mathbb{N}, m + 11 = n + 11 \\to m = n"
+    },
+    {
+      "id": "algebra_01",
+      "domain": "algebra",
+      "topic": "semiring",
+      "name": "exp_algebra_01",
+      "title": "algebra 01 (semiring)",
+      "problem": "Prove the following algebra proposition about semiring.",
+      "expected_type": "∀ {R : Type} [Semiring R] (x y z : R), x*(y+z+1) = x*y+x*z+x",
+      "checker_imports": [
+        "Mathlib.Algebra.Ring.Hom.Defs",
+        "Mathlib.Algebra.Group.Defs"
+      ],
+      "retrieval": "Use `Mathlib.Algebra.Ring.Defs` distributivity and multiplicative identity lemmas (`mul_add`, `add_mul`, `mul_one`).",
+      "support_probes": {}
+    },
+    {
+      "id": "algebra_02",
+      "domain": "algebra",
+      "topic": "semiring",
+      "name": "exp_algebra_02",
+      "title": "algebra 02 (semiring)",
+      "problem": "Prove the following algebra proposition about semiring.",
+      "expected_type": "∀ {R : Type} [Semiring R] (x y z : R), (x+y+1)*z = x*z+y*z+z",
+      "checker_imports": [
+        "Mathlib.Algebra.Ring.Hom.Defs",
+        "Mathlib.Algebra.Group.Defs"
+      ],
+      "retrieval": "Use `Mathlib.Algebra.Ring.Defs` distributivity and multiplicative identity lemmas (`mul_add`, `add_mul`, `mul_one`).",
+      "support_probes": {}
+    },
+    {
+      "id": "algebra_03",
+      "domain": "algebra",
+      "topic": "polynomials",
+      "name": "exp_algebra_03",
+      "title": "algebra 03 (polynomials)",
+      "problem": "Prove the following algebra proposition about polynomials.",
+      "expected_type": "∀ {R : Type} [CommRing R] (x y : R), (x+y)^2 - (x-y)^2 = 4*x*y",
+      "checker_imports": [
+        "Mathlib.Algebra.Ring.Hom.Defs",
+        "Mathlib.Algebra.Group.Defs"
+      ],
+      "retrieval": "Use commutative ring normalization (`ring` in `Mathlib.Tactic.Ring`).",
+      "support_probes": {}
+    },
+    {
+      "id": "algebra_04",
+      "domain": "algebra",
+      "topic": "polynomials",
+      "name": "exp_algebra_04",
+      "title": "algebra 04 (polynomials)",
+      "problem": "Prove the following algebra proposition about polynomials.",
+      "expected_type": "∀ {R : Type} [CommRing R] (x : R), (x+2)*(x-2) + 4 = x^2",
+      "checker_imports": [
+        "Mathlib.Algebra.Ring.Hom.Defs",
+        "Mathlib.Algebra.Group.Defs"
+      ],
+      "retrieval": "Use commutative ring normalization (`ring` in `Mathlib.Tactic.Ring`).",
+      "support_probes": {}
+    },
+    {
+      "id": "algebra_05",
+      "domain": "algebra",
+      "topic": "polynomials",
+      "name": "exp_algebra_05",
+      "title": "algebra 05 (polynomials)",
+      "problem": "Prove the following algebra proposition about polynomials.",
+      "expected_type": "∀ {R : Type} [CommRing R] (x y z : R), x*(y-z)+x*z=x*y",
+      "checker_imports": [
+        "Mathlib.Algebra.Ring.Hom.Defs",
+        "Mathlib.Algebra.Group.Defs"
+      ],
+      "retrieval": "Use commutative ring normalization (`ring` in `Mathlib.Tactic.Ring`).",
+      "support_probes": {}
+    },
+    {
+      "id": "algebra_06",
+      "domain": "algebra",
+      "topic": "polynomials",
+      "name": "exp_algebra_06",
+      "title": "algebra 06 (polynomials)",
+      "problem": "Prove the following algebra proposition about polynomials.",
+      "expected_type": "∀ {R : Type} [CommRing R] (x y : R), (x+2*y)^2 = x^2 + 4*x*y + 4*y^2",
+      "checker_imports": [
+        "Mathlib.Algebra.Ring.Hom.Defs",
+        "Mathlib.Algebra.Group.Defs"
+      ],
+      "retrieval": "Use commutative ring normalization (`ring` in `Mathlib.Tactic.Ring`).",
+      "support_probes": {}
+    },
+    {
+      "id": "algebra_07",
+      "domain": "algebra",
+      "topic": "polynomials",
+      "name": "exp_algebra_07",
+      "title": "algebra 07 (polynomials)",
+      "problem": "Prove the following algebra proposition about polynomials.",
+      "expected_type": "∀ x : Int, (x+3)^2 - (x+1)^2 = 4*x+8",
+      "checker_imports": [],
+      "retrieval": "Use commutative ring normalization (`ring` in `Mathlib.Tactic.Ring`).",
+      "support_probes": {
+        "python": "def exp_algebra_07(x: Int) -> Prop:\n    h = have((x + 3) ** 2 - (x + 1) ** 2 == 4 * x + 8, by='ring')\n    return h\n",
+        "discourse": "Theorem exp_algebra_07:\nLet x in Int.\nGoal: (x + 3)^2 - (x + 1)^2 = 4*x + 8.\nHave h: (x + 3)^2 - (x + 1)^2 = 4*x + 8.\nQED.\n",
+        "tex": "\\begin{theorem}[exp_algebra_07]\n\\forall x \\in \\mathbb{Z}, (x + 3)^2 - (x + 1)^2 = 4x + 8\n\\end{theorem}\n\\begin{proof}\nHave h: (x + 3)^2 - (x + 1)^2 = 4*x + 8.\nQED.\n\\end{proof}\n"
+      },
+      "statement_source": "\\forall x \\in \\mathbb{Z}, (x + 3)^2 - (x + 1)^2 = 4x + 8"
+    },
+    {
+      "id": "algebra_08",
+      "domain": "algebra",
+      "topic": "polynomials",
+      "name": "exp_algebra_08",
+      "title": "algebra 08 (polynomials)",
+      "problem": "Prove the following algebra proposition about polynomials.",
+      "expected_type": "∀ a b : Rat, (a+2*b)*(a-b) = a^2 + a*b - 2*b^2",
+      "checker_imports": [
+        "Mathlib.Data.Rat.Init"
+      ],
+      "retrieval": "Use commutative ring normalization (`ring` in `Mathlib.Tactic.Ring`).",
+      "support_probes": {
+        "python": "def exp_algebra_08(a: Rat, b: Rat) -> Prop:\n    h = have((a + 2 * b) * (a - b) == a ** 2 + a * b - 2 * b ** 2, by='ring')\n    return h\n",
+        "discourse": "Theorem exp_algebra_08:\nLet a, b in Rat.\nGoal: (a + 2*b)*(a - b) = a^2 + a*b - 2*b^2.\nHave h: (a + 2*b)*(a - b) = a^2 + a*b - 2*b^2.\nQED.\n",
+        "tex": "\\begin{theorem}[exp_algebra_08]\n\\forall a, b \\in \\mathbb{Q}, (a + 2b)(a - b) = a^2 + ab - 2b^2\n\\end{theorem}\n\\begin{proof}\nHave h: (a + 2*b)*(a - b) = a^2 + a*b - 2*b^2.\nQED.\n\\end{proof}\n"
+      },
+      "statement_source": "\\forall a, b \\in \\mathbb{Q}, (a + 2b)(a - b) = a^2 + ab - 2b^2"
+    },
+    {
+      "id": "algebra_09",
+      "domain": "algebra",
+      "topic": "polynomials",
+      "name": "exp_algebra_09",
+      "title": "algebra 09 (polynomials)",
+      "problem": "Prove the following algebra proposition about polynomials.",
+      "expected_type": "∀ x y : Int, (x+y)*(x^2-x*y+y^2) = x^3+y^3",
+      "checker_imports": [],
+      "retrieval": "Use commutative ring normalization (`ring` in `Mathlib.Tactic.Ring`).",
+      "support_probes": {
+        "python": "def exp_algebra_09(x: Int, y: Int) -> Prop:\n    h = have((x + y) * (x ** 2 - x * y + y ** 2) == x ** 3 + y ** 3, by='ring')\n    return h\n",
+        "discourse": "Theorem exp_algebra_09:\nLet x, y in Int.\nGoal: (x + y)*(x^2 - x*y + y^2) = x^3 + y^3.\nHave h: (x + y)*(x^2 - x*y + y^2) = x^3 + y^3.\nQED.\n",
+        "tex": "\\begin{theorem}[exp_algebra_09]\n\\forall x, y \\in \\mathbb{Z}, (x + y)(x^2 - xy + y^2) = x^3 + y^3\n\\end{theorem}\n\\begin{proof}\nHave h: (x + y)*(x^2 - x*y + y^2) = x^3 + y^3.\nQED.\n\\end{proof}\n"
+      },
+      "statement_source": "\\forall x, y \\in \\mathbb{Z}, (x + y)(x^2 - xy + y^2) = x^3 + y^3"
+    },
+    {
+      "id": "algebra_10",
+      "domain": "algebra",
+      "topic": "polynomials",
+      "name": "exp_algebra_10",
+      "title": "algebra 10 (polynomials)",
+      "problem": "Prove the following algebra proposition about polynomials.",
+      "expected_type": "∀ x y : Rat, (x-y)^2 + 4*x*y = (x+y)^2",
+      "checker_imports": [
+        "Mathlib.Data.Rat.Init"
+      ],
+      "retrieval": "Use commutative ring normalization (`ring` in `Mathlib.Tactic.Ring`).",
+      "support_probes": {
+        "python": "def exp_algebra_10(x: Rat, y: Rat) -> Prop:\n    h = have((x - y) ** 2 + 4 * x * y == (x + y) ** 2, by='ring')\n    return h\n",
+        "tex": "\\begin{theorem}[exp_algebra_10]\n\\forall x, y \\in \\mathbb{Q}, (x - y)^2 + 4xy = (x + y)^2\n\\end{theorem}\n\\begin{proof}\nHave h: (x - y)^2 + 4*x*y = (x + y)^2.\nQED.\n\\end{proof}\n"
+      },
+      "statement_source": "\\forall x, y \\in \\mathbb{Q}, (x - y)^2 + 4xy = (x + y)^2"
+    },
+    {
+      "id": "algebra_11",
+      "domain": "algebra",
+      "topic": "inverse",
+      "name": "exp_algebra_11",
+      "title": "algebra 11 (inverse)",
+      "problem": "Prove the following algebra proposition about inverse.",
+      "expected_type": "∀ {G : Type} [Group G] (x y : G), x⁻¹ * (x*y)=y",
+      "checker_imports": [
+        "Mathlib.Algebra.Ring.Hom.Defs",
+        "Mathlib.Algebra.Group.Defs"
+      ],
+      "retrieval": "Use `Mathlib.Algebra.Group.Defs` group cancellation/inverse lemmas or `group` (`Mathlib.Tactic.Group`).",
+      "support_probes": {}
+    },
+    {
+      "id": "algebra_12",
+      "domain": "algebra",
+      "topic": "inverse",
+      "name": "exp_algebra_12",
+      "title": "algebra 12 (inverse)",
+      "problem": "Prove the following algebra proposition about inverse.",
+      "expected_type": "∀ {G : Type} [Group G] (x y : G), (x*y)*y⁻¹=x",
+      "checker_imports": [
+        "Mathlib.Algebra.Ring.Hom.Defs",
+        "Mathlib.Algebra.Group.Defs"
+      ],
+      "retrieval": "Use `Mathlib.Algebra.Group.Defs` group cancellation/inverse lemmas or `group` (`Mathlib.Tactic.Group`).",
+      "support_probes": {}
+    },
+    {
+      "id": "algebra_13",
+      "domain": "algebra",
+      "topic": "inverse",
+      "name": "exp_algebra_13",
+      "title": "algebra 13 (inverse)",
+      "problem": "Prove the following algebra proposition about inverse.",
+      "expected_type": "∀ {G : Type} [Group G] (x y : G), (x*y)⁻¹ * x = y⁻¹",
+      "checker_imports": [
+        "Mathlib.Algebra.Ring.Hom.Defs",
+        "Mathlib.Algebra.Group.Defs"
+      ],
+      "retrieval": "Use `Mathlib.Algebra.Group.Defs` group cancellation/inverse lemmas or `group` (`Mathlib.Tactic.Group`).",
+      "support_probes": {}
+    },
+    {
+      "id": "algebra_14",
+      "domain": "algebra",
+      "topic": "inverse",
+      "name": "exp_algebra_14",
+      "title": "algebra 14 (inverse)",
+      "problem": "Prove the following algebra proposition about inverse.",
+      "expected_type": "∀ {G : Type} [Group G] (x y z : G), x⁻¹*(x*y)*z = y*z",
+      "checker_imports": [
+        "Mathlib.Algebra.Ring.Hom.Defs",
+        "Mathlib.Algebra.Group.Defs"
+      ],
+      "retrieval": "Use `Mathlib.Algebra.Group.Defs` group cancellation/inverse lemmas or `group` (`Mathlib.Tactic.Group`).",
+      "support_probes": {}
+    },
+    {
+      "id": "algebra_15",
+      "domain": "algebra",
+      "topic": "inverse",
+      "name": "exp_algebra_15",
+      "title": "algebra 15 (inverse)",
+      "problem": "Prove the following algebra proposition about inverse.",
+      "expected_type": "∀ {G : Type} [Group G] (x y : G), (x*y)*(y⁻¹*x⁻¹)=1",
+      "checker_imports": [
+        "Mathlib.Algebra.Ring.Hom.Defs",
+        "Mathlib.Algebra.Group.Defs"
+      ],
+      "retrieval": "Use `Mathlib.Algebra.Group.Defs` group cancellation/inverse lemmas or `group` (`Mathlib.Tactic.Group`).",
+      "support_probes": {}
+    },
+    {
+      "id": "algebra_16",
+      "domain": "algebra",
+      "topic": "fields",
+      "name": "exp_algebra_16",
+      "title": "algebra 16 (fields)",
+      "problem": "Prove the following algebra proposition about fields.",
+      "expected_type": "∀ a b : Rat, a≠0 → b/a*a+b=2*b",
+      "checker_imports": [
+        "Mathlib.Data.Rat.Init"
+      ],
+      "retrieval": "Use rational field simplification (`field_simp`, `ring` in `Mathlib.Tactic.FieldSimp`).",
+      "support_probes": {}
+    },
+    {
+      "id": "algebra_17",
+      "domain": "algebra",
+      "topic": "fields",
+      "name": "exp_algebra_17",
+      "title": "algebra 17 (fields)",
+      "problem": "Prove the following algebra proposition about fields.",
+      "expected_type": "∀ a : Rat, a≠0 → (a+1)/a=1+1/a",
+      "checker_imports": [
+        "Mathlib.Data.Rat.Init"
+      ],
+      "retrieval": "Use rational field simplification (`field_simp`, `ring` in `Mathlib.Tactic.FieldSimp`).",
+      "support_probes": {}
+    },
+    {
+      "id": "algebra_18",
+      "domain": "algebra",
+      "topic": "fields",
+      "name": "exp_algebra_18",
+      "title": "algebra 18 (fields)",
+      "problem": "Prove the following algebra proposition about fields.",
+      "expected_type": "∀ a : Rat, a≠0 → a^2/a=a",
+      "checker_imports": [
+        "Mathlib.Data.Rat.Init"
+      ],
+      "retrieval": "Use rational field simplification (`field_simp`, `ring` in `Mathlib.Tactic.FieldSimp`).",
+      "support_probes": {}
+    },
+    {
+      "id": "algebra_19",
+      "domain": "algebra",
+      "topic": "ring-maps",
+      "name": "exp_algebra_19",
+      "title": "algebra 19 (ring-maps)",
+      "problem": "Prove the following algebra proposition about ring maps.",
+      "expected_type": "∀ {R S : Type} [Semiring R] [Semiring S] (f : R →+* S) (x y : R), f (x*y+x)=f x*f y+f x",
+      "checker_imports": [
+        "Mathlib.Algebra.Ring.Hom.Defs",
+        "Mathlib.Algebra.Group.Defs"
+      ],
+      "retrieval": "Use ring homomorphism simplification (`map_add`, `map_mul`, `map_pow`, `map_one` via `simp`).",
+      "support_probes": {}
+    },
+    {
+      "id": "algebra_20",
+      "domain": "algebra",
+      "topic": "ring-maps",
+      "name": "exp_algebra_20",
+      "title": "algebra 20 (ring-maps)",
+      "problem": "Prove the following algebra proposition about ring maps.",
+      "expected_type": "∀ {R S : Type} [Semiring R] [Semiring S] (f : R →+* S) (x : R), f (x^3+1)=f x^3+1",
+      "checker_imports": [
+        "Mathlib.Algebra.Ring.Hom.Defs",
+        "Mathlib.Algebra.Group.Defs"
+      ],
+      "retrieval": "Use ring homomorphism simplification (`map_add`, `map_mul`, `map_pow`, `map_one` via `simp`).",
+      "support_probes": {}
+    },
+    {
+      "id": "linear_algebra_01",
+      "domain": "linear_algebra",
+      "topic": "matrix-transpose",
+      "name": "exp_linear_algebra_01",
+      "title": "linear_algebra 01 (matrix-transpose)",
+      "problem": "Prove the following linear algebra proposition about matrix transpose.",
+      "expected_type": "∀ (A B : Matrix (Fin 2) (Fin 3) Rat), (A+B).transpose.transpose=A+B",
+      "checker_imports": [
+        "Mathlib.Data.Matrix.Basic",
+        "Mathlib.Data.Matrix.Mul",
+        "Mathlib.Algebra.Field.Rat"
+      ],
+      "retrieval": "Use `Mathlib.Data.Matrix.Basic` transpose lemmas (`Matrix.transpose_transpose`, `Matrix.transpose_add`, `Matrix.transpose_mul`, `ext`).",
+      "support_probes": {}
+    },
+    {
+      "id": "linear_algebra_02",
+      "domain": "linear_algebra",
+      "topic": "matrix-transpose",
+      "name": "exp_linear_algebra_02",
+      "title": "linear_algebra 02 (matrix-transpose)",
+      "problem": "Prove the following linear algebra proposition about matrix transpose.",
+      "expected_type": "∀ (A : Matrix (Fin 2) (Fin 3) Rat), (-A).transpose=-A.transpose",
+      "checker_imports": [
+        "Mathlib.Data.Matrix.Basic",
+        "Mathlib.Data.Matrix.Mul",
+        "Mathlib.Algebra.Field.Rat"
+      ],
+      "retrieval": "Use `Mathlib.Data.Matrix.Basic` transpose lemmas (`Matrix.transpose_transpose`, `Matrix.transpose_add`, `Matrix.transpose_mul`, `ext`).",
+      "support_probes": {}
+    },
+    {
+      "id": "linear_algebra_03",
+      "domain": "linear_algebra",
+      "topic": "matrix-transpose",
+      "name": "exp_linear_algebra_03",
+      "title": "linear_algebra 03 (matrix-transpose)",
+      "problem": "Prove the following linear algebra proposition about matrix transpose.",
+      "expected_type": "∀ (A B : Matrix (Fin 2) (Fin 3) Rat), (A-B).transpose=A.transpose-B.transpose",
+      "checker_imports": [
+        "Mathlib.Data.Matrix.Basic",
+        "Mathlib.Data.Matrix.Mul",
+        "Mathlib.Algebra.Field.Rat"
+      ],
+      "retrieval": "Use `Mathlib.Data.Matrix.Basic` transpose lemmas (`Matrix.transpose_transpose`, `Matrix.transpose_add`, `Matrix.transpose_mul`, `ext`).",
+      "support_probes": {}
+    },
+    {
+      "id": "linear_algebra_04",
+      "domain": "linear_algebra",
+      "topic": "matrix-transpose",
+      "name": "exp_linear_algebra_04",
+      "title": "linear_algebra 04 (matrix-transpose)",
+      "problem": "Prove the following linear algebra proposition about matrix transpose.",
+      "expected_type": "∀ (A : Matrix (Fin 2) (Fin 3) Rat) (B : Matrix (Fin 3) (Fin 2) Rat), (A*B).transpose=B.transpose*A.transpose",
+      "checker_imports": [
+        "Mathlib.Data.Matrix.Basic",
+        "Mathlib.Data.Matrix.Mul",
+        "Mathlib.Algebra.Field.Rat"
+      ],
+      "retrieval": "Use `Mathlib.Data.Matrix.Basic` transpose lemmas (`Matrix.transpose_transpose`, `Matrix.transpose_add`, `Matrix.transpose_mul`, `ext`).",
+      "support_probes": {}
+    },
+    {
+      "id": "linear_algebra_05",
+      "domain": "linear_algebra",
+      "topic": "matrix-transpose",
+      "name": "exp_linear_algebra_05",
+      "title": "linear_algebra 05 (matrix-transpose)",
+      "problem": "Prove the following linear algebra proposition about matrix transpose.",
+      "expected_type": "∀ (A : Matrix (Fin 3) (Fin 3) Rat), (A + A.transpose).transpose = A + A.transpose",
+      "checker_imports": [
+        "Mathlib.Data.Matrix.Basic",
+        "Mathlib.Data.Matrix.Mul",
+        "Mathlib.Algebra.Field.Rat"
+      ],
+      "retrieval": "Use `Mathlib.Data.Matrix.Basic` transpose lemmas (`Matrix.transpose_transpose`, `Matrix.transpose_add`, `Matrix.transpose_mul`, `ext`).",
+      "support_probes": {}
+    },
+    {
+      "id": "linear_algebra_06",
+      "domain": "linear_algebra",
+      "topic": "matrix-arithmetic",
+      "name": "exp_linear_algebra_06",
+      "title": "linear_algebra 06 (matrix-arithmetic)",
+      "problem": "Prove the following linear algebra proposition about matrix arithmetic.",
+      "expected_type": "∀ (A B C : Matrix (Fin 2) (Fin 2) Rat), A*(B+C)=A*B+A*C",
+      "checker_imports": [
+        "Mathlib.Data.Matrix.Basic",
+        "Mathlib.Data.Matrix.Mul",
+        "Mathlib.Algebra.Field.Rat"
+      ],
+      "retrieval": "Use `Mathlib.Data.Matrix.Mul` matrix ring axioms (`mul_add`, `add_mul`, `simp`).",
+      "support_probes": {}
+    },
+    {
+      "id": "linear_algebra_07",
+      "domain": "linear_algebra",
+      "topic": "matrix-arithmetic",
+      "name": "exp_linear_algebra_07",
+      "title": "linear_algebra 07 (matrix-arithmetic)",
+      "problem": "Prove the following linear algebra proposition about matrix arithmetic.",
+      "expected_type": "∀ (A B : Matrix (Fin 2) (Fin 2) Rat), (A+B)*A=A*A+B*A",
+      "checker_imports": [
+        "Mathlib.Data.Matrix.Basic",
+        "Mathlib.Data.Matrix.Mul",
+        "Mathlib.Algebra.Field.Rat"
+      ],
+      "retrieval": "Use `Mathlib.Data.Matrix.Mul` matrix ring axioms (`mul_add`, `add_mul`, `simp`).",
+      "support_probes": {}
+    },
+    {
+      "id": "linear_algebra_08",
+      "domain": "linear_algebra",
+      "topic": "matrix-arithmetic",
+      "name": "exp_linear_algebra_08",
+      "title": "linear_algebra 08 (matrix-arithmetic)",
+      "problem": "Prove the following linear algebra proposition about matrix arithmetic.",
+      "expected_type": "∀ (A : Matrix (Fin 2) (Fin 2) Rat), (A+1)*1=A+1",
+      "checker_imports": [
+        "Mathlib.Data.Matrix.Basic",
+        "Mathlib.Data.Matrix.Mul",
+        "Mathlib.Algebra.Field.Rat"
+      ],
+      "retrieval": "Use `Mathlib.Data.Matrix.Mul` matrix ring axioms (`mul_add`, `add_mul`, `simp`).",
+      "support_probes": {}
+    },
+    {
+      "id": "linear_algebra_09",
+      "domain": "linear_algebra",
+      "topic": "matrix-arithmetic",
+      "name": "exp_linear_algebra_09",
+      "title": "linear_algebra 09 (matrix-arithmetic)",
+      "problem": "Prove the following linear algebra proposition about matrix arithmetic.",
+      "expected_type": "∀ (A : Matrix (Fin 2) (Fin 2) Rat), A*(A-A)=0",
+      "checker_imports": [
+        "Mathlib.Data.Matrix.Basic",
+        "Mathlib.Data.Matrix.Mul",
+        "Mathlib.Algebra.Field.Rat"
+      ],
+      "retrieval": "Use `Mathlib.Data.Matrix.Mul` matrix ring axioms (`mul_add`, `add_mul`, `simp`).",
+      "support_probes": {}
+    },
+    {
+      "id": "linear_algebra_10",
+      "domain": "linear_algebra",
+      "topic": "matrix-arithmetic",
+      "name": "exp_linear_algebra_10",
+      "title": "linear_algebra 10 (matrix-arithmetic)",
+      "problem": "Prove the following linear algebra proposition about matrix arithmetic.",
+      "expected_type": "∀ (A : Matrix (Fin 2) (Fin 2) Rat), 1*(A+0)=A",
+      "checker_imports": [
+        "Mathlib.Data.Matrix.Basic",
+        "Mathlib.Data.Matrix.Mul",
+        "Mathlib.Algebra.Field.Rat"
+      ],
+      "retrieval": "Use `Mathlib.Data.Matrix.Mul` matrix ring axioms (`mul_add`, `add_mul`, `simp`).",
+      "support_probes": {}
+    },
+    {
+      "id": "linear_algebra_11",
+      "domain": "linear_algebra",
+      "topic": "scalar-action",
+      "name": "exp_linear_algebra_11",
+      "title": "linear_algebra 11 (scalar-action)",
+      "problem": "Prove the following linear algebra proposition about scalar action.",
+      "expected_type": "∀ (M : Matrix (Fin 2) (Fin 3) Rat) (c : Rat), (c • M).transpose = c • M.transpose",
+      "checker_imports": [
+        "Mathlib.Data.Matrix.Basic",
+        "Mathlib.Data.Matrix.Mul",
+        "Mathlib.Algebra.Field.Rat"
+      ],
+      "retrieval": "Use `Mathlib.Data.Matrix.Basic` scalar multiplication lemmas (`smul_sub`, `zero_smul`, `ext`).",
+      "support_probes": {}
+    },
+    {
+      "id": "linear_algebra_12",
+      "domain": "linear_algebra",
+      "topic": "scalar-action",
+      "name": "exp_linear_algebra_12",
+      "title": "linear_algebra 12 (scalar-action)",
+      "problem": "Prove the following linear algebra proposition about scalar action.",
+      "expected_type": "∀ (M N : Matrix (Fin 2) (Fin 3) Rat) (c : Rat), c • (M-N)=c • M - c • N",
+      "checker_imports": [
+        "Mathlib.Data.Matrix.Basic",
+        "Mathlib.Data.Matrix.Mul",
+        "Mathlib.Algebra.Field.Rat"
+      ],
+      "retrieval": "Use `Mathlib.Data.Matrix.Basic` scalar multiplication lemmas (`smul_sub`, `zero_smul`, `ext`).",
+      "support_probes": {}
+    },
+    {
+      "id": "linear_algebra_13",
+      "domain": "linear_algebra",
+      "topic": "scalar-action",
+      "name": "exp_linear_algebra_13",
+      "title": "linear_algebra 13 (scalar-action)",
+      "problem": "Prove the following linear algebra proposition about scalar action.",
+      "expected_type": "∀ (M : Matrix (Fin 2) (Fin 3) Rat), (0 : Rat) • (M.transpose) = 0",
+      "checker_imports": [
+        "Mathlib.Data.Matrix.Basic",
+        "Mathlib.Data.Matrix.Mul",
+        "Mathlib.Algebra.Field.Rat"
+      ],
+      "retrieval": "Use `Mathlib.Data.Matrix.Basic` scalar multiplication lemmas (`smul_sub`, `zero_smul`, `ext`).",
+      "support_probes": {}
+    },
+    {
+      "id": "linear_algebra_14",
+      "domain": "linear_algebra",
+      "topic": "linear-maps",
+      "name": "exp_linear_algebra_14",
+      "title": "linear_algebra 14 (linear-maps)",
+      "problem": "Prove the following linear algebra proposition about linear maps.",
+      "expected_type": "∀ (f : (Fin 2 → Rat) →ₗ[Rat] (Fin 3 → Rat)) (x y : Fin 2 → Rat), f (x-y)=f x-f y",
+      "checker_imports": [
+        "Mathlib.Algebra.Module.Submodule.Lattice",
+        "Mathlib.Algebra.Module.LinearMap.Defs",
+        "Mathlib.Algebra.Field.Rat",
+        "Mathlib.Algebra.Module.Pi"
+      ],
+      "retrieval": "Use `Mathlib.Algebra.Module.LinearMap.Defs` linearity lemmas (`map_add`, `map_sub`, `map_smul`, `map_neg`).",
+      "support_probes": {}
+    },
+    {
+      "id": "linear_algebra_15",
+      "domain": "linear_algebra",
+      "topic": "linear-maps",
+      "name": "exp_linear_algebra_15",
+      "title": "linear_algebra 15 (linear-maps)",
+      "problem": "Prove the following linear algebra proposition about linear maps.",
+      "expected_type": "∀ (f : (Fin 2 → Rat) →ₗ[Rat] (Fin 3 → Rat)) (x : Fin 2 → Rat), f (-x)+f x=0",
+      "checker_imports": [
+        "Mathlib.Algebra.Module.Submodule.Lattice",
+        "Mathlib.Algebra.Module.LinearMap.Defs",
+        "Mathlib.Algebra.Field.Rat",
+        "Mathlib.Algebra.Module.Pi"
+      ],
+      "retrieval": "Use `Mathlib.Algebra.Module.LinearMap.Defs` linearity lemmas (`map_add`, `map_sub`, `map_smul`, `map_neg`).",
+      "support_probes": {}
+    },
+    {
+      "id": "linear_algebra_16",
+      "domain": "linear_algebra",
+      "topic": "linear-maps",
+      "name": "exp_linear_algebra_16",
+      "title": "linear_algebra 16 (linear-maps)",
+      "problem": "Prove the following linear algebra proposition about linear maps.",
+      "expected_type": "∀ (f : (Fin 2 → Rat) →ₗ[Rat] (Fin 3 → Rat)) (x y : Fin 2 → Rat) (c : Rat), f (c • x+y)=c • f x+f y",
+      "checker_imports": [
+        "Mathlib.Algebra.Module.Submodule.Lattice",
+        "Mathlib.Algebra.Module.LinearMap.Defs",
+        "Mathlib.Algebra.Field.Rat",
+        "Mathlib.Algebra.Module.Pi"
+      ],
+      "retrieval": "Use `Mathlib.Algebra.Module.LinearMap.Defs` linearity lemmas (`map_add`, `map_sub`, `map_smul`, `map_neg`).",
+      "support_probes": {}
+    },
+    {
+      "id": "linear_algebra_17",
+      "domain": "linear_algebra",
+      "topic": "subspaces",
+      "name": "exp_linear_algebra_17",
+      "title": "linear_algebra 17 (subspaces)",
+      "problem": "Prove the following linear algebra proposition about subspaces.",
+      "expected_type": "∀ (S : Submodule Rat (Fin 3 → Rat)), (0 : Fin 3 → Rat) ∈ S",
+      "checker_imports": [
+        "Mathlib.Algebra.Module.Submodule.Lattice",
+        "Mathlib.Algebra.Module.LinearMap.Defs",
+        "Mathlib.Algebra.Field.Rat",
+        "Mathlib.Algebra.Module.Pi"
+      ],
+      "retrieval": "Use `Mathlib.Algebra.Module.Submodule.Basic` membership and lattice lemmas (`zero_mem`, `sub_mem`, `inf_le_right`).",
+      "support_probes": {}
+    },
+    {
+      "id": "linear_algebra_18",
+      "domain": "linear_algebra",
+      "topic": "subspaces",
+      "name": "exp_linear_algebra_18",
+      "title": "linear_algebra 18 (subspaces)",
+      "problem": "Prove the following linear algebra proposition about subspaces.",
+      "expected_type": "∀ (S : Submodule Rat (Fin 3 → Rat)) (x y : Fin 3 → Rat), x ∈ S → y ∈ S → x-y ∈ S",
+      "checker_imports": [
+        "Mathlib.Algebra.Module.Submodule.Lattice",
+        "Mathlib.Algebra.Module.LinearMap.Defs",
+        "Mathlib.Algebra.Field.Rat",
+        "Mathlib.Algebra.Module.Pi"
+      ],
+      "retrieval": "Use `Mathlib.Algebra.Module.Submodule.Basic` membership and lattice lemmas (`zero_mem`, `sub_mem`, `inf_le_right`).",
+      "support_probes": {}
+    },
+    {
+      "id": "linear_algebra_19",
+      "domain": "linear_algebra",
+      "topic": "subspaces",
+      "name": "exp_linear_algebra_19",
+      "title": "linear_algebra 19 (subspaces)",
+      "problem": "Prove the following linear algebra proposition about subspaces.",
+      "expected_type": "∀ (S T : Submodule Rat (Fin 3 → Rat)), S ⊓ T ≤ T",
+      "checker_imports": [
+        "Mathlib.Algebra.Module.Submodule.Lattice",
+        "Mathlib.Algebra.Module.LinearMap.Defs",
+        "Mathlib.Algebra.Field.Rat",
+        "Mathlib.Algebra.Module.Pi"
+      ],
+      "retrieval": "Use `Mathlib.Algebra.Module.Submodule.Basic` membership and lattice lemmas (`zero_mem`, `sub_mem`, `inf_le_right`).",
+      "support_probes": {}
+    },
+    {
+      "id": "linear_algebra_20",
+      "domain": "linear_algebra",
+      "topic": "determinants",
+      "name": "exp_linear_algebra_20",
+      "title": "linear_algebra 20 (determinants)",
+      "problem": "Prove the following linear algebra proposition about determinants.",
+      "expected_type": "∀ (A : Matrix (Fin 2) (Fin 2) Rat), (A.transpose).det=A.det",
+      "checker_imports": [
+        "Mathlib.LinearAlgebra.Matrix.Determinant.Basic",
+        "Mathlib.Algebra.Field.Rat"
+      ],
+      "retrieval": "Use `Mathlib.LinearAlgebra.Matrix.Determinant.Basic` (`Matrix.det_transpose`).",
+      "support_probes": {}
+    },
+    {
+      "id": "analysis_01",
+      "domain": "analysis",
+      "topic": "ordered-field",
+      "name": "exp_analysis_01",
+      "title": "analysis 01 (ordered-field)",
+      "problem": "Prove the following analysis proposition about ordered field.",
+      "expected_type": "∀ x : ℝ, 0 ≤ (x-3)^2",
+      "checker_imports": [
+        "Mathlib.Data.Real.Basic"
+      ],
+      "retrieval": "Use `Mathlib.Data.Real.Basic` and ordered-ring tactics (`positivity`, `linarith`, `nlinarith`, `sq_nonneg`).",
+      "support_probes": {
+        "python": "def exp_analysis_01(x: Real) -> Prop:\n    h = have(0 <= (x - 3) ** 2)\n    return h\n",
+        "discourse": "Theorem exp_analysis_01:\nLet x in Real.\nGoal: 0 <= (x - 3)^2.\nHave h: 0 <= (x - 3)^2.\nQED.\n",
+        "tex": "\\begin{theorem}[exp_analysis_01]\n\\forall x \\in \\mathbb{R}, 0 \\le (x - 3)^2\n\\end{theorem}\n\\begin{proof}\nHave h: 0 <= (x - 3)^2.\nQED.\n\\end{proof}\n"
+      },
+      "statement_source": "\\forall x \\in \\mathbb{R}, 0 \\le (x - 3)^2"
+    },
+    {
+      "id": "analysis_02",
+      "domain": "analysis",
+      "topic": "ordered-field",
+      "name": "exp_analysis_02",
+      "title": "analysis 02 (ordered-field)",
+      "problem": "Prove the following analysis proposition about ordered field.",
+      "expected_type": "∀ x y : ℝ, 0 ≤ (x+2*y)^2 + (x-y)^2",
+      "checker_imports": [
+        "Mathlib.Data.Real.Basic"
+      ],
+      "retrieval": "Use `Mathlib.Data.Real.Basic` and ordered-ring tactics (`positivity`, `linarith`, `nlinarith`, `sq_nonneg`).",
+      "support_probes": {
+        "python": "def exp_analysis_02(x: Real, y: Real) -> Prop:\n    h1 = have(0 <= (x + 2 * y) ** 2)\n    h2 = have(0 <= (x - y) ** 2)\n    h3 = have(0 <= (x + 2 * y) ** 2 + (x - y) ** 2, using=[h1, h2])\n    return h3\n",
+        "discourse": "Theorem exp_analysis_02:\nLet x, y in Real.\nGoal: 0 <= (x + 2*y)^2 + (x - y)^2.\nHave h1: 0 <= (x + 2*y)^2.\nHave h2: 0 <= (x - y)^2.\nSince h1, h2, h3: 0 <= (x + 2*y)^2 + (x - y)^2.\nQED.\n",
+        "tex": "\\begin{theorem}[exp_analysis_02]\n\\forall x, y \\in \\mathbb{R}, 0 \\le (x + 2y)^2 + (x - y)^2\n\\end{theorem}\n\\begin{proof}\nHave h1: 0 <= (x + 2*y)^2.\nHave h2: 0 <= (x - y)^2.\nSince h1, h2, h3: 0 <= (x + 2*y)^2 + (x - y)^2.\nQED.\n\\end{proof}\n"
+      },
+      "statement_source": "\\forall x, y \\in \\mathbb{R}, 0 \\le (x + 2y)^2 + (x - y)^2"
+    },
+    {
+      "id": "analysis_03",
+      "domain": "analysis",
+      "topic": "ordered-field",
+      "name": "exp_analysis_03",
+      "title": "analysis 03 (ordered-field)",
+      "problem": "Prove the following analysis proposition about ordered field.",
+      "expected_type": "∀ x : ℝ, x^2 - 8*x + 16 ≥ 0",
+      "checker_imports": [
+        "Mathlib.Data.Real.Basic"
+      ],
+      "retrieval": "Use `Mathlib.Data.Real.Basic` and ordered-ring tactics (`positivity`, `linarith`, `nlinarith`, `sq_nonneg`).",
+      "support_probes": {
+        "python": "def exp_analysis_03(x: Real) -> Prop:\n    h1 = have(0 <= (x - 4) ** 2)\n    h2 = have((x - 4) ** 2 == x ** 2 - 8 * x + 16, by='ring')\n    h3 = have(x ** 2 - 8 * x + 16 >= 0, using=[h1, h2])\n    return h3\n",
+        "discourse": "Theorem exp_analysis_03:\nLet x in Real.\nGoal: x^2 - 8*x + 16 >= 0.\nHave h1: 0 <= (x - 4)^2.\nHave h2: (x - 4)^2 = x^2 - 8*x + 16.\nSince h1, h2, h3: x^2 - 8*x + 16 >= 0.\nQED.\n",
+        "tex": "\\begin{theorem}[exp_analysis_03]\n\\forall x \\in \\mathbb{R}, x^2 - 8x + 16 \\ge 0\n\\end{theorem}\n\\begin{proof}\nHave h1: 0 <= (x - 4)^2.\nHave h2: (x - 4)^2 = x^2 - 8*x + 16.\nSince h1, h2, h3: x^2 - 8*x + 16 >= 0.\nQED.\n\\end{proof}\n"
+      },
+      "statement_source": "\\forall x \\in \\mathbb{R}, x^2 - 8x + 16 \\ge 0"
+    },
+    {
+      "id": "analysis_04",
+      "domain": "analysis",
+      "topic": "ordered-field",
+      "name": "exp_analysis_04",
+      "title": "analysis 04 (ordered-field)",
+      "problem": "Prove the following analysis proposition about ordered field.",
+      "expected_type": "∀ x : ℝ, 0 < x^2 + (2 : ℝ)",
+      "checker_imports": [
+        "Mathlib.Data.Real.Basic"
+      ],
+      "retrieval": "Use `Mathlib.Data.Real.Basic` and ordered-ring tactics (`positivity`, `linarith`, `nlinarith`, `sq_nonneg`).",
+      "support_probes": {
+        "python": "def exp_analysis_04(x: Real) -> Prop:\n    h1 = have(0 <= x ** 2)\n    h2 = have(0 < x ** 2 + 2, using=[h1])\n    return h2\n",
+        "discourse": "Theorem exp_analysis_04:\nLet x in Real.\nGoal: 0 < x^2 + 2.\nHave h1: 0 <= x^2.\nSince h1, h2: 0 < x^2 + 2.\nQED.\n",
+        "tex": "\\begin{theorem}[exp_analysis_04]\n\\forall x \\in \\mathbb{R}, 0 < x^2 + 2\n\\end{theorem}\n\\begin{proof}\nHave h1: 0 <= x^2.\nSince h1, h2: 0 < x^2 + 2.\nQED.\n\\end{proof}\n"
+      },
+      "statement_source": "\\forall x \\in \\mathbb{R}, 0 < x^2 + 2"
+    },
+    {
+      "id": "analysis_05",
+      "domain": "analysis",
+      "topic": "ordered-field",
+      "name": "exp_analysis_05",
+      "title": "analysis 05 (ordered-field)",
+      "problem": "Prove the following analysis proposition about ordered field.",
+      "expected_type": "∀ x y : ℝ, x ≤ y → 5*x-3 ≤ 5*y-3",
+      "checker_imports": [
+        "Mathlib.Data.Real.Basic"
+      ],
+      "retrieval": "Use `Mathlib.Data.Real.Basic` and ordered-ring tactics (`positivity`, `linarith`, `nlinarith`, `sq_nonneg`).",
+      "support_probes": {
+        "python": "def exp_analysis_05(x: Real, y: Real) -> Prop:\n    h1 = assume(x <= y)\n    h2 = have(5 * x - 3 <= 5 * y - 3, using=[h1])\n    return h2\n",
+        "discourse": "Theorem exp_analysis_05:\nLet x, y in Real.\nAssume h1: x <= y.\nGoal: 5*x - 3 <= 5*y - 3.\nSince h1, h2: 5*x - 3 <= 5*y - 3.\nQED.\n",
+        "tex": "\\begin{theorem}[exp_analysis_05]\n\\forall x, y \\in \\mathbb{R}, x \\le y \\to 5x - 3 \\le 5y - 3\n\\end{theorem}\n\\begin{proof}\nHave h2: 5*x - 3 <= 5*y - 3.\nQED.\n\\end{proof}\n"
+      },
+      "statement_source": "\\forall x, y \\in \\mathbb{R}, x \\le y \\to 5x - 3 \\le 5y - 3"
+    },
+    {
+      "id": "analysis_06",
+      "domain": "analysis",
+      "topic": "ordered-field",
+      "name": "exp_analysis_06",
+      "title": "analysis 06 (ordered-field)",
+      "problem": "Prove the following analysis proposition about ordered field.",
+      "expected_type": "∀ x y : ℝ, 0 ≤ x → 0 ≤ y → 0 ≤ 3*x*y",
+      "checker_imports": [
+        "Mathlib.Data.Real.Basic"
+      ],
+      "retrieval": "Use `Mathlib.Data.Real.Basic` and ordered-ring tactics (`positivity`, `linarith`, `nlinarith`, `sq_nonneg`).",
+      "support_probes": {
+        "python": "def exp_analysis_06(x: Real, y: Real) -> Prop:\n    h1 = assume(0 <= x)\n    h2 = assume(0 <= y)\n    h3 = have(0 <= 3 * x * y, using=[h1, h2])\n    return h3\n",
+        "discourse": "Theorem exp_analysis_06:\nLet x, y in Real.\nAssume h1: 0 <= x.\nAssume h2: 0 <= y.\nGoal: 0 <= 3*x*y.\nSince h1, h2, h3: 0 <= 3*x*y.\nQED.\n",
+        "tex": "\\begin{theorem}[exp_analysis_06]\n\\forall x, y \\in \\mathbb{R}, 0 \\le x \\to 0 \\le y \\to 0 \\le 3xy\n\\end{theorem}\n\\begin{proof}\nHave h3: 0 <= 3*x*y.\nQED.\n\\end{proof}\n"
+      },
+      "statement_source": "\\forall x, y \\in \\mathbb{R}, 0 \\le x \\to 0 \\le y \\to 0 \\le 3xy"
+    },
+    {
+      "id": "analysis_07",
+      "domain": "analysis",
+      "topic": "absolute-value",
+      "name": "exp_analysis_07",
+      "title": "analysis 07 (absolute-value)",
+      "problem": "Prove the following analysis proposition about absolute value.",
+      "expected_type": "∀ x : ℝ, |x-7| ≥ 0",
+      "checker_imports": [
+        "Mathlib.Data.Real.Basic"
+      ],
+      "retrieval": "Use `Mathlib.Data.Real.Basic` absolute value lemmas (`abs_nonneg`, `abs_neg`, `abs_add_le`, `abs_sub_comm`).",
+      "support_probes": {
+        "python": "def exp_analysis_07(x: Real) -> Prop:\n    h = have(abs(x - 7) >= 0)\n    return h\n",
+        "discourse": "Theorem exp_analysis_07:\nLet x in Real.\nGoal: abs(x - 7) >= 0.\nHave h: abs(x - 7) >= 0.\nQED.\n",
+        "tex": "\\begin{theorem}[exp_analysis_07]\n\\forall x \\in \\mathbb{R}, \\operatorname{abs}(x - 7) \\ge 0\n\\end{theorem}\n\\begin{proof}\nHave h: abs(x - 7) >= 0.\nQED.\n\\end{proof}\n"
+      },
+      "statement_source": "\\forall x \\in \\mathbb{R}, \\operatorname{abs}(x - 7) \\ge 0"
+    },
+    {
+      "id": "analysis_08",
+      "domain": "analysis",
+      "topic": "absolute-value",
+      "name": "exp_analysis_08",
+      "title": "analysis 08 (absolute-value)",
+      "problem": "Prove the following analysis proposition about absolute value.",
+      "expected_type": "∀ x : ℝ, |-x|+|x|=2*|x|",
+      "checker_imports": [
+        "Mathlib.Data.Real.Basic"
+      ],
+      "retrieval": "Use `Mathlib.Data.Real.Basic` absolute value lemmas (`abs_nonneg`, `abs_neg`, `abs_add_le`, `abs_sub_comm`).",
+      "support_probes": {}
+    },
+    {
+      "id": "analysis_09",
+      "domain": "analysis",
+      "topic": "absolute-value",
+      "name": "exp_analysis_09",
+      "title": "analysis 09 (absolute-value)",
+      "problem": "Prove the following analysis proposition about absolute value.",
+      "expected_type": "∀ x y : ℝ, |(x-2) + y| ≤ |x-2| + |y|",
+      "checker_imports": [
+        "Mathlib.Data.Real.Basic"
+      ],
+      "retrieval": "Use `Mathlib.Data.Real.Basic` absolute value lemmas (`abs_nonneg`, `abs_neg`, `abs_add_le`, `abs_sub_comm`).",
+      "support_probes": {}
+    },
+    {
+      "id": "analysis_10",
+      "domain": "analysis",
+      "topic": "absolute-value",
+      "name": "exp_analysis_10",
+      "title": "analysis 10 (absolute-value)",
+      "problem": "Prove the following analysis proposition about absolute value.",
+      "expected_type": "∀ x y : ℝ, |x-y|=|y-x|",
+      "checker_imports": [
+        "Mathlib.Data.Real.Basic"
+      ],
+      "retrieval": "Use `Mathlib.Data.Real.Basic` absolute value lemmas (`abs_nonneg`, `abs_neg`, `abs_add_le`, `abs_sub_comm`).",
+      "support_probes": {}
+    },
+    {
+      "id": "analysis_11",
+      "domain": "analysis",
+      "topic": "continuity",
+      "name": "exp_analysis_11",
+      "title": "analysis 11 (continuity)",
+      "problem": "Prove the following analysis proposition about continuity.",
+      "expected_type": "Continuous (fun x : ℝ => x^3+2*x+7)",
+      "checker_imports": [
+        "Mathlib.Topology.Instances.Real.Lemmas"
+      ],
+      "retrieval": "Use `Mathlib.Topology.Instances.Real.Lemmas` continuity closure lemmas or `fun_prop`.",
+      "support_probes": {}
+    },
+    {
+      "id": "analysis_12",
+      "domain": "analysis",
+      "topic": "continuity",
+      "name": "exp_analysis_12",
+      "title": "analysis 12 (continuity)",
+      "problem": "Prove the following analysis proposition about continuity.",
+      "expected_type": "Continuous (fun x : ℝ => x^2-3*x)",
+      "checker_imports": [
+        "Mathlib.Topology.Instances.Real.Lemmas"
+      ],
+      "retrieval": "Use `Mathlib.Topology.Instances.Real.Lemmas` continuity closure lemmas or `fun_prop`.",
+      "support_probes": {}
+    },
+    {
+      "id": "analysis_13",
+      "domain": "analysis",
+      "topic": "continuity",
+      "name": "exp_analysis_13",
+      "title": "analysis 13 (continuity)",
+      "problem": "Prove the following analysis proposition about continuity.",
+      "expected_type": "∀ f g : ℝ → ℝ, Continuous f → Continuous g → Continuous (fun x => f x * g x + f x)",
+      "checker_imports": [
+        "Mathlib.Topology.Instances.Real.Lemmas"
+      ],
+      "retrieval": "Use `Mathlib.Topology.Instances.Real.Lemmas` continuity closure lemmas or `fun_prop`.",
+      "support_probes": {}
+    },
+    {
+      "id": "analysis_14",
+      "domain": "analysis",
+      "topic": "continuity",
+      "name": "exp_analysis_14",
+      "title": "analysis 14 (continuity)",
+      "problem": "Prove the following analysis proposition about continuity.",
+      "expected_type": "∀ f : ℝ → ℝ, Continuous f → Continuous (fun x => f (x+3))",
+      "checker_imports": [
+        "Mathlib.Topology.Instances.Real.Lemmas"
+      ],
+      "retrieval": "Use `Mathlib.Topology.Instances.Real.Lemmas` continuity closure lemmas or `fun_prop`.",
+      "support_probes": {}
+    },
+    {
+      "id": "analysis_15",
+      "domain": "analysis",
+      "topic": "continuity",
+      "name": "exp_analysis_15",
+      "title": "analysis 15 (continuity)",
+      "problem": "Prove the following analysis proposition about continuity.",
+      "expected_type": "Continuous (fun x : ℝ => |x-4|)",
+      "checker_imports": [
+        "Mathlib.Topology.Instances.Real.Lemmas"
+      ],
+      "retrieval": "Use `Mathlib.Topology.Instances.Real.Lemmas` continuity closure lemmas or `fun_prop`.",
+      "support_probes": {}
+    },
+    {
+      "id": "analysis_16",
+      "domain": "analysis",
+      "topic": "sequences",
+      "name": "exp_analysis_16",
+      "title": "analysis 16 (sequences)",
+      "problem": "Prove the following analysis proposition about sequences.",
+      "expected_type": "∀ c : ℝ, Filter.Tendsto (fun _ : Nat => c) Filter.atTop (nhds c)",
+      "checker_imports": [
+        "Mathlib.Topology.Instances.Real.Lemmas"
+      ],
+      "retrieval": "Use `Mathlib.Topology.Algebra.Order.LiminfLimsup` / `Filter.Tendsto` lemmas (`tendsto_const_nhds`, `Filter.Tendsto.add`).",
+      "support_probes": {}
+    },
+    {
+      "id": "analysis_17",
+      "domain": "analysis",
+      "topic": "sequences",
+      "name": "exp_analysis_17",
+      "title": "analysis 17 (sequences)",
+      "problem": "Prove the following analysis proposition about sequences.",
+      "expected_type": "∀ a : Nat → ℝ, ∀ l : ℝ, Filter.Tendsto a Filter.atTop (nhds l) → Filter.Tendsto (fun n => a n + 2) Filter.atTop (nhds (l+2))",
+      "checker_imports": [
+        "Mathlib.Topology.Instances.Real.Lemmas"
+      ],
+      "retrieval": "Use `Mathlib.Topology.Algebra.Order.LiminfLimsup` / `Filter.Tendsto` lemmas (`tendsto_const_nhds`, `Filter.Tendsto.add`).",
+      "support_probes": {}
+    },
+    {
+      "id": "analysis_18",
+      "domain": "analysis",
+      "topic": "metric",
+      "name": "exp_analysis_18",
+      "title": "analysis 18 (metric)",
+      "problem": "Prove the following analysis proposition about metric.",
+      "expected_type": "∀ x y : ℝ, dist x y = dist y x",
+      "checker_imports": [
+        "Mathlib.Topology.MetricSpace.Basic",
+        "Mathlib.Data.Real.Basic"
+      ],
+      "retrieval": "Use `Mathlib.Topology.MetricSpace.Pseudo.Defs` metric axioms (`dist_comm`, `dist_triangle`, `dist_self`).",
+      "support_probes": {}
+    },
+    {
+      "id": "analysis_19",
+      "domain": "analysis",
+      "topic": "metric",
+      "name": "exp_analysis_19",
+      "title": "analysis 19 (metric)",
+      "problem": "Prove the following analysis proposition about metric.",
+      "expected_type": "∀ x y z : ℝ, dist x z ≤ dist x y + dist y z",
+      "checker_imports": [
+        "Mathlib.Topology.MetricSpace.Basic",
+        "Mathlib.Data.Real.Basic"
+      ],
+      "retrieval": "Use `Mathlib.Topology.MetricSpace.Pseudo.Defs` metric axioms (`dist_comm`, `dist_triangle`, `dist_self`).",
+      "support_probes": {}
+    },
+    {
+      "id": "analysis_20",
+      "domain": "analysis",
+      "topic": "metric",
+      "name": "exp_analysis_20",
+      "title": "analysis 20 (metric)",
+      "problem": "Prove the following analysis proposition about metric.",
+      "expected_type": "∀ x : ℝ, dist (x+1) (x+1)=0",
+      "checker_imports": [
+        "Mathlib.Topology.MetricSpace.Basic",
+        "Mathlib.Data.Real.Basic"
+      ],
+      "retrieval": "Use `Mathlib.Topology.MetricSpace.Pseudo.Defs` metric axioms (`dist_comm`, `dist_triangle`, `dist_self`).",
+      "support_probes": {}
+    },
+    {
+      "id": "logic_01",
+      "domain": "logic",
+      "topic": "propositional",
+      "name": "exp_logic_01",
+      "title": "logic 01 (propositional)",
+      "problem": "Prove the following logic proposition about propositional.",
+      "expected_type": "∀ A B C : Prop, (A ∧ B) ∧ (A → C) → C ∧ B",
+      "checker_imports": [],
+      "retrieval": "Use propositional natural deduction (`And`, `Or`, `Not`, `Iff`, `False`) or `tauto`.",
+      "support_probes": {
+        "python": "def exp_logic_01(A: Prop, B: Prop, C: Prop) -> Prop:\n    h1 = assume(and_(and_(A, B), implies(A, C)))\n    h2 = have(and_(C, B), using=[h1])\n    return h2\n",
+        "discourse": "Theorem exp_logic_01:\nLet A, B, C in Prop.\nAssume h1: and_(and_(A, B), implies(A, C)).\nGoal: and_(C, B).\nSince h1, h2: and_(C, B).\nQED.\n"
+      },
+      "statement_source": "\\forall A, B, C \\in \\mathrm{Prop}, (A \\land B) \\land (A \\to C) \\to C \\land B"
+    },
+    {
+      "id": "logic_02",
+      "domain": "logic",
+      "topic": "propositional",
+      "name": "exp_logic_02",
+      "title": "logic 02 (propositional)",
+      "problem": "Prove the following logic proposition about propositional.",
+      "expected_type": "∀ A B C : Prop, A ∨ B → (A → C) → (B → C) → C",
+      "checker_imports": [],
+      "retrieval": "Use propositional natural deduction (`And`, `Or`, `Not`, `Iff`, `False`) or `tauto`.",
+      "support_probes": {
+        "python": "def exp_logic_02(A: Prop, B: Prop, C: Prop) -> Prop:\n    h1 = assume(or_(A, B))\n    h2 = assume(implies(A, C))\n    h3 = assume(implies(B, C))\n    h4 = have(C, using=[h1, h2, h3])\n    return h4\n",
+        "discourse": "Theorem exp_logic_02:\nLet A, B, C in Prop.\nAssume h1: or_(A, B).\nAssume h2: implies(A, C).\nAssume h3: implies(B, C).\nGoal: C.\nSince h1, h2, h3, h4: C.\nQED.\n"
+      },
+      "statement_source": "\\forall A, B, C \\in \\mathrm{Prop}, A \\lor B \\to (A \\to C) \\to (B \\to C) \\to C"
+    },
+    {
+      "id": "logic_03",
+      "domain": "logic",
+      "topic": "propositional",
+      "name": "exp_logic_03",
+      "title": "logic 03 (propositional)",
+      "problem": "Prove the following logic proposition about propositional.",
+      "expected_type": "∀ A B C : Prop, A ∧ (B ∨ C) → (A ∧ B) ∨ (A ∧ C)",
+      "checker_imports": [],
+      "retrieval": "Use propositional natural deduction (`And`, `Or`, `Not`, `Iff`, `False`) or `tauto`.",
+      "support_probes": {
+        "python": "def exp_logic_03(A: Prop, B: Prop, C: Prop) -> Prop:\n    h1 = assume(and_(A, or_(B, C)))\n    h2 = have(or_(and_(A, B), and_(A, C)), using=[h1])\n    return h2\n",
+        "discourse": "Theorem exp_logic_03:\nLet A, B, C in Prop.\nAssume h1: and_(A, or_(B, C)).\nGoal: or_(and_(A, B), and_(A, C)).\nSince h1, h2: or_(and_(A, B), and_(A, C)).\nQED.\n"
+      },
+      "statement_source": "\\forall A, B, C \\in \\mathrm{Prop}, A \\land (B \\lor C) \\to (A \\land B) \\lor (A \\land C)"
+    },
+    {
+      "id": "logic_04",
+      "domain": "logic",
+      "topic": "propositional",
+      "name": "exp_logic_04",
+      "title": "logic 04 (propositional)",
+      "problem": "Prove the following logic proposition about propositional.",
+      "expected_type": "∀ A B C : Prop, (A ∨ C) ∧ (B ∨ C) ↔ (A ∧ B) ∨ C",
+      "checker_imports": [],
+      "retrieval": "Use propositional natural deduction (`And`, `Or`, `Not`, `Iff`, `False`) or `tauto`.",
+      "support_probes": {
+        "python": "def exp_logic_04(A: Prop, B: Prop, C: Prop) -> Prop:\n    h = have(iff(and_(or_(A, C), or_(B, C)), or_(and_(A, B), C)))\n    return h\n",
+        "discourse": "Theorem exp_logic_04:\nLet A, B, C in Prop.\nGoal: iff(and_(or_(A, C), or_(B, C)), or_(and_(A, B), C)).\nHave h: iff(and_(or_(A, C), or_(B, C)), or_(and_(A, B), C)).\nQED.\n"
+      },
+      "statement_source": "\\forall A, B, C \\in \\mathrm{Prop}, (A \\lor C) \\land (B \\lor C) \\leftrightarrow (A \\land B) \\lor C"
+    },
+    {
+      "id": "logic_05",
+      "domain": "logic",
+      "topic": "propositional",
+      "name": "exp_logic_05",
+      "title": "logic 05 (propositional)",
+      "problem": "Prove the following logic proposition about propositional.",
+      "expected_type": "∀ A B C : Prop, (A → B ∧ C) → (A → C) ∧ (A → B)",
+      "checker_imports": [],
+      "retrieval": "Use propositional natural deduction (`And`, `Or`, `Not`, `Iff`, `False`) or `tauto`.",
+      "support_probes": {
+        "python": "def exp_logic_05(A: Prop, B: Prop, C: Prop) -> Prop:\n    h1 = assume(implies(A, and_(B, C)))\n    h2 = have(and_(implies(A, C), implies(A, B)), using=[h1])\n    return h2\n",
+        "discourse": "Theorem exp_logic_05:\nLet A, B, C in Prop.\nAssume h1: implies(A, and_(B, C)).\nGoal: and_(implies(A, C), implies(A, B)).\nSince h1, h2: and_(implies(A, C), implies(A, B)).\nQED.\n"
+      },
+      "statement_source": "\\forall A, B, C \\in \\mathrm{Prop}, (A \\to B \\land C) \\to (A \\to C) \\land (A \\to B)"
+    },
+    {
+      "id": "logic_06",
+      "domain": "logic",
+      "topic": "propositional",
+      "name": "exp_logic_06",
+      "title": "logic 06 (propositional)",
+      "problem": "Prove the following logic proposition about propositional.",
+      "expected_type": "∀ A B : Prop, (A → B) → ¬ B → ¬ A",
+      "checker_imports": [],
+      "retrieval": "Use propositional natural deduction (`And`, `Or`, `Not`, `Iff`, `False`) or `tauto`.",
+      "support_probes": {
+        "python": "def exp_logic_06(A: Prop, B: Prop) -> Prop:\n    h1 = assume(implies(A, B))\n    h2 = assume(not B)\n    h3 = have(not A, using=[h1, h2])\n    return h3\n",
+        "discourse": "Theorem exp_logic_06:\nLet A, B in Prop.\nAssume h1: implies(A, B).\nAssume h2: not B.\nGoal: not A.\nSince h1, h2, h3: not A.\nQED.\n"
+      },
+      "statement_source": "\\forall A, B \\in \\mathrm{Prop}, (A \\to B) \\to \\neg B \\to \\neg A"
+    },
+    {
+      "id": "logic_07",
+      "domain": "logic",
+      "topic": "propositional",
+      "name": "exp_logic_07",
+      "title": "logic 07 (propositional)",
+      "problem": "Prove the following logic proposition about propositional.",
+      "expected_type": "∀ A B : Prop, ¬(A∨B) → ¬A ∧ ¬B",
+      "checker_imports": [],
+      "retrieval": "Use propositional natural deduction (`And`, `Or`, `Not`, `Iff`, `False`) or `tauto`.",
+      "support_probes": {
+        "python": "def exp_logic_07(A: Prop, B: Prop) -> Prop:\n    h1 = assume(not or_(A, B))\n    h2 = have(and_(not A, not B), using=[h1])\n    return h2\n",
+        "discourse": "Theorem exp_logic_07:\nLet A, B in Prop.\nAssume h1: not or_(A, B).\nGoal: and_(not A, not B).\nSince h1, h2: and_(not A, not B).\nQED.\n"
+      },
+      "statement_source": "\\forall A, B \\in \\mathrm{Prop}, \\neg (A \\lor B) \\to \\neg A \\land \\neg B"
+    },
+    {
+      "id": "logic_08",
+      "domain": "logic",
+      "topic": "propositional",
+      "name": "exp_logic_08",
+      "title": "logic 08 (propositional)",
+      "problem": "Prove the following logic proposition about propositional.",
+      "expected_type": "∀ A B : Prop, (A ↔ B) → (¬A ↔ ¬B)",
+      "checker_imports": [],
+      "retrieval": "Use propositional natural deduction (`And`, `Or`, `Not`, `Iff`, `False`) or `tauto`.",
+      "support_probes": {
+        "python": "def exp_logic_08(A: Prop, B: Prop) -> Prop:\n    h1 = assume(iff(A, B))\n    h2 = have(iff(not A, not B), using=[h1])\n    return h2\n",
+        "discourse": "Theorem exp_logic_08:\nLet A, B in Prop.\nAssume h1: iff(A, B).\nGoal: iff(not A, not B).\nSince h1, h2: iff(not A, not B).\nQED.\n"
+      },
+      "statement_source": "\\forall A, B \\in \\mathrm{Prop}, (A \\leftrightarrow B) \\to (\\neg A \\leftrightarrow \\neg B)"
+    },
+    {
+      "id": "logic_09",
+      "domain": "logic",
+      "topic": "propositional",
+      "name": "exp_logic_09",
+      "title": "logic 09 (propositional)",
+      "problem": "Prove the following logic proposition about propositional.",
+      "expected_type": "∀ A B C : Prop, (A → B) → (B → C) → A ∧ ¬C → False",
+      "checker_imports": [],
+      "retrieval": "Use propositional natural deduction (`And`, `Or`, `Not`, `Iff`, `False`) or `tauto`.",
+      "support_probes": {}
+    },
+    {
+      "id": "logic_10",
+      "domain": "logic",
+      "topic": "propositional",
+      "name": "exp_logic_10",
+      "title": "logic 10 (propositional)",
+      "problem": "Prove the following logic proposition about propositional.",
+      "expected_type": "∀ A B : Prop, A ∧ (A → B) ↔ A ∧ B",
+      "checker_imports": [],
+      "retrieval": "Use propositional natural deduction (`And`, `Or`, `Not`, `Iff`, `False`) or `tauto`.",
+      "support_probes": {
+        "python": "def exp_logic_10(A: Prop, B: Prop) -> Prop:\n    h = have(iff(and_(A, implies(A, B)), and_(A, B)))\n    return h\n",
+        "discourse": "Theorem exp_logic_10:\nLet A, B in Prop.\nGoal: iff(and_(A, implies(A, B)), and_(A, B)).\nHave h: iff(and_(A, implies(A, B)), and_(A, B)).\nQED.\n"
+      },
+      "statement_source": "\\forall A, B \\in \\mathrm{Prop}, A \\land (A \\to B) \\leftrightarrow A \\land B"
+    },
+    {
+      "id": "logic_11",
+      "domain": "logic",
+      "topic": "quantifiers",
+      "name": "exp_logic_11",
+      "title": "logic 11 (quantifiers)",
+      "problem": "Prove the following logic proposition about quantifiers.",
+      "expected_type": "∀ {α : Type} (P Q : α → Prop), (∀ x, P x → Q x) → (∃ x, P x) → ∃ x, Q x",
+      "checker_imports": [],
+      "retrieval": "Use first-order quantifier introduction/elimination (`forall_and`, `exists_or`, `rintro`, `exact`).",
+      "support_probes": {}
+    },
+    {
+      "id": "logic_12",
+      "domain": "logic",
+      "topic": "quantifiers",
+      "name": "exp_logic_12",
+      "title": "logic 12 (quantifiers)",
+      "problem": "Prove the following logic proposition about quantifiers.",
+      "expected_type": "∀ {α : Type} (P Q : α → Prop), (∃ x, P x ∧ Q x) → (∃ x, P x) ∧ (∃ x, Q x)",
+      "checker_imports": [],
+      "retrieval": "Use first-order quantifier introduction/elimination (`forall_and`, `exists_or`, `rintro`, `exact`).",
+      "support_probes": {}
+    },
+    {
+      "id": "logic_13",
+      "domain": "logic",
+      "topic": "quantifiers",
+      "name": "exp_logic_13",
+      "title": "logic 13 (quantifiers)",
+      "problem": "Prove the following logic proposition about quantifiers.",
+      "expected_type": "∀ {α : Type} (P Q : α → Prop), (∀ x, P x ∧ Q x) ↔ (∀ x, P x) ∧ (∀ x, Q x)",
+      "checker_imports": [],
+      "retrieval": "Use first-order quantifier introduction/elimination (`forall_and`, `exists_or`, `rintro`, `exact`).",
+      "support_probes": {}
+    },
+    {
+      "id": "logic_14",
+      "domain": "logic",
+      "topic": "quantifiers",
+      "name": "exp_logic_14",
+      "title": "logic 14 (quantifiers)",
+      "problem": "Prove the following logic proposition about quantifiers.",
+      "expected_type": "∀ {α : Type} (P Q : α → Prop), (∃ x, P x ∨ Q x) ↔ (∃ x, P x) ∨ (∃ x, Q x)",
+      "checker_imports": [],
+      "retrieval": "Use first-order quantifier introduction/elimination (`forall_and`, `exists_or`, `rintro`, `exact`).",
+      "support_probes": {}
+    },
+    {
+      "id": "logic_15",
+      "domain": "logic",
+      "topic": "quantifiers",
+      "name": "exp_logic_15",
+      "title": "logic 15 (quantifiers)",
+      "problem": "Prove the following logic proposition about quantifiers.",
+      "expected_type": "∀ {α : Type} (R : α → α → Prop), (∀ x y, R x y) → ∀ x, R x x",
+      "checker_imports": [],
+      "retrieval": "Use first-order quantifier introduction/elimination (`forall_and`, `exists_or`, `rintro`, `exact`).",
+      "support_probes": {}
+    },
+    {
+      "id": "logic_16",
+      "domain": "logic",
+      "topic": "quantifiers",
+      "name": "exp_logic_16",
+      "title": "logic 16 (quantifiers)",
+      "problem": "Prove the following logic proposition about quantifiers.",
+      "expected_type": "∀ {α : Type} (P : α → Prop), (∀ x, ¬ P x) → ¬ (∃ x, P x)",
+      "checker_imports": [],
+      "retrieval": "Use first-order quantifier introduction/elimination (`forall_and`, `exists_or`, `rintro`, `exact`).",
+      "support_probes": {}
+    },
+    {
+      "id": "logic_17",
+      "domain": "logic",
+      "topic": "quantifiers",
+      "name": "exp_logic_17",
+      "title": "logic 17 (quantifiers)",
+      "problem": "Prove the following logic proposition about quantifiers.",
+      "expected_type": "∀ {α β : Type} (P : α → β → Prop), (∃ x, ∃ y, P x y) → ∃ y, ∃ x, P x y",
+      "checker_imports": [],
+      "retrieval": "Use first-order quantifier introduction/elimination (`forall_and`, `exists_or`, `rintro`, `exact`).",
+      "support_probes": {}
+    },
+    {
+      "id": "logic_18",
+      "domain": "logic",
+      "topic": "equality",
+      "name": "exp_logic_18",
+      "title": "logic 18 (equality)",
+      "problem": "Prove the following logic proposition about equality.",
+      "expected_type": "∀ {α : Type} (x y z : α), x = y → x = z → y = z",
+      "checker_imports": [],
+      "retrieval": "Use equality symmetry, transitivity, congruence (`Eq.symm`, `Eq.trans`, `congrArg`, `subst`/`cases`).",
+      "support_probes": {}
+    },
+    {
+      "id": "logic_19",
+      "domain": "logic",
+      "topic": "equality",
+      "name": "exp_logic_19",
+      "title": "logic 19 (equality)",
+      "problem": "Prove the following logic proposition about equality.",
+      "expected_type": "∀ {α β : Type} (f : α → β) (x y z : α), x = y → y = z → f x = f z",
+      "checker_imports": [],
+      "retrieval": "Use equality symmetry, transitivity, congruence (`Eq.symm`, `Eq.trans`, `congrArg`, `subst`/`cases`).",
+      "support_probes": {}
+    },
+    {
+      "id": "logic_20",
+      "domain": "logic",
+      "topic": "equality",
+      "name": "exp_logic_20",
+      "title": "logic 20 (equality)",
+      "problem": "Prove the following logic proposition about equality.",
+      "expected_type": "∀ {α : Type} (P : α → Prop) (a b : α), a = b → (P a ↔ P b)",
+      "checker_imports": [],
+      "retrieval": "Use equality symmetry, transitivity, congruence (`Eq.symm`, `Eq.trans`, `congrArg`, `subst`/`cases`).",
+      "support_probes": {}
+    },
+    {
+      "id": "topology_01",
+      "domain": "topology",
+      "topic": "open-closed",
+      "name": "exp_topology_01",
+      "title": "topology 01 (open-closed)",
+      "problem": "Prove the following topology proposition about open closed.",
+      "expected_type": "∀ {X : Type} [TopologicalSpace X] (U V : Set X), IsOpen U → IsOpen V → IsOpen (U ∩ V)",
+      "checker_imports": [
+        "Mathlib.Topology.Basic"
+      ],
+      "retrieval": "Use `Mathlib.Topology.Basic` (`IsOpen.inter`, `IsOpen.union`, `IsOpen.isClosed_compl`, `IsClosed.union`, `IsClosed.inter`).",
+      "support_probes": {}
+    },
+    {
+      "id": "topology_02",
+      "domain": "topology",
+      "topic": "open-closed",
+      "name": "exp_topology_02",
+      "title": "topology 02 (open-closed)",
+      "problem": "Prove the following topology proposition about open closed.",
+      "expected_type": "∀ {X : Type} [TopologicalSpace X] (U V : Set X), IsOpen U → IsOpen V → IsOpen (U ∪ V)",
+      "checker_imports": [
+        "Mathlib.Topology.Basic"
+      ],
+      "retrieval": "Use `Mathlib.Topology.Basic` (`IsOpen.inter`, `IsOpen.union`, `IsOpen.isClosed_compl`, `IsClosed.union`, `IsClosed.inter`).",
+      "support_probes": {}
+    },
+    {
+      "id": "topology_03",
+      "domain": "topology",
+      "topic": "open-closed",
+      "name": "exp_topology_03",
+      "title": "topology 03 (open-closed)",
+      "problem": "Prove the following topology proposition about open closed.",
+      "expected_type": "∀ {X : Type} [TopologicalSpace X] (U : Set X), IsOpen U → IsClosed Uᶜ",
+      "checker_imports": [
+        "Mathlib.Topology.Basic"
+      ],
+      "retrieval": "Use `Mathlib.Topology.Basic` (`IsOpen.inter`, `IsOpen.union`, `IsOpen.isClosed_compl`, `IsClosed.union`, `IsClosed.inter`).",
+      "support_probes": {}
+    },
+    {
+      "id": "topology_04",
+      "domain": "topology",
+      "topic": "open-closed",
+      "name": "exp_topology_04",
+      "title": "topology 04 (open-closed)",
+      "problem": "Prove the following topology proposition about open closed.",
+      "expected_type": "∀ {X : Type} [TopologicalSpace X] (U V : Set X), IsClosed U → IsClosed V → IsClosed (U ∪ V)",
+      "checker_imports": [
+        "Mathlib.Topology.Basic"
+      ],
+      "retrieval": "Use `Mathlib.Topology.Basic` (`IsOpen.inter`, `IsOpen.union`, `IsOpen.isClosed_compl`, `IsClosed.union`, `IsClosed.inter`).",
+      "support_probes": {}
+    },
+    {
+      "id": "topology_05",
+      "domain": "topology",
+      "topic": "open-closed",
+      "name": "exp_topology_05",
+      "title": "topology 05 (open-closed)",
+      "problem": "Prove the following topology proposition about open closed.",
+      "expected_type": "∀ {X : Type} [TopologicalSpace X] (U V : Set X), IsClosed U → IsClosed V → IsClosed (U ∩ V)",
+      "checker_imports": [
+        "Mathlib.Topology.Basic"
+      ],
+      "retrieval": "Use `Mathlib.Topology.Basic` (`IsOpen.inter`, `IsOpen.union`, `IsOpen.isClosed_compl`, `IsClosed.union`, `IsClosed.inter`).",
+      "support_probes": {}
+    },
+    {
+      "id": "topology_06",
+      "domain": "topology",
+      "topic": "closure-interior",
+      "name": "exp_topology_06",
+      "title": "topology 06 (closure-interior)",
+      "problem": "Prove the following topology proposition about closure interior.",
+      "expected_type": "∀ {X : Type} [TopologicalSpace X] (s : Set X), s ⊆ closure (closure s)",
+      "checker_imports": [
+        "Mathlib.Topology.Basic"
+      ],
+      "retrieval": "Use `Mathlib.Topology.Basic` (`subset_closure`, `interior_subset`, `closure_mono`, `interior_mono`, `isOpen_interior`, `isClosed_closure`).",
+      "support_probes": {}
+    },
+    {
+      "id": "topology_07",
+      "domain": "topology",
+      "topic": "closure-interior",
+      "name": "exp_topology_07",
+      "title": "topology 07 (closure-interior)",
+      "problem": "Prove the following topology proposition about closure interior.",
+      "expected_type": "∀ {X : Type} [TopologicalSpace X] (s : Set X), interior (interior s) ⊆ s",
+      "checker_imports": [
+        "Mathlib.Topology.Basic"
+      ],
+      "retrieval": "Use `Mathlib.Topology.Basic` (`subset_closure`, `interior_subset`, `closure_mono`, `interior_mono`, `isOpen_interior`, `isClosed_closure`).",
+      "support_probes": {}
+    },
+    {
+      "id": "topology_08",
+      "domain": "topology",
+      "topic": "closure-interior",
+      "name": "exp_topology_08",
+      "title": "topology 08 (closure-interior)",
+      "problem": "Prove the following topology proposition about closure interior.",
+      "expected_type": "∀ {X : Type} [TopologicalSpace X] (s t : Set X), s ⊆ t → closure s ⊆ closure t",
+      "checker_imports": [
+        "Mathlib.Topology.Basic"
+      ],
+      "retrieval": "Use `Mathlib.Topology.Basic` (`subset_closure`, `interior_subset`, `closure_mono`, `interior_mono`, `isOpen_interior`, `isClosed_closure`).",
+      "support_probes": {}
+    },
+    {
+      "id": "topology_09",
+      "domain": "topology",
+      "topic": "closure-interior",
+      "name": "exp_topology_09",
+      "title": "topology 09 (closure-interior)",
+      "problem": "Prove the following topology proposition about closure interior.",
+      "expected_type": "∀ {X : Type} [TopologicalSpace X] (s t : Set X), s ⊆ t → interior s ⊆ interior t",
+      "checker_imports": [
+        "Mathlib.Topology.Basic"
+      ],
+      "retrieval": "Use `Mathlib.Topology.Basic` (`subset_closure`, `interior_subset`, `closure_mono`, `interior_mono`, `isOpen_interior`, `isClosed_closure`).",
+      "support_probes": {}
+    },
+    {
+      "id": "topology_10",
+      "domain": "topology",
+      "topic": "closure-interior",
+      "name": "exp_topology_10",
+      "title": "topology 10 (closure-interior)",
+      "problem": "Prove the following topology proposition about closure interior.",
+      "expected_type": "∀ {X : Type} [TopologicalSpace X] (s : Set X), IsOpen (interior s)",
+      "checker_imports": [
+        "Mathlib.Topology.Basic"
+      ],
+      "retrieval": "Use `Mathlib.Topology.Basic` (`subset_closure`, `interior_subset`, `closure_mono`, `interior_mono`, `isOpen_interior`, `isClosed_closure`).",
+      "support_probes": {}
+    },
+    {
+      "id": "topology_11",
+      "domain": "topology",
+      "topic": "closure-interior",
+      "name": "exp_topology_11",
+      "title": "topology 11 (closure-interior)",
+      "problem": "Prove the following topology proposition about closure interior.",
+      "expected_type": "∀ {X : Type} [TopologicalSpace X] (s : Set X), IsClosed (closure s)",
+      "checker_imports": [
+        "Mathlib.Topology.Basic"
+      ],
+      "retrieval": "Use `Mathlib.Topology.Basic` (`subset_closure`, `interior_subset`, `closure_mono`, `interior_mono`, `isOpen_interior`, `isClosed_closure`).",
+      "support_probes": {}
+    },
+    {
+      "id": "topology_12",
+      "domain": "topology",
+      "topic": "closure-interior",
+      "name": "exp_topology_12",
+      "title": "topology 12 (closure-interior)",
+      "problem": "Prove the following topology proposition about closure interior.",
+      "expected_type": "∀ {X : Type} [TopologicalSpace X] (s : Set X), (closure s)ᶜ ⊆ sᶜ",
+      "checker_imports": [
+        "Mathlib.Topology.Basic"
+      ],
+      "retrieval": "Use `Mathlib.Topology.Basic` (`subset_closure`, `interior_subset`, `closure_mono`, `interior_mono`, `isOpen_interior`, `isClosed_closure`).",
+      "support_probes": {}
+    },
+    {
+      "id": "topology_13",
+      "domain": "topology",
+      "topic": "continuous-maps",
+      "name": "exp_topology_13",
+      "title": "topology 13 (continuous-maps)",
+      "problem": "Prove the following topology proposition about continuous maps.",
+      "expected_type": "∀ {X Y Z : Type} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z] (f : X → Y) (g : Y → Z), Continuous f → Continuous g → Continuous (g ∘ f)",
+      "checker_imports": [
+        "Mathlib.Topology.Basic"
+      ],
+      "retrieval": "Use `Mathlib.Topology.Basic` (`Continuous.comp`, `IsOpen.preimage`, `IsClosed.preimage`).",
+      "support_probes": {}
+    },
+    {
+      "id": "topology_14",
+      "domain": "topology",
+      "topic": "continuous-maps",
+      "name": "exp_topology_14",
+      "title": "topology 14 (continuous-maps)",
+      "problem": "Prove the following topology proposition about continuous maps.",
+      "expected_type": "∀ {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] (f : X → Y) (U : Set Y), Continuous f → IsOpen U → IsOpen (f ⁻¹' U)",
+      "checker_imports": [
+        "Mathlib.Topology.Basic"
+      ],
+      "retrieval": "Use `Mathlib.Topology.Basic` (`Continuous.comp`, `IsOpen.preimage`, `IsClosed.preimage`).",
+      "support_probes": {}
+    },
+    {
+      "id": "topology_15",
+      "domain": "topology",
+      "topic": "continuous-maps",
+      "name": "exp_topology_15",
+      "title": "topology 15 (continuous-maps)",
+      "problem": "Prove the following topology proposition about continuous maps.",
+      "expected_type": "∀ {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] (f : X → Y) (F : Set Y), Continuous f → IsClosed F → IsClosed (f ⁻¹' F)",
+      "checker_imports": [
+        "Mathlib.Topology.Basic"
+      ],
+      "retrieval": "Use `Mathlib.Topology.Basic` (`Continuous.comp`, `IsOpen.preimage`, `IsClosed.preimage`).",
+      "support_probes": {}
+    },
+    {
+      "id": "topology_16",
+      "domain": "topology",
+      "topic": "continuous-maps",
+      "name": "exp_topology_16",
+      "title": "topology 16 (continuous-maps)",
+      "problem": "Prove the following topology proposition about continuous maps.",
+      "expected_type": "∀ {X : Type} [TopologicalSpace X] (s t : Set X) (f : X → X), Continuous f → IsOpen s → IsOpen t → IsOpen (f ⁻¹' s ∩ f ⁻¹' t)",
+      "checker_imports": [
+        "Mathlib.Topology.Basic"
+      ],
+      "retrieval": "Use `Mathlib.Topology.Basic` (`Continuous.comp`, `IsOpen.preimage`, `IsClosed.preimage`).",
+      "support_probes": {}
+    },
+    {
+      "id": "topology_17",
+      "domain": "topology",
+      "topic": "compactness",
+      "name": "exp_topology_17",
+      "title": "topology 17 (compactness)",
+      "problem": "Prove the following topology proposition about compactness.",
+      "expected_type": "∀ {X : Type} [TopologicalSpace X] (x : X), IsCompact ({x} : Set X)",
+      "checker_imports": [
+        "Mathlib.Topology.Separation.Hausdorff"
+      ],
+      "retrieval": "Use `Mathlib.Topology.Separation.Basic` and `Mathlib.Topology.Compactness.Compact` (`isCompact_singleton`, `IsCompact.union`, `IsCompact.image`, `IsCompact.isClosed`).",
+      "support_probes": {}
+    },
+    {
+      "id": "topology_18",
+      "domain": "topology",
+      "topic": "compactness",
+      "name": "exp_topology_18",
+      "title": "topology 18 (compactness)",
+      "problem": "Prove the following topology proposition about compactness.",
+      "expected_type": "∀ {X : Type} [TopologicalSpace X] (s t : Set X), IsCompact s → IsCompact t → IsCompact (s ∪ t)",
+      "checker_imports": [
+        "Mathlib.Topology.Separation.Hausdorff"
+      ],
+      "retrieval": "Use `Mathlib.Topology.Separation.Basic` and `Mathlib.Topology.Compactness.Compact` (`isCompact_singleton`, `IsCompact.union`, `IsCompact.image`, `IsCompact.isClosed`).",
+      "support_probes": {}
+    },
+    {
+      "id": "topology_19",
+      "domain": "topology",
+      "topic": "compactness",
+      "name": "exp_topology_19",
+      "title": "topology 19 (compactness)",
+      "problem": "Prove the following topology proposition about compactness.",
+      "expected_type": "∀ {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] (f : X → Y) (s : Set X), Continuous f → IsCompact s → IsCompact (f '' s)",
+      "checker_imports": [
+        "Mathlib.Topology.Separation.Hausdorff"
+      ],
+      "retrieval": "Use `Mathlib.Topology.Separation.Basic` and `Mathlib.Topology.Compactness.Compact` (`isCompact_singleton`, `IsCompact.union`, `IsCompact.image`, `IsCompact.isClosed`).",
+      "support_probes": {}
+    },
+    {
+      "id": "topology_20",
+      "domain": "topology",
+      "topic": "compactness",
+      "name": "exp_topology_20",
+      "title": "topology 20 (compactness)",
+      "problem": "Prove the following topology proposition about compactness.",
+      "expected_type": "∀ {X : Type} [TopologicalSpace X] [T2Space X] (s : Set X), IsCompact s → IsClosed s",
+      "checker_imports": [
+        "Mathlib.Topology.Separation.Hausdorff"
+      ],
+      "retrieval": "Use `Mathlib.Topology.Separation.Basic` and `Mathlib.Topology.Compactness.Compact` (`isCompact_singleton`, `IsCompact.union`, `IsCompact.image`, `IsCompact.isClosed`).",
+      "support_probes": {}
+    },
+    {
+      "id": "dependent_higher_01",
+      "domain": "dependent_higher",
+      "topic": "dependent-functions",
+      "name": "exp_dependent_higher_01",
+      "title": "dependent_higher 01 (dependent-functions)",
+      "problem": "Prove the following dependent higher proposition about dependent functions.",
+      "expected_type": "∀ {α : Type} {β : α → Type} (f : (a : α) → β a), (fun a => f a) = f",
+      "checker_imports": [],
+      "retrieval": "Use definitional eta-equivalence (`rfl`), `funext`, or `cases` on equality.",
+      "support_probes": {}
+    },
+    {
+      "id": "dependent_higher_02",
+      "domain": "dependent_higher",
+      "topic": "dependent-functions",
+      "name": "exp_dependent_higher_02",
+      "title": "dependent_higher 02 (dependent-functions)",
+      "problem": "Prove the following dependent higher proposition about dependent functions.",
+      "expected_type": "∀ {α : Type} {β : α → Type} (f g : (a : α) → β a), (∀ a, f a = g a) → f=g",
+      "checker_imports": [],
+      "retrieval": "Use definitional eta-equivalence (`rfl`), `funext`, or `cases` on equality.",
+      "support_probes": {}
+    },
+    {
+      "id": "dependent_higher_03",
+      "domain": "dependent_higher",
+      "topic": "dependent-functions",
+      "name": "exp_dependent_higher_03",
+      "title": "dependent_higher 03 (dependent-functions)",
+      "problem": "Prove the following dependent higher proposition about dependent functions.",
+      "expected_type": "∀ {α : Type} {β γ : α → Type} (f : (i : α) → β i → γ i) (x y : (i : α) → β i), x=y → (fun i => f i (x i)) = (fun i => f i (y i))",
+      "checker_imports": [],
+      "retrieval": "Use definitional eta-equivalence (`rfl`), `funext`, or `cases` on equality.",
+      "support_probes": {}
+    },
+    {
+      "id": "dependent_higher_04",
+      "domain": "dependent_higher",
+      "topic": "dependent-pairs",
+      "name": "exp_dependent_higher_04",
+      "title": "dependent_higher 04 (dependent-pairs)",
+      "problem": "Prove the following dependent higher proposition about dependent pairs.",
+      "expected_type": "∀ {α : Type} {β : α → Type} (x : α) (y : β x), (Sigma.mk x y).1 = x",
+      "checker_imports": [],
+      "retrieval": "Use `Sigma` projection/eta reduction (`cases`, `rfl`).",
+      "support_probes": {}
+    },
+    {
+      "id": "dependent_higher_05",
+      "domain": "dependent_higher",
+      "topic": "dependent-pairs",
+      "name": "exp_dependent_higher_05",
+      "title": "dependent_higher 05 (dependent-pairs)",
+      "problem": "Prove the following dependent higher proposition about dependent pairs.",
+      "expected_type": "∀ {α : Type} {β : α → Type} (x : α) (y : β x), (Sigma.mk x y).2 = y",
+      "checker_imports": [],
+      "retrieval": "Use `Sigma` projection/eta reduction (`cases`, `rfl`).",
+      "support_probes": {}
+    },
+    {
+      "id": "dependent_higher_06",
+      "domain": "dependent_higher",
+      "topic": "dependent-pairs",
+      "name": "exp_dependent_higher_06",
+      "title": "dependent_higher 06 (dependent-pairs)",
+      "problem": "Prove the following dependent higher proposition about dependent pairs.",
+      "expected_type": "∀ {α : Type} {β : α → Type} (p : Sigma β), Sigma.mk p.1 p.2 = p",
+      "checker_imports": [],
+      "retrieval": "Use `Sigma` projection/eta reduction (`cases`, `rfl`).",
+      "support_probes": {}
+    },
+    {
+      "id": "dependent_higher_07",
+      "domain": "dependent_higher",
+      "topic": "dependent-pairs",
+      "name": "exp_dependent_higher_07",
+      "title": "dependent_higher 07 (dependent-pairs)",
+      "problem": "Prove the following dependent higher proposition about dependent pairs.",
+      "expected_type": "∀ {α : Type} {β : α → Type} (x : α) (u v : β x), u=v → Sigma.mk x u=Sigma.mk x v",
+      "checker_imports": [],
+      "retrieval": "Use `Sigma` projection/eta reduction (`cases`, `rfl`).",
+      "support_probes": {}
+    },
+    {
+      "id": "dependent_higher_08",
+      "domain": "dependent_higher",
+      "topic": "subtypes",
+      "name": "exp_dependent_higher_08",
+      "title": "dependent_higher 08 (subtypes)",
+      "problem": "Prove the following dependent higher proposition about subtypes.",
+      "expected_type": "∀ {α : Type} {P : α → Prop} (x : α) (h₁ h₂ : P x), (⟨x,h₁⟩ : Subtype P) = ⟨x,h₂⟩",
+      "checker_imports": [],
+      "retrieval": "Use proof irrelevance, `Subtype.ext`, and `Subtype.property`.",
+      "support_probes": {}
+    },
+    {
+      "id": "dependent_higher_09",
+      "domain": "dependent_higher",
+      "topic": "subtypes",
+      "name": "exp_dependent_higher_09",
+      "title": "dependent_higher 09 (subtypes)",
+      "problem": "Prove the following dependent higher proposition about subtypes.",
+      "expected_type": "∀ {α : Type} {P : α → Prop} (x y : Subtype P), x.val=y.val → x=y",
+      "checker_imports": [],
+      "retrieval": "Use proof irrelevance, `Subtype.ext`, and `Subtype.property`.",
+      "support_probes": {}
+    },
+    {
+      "id": "dependent_higher_10",
+      "domain": "dependent_higher",
+      "topic": "subtypes",
+      "name": "exp_dependent_higher_10",
+      "title": "dependent_higher 10 (subtypes)",
+      "problem": "Prove the following dependent higher proposition about subtypes.",
+      "expected_type": "∀ {α : Type} {P : α → Prop} (x : Subtype P), ∃ h : P x.val, (⟨x.val,h⟩ : Subtype P) = x",
+      "checker_imports": [],
+      "retrieval": "Use proof irrelevance, `Subtype.ext`, and `Subtype.property`.",
+      "support_probes": {}
+    },
+    {
+      "id": "dependent_higher_11",
+      "domain": "dependent_higher",
+      "topic": "finite-indices",
+      "name": "exp_dependent_higher_11",
+      "title": "dependent_higher 11 (finite-indices)",
+      "problem": "Prove the following dependent higher proposition about finite indices.",
+      "expected_type": "∀ (n : Nat) (i : Fin (n+1)), i.val ≤ n",
+      "checker_imports": [],
+      "retrieval": "Use `Fin.isLt`, `Fin.ext`, `Fin.succ`, `Fin.castSucc`, `Fin.cast`.",
+      "support_probes": {}
+    },
+    {
+      "id": "dependent_higher_12",
+      "domain": "dependent_higher",
+      "topic": "finite-indices",
+      "name": "exp_dependent_higher_12",
+      "title": "dependent_higher 12 (finite-indices)",
+      "problem": "Prove the following dependent higher proposition about finite indices.",
+      "expected_type": "∀ (n : Nat) (i j : Fin n), i.val=j.val → i=j",
+      "checker_imports": [],
+      "retrieval": "Use `Fin.isLt`, `Fin.ext`, `Fin.succ`, `Fin.castSucc`, `Fin.cast`.",
+      "support_probes": {}
+    },
+    {
+      "id": "dependent_higher_13",
+      "domain": "dependent_higher",
+      "topic": "finite-indices",
+      "name": "exp_dependent_higher_13",
+      "title": "dependent_higher 13 (finite-indices)",
+      "problem": "Prove the following dependent higher proposition about finite indices.",
+      "expected_type": "∀ (n : Nat) (i : Fin n), i.succ.val=i.val+1",
+      "checker_imports": [],
+      "retrieval": "Use `Fin.isLt`, `Fin.ext`, `Fin.succ`, `Fin.castSucc`, `Fin.cast`.",
+      "support_probes": {}
+    },
+    {
+      "id": "dependent_higher_14",
+      "domain": "dependent_higher",
+      "topic": "finite-indices",
+      "name": "exp_dependent_higher_14",
+      "title": "dependent_higher 14 (finite-indices)",
+      "problem": "Prove the following dependent higher proposition about finite indices.",
+      "expected_type": "∀ (n : Nat) (i : Fin n), i.castSucc.val=i.val",
+      "checker_imports": [],
+      "retrieval": "Use `Fin.isLt`, `Fin.ext`, `Fin.succ`, `Fin.castSucc`, `Fin.cast`.",
+      "support_probes": {}
+    },
+    {
+      "id": "dependent_higher_15",
+      "domain": "dependent_higher",
+      "topic": "finite-indices",
+      "name": "exp_dependent_higher_15",
+      "title": "dependent_higher 15 (finite-indices)",
+      "problem": "Prove the following dependent higher proposition about finite indices.",
+      "expected_type": "∀ (n : Nat) (i : Fin n), i.cast (rfl : n=n)=i",
+      "checker_imports": [],
+      "retrieval": "Use `Fin.isLt`, `Fin.ext`, `Fin.succ`, `Fin.castSucc`, `Fin.cast`.",
+      "support_probes": {}
+    },
+    {
+      "id": "dependent_higher_16",
+      "domain": "dependent_higher",
+      "topic": "higher-order",
+      "name": "exp_dependent_higher_16",
+      "title": "dependent_higher 16 (higher-order)",
+      "problem": "Prove the following dependent higher proposition about higher order.",
+      "expected_type": "∀ {α β γ δ : Type} (f : α → β) (g : β → γ) (h : γ → δ), h ∘ (g ∘ f) = (h ∘ g) ∘ f",
+      "checker_imports": [],
+      "retrieval": "Use function composition associativity, identity, and `congrFun`.",
+      "support_probes": {}
+    },
+    {
+      "id": "dependent_higher_17",
+      "domain": "dependent_higher",
+      "topic": "higher-order",
+      "name": "exp_dependent_higher_17",
+      "title": "dependent_higher 17 (higher-order)",
+      "problem": "Prove the following dependent higher proposition about higher order.",
+      "expected_type": "∀ {α β : Type} (f : α → β), id ∘ f = f",
+      "checker_imports": [],
+      "retrieval": "Use function composition associativity, identity, and `congrFun`.",
+      "support_probes": {}
+    },
+    {
+      "id": "dependent_higher_18",
+      "domain": "dependent_higher",
+      "topic": "higher-order",
+      "name": "exp_dependent_higher_18",
+      "title": "dependent_higher 18 (higher-order)",
+      "problem": "Prove the following dependent higher proposition about higher order.",
+      "expected_type": "∀ {α β : Type} (f g : α → β) (x : α), f=g → f x=g x",
+      "checker_imports": [],
+      "retrieval": "Use function composition associativity, identity, and `congrFun`.",
+      "support_probes": {}
+    },
+    {
+      "id": "dependent_higher_19",
+      "domain": "dependent_higher",
+      "topic": "functors",
+      "name": "exp_dependent_higher_19",
+      "title": "dependent_higher 19 (functors)",
+      "problem": "Prove the following dependent higher proposition about functors.",
+      "expected_type": "∀ {α β γ : Type} (f : α → β) (g : β → γ) (x : Option α), (x.map f).map g = x.map (g ∘ f)",
+      "checker_imports": [],
+      "retrieval": "Use `Option.map` (`cases`) and `List.map_append` (`simp`).",
+      "support_probes": {}
+    },
+    {
+      "id": "dependent_higher_20",
+      "domain": "dependent_higher",
+      "topic": "functors",
+      "name": "exp_dependent_higher_20",
+      "title": "dependent_higher 20 (functors)",
+      "problem": "Prove the following dependent higher proposition about functors.",
+      "expected_type": "∀ {α β : Type} (f : α → β) (xs ys : List α), (xs ++ ys).map f = xs.map f ++ ys.map f",
+      "checker_imports": [],
+      "retrieval": "Use `Option.map` (`cases`) and `List.map_append` (`simp`).",
+      "support_probes": {}
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "schema": "morph-reproducibility-manifest-v1",
+  "description": "Audited public reproducibility inputs, frozen locks, and aggregate/per-record benchmark results for MORPH. Distinguishes byte-identical originals from path-redacted sanitized copies.",
+  "artifacts": [
+    {
+      "path": "benchmarks/reproducibility/historical_exact_v2/summary_240.json",
+      "sanitized": true,
+      "original_sha256": "derived_from_240_individual_exact_v2_record_files",
+      "public_sha256": "4770b8169b8d5e792c00898b85e39122b0741bfb69f7b20a40ac383ce63682f5",
+      "redactions": [
+        "Aggregated 240 individual historical exact-v2 per-case JSONs into a single public summary without raw model responses or concrete target source strings"
+      ]
+    },
+    {
+      "path": "benchmarks/reproducibility/llama_rca/rca_design_v1.json",
+      "sanitized": false,
+      "original_sha256": "2b4efcf25824291af067b2e3ddb0d72ad615c19b03697f044987f61f268f6e30",
+      "public_sha256": "2b4efcf25824291af067b2e3ddb0d72ad615c19b03697f044987f61f268f6e30",
+      "redactions": []
+    },
+    {
+      "path": "benchmarks/reproducibility/llama_rca/rca_design_v1.lock.json",
+      "sanitized": false,
+      "original_sha256": "0b162b654079545838071549c2d504088286a99b5d791428278afaa1871c1d36",
+      "public_sha256": "0b162b654079545838071549c2d504088286a99b5d791428278afaa1871c1d36",
+      "redactions": []
+    },
+    {
+      "path": "benchmarks/reproducibility/llama_rca/rca_results_v1.json",
+      "sanitized": false,
+      "original_sha256": "2a472d8f406ec8ec0f7dd09d5e61c005ed0744c9d07b1a421fbd383057cc963d",
+      "public_sha256": "2a472d8f406ec8ec0f7dd09d5e61c005ed0744c9d07b1a421fbd383057cc963d",
+      "redactions": []
+    },
+    {
+      "path": "benchmarks/reproducibility/suite_140/cases_v1.json",
+      "sanitized": false,
+      "original_sha256": "b392d65322aaf24bd7caaf000ceb431fff8a641eff90177ad66e462a1bcc60a5",
+      "public_sha256": "b392d65322aaf24bd7caaf000ceb431fff8a641eff90177ad66e462a1bcc60a5",
+      "redactions": []
+    },
+    {
+      "path": "benchmarks/reproducibility/suite_140/frozen_v1.json",
+      "sanitized": false,
+      "original_sha256": "6c00d4711c05e917e2d1809b9ce6120ab6a2eba440ec5909d984ca267106087d",
+      "public_sha256": "6c00d4711c05e917e2d1809b9ce6120ab6a2eba440ec5909d984ca267106087d",
+      "redactions": []
+    },
+    {
+      "path": "benchmarks/reproducibility/targeted_14/cases_v1.json",
+      "sanitized": false,
+      "original_sha256": "be5f3f1b36192408c0250f33d64028cc4c5bb757ded9dc3aa97c152fdcb0cb27",
+      "public_sha256": "be5f3f1b36192408c0250f33d64028cc4c5bb757ded9dc3aa97c152fdcb0cb27",
+      "redactions": []
+    },
+    {
+      "path": "benchmarks/reproducibility/targeted_14/frozen_v1.json",
+      "sanitized": false,
+      "original_sha256": "bbc84528b8ae6fdca1a0f0e1dbe406167bc0adf756de1790f27cc1ea6e190672",
+      "public_sha256": "bbc84528b8ae6fdca1a0f0e1dbe406167bc0adf756de1790f27cc1ea6e190672",
+      "redactions": []
+    },
+    {
+      "path": "benchmarks/reproducibility/targeted_14/results_14_common.json",
+      "sanitized": false,
+      "original_sha256": "10d9ca57c6033ca33e469faee31c96fdacebb3fb53cdc7f647ea68f47a14315d",
+      "public_sha256": "10d9ca57c6033ca33e469faee31c96fdacebb3fb53cdc7f647ea68f47a14315d",
+      "redactions": []
+    },
+    {
+      "path": "benchmarks/reproducibility/targeted_14_specfix_v2/frozen_v1.json",
+      "sanitized": false,
+      "original_sha256": "1a76353856c2a5d6b844248b0d24e25f25467b69de3f6b3274950924e7637a30",
+      "public_sha256": "1a76353856c2a5d6b844248b0d24e25f25467b69de3f6b3274950924e7637a30",
+      "redactions": []
+    },
+    {
+      "path": "benchmarks/reproducibility/targeted_14_specfix_v2/results_14_morph_specfix_v2.json",
+      "sanitized": false,
+      "original_sha256": "340f24aebfbad5c15ee4cac8ed90e308d1031afef7bd7ad741125b735e758e84",
+      "public_sha256": "340f24aebfbad5c15ee4cac8ed90e308d1031afef7bd7ad741125b735e758e84",
+      "redactions": []
+    },
+    {
+      "path": "benchmarks/reproducibility/theory_ablations/results_ABC.sanitized.json",
+      "sanitized": true,
+      "original_sha256": "d0b70a0f19c5f365ecc9bedef8488934efe1a6f5e246ac16434b3a7779bb932a",
+      "public_sha256": "dd6fd1ea948d92728c6eeafb7f1df57560ba38d41fcf9e871989586d73fabdd1",
+      "redactions": [
+        "Redacted 4 occurrences of local workspace path prefix in Python stderr tracebacks to <REPO_ROOT>/"
+      ]
+    },
+    {
+      "path": "benchmarks/reproducibility/theory_ablations/results_DE.json",
+      "sanitized": false,
+      "original_sha256": "282a517dd4c6f371de7216d575abeee8a957de9f000202b2e4d0b18cb5651f72",
+      "public_sha256": "282a517dd4c6f371de7216d575abeee8a957de9f000202b2e4d0b18cb5651f72",
+      "redactions": []
+    },
+    {
+      "path": "benchmarks/reproducibility/theory_ablations/results_v2_and_heldout.json",
+      "sanitized": false,
+      "original_sha256": "bfb35c7784e49e0791a61ca70bd155085b48e9d89ab2724593affa211c037140",
+      "public_sha256": "bfb35c7784e49e0791a61ca70bd155085b48e9d89ab2724593affa211c037140",
+      "redactions": []
+    },
+    {
+      "path": "benchmarks/reproducibility/theory_ablations/theory_benchmark_heldout_v2.json",
+      "sanitized": false,
+      "original_sha256": "a9cff7e7f163807049d8653470006abdfe86ed23bbe7168f1225f20dbe2a4e81",
+      "public_sha256": "a9cff7e7f163807049d8653470006abdfe86ed23bbe7168f1225f20dbe2a4e81",
+      "redactions": []
+    },
+    {
+      "path": "benchmarks/reproducibility/theory_ablations/theory_benchmark_heldout_v2.lock.json",
+      "sanitized": false,
+      "original_sha256": "193997b92d29815fa326749c43c28803b29d0c806680beba3bc3e839467f887d",
+      "public_sha256": "193997b92d29815fa326749c43c28803b29d0c806680beba3bc3e839467f887d",
+      "redactions": []
+    },
+    {
+      "path": "benchmarks/reproducibility/theory_ablations/theory_benchmark_lock_v1.json",
+      "sanitized": false,
+      "original_sha256": "6ab0ce8b4e6d36ed033cdcd7781b0c4bebe81d736f60012813116b6f770c0f18",
+      "public_sha256": "6ab0ce8b4e6d36ed033cdcd7781b0c4bebe81d736f60012813116b6f770c0f18",
+      "redactions": []
+    },
+    {
+      "path": "benchmarks/reproducibility/theory_ablations/theory_benchmark_v1.sanitized.json",
+      "sanitized": true,
+      "original_sha256": "36e0622446e3627f67333c8f51f5d52d6c1a4f1974a60cfdd1003e808bcd4c9b",
+      "public_sha256": "f6ffd0bc7e7a253b233701d81db990c558a0306089913461dfe730e583e5815c",
+      "redactions": [
+        "Replaced local temporary worktree path with generic commit 2b07517 worktree description",
+        "Updated suite_140 reference path from private cache to benchmarks/reproducibility/suite_140/cases_v1.json",
+        "Replaced preregistered label with internally_frozen to match public documentation policy"
+      ]
+    }
+  ],
+  "unavailable_artifacts": [
+    {
+      "artifact": "Raw per-pass local LLM response captures (pilot capture v5, targeted-14 raw responses, Llama 2x2 RCA raw responses)",
+      "status": "privately_archived_not_redistributed",
+      "reason": "Excluded by repository policy: raw model completions and local capture harnesses are not redistributed in git. All aggregate metrics, per-record verification outcomes, diagnostic codes, and source SHA-256 digests are preserved in the public JSON results."
+    },
+    {
+      "artifact": "Local Ollama model weight blobs (qwen3.5:4b, qwen3.5:9b, llama3.1:8b)",
+      "status": "external_local_installation_required",
+      "reason": "Multi-gigabyte third-party weights are not vendored in git. Exact SHA-256 digests are pinned in benchmarks/models.json and enforced by benchmarks/run_local.py."
+    },
+    {
+      "artifact": "Pinned isolated Mathlib checkout (commit 56a005855ea17e0b0958f73ec801ae140b0a1679, Lean v4.35.0)",
+      "status": "external_local_checkout_required",
+      "reason": "External repository not vendored in git; configure MORPH_LEAN_WORKSPACE to a standalone local checkout at the pinned commit."
+    },
+    {
+      "artifact": "Pre-theory baseline git worktree (commit 2b07517)",
+      "status": "reproducible_from_git_history",
+      "reason": "Commit 2b07517 is public on origin/main; create a local git worktree at 2b07517 to rerun paired pre-theory baseline comparisons."
+    }
+  ]
+}

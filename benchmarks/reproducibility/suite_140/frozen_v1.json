@@ -1,0 +1,19 @@
+{
+  "schema": "morph-benchmark-lock-v1",
+  "suite_id": "morph-expanded-140-v1",
+  "suite_status": "externally_sourced_unestablished_independence",
+  "case_count": 140,
+  "domains": {
+    "arithmetic": 20,
+    "algebra": 20,
+    "linear_algebra": 20,
+    "analysis": 20,
+    "logic": 20,
+    "topology": 20,
+    "dependent_higher": 20
+  },
+  "cases_sha256": "b392d65322aaf24bd7caaf000ceb431fff8a641eff90177ad66e462a1bcc60a5",
+  "models_sha256": "08c5fd7529c610db205caad1bc79898529bc6afc2439ea2468f2f1c4e5dfbe55",
+  "runner_sha256": "159f9409dc79e747700c8998d4c8b26afee99479b50a243e628763b07c737177",
+  "source_spec_sha256": "8f5948a40a9f89c444a78b58b8976df85878ca952a20dae2019ec77001e16c1e"
+}

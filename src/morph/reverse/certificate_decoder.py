@@ -58,10 +58,10 @@ class ReconstructedCertStep:
     is_computational: bool = False
     is_classical: bool = False
     # Machine-readable justification data for explicit controlled-discourse emission
-    # (Round 6: `By theorem sq_nonneg(<sos_base>), ...` chains and `Since <field_deps>, ...`)
+    # (: `By theorem sq_nonneg(<sos_base>), ...` chains and `Since <field_deps>, ...`)
     sos_base: str | None = None
     field_deps: list[str] = field(default_factory=list)
-    # Machine-readable certificate data for the Round 8 normal-form / difference
+    # Machine-readable certificate data for the  normal-form / difference
     # chains (`Have h_nf_lhs/h_nf_rhs/h_diff` discourse emission). The data is
     # checked for consistency against the emitted claim strings by the discourse
     # generator before any chain line is emitted.
@@ -115,7 +115,7 @@ def _am_gm_pattern_matches(concl: Compare, a: str, b: str) -> bool:
     Accepts exactly `2*a*b <= a^2 + b^2` (or the `ge` orientation) for the named
     binders `a`, `b`, up to association/commutativity of `+`/`*`. Substring heuristics
     are insufficient: a loose match would fabricate an intermediate claim
-    (`0 <= (a - b)^2`) that does not follow for non-matching goals (Round 6 honesty fix).
+    (`0 <= (a - b)^2`) that does not follow for non-matching goals ( honesty fix).
     """
     prod_key = sorted([("int", 2), ("var", a), ("var", b)])
     sq_key = sorted([("pow", ("var", a), ("int", 2)), ("pow", ("var", b), ("int", 2))])
@@ -189,7 +189,7 @@ def detect_tactic_families(proof_deps: list[str], source_snippet: str | None) ->
 def reconstruct_statement_certificate(
     decoded: DecodedStatement,
 ) -> list[ReconstructedCertStep] | None:
-    """Statement-driven certificate reconstruction (Round 8 M1, OB-R6-01).
+    """Statement-driven certificate reconstruction (, ).
 
     Attempts, in order, certificates computed directly from the decoded
     statement (no tactic-family evidence required):
@@ -306,7 +306,7 @@ def reconstruct_tactic_certificate(
 
     # 2. Sum-of-squares / quadratic inequality certificate (e.g., `2ab <= a^2 + b^2` via `(a - b)^2 >= 0`)
     if isinstance(concl, Compare) and concl.op in ("le", "ge") and "sos_positivity_certificate" in fams:
-        # Round 6: the canonical AM-GM fragment requires a STRUCTURAL match on the
+        # the canonical AM-GM fragment requires a STRUCTURAL match on the
         # decoded proposition (up to +/* association & commutativity), never a substring
         # heuristic — a loose match would fabricate intermediate claims for unrelated goals.
         vars_2 = [b.name for b in decoded.binders[:2]]
@@ -355,7 +355,7 @@ def reconstruct_tactic_certificate(
 
     # 3. Polynomial ring normalization certificate
     if "ring_certificate" in fams and isinstance(concl, Compare) and concl.op == "eq":
-        # Round 8 (OB-R6-01): hypothesis-free equations over genuine
+        # hypothesis-free equations over genuine
         # commutative-ring binders are reconstructed as the explicit
         # normal-form chain (L = N, R = N, therefore L = R), computed
         # coefficient-wise here — Lean's `ring` is never invoked. Unsupported
@@ -393,11 +393,11 @@ def reconstruct_tactic_certificate(
         )
         return steps
 
-    # 4b. Statement-driven certificate (Round 8, OB-R6-01): ring normal form
+    # 4b. Statement-driven certificate (, ): ring normal form
     #     or linear difference, computed from the decoded statement itself.
     #     Family detection alone is insufficient: kernel `proof_deps` for the
     #     `omega` family carry no stable family marker (empirical finding,
-    #     Round 7 audit). The certificate is orientation-checked here and
+    #      audit). The certificate is orientation-checked here and
     #     honestly yields nothing when unavailable (sound-but-incomplete).
     if isinstance(concl, Compare) and not decoded.assumptions:
         stmt_steps = reconstruct_statement_certificate(decoded)

@@ -1,6 +1,6 @@
 """Reverse Mathematical Linguistics: Semantic Realization `Generate(m, s)`.
 
-Reuses Round 4's shared AST (`Expr`, `PropExpr`, `Binder`, `Assumption`, `TheoremAST`)
+Reuses  shared AST (`Expr`, `PropExpr`, `Binder`, `Assumption`, `TheoremAST`)
 and Montague compositional semantics to realize mathematical objects into:
 1. Canonical MORPH Controlled Mathematical Discourse (re-parsable by MORPH's forward
    `parse_rich_discourse` for independent semantic & round-trip certification).

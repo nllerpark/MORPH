@@ -1,4 +1,4 @@
-"""MORPH Round 4 Information Theory, Representation Complexity & Semantic Compression."""
+"""MORPH  Information Theory, Representation Complexity & Semantic Compression."""
 
 from .metrics import (
     ProofComplexityProfile,

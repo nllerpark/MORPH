@@ -1,61 +1,75 @@
-# MORPH Benchmarks
+# Local MORPH benchmark
 
-This directory holds every MORPH benchmark definition, raw experimental record,
-and generated report. It implements the **Permanent Small-Model Benchmark Policy**
-(Round 7). The central research question: *can reusable mathematical compiler
-infrastructure improve the formal mathematical capability of small,
-general-purpose language models without additional training?*
+## Scope and status
 
-## Structure
+The model runner is local-only. It contacts a fixed loopback Ollama endpoint,
+verifies each requested full digest against local `/api/tags`, rejects
+remote/cloud entries, and never downloads a model. It compares Direct Lean,
+retrieval-assisted Lean, and the MORPH Python, discourse, and TeX front ends.
+Every model-generation arm uses the same temperature, seed, completion-token
+ceiling, context ceiling, timeout, and maximum of two passes.
 
+The Lean arms receive the same proposition in Lean syntax and the same list of
+preloaded modules. Retrieval-assisted Lean also receives the frozen retrieval
+hint. Each MORPH arm receives its own grammar and examples from the source
+language guide. The prompts contain no support-probe source.
+
+`pilot_cases_v1.json` is a development-informed pilot adapted from existing
+MORPH examples and regression tests. It covers arithmetic, algebra, linear
+algebra, analysis, topology, logic, dependent types, and typeclasses/tensors.
+It is not an independent or held-out evaluation suite. The runner requires the
+explicit `--pilot` flag and verifies the case, model, and runner digests before
+inference. A future independent suite must be frozen separately as
+`cases_v1.json`; the pilot must not be relabeled as independent.
+
+The model manifest records the exact local tags, full digests, observed
+quantization and backend metadata, runtime, host, and sampling budget.
+`qwen3.5:9b` was reported as `nvfp4` by `ollama show`, while the local tags API
+returned an empty quantization field; this discrepancy is recorded. The
+optional Qwen3-Coder-Next tag was not installed and was not downloaded. Hosted
+models and APIs are excluded.
+
+## Verification and metrics
+
+Before inference, Lean checks that each target has type `Prop`. A known-good
+source probe checks MORPH frontend support when one is available for that target
+and frontend. The results report supported, unsupported, unprobed, and preflight
+errors. All cases remain in the denominator. Inference runs only for supported
+pairs. Supported rows record first and final pass separately, Lean
+elaboration and kernel acceptance, axiom audit output, retrieval hint count
+and context digest, frontend diagnostics, prompt and completion tokens,
+generation and wall time, Lean time, and runner peak RSS. Generated answers and
+prompts are not written to results. The actual installed model metadata and
+runtime load state are captured from the local Ollama API.
+
+Model-generated proof attempts, MORPH semantic preservation, MORPH proof
+reconstruction, kernel replay, and independent synthesis are separate fields.
+The current runner does not perform reverse proof replay or MORPH-independent
+proof synthesis. A passing frontend compile is not counted as independent
+synthesis. Certificate rejection metrics require a separate adversarial run
+and are reported as not run unless measured.
+
+The runner requires an isolated Mathlib checkout at commit
+`56a005855ea17e0b0958f73ec801ae140b0a1679` and Lean 4.35.0. It accepts a
+standalone Mathlib repository or a consumer workspace only when the Mathlib
+package is not a symlink. The current model comparison is a pilot and does not
+establish independent benchmark performance.
+
+## Reproduction
+
+Set `MORPH_LEAN_WORKSPACE` to the isolated pinned Mathlib checkout and run:
+
+```sh
+python3 benchmarks/run_local.py --pilot --output benchmarks/results/pilot_results_v1.json
 ```
-benchmarks/
-  README.md            this file
-  models.json          machine-readable model provenance (digests, quantization, context, sampling)
-  protocol.md          benchmark protocol: suites, arms, fairness controls, certification criteria
-  frozen/              Suite A — frozen longitudinal reference benchmark (v1: 40 problems, 6 arms)
-  development/         Suite B — expanding mathematical coverage (development-time problems)
-  heldout/             Suite C — independent held-out evaluation (frozen-compiler protocol)
-  results/             per-round indices of raw artifacts (round02 .. round07)
-  plots/               generated SVG charts (never hand-edited)
-  scripts/             freeze + reporting tooling
-  *.json               historical raw result files (rounds 2-6), preserved in place
-  round6_pilot_artifacts/  raw model outputs + Lean error logs (Round 6)
-```
 
-## Adaptation note (policy section 7)
+Use repeated `--arm` flags to select arms for a partial run. Each row records
+the runner digest. The runner atomically saves an incomplete checkpoint with
+the suffix `.partial` after each row and removes it once the completed output
+has been written. Benchmark scores use only completed runs.
 
-Historical raw artifacts (Round 2–6 result JSONs, Round 6 raw outputs) remain
-at their original paths because Rounds 1–5 documentation cites them verbatim
-(`docs/DOCUMENTATION_INDEX.md`, section 5: "preserved verbatim ... for manifest
-and link integrity"). `results/roundNN/manifest.json` indexes those canonical
-paths machine-readably instead of duplicating or moving them. No historical
-artifact has been deleted, renamed, or modified.
-
-## Reporting
-
-`scripts/report_benchmarks.py` is the single source of headline numbers:
-
-```
-python3 benchmarks/scripts/report_benchmarks.py           # regenerate tables, SVGs, README section
-python3 benchmarks/scripts/report_benchmarks.py --check   # validate + consistency check only (exit 1 on drift)
-```
-
-It reads only machine-readable records (`models.json`, `frozen/`, `results/`,
-raw result JSONs), validates schemas, recomputes aggregates from raw rows,
-detects drift between historical documents and raw records, and regenerates
-`docs/SMALL_MODEL_RESULTS.md`, `benchmarks/plots/*.svg`, and the README
-benchmark section between the auto-generated markers. Headline numbers are
-never maintained by hand.
-
-## Model policy (summary)
-
-- Development agent models are **not** benchmark subjects.
-- Reference models: `llama3.1:8b`, `qwen3.5:9b` (7B–9B range). `qwen3.5:4b`
-  covers 3B–4B. No 1B–2B model is installed (see `models.json`,
-  `missing_reference_models`); restoring one requires an explicit tag choice
-  and a network pull.
-- Large models are supplementary only and never replace the reference suite.
-- Exact tags, digests, quantizations, contexts, backends, and sampling
-  configurations are recorded in `models.json`. Silent substitution of models
-  or quantizations is forbidden.
+`pilot_frozen_v1.json` locks the suite, model manifest, source guide, and runner. For an
+independent evaluation, supply a separately curated suite and its matching
+independent lock file; do not reuse the pilot lock. The runner does not accept
+a configurable endpoint. Results contain no generated responses, prompts,
+local paths, or process logs.

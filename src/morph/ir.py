@@ -35,12 +35,21 @@ class TypeclassConstraint:
 
     class_name: str
     args: tuple[str, ...]
+    binder_name: str | None = None
+    exact_type: str | None = None
+    local_dependencies: tuple[str, ...] = ()
 
     def render_ir(self) -> str:
         return f"[{self.class_name} {' '.join(self.args)}]"
 
     def to_dict(self) -> dict[str, Any]:
-        return {"class_name": self.class_name, "args": list(self.args)}
+        return {
+            "class_name": self.class_name,
+            "args": list(self.args),
+            "binder_name": self.binder_name,
+            "exact_type": self.exact_type,
+            "local_dependencies": list(self.local_dependencies),
+        }
 
 
 @dataclass(frozen=True)
@@ -269,9 +278,10 @@ class TypedBinder:
     name: str
     ty: MathType
     span: SourceSpan | None = None
+    binder_info: str = "default"
 
     def to_dict(self) -> dict[str, Any]:
-        return {"name": self.name, "ty": self.ty.render_ir()}
+        return {"name": self.name, "ty": self.ty.render_ir(), "binder_info": self.binder_info}
 
 
 @dataclass
@@ -279,9 +289,10 @@ class TypedAssumption:
     name: str
     prop: PropExpr
     span: SourceSpan | None = None
+    binder_info: str = "default"
 
     def to_dict(self) -> dict[str, Any]:
-        return {"name": self.name, "prop": format_prop(self.prop)}
+        return {"name": self.name, "prop": format_prop(self.prop), "binder_info": self.binder_info}
 
 
 @dataclass
@@ -300,6 +311,7 @@ class ProofIR:
     uses_real: bool = False
     schedule_order: list[str] = field(default_factory=list)
     span: SourceSpan | None = None
+    telescope_order: list[str] = field(default_factory=list)
 
     def compute_uses_real(self) -> bool:
         if any(uses_real_type(b.ty) for b in self.binders):
@@ -338,6 +350,7 @@ class ProofIR:
             "uses_real": self.uses_real,
             "statement_hash": self.canonical_statement_hash(),
             "binders": [b.to_dict() for b in self.binders],
+            "telescope_order": list(self.telescope_order),
             "assumptions": [a.to_dict() for a in self.assumptions],
             "conclusion": format_prop(self.conclusion),
             "nodes": [n.to_dict() for n in self.nodes],

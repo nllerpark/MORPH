@@ -1,6 +1,6 @@
 """Environment-aware Lean / Mathlib theorem registry backed by `EnvironmentLinker`.
 
-Preserves all verified Round 1 `lean-core` (`MorphRuntime` / `Init`) theorems while
+Preserves all verified  `lean-core` (`MorphRuntime` / `Init`) theorems while
 supporting `lean-mathlib` profile linking against the live Mathlib environment.
 Never fabricates declaration names.
 """
@@ -179,7 +179,7 @@ class TheoremRegistry:
                         return [cand]
         return []
 
-    # Round 6 (OB trust-boundary fix): import candidates used to resolve MORPH-local
+    # import candidates used to resolve MORPH-local
     # (`MorphRuntime`) theorem names against the LIVE Mathlib environment. The
     # `MorphRuntime` module does not exist in the Mathlib workspace target environment,
     # so emitting `Morph.*` names under `lean-mathlib` produced sorryAx-dependent

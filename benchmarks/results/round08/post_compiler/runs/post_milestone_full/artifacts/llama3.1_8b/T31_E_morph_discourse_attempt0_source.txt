@@ -1,6 +1,0 @@
-Theorem ConjunctionLeftProjection:
-Let P, Q in Prop.
-Assume h1: P ∧ Q.
-Goal: P.
-Therefore P.
-QED.

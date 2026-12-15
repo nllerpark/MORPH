@@ -1,0 +1,34 @@
+{
+  "schema": "morph-benchmark-lock-v1",
+  "suite_status": "development_informed_pilot",
+  "cases_sha256": "26cc2d33ac308297b8ca44dc7e35a0dcfaf16eff998dbae17b582810a20e8751",
+  "models_sha256": "08c5fd7529c610db205caad1bc79898529bc6afc2439ea2468f2f1c4e5dfbe55",
+  "runner_sha256": "eb6d39c34c9e9556e152462bc25f723ab77512f653bc9d61ca2955bb05b34c82",
+  "source_spec_sha256": "8f5948a40a9f89c444a78b58b8976df85878ca952a20dae2019ec77001e16c1e",
+  "protocol": {
+    "id": "local-matched-pilot-v4-frontend-guidance",
+    "temperature": 0.1,
+    "seed": 42,
+    "completion_tokens_per_pass": 384,
+    "max_passes": 2,
+    "context_tokens": 32768,
+    "request_timeout_seconds": 90,
+    "lean_timeout_seconds": 45,
+    "qwen_thinking": "disabled",
+    "llama_thinking": "not_requested",
+    "retry": "assistant response plus extracted source, first-failure stage, and bounded compiler diagnostic",
+    "support_states": [
+      "supported",
+      "unsupported",
+      "unprobed",
+      "preflight_error"
+    ],
+    "controls": 5,
+    "checker_imports": "explicit per frozen case; model imports are moved before the prebound expected-type alias",
+    "preflight_reuse": "one target check shared by Direct and Search Lean",
+    "response_capture": "opt-in private directory outside repository; result file stores digests only",
+    "declaration_policy": "Direct and Search accept one unique non-private theorem/lemma name; MORPH requires exact case name; all are checked against prebound exact target",
+    "partial_runs": "atomic checkpoints are retained on interruption and excluded from completed scores",
+    "prompts": "exact Lean proposition and common preloaded modules for both Lean arms; one tested MORPH source-guide section per frontend"
+  }
+}

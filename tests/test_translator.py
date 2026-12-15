@@ -1,11 +1,11 @@
-"""Regression tests for the Round 1 minimal Python-to-Lean prototype translator.
+"""Regression tests for the  minimal Python-to-Lean prototype translator.
 
 These checks were bare module-level functions and therefore never collected
 by `unittest discover`. They are now a proper `TestCase` that uses temporary
 files instead of polluting the repository working directory, and the three
 original assertions are unchanged. The prototype translator
 (`src/morph_translator.py`) is superseded by the full compiler pipeline but
-is retained — and still used by `src/semantic_integrity.py` — for the Round 1
+is retained — and still used by `src/semantic_integrity.py` — for the
 identity-translation record.
 """
 

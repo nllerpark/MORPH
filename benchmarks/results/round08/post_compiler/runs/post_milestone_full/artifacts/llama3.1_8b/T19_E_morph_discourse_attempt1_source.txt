@@ -1,6 +1,0 @@
-Theorem OddVsEvenSeparation:
-Let n in Z.
-Assume h1: n ∈ Z.
-Goal: 2 * n + 1 ≠ 2 * n.
-Therefore 2 * n + 1 ≠ 2 * n.
-QED.

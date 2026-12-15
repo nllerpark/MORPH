@@ -26,6 +26,7 @@ from .protocol import (
     format_human_explanation,
     process_submission,
 )
+from .reverse.lean_environment import AmbiguousDeclarationError
 from .reverse.reverse_pipeline import MorphReverseCompiler
 
 
@@ -177,22 +178,26 @@ def cmd_protocol(args: argparse.Namespace) -> int:
 def cmd_decompile(args: argparse.Namespace) -> int:
     rev = MorphReverseCompiler(_repo_root(), profile=args.profile)
     thms = [t.strip() for t in args.theorem.split(",") if t.strip()] if args.theorem else None
-    if args.file:
-        results = rev.decompile_lean_file(
-            Path(args.file),
-            theorem_names=thms,
-            level=args.level,
-            roundtrip=False,
-        )
-    elif args.module and thms:
-        results = rev.decompile_module_theorems(
-            args.module,
-            thms,
-            level=args.level,
-            roundtrip=False,
-        )
-    else:
-        print("Error: specify either a .lean file or `--module <Mod> --theorem <name>`.", file=sys.stderr)
+    try:
+        if args.file:
+            results = rev.decompile_lean_file(
+                Path(args.file),
+                theorem_names=thms,
+                level=args.level,
+                roundtrip=False,
+            )
+        elif args.module and thms:
+            results = rev.decompile_module_theorems(
+                args.module,
+                thms,
+                level=args.level,
+                roundtrip=False,
+            )
+        else:
+            print("Error: specify either a .lean file or `--module <Mod> --theorem <name>`.", file=sys.stderr)
+            return 2
+    except AmbiguousDeclarationError as exc:
+        print(f"Error: {exc}", file=sys.stderr)
         return 2
 
     if args.format == "json" or args.json:
@@ -306,7 +311,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_proto = sub.add_parser("protocol", help="Process a local-LLM JSON submission request")
     p_proto.add_argument("request_json", help="Path to JSON submission request")
 
-    # Round 5 Reverse Compilation & Exposition Commands
+    #  Reverse Compilation & Exposition Commands
     p_dec = sub.add_parser("decompile", help="Deterministically decompile Lean 4 theorem(s) to TeX/Markdown/JSON")
     p_dec.add_argument("file", nargs="?", default=None, help="Optional .lean file path")
     p_dec.add_argument("--module", default=None, help="Compiled Lean/Mathlib module name")

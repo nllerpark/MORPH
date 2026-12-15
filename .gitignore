@@ -28,8 +28,11 @@ dist/
 *.fdb_latexmk
 *.fls
 *.log
-# Round 7 frozen-baseline execution receipts (referenced by blocker record and chain log)
-!benchmarks/results/round07/baseline/*.log
+# Local benchmark output is reproducible from the checked-in runner and should
+# remain separate from the source tree.
+/benchmarks/results/
+/benchmarks/results_v1.json
+/benchmarks/*_results_v1.json.partial
 *.out
 *.synctex.gz
 *.toc

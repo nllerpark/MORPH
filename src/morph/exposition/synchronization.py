@@ -62,7 +62,7 @@ def build_sync_manifest(
     module_imports: list[str] | None = None,
 ) -> dict[str, Any]:
     return {
-        "morph_version": "0.5.0-round5",
+        "morph_version": "0.5.0",
         "declaration": declaration,
         "profile": profile,
         "toolchain": toolchain,

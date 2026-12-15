@@ -1,4 +1,4 @@
-"""MORPH Round 4 Attribute Grammar & Certified Tree Transducer subsystem."""
+"""MORPH  Attribute Grammar & Certified Tree Transducer subsystem."""
 
 from .attribute_constraints import (
     AttributeEvalResult,

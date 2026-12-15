@@ -206,7 +206,7 @@ def emit_exposition_tex(
                 out.append(r"\begin{enumerate}")
                 out.extend(body_list)
                 out.append(r"\end{enumerate}")
-        # Round 6 (OB-R5-02/OB-R5-04 honesty): when the derivation could not be
+        # when the derivation could not be
         # fully expressed, the exposition says so explicitly instead of closing
         # with an unjustified "Therefore ...".
         if discourse.discourse_notes:

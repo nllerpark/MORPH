@@ -92,7 +92,7 @@ def emit_exposition_markdown(
     else:
         lines.extend(_render_steps_md(derivation.steps, level=level))
 
-    # Round 6 (OB-R5-02/OB-R5-04 honesty): explicit derivation-note disclosure.
+    # explicit derivation-note disclosure.
     if discourse.discourse_notes:
         lines.append("\n> **Derivation Note**:")
         for n in discourse.discourse_notes:

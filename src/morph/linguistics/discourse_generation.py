@@ -1,4 +1,4 @@
-"""Reverse Discourse Generation using Round 4's Discourse Representation Structure `D = (U, C, H, B, E, O)`.
+"""Reverse Discourse Generation using  Discourse Representation Structure `D = (U, C, H, B, E, O)`.
 
 Generates:
 1. Canonical Controlled Mathematical Discourse (re-parsable by MORPH's forward Lambek+DRT
@@ -36,7 +36,7 @@ class GeneratedDiscourse:
     prose_paragraphs: list[str] = field(default_factory=list)
     anaphora_emitted: list[dict[str, str]] = field(default_factory=list)
     drs_snapshot: dict[str, Any] = field(default_factory=dict)
-    # Round 6: explicit-justification integrity tracking.
+    # explicit-justification integrity tracking.
     # `justification_complete` is True only when the controlled discourse contains at
     # least one emitted proof step line and no honest derivation notes; a bare
     # `Therefore <goal>. QED.` without reconstructible steps is never presented as a
@@ -86,7 +86,7 @@ def generate_discourse_from_derivation(
     ctrl_lines.append(f"Goal: {concl_ctrl}.")
 
     # 5. Emit controlled proof steps — explicit, kernel-checkable justifications only.
-    #    Round 6 (OB-R5-02): certificate families are emitted as explicit discourse
+    #    certificate families are emitted as explicit discourse
     #    chains; a bare `Therefore <goal>. QED.` is never presented as a reconstructed
     #    derivation (it is accompanied by an honest note and stays a kernel obligation).
     step_lines: list[str] = []
@@ -111,7 +111,7 @@ def generate_discourse_from_derivation(
     omega_diff = next((st for st in derivation.steps if st.step_id == "c_omega_diff"), None)
     omega_final = next((st for st in derivation.steps if st.step_id == "c_omega_final"), None)
 
-    # Round 8 (OB-R6-01): the explicit normal-form and difference chains are
+    # the explicit normal-form and difference chains are
     # emitted only when the machine-readable certificate data is present AND
     # consistent with the claim strings and the realized goal. Corrupted or
     # mismatched data never produces a chain; it falls through to the honest
@@ -146,7 +146,7 @@ def generate_discourse_from_derivation(
                 f"Since h_diff, h_final: {concl_ctrl}.",
             ]
 
-    # Round 8 M2 (OB-R6-02): a decoded classical case split is re-emitted as an
+    # a decoded classical case split is re-emitted as an
     # explicit `Consider two cases:` structure whose branch conclusions are
     # kernel-checkable obligations (the forward `auto` closer must re-prove each
     # branch goal). The condition is the machine-checked `case_condition` PropExpr,
@@ -171,7 +171,7 @@ def generate_discourse_from_derivation(
             f"Since h_neg, h_case2: {concl_ctrl}.",
         ]
 
-    # Round 8 M2 (OB-R6-02): a decoded `Nat.rec` structural induction is re-emitted
+    # a decoded `Nat.rec` structural induction is re-emitted
     # as an explicit `By induction on` structure. The base/step propositions are the
     # faithful motive instances carried in `induction_data` (never prose scraped from
     # a branch label). Two integrity gates apply before emission: (1) the motive-is-goal

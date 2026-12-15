@@ -3,8 +3,7 @@ import MorphRuntime
 /-!
 # MORPH Justification Preservation (`MorphJustification`)
 
-Round 6 metatheory for the justification-preserving reverse-compilation
-milestone (OB-R5-02 closure).
+Metatheory for justification-preserving reverse compilation.
 
 This module mechanizes the mathematical content of the explicit
 controlled-discourse chains that the reverse compiler emits for the
@@ -75,7 +74,7 @@ There exist concrete integers `x`, `y`, `z` such that the loose (substring-
 style) fragment premise `0 ≤ (x - y)^2` holds while the unrelated goal
 `2*x ≤ y^2 + z^2` fails. A reconstruction that emitted the SOS chain for a
 goal outside the structurally matched `2*a*b ≤ a^2 + b^2` fragment would
-therefore fabricate a non-inferential derivation; the Round 6 structural
+therefore fabricate a non-inferential derivation; the  structural
 gate prevents exactly this. -/
 theorem loose_fragment_not_inferential :
     ∃ (x y z : Int), (0 : Int) ≤ (x - y) ^ 2 ∧ ¬ (2 * x ≤ y ^ 2 + z ^ 2) :=

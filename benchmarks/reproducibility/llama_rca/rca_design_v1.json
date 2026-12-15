@@ -1,0 +1,143 @@
+{
+  "schema": "morph-llama-rca-design-v1",
+  "model": "llama3.1:8b",
+  "model_digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+  "options": {
+    "temperature": 0.1,
+    "seed": 42,
+    "max_tokens_per_pass": 384,
+    "max_passes": 2,
+    "request_timeout_seconds": 90,
+    "num_ctx": 32768,
+    "lean_timeout_seconds": 45,
+    "thinking_mode_by_model": {
+      "llama3.1:8b": "not_requested"
+    }
+  },
+  "historical_cases": [
+    {
+      "id": "hist_T02",
+      "arm": "morph_python",
+      "expected_type": "∀ (a b : ℝ), (a - b) ^ 2 = a ^ 2 - 2 * a * b + b ^ 2"
+    },
+    {
+      "id": "hist_T08",
+      "arm": "morph_python",
+      "expected_type": "∀ (a b : ℝ), 2 * a * b ≤ a ^ 2 + b ^ 2"
+    },
+    {
+      "id": "hist_T10",
+      "arm": "morph_python",
+      "expected_type": "∀ (a b : ℝ), 0 ≤ a ^ 2 + b ^ 2"
+    },
+    {
+      "id": "hist_T20",
+      "arm": "morph_python",
+      "expected_type": "∀ (n : ℤ), n < n + 1"
+    },
+    {
+      "id": "hist_T23",
+      "arm": "morph_python",
+      "expected_type": "∀ (a b : ℕ), a ≤ b → 3 * a + 2 ≤ 3 * b + 5"
+    },
+    {
+      "id": "hist_T01",
+      "arm": "morph_python",
+      "expected_type": "∀ (a b : ℝ), (a + b) ^ 2 = a ^ 2 + 2 * a * b + b ^ 2"
+    },
+    {
+      "id": "hist_T05",
+      "arm": "morph_python",
+      "expected_type": "∀ (a b : ℝ), (a + b) ^ 2 - (a - b) ^ 2 = 4 * a * b"
+    },
+    {
+      "id": "hist_H08",
+      "arm": "morph_discourse",
+      "expected_type": "∀ a b c : Int, a ≤ b → b ≤ c → a ≤ c + 2"
+    },
+    {
+      "id": "hist_H12",
+      "arm": "morph_discourse",
+      "expected_type": "∀ a b : Rat, a ≤ b → 3*a - 2 ≤ 3*b - 2"
+    },
+    {
+      "id": "hist_H18",
+      "arm": "morph_discourse",
+      "expected_type": "∀ a b : Nat, a ≤ b → 2*a + 1 ≤ 2*b + 4"
+    },
+    {
+      "id": "hist_H01",
+      "arm": "morph_discourse",
+      "expected_type": "∀ a b : ℝ, (a - b)^3 = a^3 - 3*a^2*b + 3*a*b^2 - b^3"
+    },
+    {
+      "id": "hist_H04",
+      "arm": "morph_discourse",
+      "expected_type": "∀ a b c d : ℝ, (a^2+b^2)*(c^2+d^2) = (a*c+b*d)^2 + (a*d-b*c)^2"
+    }
+  ],
+  "new_14_cases": [
+    {
+      "id": "arithmetic_14",
+      "expected_type": "∀ k : Int, 4*k - 7 < 4*k + 9"
+    },
+    {
+      "id": "arithmetic_15",
+      "expected_type": "∀ a b : Int, a+3 ≤ b → 3*a+8 ≤ 3*b"
+    },
+    {
+      "id": "arithmetic_16",
+      "expected_type": "∀ a b : Nat, 2*a ≤ 2*b + 1 → a ≤ b"
+    },
+    {
+      "id": "arithmetic_20",
+      "expected_type": "∀ m n : Nat, m + 11 = n + 11 → m = n"
+    },
+    {
+      "id": "algebra_07",
+      "expected_type": "∀ x : Int, (x+3)^2 - (x+1)^2 = 4*x+8"
+    },
+    {
+      "id": "algebra_08",
+      "expected_type": "∀ a b : Rat, (a+2*b)*(a-b) = a^2 + a*b - 2*b^2"
+    },
+    {
+      "id": "algebra_09",
+      "expected_type": "∀ x y : Int, (x+y)*(x^2-x*y+y^2) = x^3+y^3"
+    },
+    {
+      "id": "analysis_01",
+      "expected_type": "∀ x : ℝ, 0 ≤ (x-3)^2"
+    },
+    {
+      "id": "analysis_02",
+      "expected_type": "∀ x y : ℝ, 0 ≤ (x+2*y)^2 + (x-y)^2"
+    },
+    {
+      "id": "analysis_03",
+      "expected_type": "∀ x : ℝ, x^2 - 8*x + 16 ≥ 0"
+    },
+    {
+      "id": "analysis_04",
+      "expected_type": "∀ x : ℝ, 0 < x^2 + (2 : ℝ)"
+    },
+    {
+      "id": "analysis_05",
+      "expected_type": "∀ x y : ℝ, x ≤ y → 5*x-3 ≤ 5*y-3"
+    },
+    {
+      "id": "analysis_06",
+      "expected_type": "∀ x y : ℝ, 0 ≤ x → 0 ≤ y → 0 ≤ 3*x*y"
+    },
+    {
+      "id": "analysis_07",
+      "expected_type": "∀ x : ℝ, |x-7| ≥ 0"
+    }
+  ],
+  "crossed_cells": [
+    "H_x_P_old (historical cases with historical compact grammar prompt)",
+    "H_x_P_new (historical cases with current MORPH_SOURCE_SPEC prose prompt)",
+    "N14_x_P_old (new 14 common-support cases with historical compact grammar prompt)",
+    "N14_x_P_new (reused from preserved results_14_common.json, zero redundant inference)"
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "schema": "morph-benchmark-cases-v1",
+  "suite_id": "morph-general-development-informed-pilot-v1",
+  "status": "development_informed_pilot",
+  "provenance": {
+    "independence": "not independent",
+    "basis": "The targets and frontend probe were adapted from existing MORPH examples and regression tests before this run. This is a development-informed pilot, not held-out evaluation.",
+    "domains": "Cases cover arithmetic, algebra, logic, linear algebra, analysis, topology, dependent types, and typeclasses/tensors."
+  },
+  "controls": [
+    {
+      "case_id": "alg-01",
+      "arm": "direct_lean",
+      "source": "import Mathlib.Tactic.Linarith\ntheorem pilot_amgm (a b : ℝ) : 2 * a * b ≤ a ^ 2 + b ^ 2 := by\n  nlinarith [sq_nonneg (a - b)]"
+    },
+    {
+      "case_id": "alg-01",
+      "arm": "search_assisted_lean",
+      "source": "import Mathlib.Tactic.Linarith\ntheorem pilot_amgm (a b : ℝ) : 2 * a * b ≤ a ^ 2 + b ^ 2 := by\n  nlinarith [sq_nonneg (a - b)]"
+    },
+    {
+      "case_id": "alg-01",
+      "arm": "morph_python",
+      "source": "def pilot_amgm(a: Real, b: Real) -> Prop:\n    h1 = have(0 <= (a - b) ** 2)\n    h2 = have((a - b) ** 2 == a ** 2 - 2 * a * b + b ** 2)\n    h3 = have(0 <= a ** 2 - 2 * a * b + b ** 2, using=[h1, h2])\n    h4 = have(2 * a * b <= a ** 2 + b ** 2, using=[h3])\n    return h4"
+    },
+    {
+      "case_id": "alg-01",
+      "arm": "morph_discourse",
+      "source": "Theorem pilot_amgm:\nLet a, b in Real.\nGoal: 2*a*b <= a^2 + b^2.\nBy theorem sq_nonneg(a - b), h1: 0 <= (a - b)^2.\nHave h2: (a - b)^2 = a^2 - 2*a*b + b^2.\nSince h1, h2, h3: 0 <= a^2 - 2*a*b + b^2.\nSince h3, h4: 2*a*b <= a^2 + b^2.\nQED."
+    },
+    {
+      "case_id": "alg-01",
+      "arm": "morph_tex",
+      "source": "\\begin{theorem}[pilot_amgm]\n\\forall a, b \\in \\mathbb{R}, 2ab \\le a^2 + b^2\n\\end{theorem}\n\\begin{proof}\nBy theorem sq_nonneg(a - b), h1: 0 <= (a - b)^2.\nHave h2: (a - b)^2 = a^2 - 2*a*b + b^2.\nSince h1, h2, h3: 0 <= a^2 - 2*a*b + b^2.\nSince h3, h4: 2*a*b <= a^2 + b^2.\nQED.\n\\end{proof}"
+    }
+  ],
+  "cases": [
+    {
+      "id": "arith-01",
+      "domain": "arithmetic",
+      "name": "pilot_four_is_sum",
+      "problem": "Prove that four is two plus two.",
+      "expected_type": "2 + 2 = 4",
+      "checker_imports": [],
+      "retrieval": "For a closed natural-number equality, use normalization or decide equality.",
+      "support_probes": {}
+    },
+    {
+      "id": "alg-01",
+      "domain": "algebra",
+      "title": "Two-variable AM-GM",
+      "statement_source": "\\forall a, b \\in \\mathbb{R}, 2ab \\le a^2 + b^2",
+      "name": "pilot_amgm",
+      "problem": "For real a and b, prove 2ab is at most a squared plus b squared.",
+      "expected_type": "∀ a b : ℝ, 2 * a * b ≤ a ^ 2 + b ^ 2",
+      "checker_imports": ["Mathlib.Data.Real.Basic"],
+      "retrieval": "import Mathlib.Tactic.Linarith; `nlinarith [sq_nonneg (a - b)]`.",
+      "support_probes": {
+        "python": "def pilot_amgm(a: Real, b: Real) -> Prop:\n    h1 = have(0 <= (a - b) ** 2)\n    h2 = have((a - b) ** 2 == a ** 2 - 2 * a * b + b ** 2)\n    h3 = have(0 <= a ** 2 - 2 * a * b + b ** 2, using=[h1, h2])\n    h4 = have(2 * a * b <= a ** 2 + b ** 2, using=[h3])\n    return h4\n",
+        "discourse": "Theorem pilot_amgm:\nLet a, b in Real.\nGoal: 2*a*b <= a^2 + b^2.\nBy theorem sq_nonneg(a - b), h1: 0 <= (a - b)^2.\nHave h2: (a - b)^2 = a^2 - 2*a*b + b^2.\nSince h1, h2, h3: 0 <= a^2 - 2*a*b + b^2.\nSince h3, h4: 2*a*b <= a^2 + b^2.\nQED.\n",
+        "tex": "\\begin{theorem}[pilot_amgm]\n\\forall a, b \\in \\mathbb{R}, 2ab \\le a^2 + b^2\n\\end{theorem}\n\\begin{proof}\nBy theorem sq_nonneg(a - b), h1: 0 <= (a - b)^2.\nHave h2: (a - b)^2 = a^2 - 2*a*b + b^2.\nSince h1, h2, h3: 0 <= a^2 - 2*a*b + b^2.\nSince h3, h4: 2*a*b <= a^2 + b^2.\nQED.\n\\end{proof}"
+      }
+    },
+    {
+      "id": "logic-01",
+      "domain": "logic",
+      "name": "pilot_and_swap",
+      "problem": "Prove conjunction commutativity for propositions P and Q.",
+      "expected_type": "∀ P Q : Prop, P ∧ Q → Q ∧ P",
+      "checker_imports": [],
+      "retrieval": "Destructure the conjunction and construct the reversed conjunction.",
+      "support_probes": {}
+    },
+    {
+      "id": "linear-01",
+      "domain": "linear_algebra",
+      "name": "pilot_matrix_transpose_involution",
+      "problem": "Prove that transposing a two by two integer matrix twice returns the matrix.",
+      "expected_type": "∀ (A : Matrix (Fin 2) (Fin 2) ℤ), A.transpose.transpose = A",
+      "checker_imports": ["Mathlib.Data.Matrix.Basic"],
+      "retrieval": "Matrix transpose is an involution; use the library transpose-transpose theorem.",
+      "support_probes": {}
+    },
+    {
+      "id": "analysis-01",
+      "domain": "analysis",
+      "name": "pilot_real_square_nonnegative",
+      "problem": "Prove every real square is nonnegative.",
+      "expected_type": "∀ x : ℝ, 0 ≤ x ^ 2",
+      "checker_imports": ["Mathlib.Data.Real.Basic"],
+      "retrieval": "A real square is nonnegative by positivity.",
+      "support_probes": {}
+    },
+    {
+      "id": "topology-01",
+      "domain": "topology",
+      "name": "pilot_closure_closed",
+      "problem": "Prove the closure of a set is closed in an arbitrary topological space.",
+      "expected_type": "∀ {α : Type} [TopologicalSpace α] (s : Set α), IsClosed (closure s)",
+      "checker_imports": ["Mathlib.Topology.Basic"],
+      "retrieval": "The closure of a set is closed; use the corresponding topology theorem.",
+      "support_probes": {}
+    },
+    {
+      "id": "dependent-01",
+      "domain": "dependent_types",
+      "name": "pilot_fin_identity",
+      "problem": "Construct an identity function on Fin n for every natural number n.",
+      "expected_type": "∀ n : Nat, ∀ f : Fin n → Fin n, ∀ x : Fin n, f x = f x",
+      "checker_imports": [],
+      "retrieval": "The input and output share the dependent Fin n index; reflexivity proves this application equality.",
+      "support_probes": {}
+    },
+    {
+      "id": "typeclass-tensor-01",
+      "domain": "typeclasses_tensors",
+      "name": "pilot_tensor_add_left",
+      "problem": "Show tensoring a sum in the left argument distributes over addition.",
+      "expected_type": "∀ {R M N : Type} [CommSemiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N] (x : M) (y : N), (x + x) ⊗ₜ[R] y = x ⊗ₜ[R] y + x ⊗ₜ[R] y",
+      "checker_imports": ["Mathlib.LinearAlgebra.TensorProduct.Basic"],
+      "retrieval": "TensorProduct.tmul is additive in each argument under its module dictionaries.",
+      "support_probes": {}
+    }
+  ]
+}

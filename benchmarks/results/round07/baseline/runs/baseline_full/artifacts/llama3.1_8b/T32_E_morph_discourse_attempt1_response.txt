@@ -1,8 +1,0 @@
-```discourse
-Theorem DisjunctionLeftIntroduction:
-Let P, Q in Prop.
-Assume h1: P.
-Goal: P ∨ Q.
-Therefore P ∨ Q by disjunction_left_introduction.
-QED.
-```

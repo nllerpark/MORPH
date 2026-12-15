@@ -18,6 +18,7 @@ from ..ast_nodes import (
     BinOp,
     Expr,
     IntLit,
+    LeanPropSyntax,
     PropExpr,
     Var,
     format_expr,
@@ -56,7 +57,7 @@ _WRAPPER_PLUMBING_HEADS = frozenset({
 # decision procedure into a propositional argument. A trace whose ONLY non-intro
 # steps cite these carries no mathematical content beyond the underlying
 # decision procedure; the statement-driven certificate reconstruction runs
-# regardless of kernel family evidence (Round 8 M1, OB-R6-01).
+# regardless of kernel family evidence (, ).
 _DECIDABILITY_PLUMBING_HEADS = frozenset({
     "Decidable.byContradiction",
     "Decidable.byCases",
@@ -132,19 +133,19 @@ class DerivStep:
     branches: list[list[DerivStep]] = field(default_factory=list)  # preserved child scopes!
     branch_labels: list[str] = field(default_factory=list)
     # Machine-readable justification data propagated from reconstructed certificate steps
-    # (Round 6: explicit `By theorem sq_nonneg(<sos_base>)` / `Since <field_deps>` discourse)
+    # (: explicit `By theorem sq_nonneg(<sos_base>)` / `Since <field_deps>` discourse)
     sos_base: str | None = None
     field_deps: list[str] = field(default_factory=list)
-    # Machine-readable certificate data (Round 8 M1): preserved verbatim through
+    # Machine-readable certificate data (): preserved verbatim through
     # compression so the discourse generator can re-check chain consistency.
     normal_form_data: PolynomialNormalForm | None = None
     difference_data: DifferenceCertificate | None = None
-    # Round 8 M2 (OB-R6-02): the decoded condition proposition of a classical
+    # the decoded condition proposition of a classical
     # case split, carried as a machine-checked `PropExpr` (never prose scraped from
     # a branch label) so the discourse generator can re-emit the `Consider two
     # cases:` structure with an independently re-parseable condition.
     case_condition: PropExpr | None = None
-    # Round 8 M2 (OB-R6-02): genuine `Nat.rec` induction data (motive instances
+    # genuine `Nat.rec` induction data (motive instances
     # computed by capture-avoiding substitution). Propagated through compression
     # so the discourse generator can re-emit the `By induction on` structure with
     # machine-checked base/step propositions.
@@ -321,7 +322,7 @@ class ProofTermDecompiler:
         body_steps, exact_hit = self._decode_proof_node(node, ctx, scope_id=0, depth=0)
         steps.extend(body_steps)
 
-        # Round 6 (OB-R5-02/OB-R5-04 honesty fix): a structural trace consisting SOLELY of
+        # a structural trace consisting SOLELY of
         # an opaque tactic-certificate wrapper application (e.g. `le_of_not_gt` around an
         # `nlinarith` certificate, or `of_eq_true` around a `field_simp` normalisation) is
         # NOT an exact mathematical reconstruction. When kernel `proof_deps` evidence shows
@@ -383,7 +384,7 @@ class ProofTermDecompiler:
                     )
                 )
 
-        # Round 8 M1 (OB-R6-01): a structural trace whose ONLY non-intro steps cite
+        # a structural trace whose ONLY non-intro steps cite
         # pure decidability plumbing (e.g. `Decidable.byContradiction` around an
         # `omega` goal) carries no mathematical content. The statement-driven
         # certificate reconstruction runs regardless of family evidence; if it
@@ -502,7 +503,7 @@ class ProofTermDecompiler:
             motive_prop = self.expr_dec.decode_prop(motive_body, [m_name] + ctx)
             # A motive body the semantic decoder cannot recognize carries no
             # recoverable proposition; refuse rather than emit opaque instances.
-            if getattr(motive_prop, "pred", "").startswith("opaque:"):
+            if isinstance(motive_prop, LeanPropSyntax) or getattr(motive_prop, "pred", "").startswith("opaque:"):
                 return None
             taken = set(ctx) | free_vars_prop(motive_prop)
             ind_name = "k"
@@ -773,7 +774,7 @@ class ProofTermDecompiler:
                 ], (ok1 and ok2)
 
             # `Nat.rec` / `Nat.recOn` / `Nat.brecOn` / `Nat.casesOn` (structural induction)
-            # Round 8 M2 (OB-R6-02): genuine motive-instance decoding. The extracted
+            # genuine motive-instance decoding. The extracted
             # motive is beta-instantiated at `0`, `k`, and `k + 1` via capture-avoiding
             # substitution, and the induction variable is resolved from the recursor
             # target. When the motive/base/step cannot be identified by shape, the

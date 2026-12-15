@@ -17,8 +17,8 @@ Guarantees
 
 Primary consumer: the reverse compiler instantiates an extracted `Nat.rec`
 motive (`motive 0`, `motive k`, `motive (k + 1)`) to recover the genuine base
-and inductive-step propositions of a structural-induction proof (Round 8 M2,
-OB-R6-02). The Lean kernel remains the final arbiter of the reconstructed
+and inductive-step propositions of a structural-induction proof (,
+). The Lean kernel remains the final arbiter of the reconstructed
 proof; this module only guarantees the substitution instances are computed
 without variable capture.
 """

@@ -17,7 +17,7 @@ from typing import Any
 PROFILE_CORE = "lean-core"
 PROFILE_MATHLIB = "lean-mathlib"
 
-# Backwards-compatible aliases from Round 1
+# Backwards-compatible profile aliases.
 PROFILE_ALIASES = {
     "lean4-std": PROFILE_CORE,
     "core": PROFILE_CORE,
@@ -103,6 +103,12 @@ def _has_prebuilt_mathlib(workspace: Path) -> Path | None:
     tactic_olean = pkg / ".lake" / "build" / "lib" / "lean" / "Mathlib" / "Tactic.olean"
     if tactic_olean.exists():
         return pkg
+    # A standalone, pinned Mathlib checkout is also a complete Lake workspace;
+    # accepting it lets isolated tools reuse its own build without a consumer
+    # workspace or a symlink into another project.
+    direct_olean = workspace / ".lake" / "build" / "lib" / "lean" / "Mathlib.olean"
+    if (workspace / "Mathlib").is_dir() and direct_olean.exists():
+        return workspace
     return None
 
 
@@ -117,15 +123,20 @@ def discover_mathlib_workspace(repo_root: Path) -> tuple[Path, Path] | None:
     candidates.append(repo_root.resolve())
     candidates.append((repo_root / "mathlib-env").resolve())
 
-    # 2. Check sibling prebuilt Lean/Mathlib workspaces under parent directory (e.g. /Users/ada/opt/*)
+    # 1b. Explicit additional workspaces (os.pathsep-separated), e.g. MORPH_WORKSPACES=/path/to/ws1:/path/to/ws2
+    ws_env = os.environ.get("MORPH_WORKSPACES")
+    if ws_env:
+        for part in ws_env.split(os.pathsep):
+            part = part.strip()
+            if part:
+                candidates.append(Path(part).expanduser().resolve())
+
+    # 2. Check immediate sibling prebuilt Lean/Mathlib workspaces.
     parent = repo_root.resolve().parent
-    preferred_siblings = [
-        parent / "finer" / "lean",
-        parent / "JCP" / "formalization",
-        parent / "Yang-Mills" / "formalization",
-        parent / "wilson-sun-formal" / "formal",
-    ]
-    candidates.extend(preferred_siblings)
+    try:
+        candidates.extend(sorted(p for p in parent.iterdir() if p.is_dir()))
+    except OSError:
+        pass
 
     for cand in candidates:
         if not cand.exists() or not cand.is_dir():
@@ -133,6 +144,7 @@ def discover_mathlib_workspace(repo_root: Path) -> tuple[Path, Path] | None:
         pkg = _has_prebuilt_mathlib(cand)
         if pkg is not None:
             return cand, pkg
+
     return None
 
 

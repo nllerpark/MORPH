@@ -23,6 +23,111 @@ class Expr:
 
 
 @dataclass(frozen=True)
+class LeanExprSyntaxNode:
+    """Structured Lean syntax for a term outside MORPH's semantic fragment.
+
+    This retains constant identity, universe arguments, all application
+    arguments, local identities, and binder structure. It is syntax only; the
+    semantic hazard remains attached until Lean verifies an exact statement.
+    """
+
+    kind: str
+    name: str = ""
+    local_id: str = ""
+    value: int = 0
+    levels: tuple[str, ...] = ()
+    children: tuple[LeanExprSyntaxNode, ...] = ()
+    binder_info: str = "default"
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "kind": self.kind,
+            "name": self.name,
+            "local_id": self.local_id,
+            "value": self.value,
+            "levels": list(self.levels),
+            "children": [child.to_dict() for child in self.children],
+            "binder_info": self.binder_info,
+        }
+
+    @classmethod
+    def from_dict(cls, value: Any) -> LeanExprSyntaxNode:
+        """Decode the serialized Lean syntax subset, rejecting malformed nodes.
+
+        This is deliberately a syntax integrity check, not a type checker:
+        Lean's elaborator/kernel remain authoritative for types and defeq.
+        """
+        if not isinstance(value, dict):
+            raise ValueError("Lean syntax node must be an object")
+        required = {"kind", "name", "local_id", "value", "levels", "children", "binder_info"}
+        if set(value) != required:
+            raise ValueError("Lean syntax node has missing or unknown fields")
+        kind, name, local_id = value["kind"], value["name"], value["local_id"]
+        levels, children = value["levels"], value["children"]
+        binder_info = value["binder_info"]
+        if not isinstance(kind, str) or not isinstance(name, str) or not isinstance(local_id, str):
+            raise ValueError("Lean syntax names and kind must be strings")
+        if type(value["value"]) is not int or not isinstance(levels, list) or not all(
+            isinstance(level, str) for level in levels
+        ):
+            raise ValueError("Lean syntax value or universe levels are malformed")
+        if not isinstance(children, list) or not isinstance(binder_info, str):
+            raise ValueError("Lean syntax children or binder info are malformed")
+        node = cls(
+            kind=kind,
+            name=name,
+            local_id=local_id,
+            value=value["value"],
+            levels=tuple(levels),
+            children=tuple(cls.from_dict(child) for child in children),
+            binder_info=binder_info,
+        )
+        node.validate_shape()
+        return node
+
+    def validate_shape(self) -> None:
+        """Check constructor arities and binder metadata before re-emission."""
+        arities = {"local": 0, "const": 0, "nat": 0, "sort": 0, "app": -1,
+                   "proj": 1, "lam": 2, "forall": 2, "let": 3}
+        if self.kind not in arities:
+            raise ValueError(f"unsupported serialized Lean syntax kind `{self.kind}`")
+        arity = arities[self.kind]
+        if (arity >= 0 and len(self.children) != arity) or (arity == -1 and len(self.children) < 2):
+            raise ValueError(f"malformed child count for Lean syntax `{self.kind}`")
+        if self.kind == "local" and (not self.local_id or self.name or self.levels):
+            raise ValueError("malformed Lean local identity")
+        if self.kind == "const" and (not self.name or self.local_id or self.children):
+            raise ValueError("malformed Lean constant")
+        if self.kind == "nat" and (self.value < 0 or self.name or self.local_id or self.children):
+            raise ValueError("malformed natural literal")
+        if self.kind == "sort" and (len(self.levels) != 1 or self.children):
+            raise ValueError("malformed Lean sort")
+        if self.kind in ("lam", "forall") and self.binder_info not in (
+            "default", "implicit", "strictImplicit", "instImplicit"
+        ):
+            raise ValueError("unsupported Lean binder information")
+        if self.kind in ("lam", "forall", "let") and not self.name:
+            raise ValueError("Lean binder has no emitted name")
+        for child in self.children:
+            child.validate_shape()
+
+
+@dataclass(frozen=True)
+class LeanExprSyntax(Expr):
+    """Faithful structured syntax whose semantics are outside MORPH's model."""
+
+    node: LeanExprSyntaxNode
+    local_dependencies: tuple[str, ...] = ()
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "kind": "LeanExprSyntax",
+            "node": self.node.to_dict(),
+            "local_dependencies": list(self.local_dependencies),
+        }
+
+
+@dataclass(frozen=True)
 class IntLit(Expr):
     value: int
 
@@ -94,6 +199,51 @@ class CallExpr(Expr):
 
 
 @dataclass(frozen=True)
+class TypedMapApplicationExpr(Expr):
+    """Application of a Lean map value with its exact coercion evidence.
+
+    `function` is the complete elaborated coercion subtree, including the
+    `DFunLike` map, domain, possibly dependent codomain, dictionary, map value,
+    and universe levels. `argument` is preserved separately. The node models
+    application syntax only; it does not interpret map laws or certify the
+    Python-to-Lean semantic relation.
+    """
+
+    map_kind: str
+    function: LeanExprSyntaxNode
+    argument: LeanExprSyntaxNode
+    local_dependencies: tuple[str, ...] = ()
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "kind": "TypedMapApplicationExpr",
+            "map_kind": self.map_kind,
+            "function": self.function.to_dict(),
+            "argument": self.argument.to_dict(),
+            "local_dependencies": list(self.local_dependencies),
+        }
+
+
+@dataclass(frozen=True)
+class IdealSpanExpr(Expr):
+    """Typed `Ideal.span` term with its exact semiring evidence and set."""
+
+    ring_type: LeanExprSyntaxNode
+    semiring_evidence: LeanExprSyntaxNode
+    generators: LeanExprSyntaxNode
+    local_dependencies: tuple[str, ...] = ()
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "kind": "IdealSpanExpr",
+            "ring_type": self.ring_type.to_dict(),
+            "semiring_evidence": self.semiring_evidence.to_dict(),
+            "generators": self.generators.to_dict(),
+            "local_dependencies": list(self.local_dependencies),
+        }
+
+
+@dataclass(frozen=True)
 class LambdaExpr(Expr):
     """Higher-order mathematical function abstraction `lambda x: body`."""
 
@@ -130,6 +280,114 @@ class FinSumExpr(Expr):
         }
 
 
+@dataclass(frozen=True)
+class NatCardExpr(Expr):
+    """Typed cardinality `Nat.card α` of a finite type `α` (e.g. `Fin n`, `ZMod n`)."""
+
+    arg_type: MathType
+
+    def to_dict(self) -> dict[str, Any]:
+        return {"kind": "NatCardExpr", "arg": self.arg_type.render_ir()}
+
+
+@dataclass(frozen=True)
+class FintypeCardExpr(Expr):
+    """Typed cardinality `Fintype.card α`, guarded by its telescope instance."""
+
+    arg_type: MathType
+    instance_binder: str | None = None
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "kind": "FintypeCardExpr",
+            "arg": self.arg_type.render_ir(),
+            "instance_binder": self.instance_binder,
+        }
+
+
+@dataclass(frozen=True)
+class TensorProductTmulExpr(Expr):
+    """Exact typed application of `TensorProduct.tmul`.
+
+    Each Lean term is reified from the elaborated expression, retaining the
+    scalar, all class dictionaries, both module types, values, and the local
+    telescope variables used by dependent arguments.
+    """
+
+    scalar_type: str
+    scalar_ring_evidence: str
+    left_type: str
+    right_type: str
+    left_add_monoid_evidence: str
+    right_add_monoid_evidence: str
+    left_module_evidence: str
+    right_module_evidence: str
+    left_value: str
+    right_value: str
+    local_dependencies: tuple[str, ...] = ()
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "kind": "TensorProductTmulExpr",
+            "scalar_type": self.scalar_type,
+            "scalar_ring_evidence": self.scalar_ring_evidence,
+            "left_type": self.left_type,
+            "right_type": self.right_type,
+            "left_add_monoid_evidence": self.left_add_monoid_evidence,
+            "right_add_monoid_evidence": self.right_add_monoid_evidence,
+            "left_module_evidence": self.left_module_evidence,
+            "right_module_evidence": self.right_module_evidence,
+            "left_value": self.left_value,
+            "right_value": self.right_value,
+            "local_dependencies": list(self.local_dependencies),
+        }
+
+
+@dataclass(frozen=True)
+class LinearMapRTensorExpr(Expr):
+    """Typed `LinearMap.rTensor` application with every implicit argument kept.
+
+    The term nodes retain exact local/dictionary identities. This is a typed
+    syntax constructor, not a claim that MORPH's semantic model interprets
+    arbitrary module structures.
+    """
+
+    scalar_type: LeanExprSyntaxNode
+    scalar_semiring_evidence: LeanExprSyntaxNode
+    factor_type: LeanExprSyntaxNode
+    source_type: LeanExprSyntaxNode
+    target_type: LeanExprSyntaxNode
+    factor_add_comm_monoid_evidence: LeanExprSyntaxNode
+    source_add_comm_monoid_evidence: LeanExprSyntaxNode
+    target_add_comm_monoid_evidence: LeanExprSyntaxNode
+    factor_module_evidence: LeanExprSyntaxNode
+    source_module_evidence: LeanExprSyntaxNode
+    target_module_evidence: LeanExprSyntaxNode
+    linear_map: LeanExprSyntaxNode
+    application_argument: LeanExprSyntaxNode | None = None
+    universe_levels: tuple[str, ...] = ()
+    local_dependencies: tuple[str, ...] = ()
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "kind": "LinearMapRTensorExpr",
+            "arguments": [
+                self.scalar_type.to_dict(), self.scalar_semiring_evidence.to_dict(),
+                self.factor_type.to_dict(), self.source_type.to_dict(),
+                self.target_type.to_dict(), self.factor_add_comm_monoid_evidence.to_dict(),
+                self.source_add_comm_monoid_evidence.to_dict(),
+                self.target_add_comm_monoid_evidence.to_dict(),
+                self.factor_module_evidence.to_dict(), self.source_module_evidence.to_dict(),
+                self.target_module_evidence.to_dict(), self.linear_map.to_dict(),
+            ],
+            "universe_levels": list(self.universe_levels),
+            "application_argument": (
+                self.application_argument.to_dict() if self.application_argument is not None else None
+            ),
+            "local_dependencies": list(self.local_dependencies),
+        }
+
+
 # ---------------------------------------------------------------------------
 # Mathematical Propositions
 # ---------------------------------------------------------------------------
@@ -141,6 +399,21 @@ class PropExpr:
 
     def to_dict(self) -> dict[str, Any]:
         raise NotImplementedError
+
+
+@dataclass(frozen=True)
+class LeanPropSyntax(PropExpr):
+    """Exact structured proposition syntax outside MORPH's semantic model."""
+
+    node: LeanExprSyntaxNode
+    local_dependencies: tuple[str, ...] = ()
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "kind": "LeanPropSyntax",
+            "node": self.node.to_dict(),
+            "local_dependencies": list(self.local_dependencies),
+        }
 
 
 @dataclass(frozen=True)
@@ -252,9 +525,10 @@ class Binder:
     name: str
     ty: MathType
     span: SourceSpan | None = field(default=None, compare=False)
+    binder_info: str = "default"
 
     def to_dict(self) -> dict[str, Any]:
-        return {"name": self.name, "ty": self.ty.to_dict()}
+        return {"name": self.name, "ty": self.ty.to_dict(), "binder_info": self.binder_info}
 
 
 @dataclass(frozen=True)
@@ -262,9 +536,10 @@ class Assumption:
     name: str
     prop: PropExpr
     span: SourceSpan | None = field(default=None, compare=False)
+    binder_info: str = "default"
 
     def to_dict(self) -> dict[str, Any]:
-        return {"name": self.name, "prop": self.prop.to_dict()}
+        return {"name": self.name, "prop": self.prop.to_dict(), "binder_info": self.binder_info}
 
 
 @dataclass(frozen=True)
@@ -394,10 +669,50 @@ def format_expr(e: Expr) -> str:
     if isinstance(e, FinSumExpr):
         rng = "..<" if e.exclusive_upper else ".."
         return f"sum({e.var}={format_expr(e.lower)}{rng}{format_expr(e.upper)}, {format_expr(e.body)})"
+    if isinstance(e, NatCardExpr):
+        return f"Nat.card({e.arg_type.render_ir()})"
+    if isinstance(e, FintypeCardExpr):
+        return f"Fintype.card({e.arg_type.render_ir()})"
+    if isinstance(e, TensorProductTmulExpr):
+        return f"TensorProduct.tmul({e.left_value}, {e.right_value})"
+    if isinstance(e, LinearMapRTensorExpr):
+        rendered = "LinearMap.rTensor(" + format_lean_expr_syntax(e.linear_map) + ")"
+        if e.application_argument is not None:
+            rendered += f"({format_lean_expr_syntax(e.application_argument)})"
+        return rendered
+    if isinstance(e, TypedMapApplicationExpr):
+        return f"{e.map_kind}.apply({format_lean_expr_syntax(e.function)}, {format_lean_expr_syntax(e.argument)})"
+    if isinstance(e, IdealSpanExpr):
+        return f"Ideal.span({format_lean_expr_syntax(e.generators)})"
+    if isinstance(e, LeanExprSyntax):
+        return f"LeanExprSyntax({format_lean_expr_syntax(e.node)})"
     return repr(e)
 
 
+def format_lean_expr_syntax(node: LeanExprSyntaxNode) -> str:
+    if node.kind == "const":
+        levels = ".{" + ",".join(node.levels) + "}" if node.levels else ""
+        return f"{node.name}{levels}"
+    if node.kind == "local":
+        return node.local_id
+    if node.kind == "nat":
+        return str(node.value)
+    if node.kind == "sort":
+        return f"Sort({node.levels[0] if node.levels else '?'})"
+    if node.kind == "app":
+        return "(" + " ".join(format_lean_expr_syntax(child) for child in node.children) + ")"
+    if node.kind == "proj":
+        return f"{node.name}.proj_{node.value}({format_lean_expr_syntax(node.children[0])})"
+    if node.kind in ("lam", "forall"):
+        return f"{node.kind} {node.name}, {format_lean_expr_syntax(node.children[1])}"
+    if node.kind == "let":
+        return f"let {node.name} := {format_lean_expr_syntax(node.children[1])}; {format_lean_expr_syntax(node.children[2])}"
+    return f"unsupported({node.kind})"
+
+
 def format_prop(p: PropExpr) -> str:
+    if isinstance(p, LeanPropSyntax):
+        return f"LeanPropSyntax({format_lean_expr_syntax(p.node)})"
     if isinstance(p, PropLit):
         return "True" if p.value else "False"
     if isinstance(p, PropVar):
@@ -444,6 +759,8 @@ def normalize_expr(e: Expr) -> Expr:
         return CallExpr(
             e.func, tuple(normalize_expr(a) for a in e.args), span=e.span
         )
+    if isinstance(e, (LinearMapRTensorExpr, TypedMapApplicationExpr, IdealSpanExpr)):
+        return e
     if isinstance(e, LambdaExpr):
         return LambdaExpr(e.var, normalize_expr(e.body), var_type=e.var_type, span=e.span)
     if isinstance(e, FinSumExpr):
@@ -520,7 +837,80 @@ def _subst_expr(e: Expr, mapping: dict[str, str]) -> Expr:
             exclusive_upper=e.exclusive_upper,
             span=e.span,
         )
+    if isinstance(e, LeanExprSyntax):
+        return LeanExprSyntax(
+            _subst_lean_expr_syntax(e.node, mapping),
+            local_dependencies=tuple(mapping.get(name, name) for name in e.local_dependencies),
+            span=e.span,
+        )
+    if isinstance(e, LinearMapRTensorExpr):
+        values = (
+            e.scalar_type, e.scalar_semiring_evidence, e.factor_type,
+            e.source_type, e.target_type, e.factor_add_comm_monoid_evidence,
+            e.source_add_comm_monoid_evidence, e.target_add_comm_monoid_evidence,
+            e.factor_module_evidence, e.source_module_evidence,
+            e.target_module_evidence, e.linear_map,
+        )
+        application_argument = (
+            _subst_lean_expr_syntax(e.application_argument, mapping)
+            if e.application_argument is not None else None
+        )
+        return LinearMapRTensorExpr(
+            *(_subst_lean_expr_syntax(value, mapping) for value in values),
+            application_argument=application_argument,
+            universe_levels=e.universe_levels,
+            local_dependencies=tuple(mapping.get(name, name) for name in e.local_dependencies),
+            span=e.span,
+        )
+    if isinstance(e, TypedMapApplicationExpr):
+        return TypedMapApplicationExpr(
+            e.map_kind,
+            _subst_lean_expr_syntax(e.function, mapping),
+            _subst_lean_expr_syntax(e.argument, mapping),
+            local_dependencies=tuple(mapping.get(name, name) for name in e.local_dependencies),
+            span=e.span,
+        )
+    if isinstance(e, IdealSpanExpr):
+        return IdealSpanExpr(
+            _subst_lean_expr_syntax(e.ring_type, mapping),
+            _subst_lean_expr_syntax(e.semiring_evidence, mapping),
+            _subst_lean_expr_syntax(e.generators, mapping),
+            local_dependencies=tuple(mapping.get(name, name) for name in e.local_dependencies),
+            span=e.span,
+        )
     return e
+
+
+def _subst_lean_expr_syntax(
+    node: LeanExprSyntaxNode, mapping: dict[str, str]
+) -> LeanExprSyntaxNode:
+    if node.kind == "local":
+        return LeanExprSyntaxNode("local", local_id=mapping.get(node.local_id, node.local_id))
+    if node.kind in ("lam", "forall"):
+        inner = dict(mapping)
+        inner.pop(node.name, None)
+        return LeanExprSyntaxNode(
+            node.kind, name=node.name, levels=node.levels,
+            children=(_subst_lean_expr_syntax(node.children[0], mapping),
+                     _subst_lean_expr_syntax(node.children[1], inner)),
+            binder_info=node.binder_info,
+        )
+    if node.kind == "let":
+        inner = dict(mapping)
+        inner.pop(node.name, None)
+        return LeanExprSyntaxNode(
+            "let", name=node.name, levels=node.levels,
+            children=(_subst_lean_expr_syntax(node.children[0], mapping),
+                     _subst_lean_expr_syntax(node.children[1], mapping),
+                     _subst_lean_expr_syntax(node.children[2], inner)),
+            binder_info=node.binder_info,
+        )
+    return LeanExprSyntaxNode(
+        node.kind, name=node.name, local_id=node.local_id, value=node.value,
+        levels=node.levels,
+        children=tuple(_subst_lean_expr_syntax(child, mapping) for child in node.children),
+        binder_info=node.binder_info,
+    )
 
 
 def alpha_canonical_prop(
@@ -534,6 +924,11 @@ def alpha_canonical_prop(
     if counter is None:
         counter = [0]
     p = normalize_prop(p)
+    if isinstance(p, LeanPropSyntax):
+        return LeanPropSyntax(
+            _subst_lean_expr_syntax(p.node, mapping),
+            local_dependencies=tuple(mapping.get(name, name) for name in p.local_dependencies),
+        )
     if isinstance(p, PropLit):
         return p
     if isinstance(p, PropVar):

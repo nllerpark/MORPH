@@ -2,7 +2,7 @@ import Std
 import MorphRepComplexity
 
 /-!
-# MORPH Round 5 — Certified Exposition Compression & Human Representation Complexity (`Morph.ExpComp`)
+# MORPH  — Certified Exposition Compression & Human Representation Complexity (`Morph.ExpComp`)
 
 Formalizes:
 1. Unused intermediate step elimination (`elimUnusedSteps`, **Theorem F1**: `elimUnused_sound`).

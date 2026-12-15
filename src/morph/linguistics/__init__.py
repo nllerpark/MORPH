@@ -1,4 +1,4 @@
-"""MORPH Round 4 Mathematical Linguistics subsystem.
+"""MORPH  Mathematical Linguistics subsystem.
 
 Provides:
 - Noncommutative Lambek categorial grammar & chart parser (`lambek_grammar`)

@@ -1,91 +1,156 @@
-# MORPH Mathematical Python Source Language Specification
+# MORPH source language
 
-Write mathematical proofs as a single Python function. Do **not** import external libraries,
-do **not** use floating-point numbers (`0.5`), and do **not** use `for`/`while` loops.
+This document describes the user-facing source forms accepted by MORPH. The
+compiler translates supported proof descriptions into Lean and asks Lean to
+check the generated declaration. Syntax acceptance is not itself a proof: every
+claim is subject to the selected Lean environment and its kernel.
 
-## 1. Theorem Signature
+## Python proof descriptions
+
+A Python source file may declare one or more proof functions. A proof function
+has a proposition-valued return annotation and contains named assumptions and
+proof steps. The supported subset is deliberately smaller than Python. It does
+not execute arbitrary Python code, import modules for evaluation, or treat
+comments and strings as proof evidence.
+
 ```python
-def theorem_name(a: Real, b: Real) -> Prop:
-    ...
-    return <conclusion_proposition_or_proof_handle>
+def addition_commutes(a: Int, b: Int) -> Prop:
+    result = have(a + b == b + a, by="ring")
+    return result
 ```
-Available scalar types: `Nat`, `Int`, `Rat`, `Real`, `Complex`, `Bool`, `Prop`.
-Compound types: `Set[T]`, `Mat2[T]`, `Matrix[n, T]`, `Fn[A, B]`.
 
-- Every parameter MUST match the theorem statement's universally quantified variables and types in order.
-- If the theorem has NO variables (e.g. `5^2 + 12^2 = 13^2`), write `def theorem_name() -> Prop:`.
+Grammar rules:
+- Write a single `def <name>(...) -> Prop:` function. Do not write `import` statements, helper functions, `for`/`while` loops, or floating-point literals.
+- Parameters become theorem binders matching the statement's universally quantified variables and types in order.
+- Use `h = assume(P)` only for hypotheses stated in the theorem.
+- Use `h = have(P, using=[...])` for proof steps. Omit `by` for automatic proof search or use a supported procedure (`by="ring"`, `by="omega"`, `by="simp"`, `by="grind"`).
+- Use `==` for mathematical equality, `!=`, `<`, `<=`, `>`, `>=` for comparisons, `*` for multiplication, and `**` for powers (for example, `3 * x ** 2`).
+- Return the final proof handle whose proposition matches the theorem conclusion.
 
-## 2. Expressions and Propositions
-- Arithmetic: `+`, `-`, `*`, `/`, `**` (exponentiation), unary `-`, `Rat(p, q)` for exact fractions.
-- Comparisons: `==`, `!=`, `<`, `<=`, `>`, `>=` (use `==` for mathematical equality `=`).
-- Logic: `and`, `or`, `not`, `implies(P, Q)`, `iff(P, Q)`.
-- Quantifiers (either form works):
-  - `forall(x, Int, body)` or `all(body for x in Int)`
-  - `exists(y, Int, body)` or `any(body for y in Int)`
-- Finite sums: `fin_sum(n, lambda i: body)` (for `0 <= i <= n`).
+Supported proof expressions include variables, integer and natural literals,
+arithmetic operations, equality and order comparisons, logical connectives,
+quantifiers, and selected algebraic operators. The available expression and
+proof constructors are determined by the frontend and the active compiler
+profile. Unsupported syntax is diagnosed rather than guessed or silently
+weakened.
 
-## 3. Proof Constructs
-- **Assumptions** (ONLY for hypotheses explicitly stated in the theorem, e.g. `b != 0` or `P and Q`):
-  ```python
-  hb = assume(b != 0)
-  ```
-  (You may also use `with assume(b != 0) as hb:` or `if b != 0: ... return ...`.)
-- **Intermediate steps**:
-  ```python
-  h1 = have(0 <= (a - b) ** 2)
-  h2 = have((a - b) ** 2 == a ** 2 - 2 * a * b + b ** 2)
-  h3 = have(2 * a * b <= a ** 2 + b ** 2, using=[h1, h2])
-  return h3
-  ```
-- **Existential witness** (to prove `exists(y, Int, P)`):
-  ```python
-  h1 = have(exists(y, Int, x + y == 0), witness=-x)
-  return h1
-  ```
-- **Exact concrete arithmetic certificate** (no variables):
-  ```python
-  h1 = certify(5 ** 2 + 12 ** 2 == 13 ** 2)
-  return h1
-  ```
-- **Scoped case analysis**:
-  ```python
-  with case_split(0 <= x, proves=(0 <= x ** 2)):
-      with case_pos() as hpos:
-          h1 = have(0 <= x ** 2, using=[hpos])
-      with case_neg() as hneg:
-          h2 = have(0 <= x ** 2, using=[hneg])
-  return 0 <= x ** 2
-  ```
-- **Structural induction on `n: Nat`**:
-  ```python
-  with induction(n):
-      with base_case():
-          h0 = have(...)
-      with inductive_step() as (k, ih):
-          h1 = have(..., using=[ih])
-  return ...
-  ```
+The type annotations `Int`, `Nat`, `Rat`, `Real`, and `Prop` identify common
+source types. Algebraic structures and maps require explicit supported type
+annotations and typeclass evidence. Coercions, implicit arguments, and
+instance search are accepted only when the generated Lean expression can be
+elaborated against the intended declaration.
 
-## 4. Strict Rules
-- Never add extra `assume(...)` hypotheses that are not in the theorem statement.
-- Never introduce extra parameters not in the theorem statement.
-- Return either the final proof handle (`return h3`) or the exact conclusion proposition.
-- Output ONLY a single ```python ... ``` code block containing the `def ... -> Prop:` function.
+## Controlled mathematical discourse
 
+The discourse frontend accepts a structured theorem, explicit binder lines, a
+goal, proof steps, and a closing marker. A compact example is:
 
----
+```morph
+Theorem addition_commutes:
+Let a, b in Int.
+Goal: a + b = b + a.
+Have h: a + b = b + a.
+QED.
+```
 
-## 5. Round 4 Additions: Compact Prompt Spec & Multi-Paragraph Lambek/DRT Discourse
+Exact line grammar:
+- `Theorem <name>:` starts the declaration.
+- `Let <vars> in <Type>.` declares binders (`Nat`, `Int`, `Rat`, `Real`, `Prop`; omit if there are no variables).
+- `Assume h1: <prop>.` introduces each hypothesis stated in the theorem (never add extra assumptions).
+- `Goal: <prop>.` states the conclusion. Use `*` for multiplication, `^` for powers, `=` for equality, and `<=`, `>=`, `!=`, `<`, `>`, `and`, `or`, `implies(P, Q)`.
+- Proof steps use unique names: `Have h: <prop>.`, `Since h1, h2, s1: <prop>.`, or `Therefore <prop>.`.
+- `QED.` closes the proof.
 
-- **Compact Canonical Python Spec (`docs/MORPH_SOURCE_SPEC_COMPACT.md`)**: Reduces prompt specification size from 2,796 bytes (699 est. tokens) to 832 bytes (208 est. tokens, **-70.24%**) while retaining full zero-distortion coverage of every MORPH Python construct.
-- **Rich Mathematical Discourse Frontend (`src/morph/linguistics/`)**: Supports natural-language binder declarations (`Let x be an arbitrary real number.`), anaphoric proof references (`By the preceding inequality`, `By the previous assumption`, `By the same argument`, `In the second case`), strict branch discharge (`DISCHARGED_HYPOTHESIS_REFERENCE`), and explicit quantifier/connective scope ambiguity rejection (`QUANTIFIER_SCOPE_AMBIGUITY`).
-- **Partial Division Guard (`DIVISION_NONZERO_OBLIGATION`)**: Unchecked `a / b` emits an explicit nonzero denominator obligation rather than relying on Lean's totalized `x / 0 = 0`.
+Every bound name has a declared type. Proof steps may refer only to available
+assumptions and prior steps, and must not reuse step names. A conclusion must
+match the stated goal. The frontend preserves the proof dependencies and emits
+a Lean theorem for final checking.
 
+## TeX proof subset
 
----
+The TeX frontend reads a supported theorem environment and an associated proof
+environment. It recognizes a constrained mathematical notation for binders,
+propositions, equalities, order relations, arithmetic expressions, and a
+limited collection of proof commands. The parser is not a general TeX engine.
+Macros, custom environments, or notation without a checked translation are
+reported as unsupported.
 
-## 6. Round 5 Bidirectional Usage: Decompiling Lean to Controlled Discourse & TeX
+The theorem body uses TeX notation. Inside `proof`, use controlled discourse
+lines such as `Have h: P.` and `Since previous, h: P.`. Write multiplication
+explicitly in proof lines, for example `3*x^2`. The emitted Lean statement is
+compared with the parsed target before proof checking.
 
-MORPH now operates bidirectionally over this specification:
-- **Forward**: Python / TeX / Controlled Discourse → Typed Proof IR → Lean 4 Kernel (`./morph verify`)
-- **Reverse (zero LLM)**: External Lean 4 / Mathlib `.olean` → Elaborated `Lean.Expr` → Shared MORPH Semantic IR → Controlled Discourse & Levels 1–6 TeX/Markdown (`./morph decompile`, `./morph document`, `./morph roundtrip`, `./morph audit-exposition`, `./morph sync`).
+```tex
+\begin{theorem}[addition_commutes]
+\forall a, b \in \mathbb{Z}, a + b = b + a
+\end{theorem}
+\begin{proof}
+Have h: a + b = b + a.
+QED.
+\end{proof}
+```
+
+## Types and propositions
+
+The source representation distinguishes terms from propositions. Equality
+requires terms with compatible types. Arithmetic relations require operands
+whose source types admit the selected operation. Logical implication and
+conjunction are propositions; they are not treated as executable Boolean
+tests. Quantifier binders extend the context for their bodies.
+
+The frontend may represent a proposition using a typed intermediate
+representation. That representation records operators, operand types, binder
+scope, and references to local evidence. The Lean emitter maps supported
+constructors to Lean syntax. A checker validates generated declarations in the
+chosen environment; unsupported or ambiguous nodes fail closed.
+
+## Names, scope, and dependencies
+
+Source identifiers are resolved in lexical scope. A binder introduces a fresh
+binding for its body, and shadowing does not change the identity of references
+already resolved in an outer scope. Proof-step names are unique within their
+declaration. A reference to an unknown name or a forward proof-step reference
+is an error.
+
+When a frontend carries stable binding identifiers, decoding checks that each
+identifier resolves to one binding in the active scope. Dependent expressions
+must preserve binder order and the dependencies of later types on earlier
+values. A failed scope, index, or type check is not repaired by renaming to a
+nearby variable.
+
+## Proof procedures
+
+Proof procedure names select compiler-supported tactics or proof constructors.
+Examples include simplification and arithmetic normalization where enabled by
+the profile. The procedure must produce a term accepted for the exact target
+proposition. A procedure name is not a certificate, and a successful text
+generation stage is not a kernel result.
+
+The compiler reports parsing, type checking, proof construction, elaboration,
+and kernel verification as separate stages when those stages are available.
+An unsupported proof procedure remains unsupported. No source annotation may
+authorize bypassing Lean's type checker or kernel.
+
+## Output and trust boundary
+
+Generated Lean is ordinary source code. The final verification step checks
+the declaration under the selected Lean toolchain and imported libraries.
+When a caller supplies an expected theorem statement, the verifier checks the
+generated declaration against that statement rather than trusting the
+generated declaration's own type.
+
+The guarantees apply only to constructors for which the implementation and
+formal support justify them. Tests exercise the Python implementation, but do
+not prove that every possible serialized input is translated correctly. The
+dependent core theorem covers its explicitly defined Nat, Fin, and function
+fragment; it does not establish a universal correctness theorem for all
+Python, discourse, or TeX input.
+
+## Unsupported cases
+
+The source language does not promise support for arbitrary Python, arbitrary
+TeX, unrestricted natural-language proofs, custom Lean macros, untracked
+coercions, or all typeclass-driven constructions. Unsupported cases retain a
+diagnostic and cannot be counted as verified proofs. Users should narrow the
+input to a supported fragment or provide a Lean declaration that can be
+checked independently.

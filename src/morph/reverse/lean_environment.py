@@ -44,8 +44,12 @@ class ExtractedDeclaration:
     type_pp: str
     has_value: bool
     value_expr: dict[str, Any] | None
+    value_expr_dag: dict[str, Any] | None = None
+    proof_expr_hash: str = ""
+    value_pp: str | None = None
     type_deps: list[str] = field(default_factory=list)
     proof_deps: list[str] = field(default_factory=list)
+    transitive_proof_deps: list[str] = field(default_factory=list)
     axioms: list[str] = field(default_factory=list)
     clean_axioms: bool = False
     is_classical: bool = False
@@ -57,11 +61,19 @@ class ExtractedDeclaration:
     statement_digest: str = ""
     proof_digest: str = ""
     dependency_digest: str = ""
+    type_comparisons: dict[str, dict[str, Any]] = field(default_factory=dict)
     error: str | None = None
+    dependency_only: bool = False
+    transitive_cache_hits: int = 0
+    transitive_cache_misses: int = 0
 
     @property
     def ok(self) -> bool:
-        return self.error is None and self.kind != "missing" and self.type_expr is not None
+        return (
+            self.error is None
+            and self.kind != "missing"
+            and (self.type_expr is not None or self.dependency_only)
+        )
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -71,8 +83,12 @@ class ExtractedDeclaration:
             "type_expr": self.type_expr,
             "has_value": self.has_value,
             "value_expr": self.value_expr,
+            "value_expr_dag": self.value_expr_dag,
+            "proof_expr_hash": self.proof_expr_hash,
+            "value_pp": self.value_pp,
             "type_deps": list(self.type_deps),
             "proof_deps": list(self.proof_deps),
+            "transitive_proof_deps": list(self.transitive_proof_deps),
             "axioms": list(self.axioms),
             "clean_axioms": self.clean_axioms,
             "is_classical": self.is_classical,
@@ -83,7 +99,11 @@ class ExtractedDeclaration:
             "statement_digest": self.statement_digest,
             "proof_digest": self.proof_digest,
             "dependency_digest": self.dependency_digest,
+            "type_comparisons": self.type_comparisons,
             "error": self.error,
+            "dependency_only": self.dependency_only,
+            "transitive_cache_hits": self.transitive_cache_hits,
+            "transitive_cache_misses": self.transitive_cache_misses,
         }
 
 
@@ -114,6 +134,14 @@ private def _mBinderInfo : BinderInfo → String
   | .strictImplicit => "strictImplicit"
   | .instImplicit   => "instImplicit"
 
+private partial def _mLevelJson : Level → String
+  | .zero => "{\"k\":\"zero\"}"
+  | .succ u => "{\"k\":\"succ\",\"of\":" ++ _mLevelJson u ++ "}"
+  | .max a b => "{\"k\":\"max\",\"a\":" ++ _mLevelJson a ++ ",\"b\":" ++ _mLevelJson b ++ "}"
+  | .imax a b => "{\"k\":\"imax\",\"a\":" ++ _mLevelJson a ++ ",\"b\":" ++ _mLevelJson b ++ "}"
+  | .param n => "{\"k\":\"param\",\"n\":" ++ _mStr (toString n) ++ "}"
+  | .mvar _ => "{\"k\":\"mvar\"}"
+
 private partial def _mExprJson (e : Expr) (depth : Nat) : String :=
   if depth == 0 then
     "{\"k\":\"depth_limit\"}"
@@ -125,10 +153,14 @@ private partial def _mExprJson (e : Expr) (depth : Nat) : String :=
         "{\"k\":\"fvar\",\"n\":" ++ _mStr (toString id.name) ++ "}"
     | .mvar id =>
         "{\"k\":\"mvar\",\"n\":" ++ _mStr (toString id.name) ++ "}"
-    | .sort _ =>
-        "{\"k\":\"sort\"}"
-    | .const n _ =>
-        "{\"k\":\"const\",\"n\":" ++ _mStr (toString n) ++ "}"
+    | .sort u =>
+        "{\"k\":\"sort\",\"level\":" ++ _mLevelJson u ++ "}"
+    | .const n levels =>
+        let base := "{\"k\":\"const\",\"n\":" ++ _mStr (toString n)
+        if levels.isEmpty then
+          base ++ "}"
+        else
+          base ++ ",\"ls\":[" ++ String.intercalate "," (levels.map _mLevelJson) ++ "]}"
     | .lit (.natVal v) =>
         "{\"k\":\"nat\",\"v\":" ++ toString v ++ "}"
     | .lit (.strVal s) =>
@@ -160,11 +192,101 @@ private partial def _mExprJson (e : Expr) (depth : Nat) : String :=
         "{\"k\":\"app\",\"fn\":" ++ _mExprJson fn (depth - 1) ++
         ",\"args\":" ++ _mList (args.map (fun a => _mExprJson a (depth - 1))) ++ "}"
 
-private def _mExtractOne (declName : Name) (valDepth : Nat) : MetaM String := do
+-- Compact postorder serialization of the elaborated Expr DAG with bounded depth and node budgets.
+-- Equality and hashing use Lean Expr identity/structure; all references point backward.
+private partial def _mExprDagNode (e : Expr) (depth maxNodes : Nat) : StateM (Std.HashMap Expr Nat × Array String) Nat := do
+  let (seen, nodes) ← get
+  if let some id := seen[e]? then
+    return id
+  if nodes.size >= maxNodes then
+    let id := nodes.size
+    set (seen.insert e id, nodes.push "{\"k\":\"node_limit\"}")
+    return id
+  if depth == 0 then
+    let id := nodes.size
+    set (seen.insert e id, nodes.push "{\"k\":\"depth_limit\"}")
+    return id
+  let node ← match e with
+    | .mdata _ inner => return ← _mExprDagNode inner depth maxNodes
+    | .bvar idx => pure ("{\"k\":\"bvar\",\"i\":" ++ toString idx ++ "}")
+    | .fvar id => pure ("{\"k\":\"fvar\",\"n\":" ++ _mStr (toString id.name) ++ "}")
+    | .mvar id => pure ("{\"k\":\"mvar\",\"n\":" ++ _mStr (toString id.name) ++ "}")
+    | .sort u => pure ("{\"k\":\"sort\",\"level\":" ++ _mLevelJson u ++ "}")
+    | .const n levels => pure ("{\"k\":\"const\",\"n\":" ++ _mStr (toString n) ++ ",\"ls\":[" ++ String.intercalate "," (levels.map _mLevelJson) ++ "]}")
+    | .lit (.natVal v) => pure ("{\"k\":\"nat\",\"v\":" ++ toString v ++ "}")
+    | .lit (.strVal s) => pure ("{\"k\":\"str\",\"v\":" ++ _mStr s ++ "}")
+    | .proj sn idx value => do
+        let child ← _mExprDagNode value (depth - 1) maxNodes
+        pure ("{\"k\":\"proj\",\"s\":" ++ _mStr (toString sn) ++ ",\"i\":" ++ toString idx ++ ",\"e\":" ++ toString child ++ "}")
+    | .forallE n dom body bi | .lam n dom body bi => do
+        let d ← _mExprDagNode dom (depth - 1) maxNodes
+        let b ← _mExprDagNode body (depth - 1) maxNodes
+        let k := if e.isForall then "forall" else "lam"
+        pure ("{\"k\":" ++ _mStr k ++ ",\"n\":" ++ _mStr (toString n) ++ ",\"bi\":" ++ _mStr (_mBinderInfo bi) ++ ",\"dom\":" ++ toString d ++ ",\"body\":" ++ toString b ++ "}")
+    | .letE n ty val body _ => do
+        let t ← _mExprDagNode ty (depth - 1) maxNodes
+        let v ← _mExprDagNode val (depth - 1) maxNodes
+        let b ← _mExprDagNode body (depth - 1) maxNodes
+        pure ("{\"k\":\"let\",\"n\":" ++ _mStr (toString n) ++ ",\"ty\":" ++ toString t ++ ",\"val\":" ++ toString v ++ ",\"body\":" ++ toString b ++ "}")
+    | .app _ _ => do
+        let fn ← _mExprDagNode e.getAppFn (depth - 1) maxNodes
+        let args ← e.getAppArgs.toList.mapM (fun a => _mExprDagNode a (depth - 1) maxNodes)
+        pure ("{\"k\":\"app\",\"fn\":" ++ toString fn ++ ",\"args\":[" ++ String.intercalate "," (args.map toString) ++ "]}")
+  let (seen, nodes) ← get
+  if nodes.size >= maxNodes then
+    let id := nodes.size
+    set (seen.insert e id, nodes.push "{\"k\":\"node_limit\"}")
+    return id
+  let id := nodes.size
+  set (seen.insert e id, nodes.push node)
+  return id
+
+private def _mExprDagJson (e : Expr) (depth maxNodes : Nat) : String := Id.run do
+  let (root, (_, nodes)) := (_mExprDagNode e depth maxNodes).run ({}, #[])
+  return "{\"root\":" ++ toString root ++ ",\"nodes\":[" ++ String.intercalate "," nodes.toList ++ "]}"
+
+private abbrev _mDepCache := Std.HashMap Name (List Name)
+
+private def _mDirectDeps (env : Environment) (name : Name) : List Name :=
+  match env.find? name with
+  | none => []
+  | some info =>
+      let typeDeps := info.type.getUsedConstants.toList
+      let valueDeps := match info with
+        | .thmInfo v => v.value.getUsedConstants.toList
+        | .defnInfo v => v.value.getUsedConstants.toList
+        | _ => []
+      typeDeps ++ valueDeps
+
+private def _mTransitiveDeps (env : Environment) (roots : List Name)
+    (initialCache : _mDepCache) (memoize : Bool) : _mDepCache × List Name × Nat × Nat := Id.run do
+  let mut cache := initialCache
+  let mut seen : Std.HashSet Name := {}
+  let mut pending := roots
+  let mut hits := 0
+  let mut misses := 0
+  while !pending.isEmpty do
+    let name := pending.head!
+    pending := pending.tail!
+    if !seen.contains name then
+      seen := seen.insert name
+      let mut deps := []
+      if let some cachedDeps := cache[name]? then
+        hits := hits + 1
+        deps := cachedDeps
+      else
+        misses := misses + 1
+        deps := _mDirectDeps env name
+        if memoize then cache := cache.insert name deps
+      pending := deps ++ pending
+  pure (cache, seen.toList, hits, misses)
+
+private def _mExtractOne (declName : Name) (valDepth maxDagNodes : Nat) (includeTransitive dependencyOnly memoize proofDag : Bool)
+    (cache : _mDepCache) : MetaM (String × _mDepCache) := do
   let env ← getEnv
   match env.find? declName with
   | none =>
-      return "{\"name\":" ++ _mStr (toString declName) ++ ",\"kind\":\"missing\"}"
+      return ("{\"name\":" ++ _mStr (toString declName) ++ ",\"kind\":\"missing\"}", cache)
   | some cinfo =>
       let kindStr := match cinfo with
         | .thmInfo _    => "theorem"
@@ -176,38 +298,109 @@ private def _mExtractOne (declName : Name) (valDepth : Nat) : MetaM String := do
         | .quotInfo _   => "quot"
         | .recInfo _    => "rec"
       let ty := cinfo.type
-      let tyFmt ← ppExpr ty
-      let tyJson := _mExprJson ty 32
+      let tyFmt ← if dependencyOnly then pure "" else (toString <$> ppExpr ty)
+      -- Preserve deeply nested elaborated evidence while retaining a finite
+      -- guard against pathological trees. Depth 32 truncated ordinary types.
+      let tyJson := if dependencyOnly then "null" else _mExprJson ty 128
       let tyDeps := (ty.getUsedConstants.toList.map (fun n => _mStr (toString n)))
       let valOpt : Option Expr := match cinfo with
         | .thmInfo v  => some v.value
         | .defnInfo v => some v.value
         | _           => none
+      let valDepNames : List Name := match valOpt with
+        | some v => v.getUsedConstants.toList
+        | none => []
       let (hasVal, valJson, valDeps) := match valOpt with
         | some v =>
-            (true, _mExprJson v valDepth, v.getUsedConstants.toList.map (fun n => _mStr (toString n)))
+          (true, (if dependencyOnly then "null" else if proofDag then _mExprDagJson v valDepth maxDagNodes else _mExprJson v valDepth), valDepNames.map (fun n => _mStr (toString n)))
         | none =>
             (false, "null", [])
+      let (cache, transitiveNames, cacheHits, cacheMisses) := if includeTransitive then
+          _mTransitiveDeps env valDepNames cache memoize
+        else (cache, [], 0, 0)
+      let transitiveDeps := transitiveNames.map (fun n => _mStr (toString n))
+      let valFmt ← if dependencyOnly || proofDag then pure "" else match valOpt with
+        | some v => (toString <$> ppExpr v)
+        | none => pure ""
       let axArr ← Lean.collectAxioms declName
       let axList := axArr.toList.map (fun n => _mStr (toString n))
-      return "{" ++
+      return ("{" ++
         "\"name\":" ++ _mStr (toString declName) ++ "," ++
         "\"kind\":" ++ _mStr kindStr ++ "," ++
         "\"type_pp\":" ++ _mStr (toString tyFmt) ++ "," ++
         "\"type_expr\":" ++ tyJson ++ "," ++
         "\"has_value\":" ++ (if hasVal then "true" else "false") ++ "," ++
-        "\"value_expr\":" ++ valJson ++ "," ++
+        "\"value_expr\":" ++ (if proofDag then "null" else valJson) ++ "," ++
+        "\"value_expr_dag\":" ++ (if proofDag then valJson else "null") ++ "," ++
+        "\"proof_expr_hash\":" ++ (match valOpt with | some v => _mStr (toString (hash v)) | none => "null") ++ "," ++
+        "\"value_pp\":" ++ _mStr (toString valFmt) ++ "," ++
+        "\"dependency_only\":" ++ (if dependencyOnly then "true" else "false") ++ "," ++
+        "\"transitive_cache_hits\":" ++ toString cacheHits ++ "," ++
+        "\"transitive_cache_misses\":" ++ toString cacheMisses ++ "," ++
         "\"type_deps\":" ++ _mList tyDeps ++ "," ++
         "\"proof_deps\":" ++ _mList valDeps ++ "," ++
+        "\"transitive_proof_deps\":" ++ _mList transitiveDeps ++ "," ++
         "\"axioms\":" ++ _mList axList ++
-      "}"
+      "}", cache)
+
+private def _mCompareDeclarationTypes (leftName rightName : Name) : MetaM String := do
+  let env ← getEnv
+  match env.find? leftName, env.find? rightName with
+  | some leftInfo, some rightInfo =>
+      let leftParams := leftInfo.levelParams
+      let rightParams := rightInfo.levelParams
+      let levels ← mkFreshLevelMVars (max leftParams.length rightParams.length)
+      let leftType := leftInfo.type.instantiateLevelParams leftParams (levels.take leftParams.length)
+      let rightType := rightInfo.type.instantiateLevelParams rightParams (levels.take rightParams.length)
+      let syntaxEqual := leftType == rightType
+      let definitionallyEqual ← isDefEq leftType rightType
+      let leftFmt ← ppExpr leftType
+      let rightFmt ← ppExpr rightType
+      return "{\"left\":" ++ _mStr (toString leftName) ++
+        ",\"right\":" ++ _mStr (toString rightName) ++
+        ",\"left_universes\":" ++ toString leftParams.length ++
+        ",\"right_universes\":" ++ toString rightParams.length ++
+        ",\"syntax_equal\":" ++ (if syntaxEqual then "true" else "false") ++
+        ",\"definitional_equal\":" ++ (if definitionallyEqual then "true" else "false") ++
+        ",\"left_type\":" ++ _mStr (toString leftFmt) ++
+        ",\"right_type\":" ++ _mStr (toString rightFmt) ++ "}"
+  | _, _ =>
+      return "{\"left\":" ++ _mStr (toString leftName) ++
+        ",\"right\":" ++ _mStr (toString rightName) ++
+        ",\"error\":\"declaration missing\"}"
+
+private def _mCompareDeclarationTypeToValue (leftName rightName : Name) : MetaM String := do
+  let env ← getEnv
+  match env.find? leftName, env.find? rightName with
+  | some leftInfo, some (.defnInfo rightInfo) =>
+      let leftParams := leftInfo.levelParams
+      let rightParams := rightInfo.levelParams
+      let levels ← mkFreshLevelMVars (max leftParams.length rightParams.length)
+      let leftType := leftInfo.type.instantiateLevelParams leftParams (levels.take leftParams.length)
+      let rightValue := rightInfo.value.instantiateLevelParams rightParams (levels.take rightParams.length)
+      let syntaxEqual := leftType == rightValue
+      let definitionallyEqual ← isDefEq leftType rightValue
+      let leftFmt ← ppExpr leftType
+      let rightFmt ← ppExpr rightValue
+      return "{\"left\":" ++ _mStr (toString leftName) ++
+        ",\"right\":" ++ _mStr (toString rightName) ++
+        ",\"left_universes\":" ++ toString leftParams.length ++
+        ",\"right_universes\":" ++ toString rightParams.length ++
+        ",\"syntax_equal\":" ++ (if syntaxEqual then "true" else "false") ++
+        ",\"definitional_equal\":" ++ (if definitionallyEqual then "true" else "false") ++
+        ",\"left_type\":" ++ _mStr (toString leftFmt) ++
+        ",\"right_type\":" ++ _mStr (toString rightFmt) ++ "}"
+  | _, _ =>
+      return "{\"left\":" ++ _mStr (toString leftName) ++
+        ",\"right\":" ++ _mStr (toString rightName) ++
+        ",\"error\":\"source declaration or statement definition missing\"}"
 
 end MorphReverseExtractor
 '''
 
 
 def _find_elan_bin() -> str:
-    for cand in ("lake", "/Users/ada/.elan/bin/lake", os.path.expanduser("~/.elan/bin/lake")):
+    for cand in ("lake", os.path.expanduser("~/.elan/bin/lake")):
         if cand == "lake":
             continue
         if Path(cand).exists():
@@ -254,6 +447,45 @@ def discover_declarations_in_lean_source(source_text: str) -> list[str]:
     return names
 
 
+class AmbiguousDeclarationError(RuntimeError):
+    """Raised when an unqualified theorem name matches multiple declarations in a source file."""
+
+
+def resolve_theorem_names(requested: list[str], available: list[str]) -> list[str]:
+    """Resolve user-supplied theorem names against declarations found in a Lean source file.
+
+    Fully qualified names (containing `.`) pass through unchanged so extraction reports
+    a clean "not found" if genuinely absent. Unqualified names are matched against the
+    base names of `available`; a base name matching several fully qualified declarations
+    is rejected as ambiguous rather than silently guessing one.
+    """
+    available_set = set(available)
+    resolved: list[str] = []
+    for name in requested:
+        if name in available_set:
+            resolved.append(name)
+            continue
+        if "." in name:
+            resolved.append(name)
+            continue
+        matches = sorted(d for d in available_set if d.rsplit(".", 1)[-1] == name)
+        if len(matches) == 1:
+            resolved.append(matches[0])
+        elif len(matches) > 1:
+            raise AmbiguousDeclarationError(
+                f"Ambiguous theorem name `{name}` matches {len(matches)} declarations: "
+                + ", ".join(matches)
+            )
+        else:
+            resolved.append(name)
+    return resolved
+
+
+MAX_ALLOWED_VALUE_DEPTH = 1024
+DEFAULT_MAX_DAG_NODES = 50_000
+MAX_ALLOWED_DAG_NODES = 200_000
+
+
 def extract_declarations(
     decl_names: list[str],
     repo_root: Path,
@@ -263,14 +495,28 @@ def extract_declarations(
     lean_source: str | None = None,
     source_file: str | None = None,
     value_depth: int = 16,
+    max_dag_nodes: int = DEFAULT_MAX_DAG_NODES,
+    include_transitive_deps: bool = False,
+    dependency_only: bool = False,
+    proof_dag: bool = False,
+    memoize_transitive_deps: bool = True,
+    compare_type_pairs: list[tuple[str, str]] | None = None,
+    compare_type_value_pairs: list[tuple[str, str]] | None = None,
     timeout: int = 60,
 ) -> list[ExtractedDeclaration]:
     """Extract elaborated `Lean.Expr`, dependencies, and kernel axioms for one or more declarations.
 
     Runs Lean 4's actual elaborator and `Lean.Environment` via `lake env lean --stdin`.
     Zero LLM involvement; zero regex-only statement parsing.
+    Enforces explicit bounded depth/node/time budgets and fails closed on budget exhaustion.
     """
+    if not (1 <= int(value_depth) <= MAX_ALLOWED_VALUE_DEPTH):
+        raise ValueError(f"value_depth must be within [1, {MAX_ALLOWED_VALUE_DEPTH}]")
+    if not (1 <= int(max_dag_nodes) <= MAX_ALLOWED_DAG_NODES):
+        raise ValueError(f"max_dag_nodes must be within [1, {MAX_ALLOWED_DAG_NODES}]")
     env_info = resolve_environment(repo_root, profile=profile)
+    if dependency_only and not include_transitive_deps:
+        raise ValueError("dependency_only extraction requires include_transitive_deps=True")
     imp_list = list(imports or [])
     if "Lean" not in imp_list:
         imp_list.insert(0, "Lean")
@@ -305,16 +551,46 @@ def extract_declarations(
     # Close any open namespaces in user source cleanly by putting extractor inside a dedicated run_meta block
     # Wait: if user source leaves a namespace open, prefix `Lean.` / `_root_.` — simpler: append eval commands
     name_exprs = ", ".join(f"`{n}" for n in decl_names)
+    compare_pairs = compare_type_pairs or []
+    for left, right in compare_pairs:
+        if (
+            "." not in left
+            or "." not in right
+            or not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9'.]*", left)
+            or not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9'.]*", right)
+        ):
+            raise ValueError("comparison names must be qualified Lean identifiers")
+    compare_exprs = ", ".join(f"(`{left}, `{right})" for left, right in compare_pairs)
+    compare_value_pairs = compare_type_value_pairs or []
+    for left, right in compare_value_pairs:
+        if (
+            "." not in left
+            or "." not in right
+            or not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9'.]*", left)
+            or not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9'.]*", right)
+        ):
+            raise ValueError("type-to-value comparison names must be qualified Lean identifiers")
+    compare_value_exprs = ", ".join(f"(`{left}, `{right})" for left, right in compare_value_pairs)
     eval_block = f"""
 {_LEAN_EXTRACTOR_META}
 
 elab "#morph_extract" : command => Lean.Elab.Command.liftTermElabM do
   let names : List Lean.Name := [{name_exprs}]
+  let mut depCache : _mDepCache := {{}}
   let mut parts : List String := []
   for n in names do
-    let s ← _mExtractOne n {value_depth}
+    let (s, nextCache) ← _mExtractOne n {value_depth} {max_dag_nodes} {str(include_transitive_deps).lower()} {str(dependency_only).lower()} {str(memoize_transitive_deps).lower()} {str(proof_dag).lower()} depCache
+    depCache := nextCache
     parts := parts ++ [s]
   IO.println ("MORPH_EXTRACT_BEGIN" ++ "[" ++ String.intercalate "," parts ++ "]" ++ "MORPH_EXTRACT_END")
+  let comparePairs : List (Lean.Name × Lean.Name) := [{compare_exprs}]
+  let mut comparisons : List String := []
+  for (left, right) in comparePairs do
+    comparisons := comparisons ++ [← _mCompareDeclarationTypes left right]
+  let compareValuePairs : List (Lean.Name × Lean.Name) := [{compare_value_exprs}]
+  for (left, right) in compareValuePairs do
+    comparisons := comparisons ++ [← _mCompareDeclarationTypeToValue left right]
+  IO.println ("MORPH_COMPARE_BEGIN" ++ "[" ++ String.intercalate "," comparisons ++ "]" ++ "MORPH_COMPARE_END")
 
 #morph_extract
 """
@@ -351,8 +627,11 @@ elab "#morph_extract" : command => Lean.Elab.Command.liftTermElabM do
 
     combined = proc.stdout + "\n" + proc.stderr
     m_json = re.search(r"MORPH_EXTRACT_BEGIN(.*?)MORPH_EXTRACT_END", combined, flags=re.DOTALL)
+    source_diagnostics = proc.stderr.strip()
+    if not source_diagnostics and "MORPH_EXTRACT_BEGIN" in proc.stdout:
+        source_diagnostics = proc.stdout.split("MORPH_EXTRACT_BEGIN", 1)[0].strip()
     if not m_json:
-        err_msg = combined.strip()[:600] or f"Lean exited with code {proc.returncode} without extraction output."
+        err_msg = combined.strip()[-4000:] or f"Lean exited with code {proc.returncode} without extraction output."
         return [
             ExtractedDeclaration(
                 name=n,
@@ -390,11 +669,32 @@ elab "#morph_extract" : command => Lean.Elab.Command.liftTermElabM do
             for n in decl_names
         ]
 
+    comparisons_match = re.search(
+        r"MORPH_COMPARE_BEGIN(.*?)MORPH_COMPARE_END", combined, flags=re.DOTALL
+    )
+    comparisons: dict[str, dict[str, Any]] = {}
+    if comparisons_match is not None:
+        try:
+            comparison_items = json.loads(comparisons_match.group(1))
+            comparisons = {
+                f"{item.get('left', '')}|{item.get('right', '')}": item
+                for item in comparison_items
+            }
+        except (json.JSONDecodeError, AttributeError, TypeError):
+            comparisons = {}
+
     results: list[ExtractedDeclaration] = []
     for item in raw_items:
         dname = item.get("name", "")
         kind = item.get("kind", "missing")
         if kind == "missing":
+            missing_error = f"Declaration `{dname}` not found in Lean environment ({profile})."
+            if proc.returncode != 0:
+                diagnostic = source_diagnostics[-4000:] or proc.stdout.strip()[-1000:]
+                missing_error = (
+                    f"Lean exited with code {proc.returncode}; declaration `{dname}` was not found."
+                    + (f" Diagnostics: {diagnostic}" if diagnostic else "")
+                )
             results.append(
                 ExtractedDeclaration(
                     name=dname,
@@ -407,7 +707,7 @@ elab "#morph_extract" : command => Lean.Elab.Command.liftTermElabM do
                     toolchain=env_info.lean_toolchain,
                     module_imports=imp_list,
                     source_file=source_file,
-                    error=f"Declaration `{dname}` not found in Lean environment ({profile}).",
+                    error=missing_error,
                 )
             )
             continue
@@ -419,6 +719,7 @@ elab "#morph_extract" : command => Lean.Elab.Command.liftTermElabM do
         val_expr = item.get("value_expr")
         ty_deps = sorted(set(item.get("type_deps", [])))
         pf_deps = sorted(set(item.get("proof_deps", [])))
+        transitive_pf_deps = sorted(set(item.get("transitive_proof_deps", [])))
 
         results.append(
             ExtractedDeclaration(
@@ -428,8 +729,12 @@ elab "#morph_extract" : command => Lean.Elab.Command.liftTermElabM do
                 type_pp=item.get("type_pp", ""),
                 has_value=bool(item.get("has_value", False)),
                 value_expr=val_expr,
+                value_expr_dag=item.get("value_expr_dag"),
+                proof_expr_hash=str(item.get("proof_expr_hash") or ""),
+                value_pp=item.get("value_pp") or None,
                 type_deps=ty_deps,
                 proof_deps=pf_deps,
+                transitive_proof_deps=transitive_pf_deps,
                 axioms=axioms,
                 clean_axioms=clean_ax,
                 is_classical=is_classical,
@@ -438,10 +743,21 @@ elab "#morph_extract" : command => Lean.Elab.Command.liftTermElabM do
                 module_imports=imp_list,
                 source_file=source_file,
                 source_snippet=_extract_source_snippet(lean_source, dname),
-                statement_digest=_digest_obj(ty_expr),
-                proof_digest=_digest_obj(val_expr) if val_expr is not None else "",
+                statement_digest="" if bool(item.get("dependency_only", False)) else _digest_obj(ty_expr),
+                proof_digest=(
+                    ""
+                    if bool(item.get("dependency_only", False))
+                    else (_digest_obj(item.get("value_expr_dag")) if item.get("value_expr_dag") is not None else _digest_obj(val_expr) if val_expr is not None else "")
+                ),
                 dependency_digest=_digest_obj({"type_deps": ty_deps, "proof_deps": pf_deps, "axioms": axioms}),
-                error=None if proc.returncode == 0 else f"Lean reported errors (rc={proc.returncode}): {proc.stderr[:300]}",
+                type_comparisons=comparisons,
+                dependency_only=bool(item.get("dependency_only", False)),
+                transitive_cache_hits=int(item.get("transitive_cache_hits", 0)),
+                transitive_cache_misses=int(item.get("transitive_cache_misses", 0)),
+                error=None if proc.returncode == 0 else (
+                    f"Lean reported errors (rc={proc.returncode}): "
+                    + (source_diagnostics[-4000:] or proc.stdout.strip()[-1000:])
+                ),
             )
         )
     return results

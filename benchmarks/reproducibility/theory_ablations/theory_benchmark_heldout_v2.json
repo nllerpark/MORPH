@@ -1,0 +1,79 @@
+{
+  "schema": "morph-theory-heldout-v2",
+  "suite_id": "morph-theory-heldout-generic-v2",
+  "status": "preregistered_frozen_heldout_v2",
+  "wire_valid": [
+    {
+      "id": "ho_wire_01_hadd_triple",
+      "decl_name": "hoWireHAddTriple",
+      "lean_source": "def hoWireHAddTriple : Nat \u2192 Nat := fun k => (k + 2) + (k + 5)\n"
+    },
+    {
+      "id": "ho_wire_02_ofnat_beta_hadd",
+      "decl_name": "hoWireOfNatBetaHAdd",
+      "lean_source": "def hoWireOfNatBetaHAdd : Nat := (fun m : Nat => m + 9) 4\n"
+    },
+    {
+      "id": "ho_wire_03_succ_ofnat_nonzero",
+      "decl_name": "hoWireSuccOfNat",
+      "lean_source": "def hoWireSuccOfNat : Nat \u2192 Nat := fun a => Nat.succ (Nat.add a 11)\n"
+    },
+    {
+      "id": "ho_wire_04_fin_zero_dep",
+      "decl_name": "hoWireFinZeroDep",
+      "lean_source": "def hoWireFinZeroDep : (m : Nat) \u2192 Fin (Nat.succ m) := fun m => Fin.mk (0 : Nat) (Nat.succ_pos m)\n"
+    }
+  ],
+  "wire_negative": [
+    {
+      "id": "ho_wire_neg_01_mismatched_ofnat_val",
+      "kind": "mismatched_ofnat_val"
+    },
+    {
+      "id": "ho_wire_neg_02_wrong_hadd_levels",
+      "kind": "wrong_hadd_levels"
+    },
+    {
+      "id": "ho_wire_neg_03_wrong_hadd_inst",
+      "kind": "wrong_hadd_inst"
+    }
+  ],
+  "dag_scaling_and_budgets": [
+    {
+      "id": "ho_dag_d16",
+      "depth": 16,
+      "decl_name": "hoDag16",
+      "value_depth": 64,
+      "max_dag_nodes": 10000
+    },
+    {
+      "id": "ho_dag_d20",
+      "depth": 20,
+      "decl_name": "hoDag20",
+      "value_depth": 64,
+      "max_dag_nodes": 10000
+    },
+    {
+      "id": "ho_dag_d24",
+      "depth": 24,
+      "decl_name": "hoDag24",
+      "value_depth": 64,
+      "max_dag_nodes": 10000
+    },
+    {
+      "id": "ho_dag_neg_node_limit",
+      "depth": 12,
+      "decl_name": "hoDagNegNode",
+      "value_depth": 64,
+      "max_dag_nodes": 8
+    },
+    {
+      "id": "ho_dag_neg_byte_limit",
+      "depth": 12,
+      "decl_name": "hoDagNegByte",
+      "value_depth": 64,
+      "max_dag_nodes": 10000,
+      "max_emitted_bytes": 100
+    }
+  ]
+}

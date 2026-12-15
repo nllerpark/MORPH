@@ -5,7 +5,7 @@ import MorphSemanticGeneration
 import MorphExpositionCompression
 
 /-!
-# MORPH Round 5 — Bidirectional Semantics, Quotient Retractions, Information Loss & PRISM Sufficiency (`Morph.Bidirectional`)
+# MORPH  — Bidirectional Semantics, Quotient Retractions, Information Loss & PRISM Sufficiency (`Morph.Bidirectional`)
 
 Proves (zero `sorry`, zero `admit`, zero custom axioms):
 - **Theorem E (`reverse_forward_verification`)**: Decompiling a verified Lean proof term

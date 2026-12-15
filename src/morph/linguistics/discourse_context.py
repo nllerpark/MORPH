@@ -324,7 +324,7 @@ def _is_inequality(prop: PropExpr) -> bool:
 
 @dataclass
 class DiscourseAnalysisReport:
-    """Full linguistic analysis produced by the Round 4 Lambek + DRT discourse engine."""
+    """Full linguistic analysis produced by the  Lambek + DRT discourse engine."""
 
     theorem: TheoremAST | None
     drs: DiscourseRepresentation

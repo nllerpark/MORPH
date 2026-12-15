@@ -158,6 +158,88 @@ class FnType(MathType):
 
 
 @dataclass(frozen=True)
+class ModuleFinrank:
+    """The exact `Module.finrank k k'` bound plus its resolved instance binders."""
+
+    domain: MathType
+    codomain: MathType
+    instance_binders: tuple[str, ...]
+    instance_terms: tuple[str, ...] = ()
+
+    def render_ir(self) -> str:
+        return f"Module.finrank({self.domain.render_ir()}, {self.codomain.render_ir()})"
+
+    def render_lean(self, profile: str = "lean-core", real_param: str = "R") -> str:
+        domain = self.domain.render_lean(profile, real_param)
+        codomain = self.codomain.render_lean(profile, real_param)
+        if len(self.instance_terms) == 3:
+            instances = " ".join(self.instance_terms)
+            return f"(@Module.finrank {domain} {codomain} {instances})"
+        return f"Module.finrank {domain} {codomain}"
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "kind": "ModuleFinrank",
+            "domain": self.domain.to_dict(),
+            "codomain": self.codomain.to_dict(),
+            "instance_binders": list(self.instance_binders),
+            "instance_terms": list(self.instance_terms),
+        }
+
+
+@dataclass(frozen=True)
+class FinIndexType(MathType):
+    """`Fin n` when `n` is either a literal or a validated supported bound."""
+
+    bound: int | ModuleFinrank
+
+    def render_ir(self) -> str:
+        value = self.bound if isinstance(self.bound, int) else self.bound.render_ir()
+        return f"Fin({value})"
+
+    def render_lean(self, profile: str = "lean-core", real_param: str = "R") -> str:
+        value = (
+            str(self.bound)
+            if isinstance(self.bound, int)
+            else self.bound.render_lean(profile, real_param)
+        )
+        return f"(Fin ({value}))"
+
+    def to_dict(self) -> dict[str, Any]:
+        value = self.bound if isinstance(self.bound, int) else self.bound.to_dict()
+        return {"kind": "FinIndexType", "bound": value}
+
+
+@dataclass(frozen=True)
+class FinsuppType(MathType):
+    """Finite-support functions `index →₀ value`."""
+
+    index_type: MathType
+    value_type: MathType
+    instance_binders: tuple[str, ...] = ()
+    zero_instance_term: str | None = None
+
+    def render_ir(self) -> str:
+        return f"Finsupp({self.index_type.render_ir()}, {self.value_type.render_ir()})"
+
+    def render_lean(self, profile: str = "lean-core", real_param: str = "R") -> str:
+        index = self.index_type.render_lean(profile, real_param)
+        value = self.value_type.render_lean(profile, real_param)
+        if self.zero_instance_term is not None:
+            return f"(@Finsupp {index} ({value}) {self.zero_instance_term})"
+        return f"({index} →₀ {value})"
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "kind": "FinsuppType",
+            "index": self.index_type.to_dict(),
+            "value": self.value_type.to_dict(),
+            "instance_binders": list(self.instance_binders),
+            "zero_instance_term": self.zero_instance_term,
+        }
+
+
+@dataclass(frozen=True)
 class SpaceType(MathType):
     """Abstract algebraic/topological/analytic space parameter (`E`, `V`, `G`, `X`).
 
@@ -182,6 +264,43 @@ class SpaceType(MathType):
 
     def to_dict(self) -> dict[str, Any]:
         return {"kind": "SpaceType", "name": self.name, "structure_kind": self.structure_kind}
+
+
+@dataclass(frozen=True)
+class UniverseType(MathType):
+    """A Lean sort rendered with the exact universe level retained by extraction."""
+
+    lean_type: str
+
+    def render_ir(self) -> str:
+        return self.lean_type
+
+    def render_lean(self, profile: str = "lean-core", real_param: str = "R") -> str:
+        return self.lean_type
+
+    def to_dict(self) -> dict[str, Any]:
+        return {"kind": "UniverseType", "lean_type": self.lean_type}
+
+
+@dataclass(frozen=True)
+class LeanTypeExpr(MathType):
+    """A narrow exact Lean type expression retained by reverse decoding."""
+
+    lean_expression: str
+    source_head: str
+
+    def render_ir(self) -> str:
+        return f"LeanType({self.source_head})"
+
+    def render_lean(self, profile: str = "lean-core", real_param: str = "R") -> str:
+        return self.lean_expression
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "kind": "LeanTypeExpr",
+            "source_head": self.source_head,
+            "lean_expression": self.lean_expression,
+        }
 
 
 @dataclass(frozen=True)

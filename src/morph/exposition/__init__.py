@@ -1,4 +1,4 @@
-"""MORPH Round 5 Exposition, Compression, PRISM Audit, Document Generation & Synchronization."""
+"""MORPH  Exposition, Compression, PRISM Audit, Document Generation & Synchronization."""
 
 from .exposition_metrics import (
     HumanExpositionMetrics,

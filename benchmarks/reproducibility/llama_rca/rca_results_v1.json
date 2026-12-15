@@ -1,0 +1,2013 @@
+{
+  "design_sha256": "2b4efcf25824291af067b2e3ddb0d72ad615c19b03697f044987f61f268f6e30",
+  "model": "llama3.1:8b",
+  "model_digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+  "H_x_P_old": [
+    {
+      "case_id": "hist_T02",
+      "arm": "morph_python",
+      "first_passed": true,
+      "final_passed": true,
+      "passes": [
+        {
+          "pass": 1,
+          "passed": true,
+          "extraction_status": "fenced_source",
+          "parsed": true,
+          "failure_stage": "accepted",
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "prompt_tokens": 1293,
+          "completion_tokens": 57,
+          "generation_seconds": 26.845,
+          "source_sha256": "2622e76b8adc3f8b6440cbaeeb98cdcf2bf72cb59df534e0d4f5a684c7e4c6d1"
+        }
+      ],
+      "wall_seconds": 49.33
+    },
+    {
+      "case_id": "hist_T08",
+      "arm": "morph_python",
+      "first_passed": true,
+      "final_passed": true,
+      "passes": [
+        {
+          "pass": 1,
+          "passed": true,
+          "extraction_status": "fenced_source",
+          "parsed": true,
+          "failure_stage": "accepted",
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "prompt_tokens": 1287,
+          "completion_tokens": 104,
+          "generation_seconds": 14.258,
+          "source_sha256": "19aa74622eebfeaa4a68f2f3cddbd76d8e255171b117ed889b15e299a280a4af"
+        }
+      ],
+      "wall_seconds": 36.49
+    },
+    {
+      "case_id": "hist_T10",
+      "arm": "morph_python",
+      "first_passed": true,
+      "final_passed": true,
+      "passes": [
+        {
+          "pass": 1,
+          "passed": true,
+          "extraction_status": "fenced_source",
+          "parsed": true,
+          "failure_stage": "accepted",
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "prompt_tokens": 1286,
+          "completion_tokens": 78,
+          "generation_seconds": 10.954,
+          "source_sha256": "aa8163cc90f4952d6ff4f59a44d0092fb7f2104f8f57bded90e6d2e31501b8cd"
+        }
+      ],
+      "wall_seconds": 32.97
+    },
+    {
+      "case_id": "hist_T20",
+      "arm": "morph_python",
+      "first_passed": true,
+      "final_passed": true,
+      "passes": [
+        {
+          "pass": 1,
+          "passed": true,
+          "extraction_status": "fenced_source",
+          "parsed": true,
+          "failure_stage": "accepted",
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "prompt_tokens": 1279,
+          "completion_tokens": 26,
+          "generation_seconds": 4.247,
+          "source_sha256": "1962d7d352178893cee8df8e04f10bb9770ff9dc70d701989ac5f7f4199a1d4e"
+        }
+      ],
+      "wall_seconds": 26.16
+    },
+    {
+      "case_id": "hist_T23",
+      "arm": "morph_python",
+      "first_passed": false,
+      "final_passed": false,
+      "passes": [
+        {
+          "pass": 1,
+          "passed": false,
+          "extraction_status": "malformed_fence",
+          "parsed": false,
+          "failure_stage": "output_extraction",
+          "diagnostic_codes": [
+            "malformed_fence"
+          ],
+          "prompt_tokens": 1295,
+          "completion_tokens": 384,
+          "generation_seconds": 50.028,
+          "source_sha256": null
+        },
+        {
+          "pass": 2,
+          "passed": false,
+          "extraction_status": "malformed_fence",
+          "parsed": false,
+          "failure_stage": "output_extraction",
+          "diagnostic_codes": [
+            "malformed_fence"
+          ],
+          "prompt_tokens": 1725,
+          "completion_tokens": 384,
+          "generation_seconds": 51.556,
+          "source_sha256": null
+        }
+      ],
+      "wall_seconds": 101.6
+    },
+    {
+      "case_id": "hist_T01",
+      "arm": "morph_python",
+      "first_passed": false,
+      "final_passed": false,
+      "passes": [
+        {
+          "pass": 1,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": true,
+          "failure_stage": "morph_proof_or_compiler",
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "FORBIDDEN_AXIOM"
+          ],
+          "prompt_tokens": 1293,
+          "completion_tokens": 91,
+          "generation_seconds": 12.697,
+          "source_sha256": "fdade439e9682ebec309bf0d1a44f7193d23be984e24e03939c7da3c1e2a6f3a"
+        },
+        {
+          "pass": 2,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": true,
+          "failure_stage": "morph_proof_or_compiler",
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "FORBIDDEN_AXIOM"
+          ],
+          "prompt_tokens": 1704,
+          "completion_tokens": 97,
+          "generation_seconds": 16.763,
+          "source_sha256": "ea67dab75c42e9f7f0bd502710516550f81d7f06abbc1de6ebbbbf1a653e108f"
+        }
+      ],
+      "wall_seconds": 52.47
+    },
+    {
+      "case_id": "hist_T05",
+      "arm": "morph_python",
+      "first_passed": false,
+      "final_passed": false,
+      "passes": [
+        {
+          "pass": 1,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": false,
+          "failure_stage": "frontend_parse",
+          "diagnostic_codes": [
+            "INVALID_DEP"
+          ],
+          "prompt_tokens": 1295,
+          "completion_tokens": 73,
+          "generation_seconds": 10.368,
+          "source_sha256": "d6ee76865d5753723bf64f5952a068e3c6fc4fc120077500989435c36ca8cfe9"
+        },
+        {
+          "pass": 2,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": true,
+          "failure_stage": "morph_proof_or_compiler",
+          "diagnostic_codes": [
+            "CIRCULAR_DEPENDENCY"
+          ],
+          "prompt_tokens": 1487,
+          "completion_tokens": 59,
+          "generation_seconds": 9.207,
+          "source_sha256": "fdf16793a6fef8acc261a15565343442bb3b737adde2e5d842af0ac91027c805"
+        }
+      ],
+      "wall_seconds": 19.72
+    },
+    {
+      "case_id": "hist_H08",
+      "arm": "morph_discourse",
+      "first_passed": false,
+      "final_passed": false,
+      "passes": [
+        {
+          "pass": 1,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": true,
+          "failure_stage": "lean_exact_statement_check",
+          "diagnostic_codes": [
+            "DISCOURSE_PROP_SYNTAX",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "prompt_tokens": 247,
+          "completion_tokens": 67,
+          "generation_seconds": 11.322,
+          "source_sha256": "454e47b7e69869f0e3dfdf810aa8d96f71d14370861f2d272e8a2aaf79e3666b"
+        },
+        {
+          "pass": 2,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": true,
+          "failure_stage": "lean_exact_statement_check",
+          "diagnostic_codes": [
+            "DISCOURSE_PROP_SYNTAX",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "prompt_tokens": 519,
+          "completion_tokens": 67,
+          "generation_seconds": 11.111,
+          "source_sha256": "454e47b7e69869f0e3dfdf810aa8d96f71d14370861f2d272e8a2aaf79e3666b"
+        }
+      ],
+      "wall_seconds": 66.95
+    },
+    {
+      "case_id": "hist_H12",
+      "arm": "morph_discourse",
+      "first_passed": true,
+      "final_passed": true,
+      "passes": [
+        {
+          "pass": 1,
+          "passed": true,
+          "extraction_status": "fenced_source",
+          "parsed": true,
+          "failure_stage": "accepted",
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "prompt_tokens": 246,
+          "completion_tokens": 65,
+          "generation_seconds": 9.18,
+          "source_sha256": "05a2a59e02d77f89af87c233994e02c5bd5017b84beb4922e7ae755a2a65fb7d"
+        }
+      ],
+      "wall_seconds": 31.39
+    },
+    {
+      "case_id": "hist_H18",
+      "arm": "morph_discourse",
+      "first_passed": true,
+      "final_passed": true,
+      "passes": [
+        {
+          "pass": 1,
+          "passed": true,
+          "extraction_status": "fenced_source",
+          "parsed": true,
+          "failure_stage": "accepted",
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "prompt_tokens": 246,
+          "completion_tokens": 65,
+          "generation_seconds": 9.175,
+          "source_sha256": "44c39286e80a7e924712557420ae199ccecd2f6c7e44cc0c0957784ea274a8e5"
+        }
+      ],
+      "wall_seconds": 30.59
+    },
+    {
+      "case_id": "hist_H01",
+      "arm": "morph_discourse",
+      "first_passed": false,
+      "final_passed": false,
+      "passes": [
+        {
+          "pass": 1,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": true,
+          "failure_stage": "morph_proof_or_compiler",
+          "diagnostic_codes": [
+            "UNBOUND_VARIABLE",
+            "UNBOUND_VARIABLE"
+          ],
+          "prompt_tokens": 253,
+          "completion_tokens": 100,
+          "generation_seconds": 14.107,
+          "source_sha256": "97f29b57e20df87cf4556e3d91238adc042cc758416a44d43997bc948f31b45a"
+        },
+        {
+          "pass": 2,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": true,
+          "failure_stage": "morph_proof_or_compiler",
+          "diagnostic_codes": [
+            "UNBOUND_VARIABLE",
+            "UNBOUND_VARIABLE"
+          ],
+          "prompt_tokens": 515,
+          "completion_tokens": 100,
+          "generation_seconds": 14.717,
+          "source_sha256": "97f29b57e20df87cf4556e3d91238adc042cc758416a44d43997bc948f31b45a"
+        }
+      ],
+      "wall_seconds": 28.98
+    },
+    {
+      "case_id": "hist_H04",
+      "arm": "morph_discourse",
+      "first_passed": false,
+      "final_passed": false,
+      "passes": [
+        {
+          "pass": 1,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": true,
+          "failure_stage": "morph_proof_or_compiler",
+          "diagnostic_codes": [
+            "UNBOUND_VARIABLE",
+            "UNBOUND_VARIABLE"
+          ],
+          "prompt_tokens": 238,
+          "completion_tokens": 67,
+          "generation_seconds": 9.64,
+          "source_sha256": "9587ca5c812e6be91d25f6de1a05743077510a7bcc883e160cef724995ef34df"
+        },
+        {
+          "pass": 2,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": true,
+          "failure_stage": "morph_proof_or_compiler",
+          "diagnostic_codes": [
+            "UNBOUND_VARIABLE",
+            "UNBOUND_VARIABLE"
+          ],
+          "prompt_tokens": 434,
+          "completion_tokens": 67,
+          "generation_seconds": 10.276,
+          "source_sha256": "9587ca5c812e6be91d25f6de1a05743077510a7bcc883e160cef724995ef34df"
+        }
+      ],
+      "wall_seconds": 20.07
+    }
+  ],
+  "H_x_P_new": [
+    {
+      "case_id": "hist_T02",
+      "arm": "morph_python",
+      "first_passed": false,
+      "final_passed": false,
+      "passes": [
+        {
+          "pass": 1,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": false,
+          "failure_stage": "frontend_parse",
+          "diagnostic_codes": [
+            "PYTHON_SYNTAX_ERROR"
+          ],
+          "prompt_tokens": 457,
+          "completion_tokens": 257,
+          "generation_seconds": 37.772,
+          "source_sha256": "5921ba11cc51397695e89d12bbf3e64f2356c00fe199f9219382a755119b6c79"
+        },
+        {
+          "pass": 2,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": false,
+          "failure_stage": "frontend_parse",
+          "diagnostic_codes": [
+            "PYTHON_SYNTAX_ERROR"
+          ],
+          "prompt_tokens": 1017,
+          "completion_tokens": 257,
+          "generation_seconds": 39.011,
+          "source_sha256": "5921ba11cc51397695e89d12bbf3e64f2356c00fe199f9219382a755119b6c79"
+        }
+      ],
+      "wall_seconds": 76.93
+    },
+    {
+      "case_id": "hist_T08",
+      "arm": "morph_python",
+      "first_passed": false,
+      "final_passed": false,
+      "passes": [
+        {
+          "pass": 1,
+          "passed": false,
+          "extraction_status": "malformed_fence",
+          "parsed": false,
+          "failure_stage": "output_extraction",
+          "diagnostic_codes": [
+            "malformed_fence"
+          ],
+          "prompt_tokens": 451,
+          "completion_tokens": 384,
+          "generation_seconds": 49.331,
+          "source_sha256": null
+        },
+        {
+          "pass": 2,
+          "passed": false,
+          "extraction_status": "malformed_fence",
+          "parsed": false,
+          "failure_stage": "output_extraction",
+          "diagnostic_codes": [
+            "malformed_fence"
+          ],
+          "prompt_tokens": 881,
+          "completion_tokens": 384,
+          "generation_seconds": 50.798,
+          "source_sha256": null
+        }
+      ],
+      "wall_seconds": 100.15
+    },
+    {
+      "case_id": "hist_T10",
+      "arm": "morph_python",
+      "first_passed": false,
+      "final_passed": false,
+      "passes": [
+        {
+          "pass": 1,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": false,
+          "failure_stage": "frontend_parse",
+          "diagnostic_codes": [
+            "PYTHON_SYNTAX_ERROR"
+          ],
+          "prompt_tokens": 450,
+          "completion_tokens": 91,
+          "generation_seconds": 12.216,
+          "source_sha256": "f3538fd41bb431dd62f36e6e4318589b08e31b8d9f5f2944666cf406074e4c3e"
+        },
+        {
+          "pass": 2,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": false,
+          "failure_stage": "frontend_parse",
+          "diagnostic_codes": [
+            "PYTHON_SYNTAX_ERROR"
+          ],
+          "prompt_tokens": 678,
+          "completion_tokens": 113,
+          "generation_seconds": 16.109,
+          "source_sha256": "92b61416aefd16d458929f0c5f82bdf8abbae14c1f29b3ed6cd674c5d086da80"
+        }
+      ],
+      "wall_seconds": 28.47
+    },
+    {
+      "case_id": "hist_T20",
+      "arm": "morph_python",
+      "first_passed": true,
+      "final_passed": true,
+      "passes": [
+        {
+          "pass": 1,
+          "passed": true,
+          "extraction_status": "fenced_source",
+          "parsed": true,
+          "failure_stage": "accepted",
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "prompt_tokens": 443,
+          "completion_tokens": 36,
+          "generation_seconds": 5.332,
+          "source_sha256": "26501c1c322e48a904a9725bd7bc5bb92f47bf50d53887b16f50daec1afa99c6"
+        }
+      ],
+      "wall_seconds": 26.64
+    },
+    {
+      "case_id": "hist_T23",
+      "arm": "morph_python",
+      "first_passed": false,
+      "final_passed": false,
+      "passes": [
+        {
+          "pass": 1,
+          "passed": false,
+          "extraction_status": "malformed_fence",
+          "parsed": false,
+          "failure_stage": "output_extraction",
+          "diagnostic_codes": [
+            "malformed_fence"
+          ],
+          "prompt_tokens": 459,
+          "completion_tokens": 384,
+          "generation_seconds": 50.325,
+          "source_sha256": null
+        },
+        {
+          "pass": 2,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": false,
+          "failure_stage": "frontend_parse",
+          "diagnostic_codes": [
+            "PYTHON_SYNTAX_ERROR"
+          ],
+          "prompt_tokens": 889,
+          "completion_tokens": 76,
+          "generation_seconds": 10.689,
+          "source_sha256": "e9b1c4044ac327ba54c2951d44ae3a6ca9abb146e66173f237c7b12f738bb6f6"
+        }
+      ],
+      "wall_seconds": 61.1
+    },
+    {
+      "case_id": "hist_T01",
+      "arm": "morph_python",
+      "first_passed": false,
+      "final_passed": false,
+      "passes": [
+        {
+          "pass": 1,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": false,
+          "failure_stage": "frontend_parse",
+          "diagnostic_codes": [
+            "PYTHON_SYNTAX_ERROR"
+          ],
+          "prompt_tokens": 457,
+          "completion_tokens": 229,
+          "generation_seconds": 29.995,
+          "source_sha256": "94c86c14839639659f0b8684c80cc4bfeee0afca5fff864bb079835d998627c7"
+        },
+        {
+          "pass": 2,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": false,
+          "failure_stage": "frontend_parse",
+          "diagnostic_codes": [
+            "PYTHON_SYNTAX_ERROR"
+          ],
+          "prompt_tokens": 961,
+          "completion_tokens": 257,
+          "generation_seconds": 36.852,
+          "source_sha256": "3a60969a9e207ed016cfde6443075a4f7f74cade5a9f2001eae6e6698aca714a"
+        }
+      ],
+      "wall_seconds": 66.99
+    },
+    {
+      "case_id": "hist_T05",
+      "arm": "morph_python",
+      "first_passed": false,
+      "final_passed": false,
+      "passes": [
+        {
+          "pass": 1,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": false,
+          "failure_stage": "frontend_parse",
+          "diagnostic_codes": [
+            "PYTHON_SYNTAX_ERROR"
+          ],
+          "prompt_tokens": 459,
+          "completion_tokens": 83,
+          "generation_seconds": 11.342,
+          "source_sha256": "4ee61eff4f9cddbb9d93a496e2a3074c19f8fa455eaeeb8de93666e50b58ba8f"
+        },
+        {
+          "pass": 2,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": false,
+          "failure_stage": "frontend_parse",
+          "diagnostic_codes": [
+            "PYTHON_SYNTAX_ERROR"
+          ],
+          "prompt_tokens": 671,
+          "completion_tokens": 83,
+          "generation_seconds": 14.756,
+          "source_sha256": "4ee61eff4f9cddbb9d93a496e2a3074c19f8fa455eaeeb8de93666e50b58ba8f"
+        }
+      ],
+      "wall_seconds": 26.25
+    },
+    {
+      "case_id": "hist_H08",
+      "arm": "morph_discourse",
+      "first_passed": false,
+      "final_passed": false,
+      "passes": [
+        {
+          "pass": 1,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": false,
+          "failure_stage": "frontend_parse",
+          "diagnostic_codes": [
+            "UNKNOWN_TYPE",
+            "DISCOURSE_PROP_SYNTAX",
+            "DISCOURSE_PROP_SYNTAX",
+            "MISSING_CONCLUSION"
+          ],
+          "prompt_tokens": 240,
+          "completion_tokens": 92,
+          "generation_seconds": 14.579,
+          "source_sha256": "1adf78e99eda61c58745af082dcafe87d2889776a2d768cd3db559d5112397f6"
+        },
+        {
+          "pass": 2,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": false,
+          "failure_stage": "frontend_parse",
+          "diagnostic_codes": [
+            "UNKNOWN_TYPE",
+            "DISCOURSE_PROP_SYNTAX",
+            "MISSING_CONCLUSION"
+          ],
+          "prompt_tokens": 527,
+          "completion_tokens": 86,
+          "generation_seconds": 13.587,
+          "source_sha256": "8588d11f33d00e528c9b7a66991f566ee8b3521a39cc59e43824e7e0a7027777"
+        }
+      ],
+      "wall_seconds": 28.32
+    },
+    {
+      "case_id": "hist_H12",
+      "arm": "morph_discourse",
+      "first_passed": false,
+      "final_passed": false,
+      "passes": [
+        {
+          "pass": 1,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": false,
+          "failure_stage": "frontend_parse",
+          "diagnostic_codes": [
+            "DISCOURSE_PROP_SYNTAX",
+            "DISCOURSE_PROP_SYNTAX",
+            "DISCOURSE_PROP_SYNTAX",
+            "MISSING_CONCLUSION"
+          ],
+          "prompt_tokens": 239,
+          "completion_tokens": 108,
+          "generation_seconds": 14.63,
+          "source_sha256": "5efe35478efe185905c0d018b074d3240695b55fb471489f0d15f01cc9b15022"
+        },
+        {
+          "pass": 2,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": false,
+          "failure_stage": "frontend_parse",
+          "diagnostic_codes": [
+            "DISCOURSE_PROP_SYNTAX",
+            "DISCOURSE_PROP_SYNTAX",
+            "MISSING_CONCLUSION"
+          ],
+          "prompt_tokens": 618,
+          "completion_tokens": 108,
+          "generation_seconds": 17.068,
+          "source_sha256": "cd0fad66a4727e4f06e3b2c341957f41ee661245625d4e4f21530eda574f50ee"
+        }
+      ],
+      "wall_seconds": 31.85
+    },
+    {
+      "case_id": "hist_H18",
+      "arm": "morph_discourse",
+      "first_passed": false,
+      "final_passed": false,
+      "passes": [
+        {
+          "pass": 1,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": false,
+          "failure_stage": "frontend_parse",
+          "diagnostic_codes": [
+            "DISCOURSE_PROP_SYNTAX",
+            "DISCOURSE_PROP_SYNTAX",
+            "MISSING_CONCLUSION"
+          ],
+          "prompt_tokens": 239,
+          "completion_tokens": 97,
+          "generation_seconds": 15.14,
+          "source_sha256": "a3c49ffdd01e15fc86cb366ea51165b586c3a4b41baa1676353127962186da4d"
+        },
+        {
+          "pass": 2,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": false,
+          "failure_stage": "frontend_parse",
+          "diagnostic_codes": [
+            "DISCOURSE_PROP_SYNTAX",
+            "DISCOURSE_PROP_SYNTAX",
+            "DISCOURSE_PROP_SYNTAX",
+            "MISSING_CONCLUSION"
+          ],
+          "prompt_tokens": 542,
+          "completion_tokens": 119,
+          "generation_seconds": 17.671,
+          "source_sha256": "2106cab13f5eed068d5adeaa5184a5f20b036d789dbfa9c79c7d6ea385627d67"
+        }
+      ],
+      "wall_seconds": 32.97
+    },
+    {
+      "case_id": "hist_H01",
+      "arm": "morph_discourse",
+      "first_passed": false,
+      "final_passed": true,
+      "passes": [
+        {
+          "pass": 1,
+          "passed": false,
+          "extraction_status": "malformed_fence",
+          "parsed": false,
+          "failure_stage": "output_extraction",
+          "diagnostic_codes": [
+            "malformed_fence"
+          ],
+          "prompt_tokens": 246,
+          "completion_tokens": 384,
+          "generation_seconds": 50.041,
+          "source_sha256": null
+        },
+        {
+          "pass": 2,
+          "passed": true,
+          "extraction_status": "fenced_source",
+          "parsed": true,
+          "failure_stage": "accepted",
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "prompt_tokens": 676,
+          "completion_tokens": 83,
+          "generation_seconds": 11.404,
+          "source_sha256": "51227f878d485dde2631647365d4d163955b606a2a224b47188beacb95aaa5e6"
+        }
+      ],
+      "wall_seconds": 84.56
+    },
+    {
+      "case_id": "hist_H04",
+      "arm": "morph_discourse",
+      "first_passed": false,
+      "final_passed": false,
+      "passes": [
+        {
+          "pass": 1,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": true,
+          "failure_stage": "morph_proof_or_compiler",
+          "diagnostic_codes": [
+            "DUPLICATE_PROOF_NAME"
+          ],
+          "prompt_tokens": 231,
+          "completion_tokens": 97,
+          "generation_seconds": 15.072,
+          "source_sha256": "39ce806bd3a2d2ed71b072885a0dec9f7469bec82e2d4d6986f92a092ca88061"
+        },
+        {
+          "pass": 2,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": true,
+          "failure_stage": "morph_proof_or_compiler",
+          "diagnostic_codes": [
+            "DUPLICATE_PROOF_NAME"
+          ],
+          "prompt_tokens": 486,
+          "completion_tokens": 97,
+          "generation_seconds": 14.122,
+          "source_sha256": "a7e233a58588dc7d2a52d71ad5da012439f487b9b33321e3a37e1e833e1cdec6"
+        }
+      ],
+      "wall_seconds": 29.35
+    }
+  ],
+  "N14_x_P_old": [
+    {
+      "case_id": "arithmetic_14",
+      "arm": "morph_python",
+      "first_passed": true,
+      "final_passed": true,
+      "passes": [
+        {
+          "pass": 1,
+          "passed": true,
+          "extraction_status": "fenced_source",
+          "parsed": true,
+          "failure_stage": "accepted",
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "prompt_tokens": 1290,
+          "completion_tokens": 44,
+          "generation_seconds": 6.66,
+          "source_sha256": "6ac7f5073ed867cbec47013df02f06232785b0c90282e7db9af6fc1f9d67b7f7"
+        }
+      ],
+      "wall_seconds": 27.99
+    },
+    {
+      "case_id": "arithmetic_14",
+      "arm": "morph_discourse",
+      "first_passed": false,
+      "final_passed": false,
+      "passes": [
+        {
+          "pass": 1,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": false,
+          "failure_stage": "frontend_parse",
+          "diagnostic_codes": [
+            "DISCOURSE_PROP_SYNTAX",
+            "DISCOURSE_PROP_SYNTAX",
+            "MISSING_CONCLUSION"
+          ],
+          "prompt_tokens": 240,
+          "completion_tokens": 62,
+          "generation_seconds": 8.77,
+          "source_sha256": "7619c2f3cfc82a40aee40b3aea8d63890810a3d8bd732d562e5c57555b3c7df4"
+        },
+        {
+          "pass": 2,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": true,
+          "failure_stage": "morph_proof_or_compiler",
+          "diagnostic_codes": [
+            "UNBOUND_VARIABLE"
+          ],
+          "prompt_tokens": 460,
+          "completion_tokens": 66,
+          "generation_seconds": 10.142,
+          "source_sha256": "d91b5a1db0dc2f5a97dab2ed2058e67d887b9e88b037ae8a00d1814e8b6ff461"
+        }
+      ],
+      "wall_seconds": 19.07
+    },
+    {
+      "case_id": "arithmetic_15",
+      "arm": "morph_python",
+      "first_passed": false,
+      "final_passed": false,
+      "passes": [
+        {
+          "pass": 1,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": true,
+          "failure_stage": "morph_proof_or_compiler",
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "FORBIDDEN_AXIOM"
+          ],
+          "prompt_tokens": 1299,
+          "completion_tokens": 62,
+          "generation_seconds": 9.143,
+          "source_sha256": "2f4957034e9caf9c8db22b6dfbea13df36e758181b633ff3f5f45c6d4ae95f0c"
+        },
+        {
+          "pass": 2,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": true,
+          "failure_stage": "morph_proof_or_compiler",
+          "diagnostic_codes": [
+            "MISSING_HYPOTHESIS",
+            "MISSING_HYPOTHESIS"
+          ],
+          "prompt_tokens": 1587,
+          "completion_tokens": 70,
+          "generation_seconds": 12.164,
+          "source_sha256": "bc8e080ade5e86a4d8be61fd8935622ec3a768edc937ed16731e5a6dd71d1473"
+        }
+      ],
+      "wall_seconds": 53.65
+    },
+    {
+      "case_id": "arithmetic_15",
+      "arm": "morph_discourse",
+      "first_passed": true,
+      "final_passed": true,
+      "passes": [
+        {
+          "pass": 1,
+          "passed": true,
+          "extraction_status": "fenced_source",
+          "parsed": true,
+          "failure_stage": "accepted",
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "prompt_tokens": 249,
+          "completion_tokens": 65,
+          "generation_seconds": 9.219,
+          "source_sha256": "ac36b61d57edb8891096d915050b2df5af420eb48ab5b8567e0b4a1897a7b9bf"
+        }
+      ],
+      "wall_seconds": 30.79
+    },
+    {
+      "case_id": "arithmetic_16",
+      "arm": "morph_python",
+      "first_passed": false,
+      "final_passed": false,
+      "passes": [
+        {
+          "pass": 1,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": true,
+          "failure_stage": "morph_proof_or_compiler",
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "FORBIDDEN_AXIOM"
+          ],
+          "prompt_tokens": 1296,
+          "completion_tokens": 158,
+          "generation_seconds": 21.661,
+          "source_sha256": "0b9f6d11a2bd4fa5b3efadbd728bc6579dcd155eb22775fdd272b9c41aab090b"
+        },
+        {
+          "pass": 2,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": true,
+          "failure_stage": "morph_proof_or_compiler",
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "FORBIDDEN_AXIOM"
+          ],
+          "prompt_tokens": 1828,
+          "completion_tokens": 151,
+          "generation_seconds": 26.874,
+          "source_sha256": "52d605682d40d5079f3330c4e1e214a88596ad82c1412ff2a75b8709ee2fbfe0"
+        }
+      ],
+      "wall_seconds": 114.57
+    },
+    {
+      "case_id": "arithmetic_16",
+      "arm": "morph_discourse",
+      "first_passed": true,
+      "final_passed": true,
+      "passes": [
+        {
+          "pass": 1,
+          "passed": true,
+          "extraction_status": "fenced_source",
+          "parsed": true,
+          "failure_stage": "accepted",
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "prompt_tokens": 246,
+          "completion_tokens": 53,
+          "generation_seconds": 7.721,
+          "source_sha256": "f53a70f18bf7ecb412a5139461be26ace283a072e9430fc1f1cc319d8b60982d"
+        }
+      ],
+      "wall_seconds": 29.45
+    },
+    {
+      "case_id": "arithmetic_20",
+      "arm": "morph_python",
+      "first_passed": false,
+      "final_passed": false,
+      "passes": [
+        {
+          "pass": 1,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": true,
+          "failure_stage": "morph_proof_or_compiler",
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "FORBIDDEN_AXIOM"
+          ],
+          "prompt_tokens": 1293,
+          "completion_tokens": 56,
+          "generation_seconds": 8.21,
+          "source_sha256": "9d493a412f76feca03daa8e440bf1dd8f07b226bd512b7b77072b7e5f7786ca8"
+        },
+        {
+          "pass": 2,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": false,
+          "failure_stage": "frontend_parse",
+          "diagnostic_codes": [
+            "INVALID_DEP"
+          ],
+          "prompt_tokens": 1599,
+          "completion_tokens": 67,
+          "generation_seconds": 11.807,
+          "source_sha256": "9808a82a62befeca6a723674d57c19248a3d88d754a122f8c0620bedf852c544"
+        }
+      ],
+      "wall_seconds": 52.8
+    },
+    {
+      "case_id": "arithmetic_20",
+      "arm": "morph_discourse",
+      "first_passed": true,
+      "final_passed": true,
+      "passes": [
+        {
+          "pass": 1,
+          "passed": true,
+          "extraction_status": "fenced_source",
+          "parsed": true,
+          "failure_stage": "accepted",
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "prompt_tokens": 243,
+          "completion_tokens": 50,
+          "generation_seconds": 7.179,
+          "source_sha256": "242379d08c1d2d2af5cf196dc5165328ea37191507c8a4a8da72878a43db31b5"
+        }
+      ],
+      "wall_seconds": 51.74
+    },
+    {
+      "case_id": "algebra_07",
+      "arm": "morph_python",
+      "first_passed": false,
+      "final_passed": false,
+      "passes": [
+        {
+          "pass": 1,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": true,
+          "failure_stage": "lean_exact_statement_check",
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "prompt_tokens": 1299,
+          "completion_tokens": 138,
+          "generation_seconds": 19.23,
+          "source_sha256": "dc489f0e35fb73c531b7ae001517baa37a4f14a04c850f72b055a48ee315f79f"
+        },
+        {
+          "pass": 2,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": false,
+          "failure_stage": "frontend_parse",
+          "diagnostic_codes": [
+            "PYTHON_SYNTAX_ERROR"
+          ],
+          "prompt_tokens": 1693,
+          "completion_tokens": 149,
+          "generation_seconds": 23.003,
+          "source_sha256": "d4b0afaf5bd4c1218592c07ba3ba47130a6a7b74fdb8c28a5fdd4488f498c84b"
+        }
+      ],
+      "wall_seconds": 64.02
+    },
+    {
+      "case_id": "algebra_07",
+      "arm": "morph_discourse",
+      "first_passed": false,
+      "final_passed": false,
+      "passes": [
+        {
+          "pass": 1,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": true,
+          "failure_stage": "morph_proof_or_compiler",
+          "diagnostic_codes": [
+            "UNBOUND_VARIABLE"
+          ],
+          "prompt_tokens": 249,
+          "completion_tokens": 82,
+          "generation_seconds": 11.676,
+          "source_sha256": "a2c51bb2c0877c0196f74490f05b6e4813a9a3ed3f82d64da5887a4ff2dd1bba"
+        },
+        {
+          "pass": 2,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": true,
+          "failure_stage": "morph_proof_or_compiler",
+          "diagnostic_codes": [
+            "UNBOUND_VARIABLE"
+          ],
+          "prompt_tokens": 464,
+          "completion_tokens": 82,
+          "generation_seconds": 12.558,
+          "source_sha256": "250dbd2ae918b5d1707a42e4fec2ef28fd9ca2859cc35c927c2cf9900624f6e6"
+        }
+      ],
+      "wall_seconds": 24.39
+    },
+    {
+      "case_id": "algebra_08",
+      "arm": "morph_python",
+      "first_passed": false,
+      "final_passed": true,
+      "passes": [
+        {
+          "pass": 1,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": true,
+          "failure_stage": "morph_proof_or_compiler",
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "FORBIDDEN_AXIOM"
+          ],
+          "prompt_tokens": 1302,
+          "completion_tokens": 69,
+          "generation_seconds": 10.169,
+          "source_sha256": "f10c7f9ec0de4c319cf637147353b8cc3b5480f40445517648a68a1a153247fe"
+        },
+        {
+          "pass": 2,
+          "passed": true,
+          "extraction_status": "fenced_source",
+          "parsed": true,
+          "failure_stage": "accepted",
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "prompt_tokens": 1640,
+          "completion_tokens": 64,
+          "generation_seconds": 11.717,
+          "source_sha256": "0a7faad6a62a7f4511694e945104cb43598fe28586dd5144e2b4104ce5d27005"
+        }
+      ],
+      "wall_seconds": 76.81
+    },
+    {
+      "case_id": "algebra_08",
+      "arm": "morph_discourse",
+      "first_passed": false,
+      "final_passed": false,
+      "passes": [
+        {
+          "pass": 1,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": true,
+          "failure_stage": "morph_proof_or_compiler",
+          "diagnostic_codes": [
+            "UNBOUND_VARIABLE",
+            "UNBOUND_VARIABLE"
+          ],
+          "prompt_tokens": 252,
+          "completion_tokens": 109,
+          "generation_seconds": 15.129,
+          "source_sha256": "49c0049b7632429fdb906a01752d0e6004cf42aa2529289ea775e02306791eda"
+        },
+        {
+          "pass": 2,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": true,
+          "failure_stage": "morph_proof_or_compiler",
+          "diagnostic_codes": [
+            "UNBOUND_VARIABLE",
+            "UNBOUND_VARIABLE"
+          ],
+          "prompt_tokens": 534,
+          "completion_tokens": 109,
+          "generation_seconds": 16.187,
+          "source_sha256": "49c0049b7632429fdb906a01752d0e6004cf42aa2529289ea775e02306791eda"
+        }
+      ],
+      "wall_seconds": 31.48
+    },
+    {
+      "case_id": "algebra_09",
+      "arm": "morph_python",
+      "first_passed": false,
+      "final_passed": false,
+      "passes": [
+        {
+          "pass": 1,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": false,
+          "failure_stage": "frontend_parse",
+          "diagnostic_codes": [
+            "INVALID_DEP",
+            "INVALID_DEP",
+            "INVALID_DEP"
+          ],
+          "prompt_tokens": 1302,
+          "completion_tokens": 143,
+          "generation_seconds": 19.949,
+          "source_sha256": "9bbf29a07a1fbc04dbbd368dc27cb5fa215302c86b18a965f760dd906f1faf93"
+        },
+        {
+          "pass": 2,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": false,
+          "failure_stage": "frontend_parse",
+          "diagnostic_codes": [
+            "INVALID_DEP",
+            "INVALID_DEP",
+            "INVALID_DEP",
+            "INVALID_BY_ARG",
+            "INVALID_BY_ARG",
+            "INVALID_BY_ARG"
+          ],
+          "prompt_tokens": 1648,
+          "completion_tokens": 278,
+          "generation_seconds": 39.251,
+          "source_sha256": "c97a35b8c07a6db34a891ee3c173848e9a18c2306c966792e54620131a50b435"
+        }
+      ],
+      "wall_seconds": 59.35
+    },
+    {
+      "case_id": "algebra_09",
+      "arm": "morph_discourse",
+      "first_passed": false,
+      "final_passed": false,
+      "passes": [
+        {
+          "pass": 1,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": false,
+          "failure_stage": "frontend_parse",
+          "diagnostic_codes": [
+            "UNSUPPORTED_OPERATION",
+            "UNSUPPORTED_OPERATION",
+            "MISSING_CONCLUSION"
+          ],
+          "prompt_tokens": 252,
+          "completion_tokens": 95,
+          "generation_seconds": 13.216,
+          "source_sha256": "8ff5cebe89151f1c2d5c42275d3663773058949e6b9a0084d333dd2ae0290a30"
+        },
+        {
+          "pass": 2,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": false,
+          "failure_stage": "frontend_parse",
+          "diagnostic_codes": [
+            "UNSUPPORTED_OPERATION",
+            "UNSUPPORTED_OPERATION",
+            "MISSING_CONCLUSION"
+          ],
+          "prompt_tokens": 514,
+          "completion_tokens": 103,
+          "generation_seconds": 15.19,
+          "source_sha256": "02e02d7c22f5e1576a4a865bf2e672e1f493d8fc67f99998e359918b93b3d893"
+        }
+      ],
+      "wall_seconds": 28.56
+    },
+    {
+      "case_id": "analysis_01",
+      "arm": "morph_python",
+      "first_passed": false,
+      "final_passed": false,
+      "passes": [
+        {
+          "pass": 1,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": true,
+          "failure_stage": "lean_exact_statement_check",
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "prompt_tokens": 1286,
+          "completion_tokens": 94,
+          "generation_seconds": 13.135,
+          "source_sha256": "796ad25ad8aefa74d24c4557472e8bf3ad2c32d681f3429969f072e81acaf0f8"
+        },
+        {
+          "pass": 2,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": true,
+          "failure_stage": "lean_exact_statement_check",
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "prompt_tokens": 1601,
+          "completion_tokens": 97,
+          "generation_seconds": 15.565,
+          "source_sha256": "6a4552883d9a1bfd66013c142cbe83ac3f4a70308b30b7650ff8cb1a1bba1cbc"
+        }
+      ],
+      "wall_seconds": 73.87
+    },
+    {
+      "case_id": "analysis_01",
+      "arm": "morph_discourse",
+      "first_passed": false,
+      "final_passed": false,
+      "passes": [
+        {
+          "pass": 1,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": true,
+          "failure_stage": "morph_proof_or_compiler",
+          "diagnostic_codes": [
+            "DISCOURSE_PROP_SYNTAX",
+            "UNBOUND_VARIABLE"
+          ],
+          "prompt_tokens": 237,
+          "completion_tokens": 60,
+          "generation_seconds": 8.627,
+          "source_sha256": "3747b1f4def4e718ff2fa02587821e899c3c77997896edd49685d0275113ee8b"
+        },
+        {
+          "pass": 2,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": true,
+          "failure_stage": "lean_exact_statement_check",
+          "diagnostic_codes": [
+            "DISCOURSE_PROP_SYNTAX",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "prompt_tokens": 430,
+          "completion_tokens": 61,
+          "generation_seconds": 9.638,
+          "source_sha256": "a96e8ca94a091507ff080e88ecf8671fa964c846179aeb7a2ccf861cf1ba218a"
+        }
+      ],
+      "wall_seconds": 40.35
+    },
+    {
+      "case_id": "analysis_02",
+      "arm": "morph_python",
+      "first_passed": true,
+      "final_passed": true,
+      "passes": [
+        {
+          "pass": 1,
+          "passed": true,
+          "extraction_status": "fenced_source",
+          "parsed": true,
+          "failure_stage": "accepted",
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "prompt_tokens": 1296,
+          "completion_tokens": 100,
+          "generation_seconds": 14.1,
+          "source_sha256": "203c493bfc311979cd110afea5b03ab739b249c9ea2fa67518751140ac56b254"
+        }
+      ],
+      "wall_seconds": 39.88
+    },
+    {
+      "case_id": "analysis_02",
+      "arm": "morph_discourse",
+      "first_passed": false,
+      "final_passed": false,
+      "passes": [
+        {
+          "pass": 1,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": false,
+          "failure_stage": "frontend_parse",
+          "diagnostic_codes": [
+            "DISCOURSE_PROP_SYNTAX",
+            "DISCOURSE_PROP_SYNTAX",
+            "DISCOURSE_PROP_SYNTAX",
+            "MISSING_CONCLUSION"
+          ],
+          "prompt_tokens": 247,
+          "completion_tokens": 135,
+          "generation_seconds": 17.984,
+          "source_sha256": "3f822e2f27c4c477b41d40f473eb395a2040456593286eceda02f797283c1905"
+        },
+        {
+          "pass": 2,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": false,
+          "failure_stage": "frontend_parse",
+          "diagnostic_codes": [
+            "DISCOURSE_PROP_SYNTAX",
+            "DISCOURSE_PROP_SYNTAX",
+            "DISCOURSE_PROP_SYNTAX",
+            "MISSING_CONCLUSION"
+          ],
+          "prompt_tokens": 685,
+          "completion_tokens": 146,
+          "generation_seconds": 22.291,
+          "source_sha256": "1b86ce9b56e5c56902976d28bdd81634050e1c866b45eadce65cfd4e0722530b"
+        }
+      ],
+      "wall_seconds": 40.43
+    },
+    {
+      "case_id": "analysis_03",
+      "arm": "morph_python",
+      "first_passed": false,
+      "final_passed": false,
+      "passes": [
+        {
+          "pass": 1,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": true,
+          "failure_stage": "morph_proof_or_compiler",
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "FORBIDDEN_AXIOM"
+          ],
+          "prompt_tokens": 1289,
+          "completion_tokens": 118,
+          "generation_seconds": 16.16,
+          "source_sha256": "30ab8eb97c416d3cba33f52afcfa3fefac8e63214b3a8248cae020eadd8e1f3c"
+        },
+        {
+          "pass": 2,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": false,
+          "failure_stage": "frontend_parse",
+          "diagnostic_codes": [
+            "INVALID_DEP"
+          ],
+          "prompt_tokens": 1708,
+          "completion_tokens": 54,
+          "generation_seconds": 10.688,
+          "source_sha256": "7f683dc511b1b56dff01c832806e6cfdfcc8b4524dd653801eaf3691eaa7ce2c"
+        }
+      ],
+      "wall_seconds": 60.8
+    },
+    {
+      "case_id": "analysis_03",
+      "arm": "morph_discourse",
+      "first_passed": false,
+      "final_passed": false,
+      "passes": [
+        {
+          "pass": 1,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": false,
+          "failure_stage": "frontend_parse",
+          "diagnostic_codes": [
+            "DISCOURSE_PROP_SYNTAX",
+            "DISCOURSE_PROP_SYNTAX",
+            "MISSING_CONCLUSION"
+          ],
+          "prompt_tokens": 240,
+          "completion_tokens": 81,
+          "generation_seconds": 13.105,
+          "source_sha256": "76926536cd2589ba63c3a4161204be8ec161522cb0b849c6262dee94fbeb2ab1"
+        },
+        {
+          "pass": 2,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": true,
+          "failure_stage": "morph_proof_or_compiler",
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "FORBIDDEN_AXIOM"
+          ],
+          "prompt_tokens": 509,
+          "completion_tokens": 62,
+          "generation_seconds": 10.083,
+          "source_sha256": "3cc9cfd25ed7aa4104fc663bbc905d29060e2f7db2f09e6efdc33b8a63103422"
+        }
+      ],
+      "wall_seconds": 55.89
+    },
+    {
+      "case_id": "analysis_04",
+      "arm": "morph_python",
+      "first_passed": true,
+      "final_passed": true,
+      "passes": [
+        {
+          "pass": 1,
+          "passed": true,
+          "extraction_status": "fenced_source",
+          "parsed": true,
+          "failure_stage": "accepted",
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "prompt_tokens": 1284,
+          "completion_tokens": 64,
+          "generation_seconds": 9.251,
+          "source_sha256": "647bb7be772865ad707b53d8ed47a339a6894e57455d04c70c3b7cf695381c2f"
+        }
+      ],
+      "wall_seconds": 31.33
+    },
+    {
+      "case_id": "analysis_04",
+      "arm": "morph_discourse",
+      "first_passed": false,
+      "final_passed": false,
+      "passes": [
+        {
+          "pass": 1,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": true,
+          "failure_stage": "lean_exact_statement_check",
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "prompt_tokens": 235,
+          "completion_tokens": 56,
+          "generation_seconds": 7.78,
+          "source_sha256": "39612a160fa063da33fa85173f4f886d337dce6f5900e3f27d62a02426a75529"
+        },
+        {
+          "pass": 2,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": true,
+          "failure_stage": "morph_proof_or_compiler",
+          "diagnostic_codes": [
+            "UNBOUND_VARIABLE"
+          ],
+          "prompt_tokens": 496,
+          "completion_tokens": 57,
+          "generation_seconds": 9.661,
+          "source_sha256": "a8116f67c4cd641e2f787768b30ff88c0eae4e34a62159e18559eac6ffe1e5ec"
+        }
+      ],
+      "wall_seconds": 39.6
+    },
+    {
+      "case_id": "analysis_05",
+      "arm": "morph_python",
+      "first_passed": false,
+      "final_passed": false,
+      "passes": [
+        {
+          "pass": 1,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": true,
+          "failure_stage": "morph_proof_or_compiler",
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "FORBIDDEN_AXIOM"
+          ],
+          "prompt_tokens": 1297,
+          "completion_tokens": 61,
+          "generation_seconds": 8.664,
+          "source_sha256": "3531eeac4c17b784d2cc263be337828f5f029be1fcd659bd19e7d91cd5d49723"
+        },
+        {
+          "pass": 2,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": true,
+          "failure_stage": "morph_proof_or_compiler",
+          "diagnostic_codes": [
+            "MISSING_HYPOTHESIS"
+          ],
+          "prompt_tokens": 1586,
+          "completion_tokens": 66,
+          "generation_seconds": 11.659,
+          "source_sha256": "462d8572b59c06928517a6ad48fa17a03fb813986a16fb0f3424660556c762f0"
+        }
+      ],
+      "wall_seconds": 53.5
+    },
+    {
+      "case_id": "analysis_05",
+      "arm": "morph_discourse",
+      "first_passed": false,
+      "final_passed": true,
+      "passes": [
+        {
+          "pass": 1,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": false,
+          "failure_stage": "frontend_parse",
+          "diagnostic_codes": [
+            "DISCOURSE_PROP_SYNTAX",
+            "DISCOURSE_PROP_SYNTAX",
+            "MISSING_CONCLUSION"
+          ],
+          "prompt_tokens": 248,
+          "completion_tokens": 63,
+          "generation_seconds": 8.639,
+          "source_sha256": "9610eab387ea3ed42879af3546640ce272aa3f7b4cb9920423d1b948449fb820"
+        },
+        {
+          "pass": 2,
+          "passed": true,
+          "extraction_status": "fenced_source",
+          "parsed": true,
+          "failure_stage": "accepted",
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "prompt_tokens": 470,
+          "completion_tokens": 67,
+          "generation_seconds": 10.136,
+          "source_sha256": "acd280ee50c16fd6667dc24f146f37118af21f8bc0c3dbc44bdf9bd12e395209"
+        }
+      ],
+      "wall_seconds": 41.28
+    },
+    {
+      "case_id": "analysis_06",
+      "arm": "morph_python",
+      "first_passed": false,
+      "final_passed": false,
+      "passes": [
+        {
+          "pass": 1,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": true,
+          "failure_stage": "morph_proof_or_compiler",
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "FORBIDDEN_AXIOM"
+          ],
+          "prompt_tokens": 1298,
+          "completion_tokens": 69,
+          "generation_seconds": 9.792,
+          "source_sha256": "28294afb29aba4c79e57e94d4ae3077180782e2a70981f6567260bf2a6783648"
+        },
+        {
+          "pass": 2,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": true,
+          "failure_stage": "morph_proof_or_compiler",
+          "diagnostic_codes": [
+            "MISSING_HYPOTHESIS",
+            "MISSING_HYPOTHESIS"
+          ],
+          "prompt_tokens": 1627,
+          "completion_tokens": 79,
+          "generation_seconds": 13.66,
+          "source_sha256": "4592084cca21a0755e916bba8d69d761fbe1e4bf47bfb54afdafd4ff626cdab8"
+        }
+      ],
+      "wall_seconds": 56.76
+    },
+    {
+      "case_id": "analysis_06",
+      "arm": "morph_discourse",
+      "first_passed": true,
+      "final_passed": true,
+      "passes": [
+        {
+          "pass": 1,
+          "passed": true,
+          "extraction_status": "fenced_source",
+          "parsed": true,
+          "failure_stage": "accepted",
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "prompt_tokens": 249,
+          "completion_tokens": 66,
+          "generation_seconds": 9.167,
+          "source_sha256": "b24cc35642c85f1ffbd96183c7915fda06a521b925d886e6751b02a2e1b17080"
+        }
+      ],
+      "wall_seconds": 31.56
+    },
+    {
+      "case_id": "analysis_07",
+      "arm": "morph_python",
+      "first_passed": false,
+      "final_passed": true,
+      "passes": [
+        {
+          "pass": 1,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": false,
+          "failure_stage": "frontend_parse",
+          "diagnostic_codes": [
+            "INVALID_DEP"
+          ],
+          "prompt_tokens": 1290,
+          "completion_tokens": 47,
+          "generation_seconds": 7.16,
+          "source_sha256": "789675909a5694cbec10225df69d22054d465516a1ec34bc796b02e90d876915"
+        },
+        {
+          "pass": 2,
+          "passed": true,
+          "extraction_status": "fenced_source",
+          "parsed": true,
+          "failure_stage": "accepted",
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "prompt_tokens": 1430,
+          "completion_tokens": 37,
+          "generation_seconds": 6.171,
+          "source_sha256": "78e8257e0b0df619043067b0a9c99bb109d8243f0b467479a02e280376336b68"
+        }
+      ],
+      "wall_seconds": 46.16
+    },
+    {
+      "case_id": "analysis_07",
+      "arm": "morph_discourse",
+      "first_passed": false,
+      "final_passed": false,
+      "passes": [
+        {
+          "pass": 1,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": true,
+          "failure_stage": "morph_proof_or_compiler",
+          "diagnostic_codes": [
+            "UNBOUND_VARIABLE"
+          ],
+          "prompt_tokens": 241,
+          "completion_tokens": 53,
+          "generation_seconds": 7.737,
+          "source_sha256": "edd9a319a3ed0ce696c943e796d10522c5f998280847434eed7aeb560ab13689"
+        },
+        {
+          "pass": 2,
+          "passed": false,
+          "extraction_status": "fenced_source",
+          "parsed": true,
+          "failure_stage": "lean_exact_statement_check",
+          "diagnostic_codes": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "prompt_tokens": 398,
+          "completion_tokens": 59,
+          "generation_seconds": 9.142,
+          "source_sha256": "cecf573cee4dcc8bc9c74e30bdcd882af3340afc85cd478657359e4d3cebf7de"
+        }
+      ],
+      "wall_seconds": 38.94
+    }
+  ],
+  "summary": {
+    "H_morph_python": {
+      "n": 7,
+      "P_old_pass": 4,
+      "P_old_ci95": [
+        0.2505,
+        0.8418
+      ],
+      "P_new_pass": 1,
+      "P_new_ci95": [
+        0.0257,
+        0.5131
+      ],
+      "paired_old1_new0": 3,
+      "paired_old0_new1": 0,
+      "mcnemar_exact_p": 0.25
+    },
+    "H_morph_discourse": {
+      "n": 5,
+      "P_old_pass": 2,
+      "P_old_ci95": [
+        0.1176,
+        0.7693
+      ],
+      "P_new_pass": 1,
+      "P_new_ci95": [
+        0.0362,
+        0.6245
+      ],
+      "paired_old1_new0": 2,
+      "paired_old0_new1": 1,
+      "mcnemar_exact_p": 1.0
+    },
+    "N14_morph_python": {
+      "n": 14,
+      "P_old_pass": 5,
+      "P_old_ci95": [
+        0.1634,
+        0.6124
+      ],
+      "P_new_pass": 0,
+      "P_new_ci95": [
+        0.0,
+        0.2153
+      ],
+      "paired_old1_new0": 5,
+      "paired_old0_new1": 0,
+      "mcnemar_exact_p": 0.0625
+    },
+    "N14_morph_discourse": {
+      "n": 14,
+      "P_old_pass": 5,
+      "P_old_ci95": [
+        0.1634,
+        0.6124
+      ],
+      "P_new_pass": 0,
+      "P_new_ci95": [
+        0.0,
+        0.2153
+      ],
+      "paired_old1_new0": 5,
+      "paired_old0_new1": 0,
+      "mcnemar_exact_p": 0.0625
+    }
+  }
+}

@@ -1,7 +1,7 @@
 import Std
 
 /-!
-# MORPH Round 5 — Curry–Howard Proof-Term Decompilation (`Morph.Decomp`)
+# MORPH  — Curry–Howard Proof-Term Decompilation (`Morph.Decomp`)
 
 Formalizes proof-term reconstruction from typed lambda/Curry–Howard proof terms
 (`LeanProofTerm`, `LeanTyped Γ p P`) into scoped natural-deduction derivations

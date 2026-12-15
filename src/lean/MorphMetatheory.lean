@@ -2,6 +2,7 @@ import Morphed
 import SemanticIntegrity
 import RepresentationBoundary
 import MorphRuntime
+import MorphDependent
 
 /-!
 # MORPH Compiler Metatheory (`MorphMetatheory`)
@@ -199,7 +200,6 @@ structure IRStep where
   id : String
   prop : IRProp
   deps : List String
-  sound : StepSound (deps.filterMap fun _ => none) prop → True := fun _ => trivial
 
 /-- Filter a context `Δ` down to the entries named in `deps`. -/
 def restrictCtx (Δ : ProofCtx) (deps : List String) : ProofCtx :=
@@ -324,5 +324,159 @@ theorem statement_preservation {stmt_ir proved_ir : IRProp}
     ∀ ρ, denoteProp ρ stmt_ir := by
   subst heq
   exact hproved
+
+/-! ## 7. Scoped telescope and dictionary identity model
+
+This model is deliberately separate from the Python decoder.  It formalizes
+the invariant needed for a future bridge: every binder domain and dependency
+is scoped in its prior context; declaration order is stable; instance evidence
+has an identity distinct from its rendered class type; capture-avoiding
+substitution changes domains without changing binder or dictionary identity.
+-/
+
+namespace TelescopeBridge
+
+open Morph.Dependent
+
+/-- Identity of a particular typeclass dictionary, separate from its class. -/
+structure DictionaryIdentity where
+  classTag : Nat
+  dictionaryId : Nat
+  deriving Repr, DecidableEq
+
+/-- One ordered telescope entry. `domain` uses the dependent calculus's
+de Bruijn indices; `dependencies` names prior binders by stable identity. -/
+structure LocalBinding where
+  binderId : Nat
+  domain : Tm
+  dependencies : List Nat
+  dictionary : Option DictionaryIdentity
+  deriving Repr, DecidableEq
+
+/-- Explicit context identity state for binder and typeclass evidence IDs. -/
+structure ScopeContext where
+  binderIds : List Nat := []
+  dictionaryIds : List Nat := []
+  deriving Repr, DecidableEq
+
+def extendContext (Γ : ScopeContext) (entry : LocalBinding) : ScopeContext :=
+  { binderIds := entry.binderId :: Γ.binderIds
+    dictionaryIds := match entry.dictionary with
+      | none => Γ.dictionaryIds
+      | some evidence => evidence.dictionaryId :: Γ.dictionaryIds }
+
+/-- Resolve a stable local identity to its de Bruijn slot in the newest-first
+context. The result is executable and fails when the identity is out of scope. -/
+def localIndex : List Nat → Nat → Option Nat
+  | [], _ => none
+  | head :: tail, identity =>
+      if head = identity then some 0 else (localIndex tail identity).map Nat.succ
+
+@[simp] theorem localIndex_head (identity : Nat) (tail : List Nat) :
+    localIndex (identity :: tail) identity = some 0 := by
+  simp [localIndex]
+
+/-- Extending a context with a fresh binder gives its identity slot zero and
+shifts every previously resolvable identity by one. -/
+theorem localIndex_extend_fresh (Γ : ScopeContext) (entry : LocalBinding)
+    (identity : Nat) (hfresh : entry.binderId ∉ Γ.binderIds)
+    (hidentity : identity ∈ Γ.binderIds) :
+    localIndex (extendContext Γ entry).binderIds entry.binderId = some 0 ∧
+    localIndex (extendContext Γ entry).binderIds identity =
+      (localIndex Γ.binderIds identity).map Nat.succ := by
+  have hne : entry.binderId ≠ identity := by
+    intro heq
+    exact hfresh (heq ▸ hidentity)
+  constructor
+  · simp [extendContext]
+  · simp [extendContext, localIndex, hne]
+
+/-- A binding may refer only to prior binder IDs and prior de Bruijn slots;
+instance identities are unique in the local dictionary context. -/
+def BindingScoped (Γ : ScopeContext) (entry : LocalBinding) : Prop :=
+  entry.binderId ∉ Γ.binderIds ∧
+  (∀ dependency, dependency ∈ entry.dependencies → dependency ∈ Γ.binderIds) ∧
+  (∀ index, index ∈ fvList entry.domain → index < Γ.binderIds.length) ∧
+  match entry.dictionary with
+  | none => True
+  | some evidence => evidence.dictionaryId ∉ Γ.dictionaryIds
+
+/-- The telescope is ordered, and each entry is checked in the context formed
+by exactly the entries preceding it. -/
+inductive WellScopedTelescope : ScopeContext → List LocalBinding → ScopeContext → Prop where
+  | nil (Γ : ScopeContext) : WellScopedTelescope Γ [] Γ
+  | cons {Γ Δ : ScopeContext} {entry : LocalBinding} {rest : List LocalBinding}
+      (hentry : BindingScoped Γ entry)
+      (hrest : WellScopedTelescope (extendContext Γ entry) rest Δ) :
+      WellScopedTelescope Γ (entry :: rest) Δ
+
+/-- Concatenating well-scoped telescopes preserves order and dependencies. -/
+theorem append {Γ Δ Θ : ScopeContext} {left right : List LocalBinding}
+    (hleft : WellScopedTelescope Γ left Δ)
+    (hright : WellScopedTelescope Δ right Θ) :
+    WellScopedTelescope Γ (left ++ right) Θ := by
+  induction hleft with
+  | nil _ => simpa using hright
+  | cons hentry hrest ih =>
+      simpa [List.cons_append] using WellScopedTelescope.cons hentry (ih hright)
+
+/-- Capture-avoiding substitution changes only a binding's domain. -/
+def substituteDomain (cut : Nat) (replacement : Tm) (entry : LocalBinding) : LocalBinding :=
+  { entry with domain := Morph.Dependent.substCut cut replacement entry.domain }
+
+theorem substituteDomain_preserves_binder_id (cut : Nat) (replacement : Tm)
+    (entry : LocalBinding) :
+    (substituteDomain cut replacement entry).binderId = entry.binderId := rfl
+
+theorem substituteDomain_preserves_dependencies (cut : Nat) (replacement : Tm)
+    (entry : LocalBinding) :
+    (substituteDomain cut replacement entry).dependencies = entry.dependencies := rfl
+
+theorem substituteDomain_preserves_dictionary (cut : Nat) (replacement : Tm)
+    (entry : LocalBinding) :
+    (substituteDomain cut replacement entry).dictionary = entry.dictionary := rfl
+
+/-- If a substitution cut is outside the current context, the existing
+capture-avoiding substitution theorem shows that a scoped domain is unchanged. -/
+theorem substituteDomain_id_above_scope (Γ : ScopeContext) (entry : LocalBinding)
+    (hscope : ∀ index, index ∈ fvList entry.domain → index < Γ.binderIds.length)
+    (cut : Nat) (replacement : Tm) (hcut : Γ.binderIds.length ≤ cut) :
+    substituteDomain cut replacement entry = entry := by
+  have hbelow : ∀ index, index ∈ fvList entry.domain → index < cut := by
+    intro index hmem
+    exact Nat.lt_of_lt_of_le (hscope index hmem) hcut
+  have hsubst := Morph.Dependent.substCut_id_of_fv_below cut replacement entry.domain hbelow
+  cases entry
+  simp [substituteDomain, hsubst]
+
+/-- A capture-avoiding substitution whose cut lies above the entire scoped
+context preserves the binding invariant. This is the exact no-op substitution
+case; arbitrary dependent substitutions require an additional typing relation. -/
+theorem substituteDomain_preserves_bindingScoped_of_id_above_scope
+    (Γ : ScopeContext) (entry : LocalBinding)
+    (hscoped : BindingScoped Γ entry)
+    (cut : Nat) (replacement : Tm)
+    (hcut : Γ.binderIds.length ≤ cut) :
+    BindingScoped Γ (substituteDomain cut replacement entry) := by
+  have hdomain := hscoped.2.2.1
+  rw [substituteDomain_id_above_scope Γ entry hdomain cut replacement hcut]
+  exact hscoped
+
+/-- Applying capture-avoiding substitution pointwise preserves the ordered
+binder, dependency-edge, and dictionary-identity traces. -/
+def substituteDomains (cut : Nat) (replacement : Tm) (entries : List LocalBinding) :=
+  entries.map (substituteDomain cut replacement)
+
+theorem substituteDomains_preserves_identity_traces (cut : Nat) (replacement : Tm)
+    (entries : List LocalBinding) :
+    (substituteDomains cut replacement entries).map LocalBinding.binderId =
+        entries.map LocalBinding.binderId ∧
+    (substituteDomains cut replacement entries).map LocalBinding.dependencies =
+        entries.map LocalBinding.dependencies ∧
+    (substituteDomains cut replacement entries).map LocalBinding.dictionary =
+        entries.map LocalBinding.dictionary := by
+  simp [substituteDomains, substituteDomain]
+
+end TelescopeBridge
 
 end Morph.Metatheory

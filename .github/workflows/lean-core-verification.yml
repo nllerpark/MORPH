@@ -9,10 +9,8 @@ name: Lean core verification
 # action inputs: the toolchain is installed with the official elan installer
 # and the build is driven by the repository's own `lakefile.lean`.
 #
-# Mathlib-dependent regression tests self-skip when no prebuilt Mathlib
-# workspace is discoverable (MORPH_MATHLIB_DIR unset). The experimental
-# Mathlib profile is reproduced separately in `mathlib-profile.yml`
-# (workflow_dispatch only).
+# Mathlib-dependent regression tests self-skip when no compatible local
+# workspace is discoverable (MORPH_MATHLIB_DIR unset).
 
 on:
   push:
@@ -55,15 +53,12 @@ jobs:
           tail -n 2 /tmp/lake-build.log
 
       - name: Per-declaration transitive axiom audit
-        run: python3 benchmarks/scripts/audit_axioms.py
+        run: python3 scripts/audit_axioms.py
 
       - name: Python regression suite (no LLM server; Mathlib tests self-skip)
         run: |
           python3 -m unittest discover -s tests -p 'test_*.py' -v 2>&1 | tee /tmp/unittest.log
           tail -n 4 /tmp/unittest.log
-
-      - name: Benchmark report consistency checks
-        run: python3 benchmarks/scripts/report_benchmarks.py --check
 
       - name: Deterministic forward compilation (Python frontend)
         run: ./morph verify examples/forward/am_gm_python.py --statement examples/forward/am_gm.tex
@@ -71,7 +66,7 @@ jobs:
       - name: Deterministic discourse compilation (controlled mathematical discourse)
         run: ./morph verify examples/forward/anaphora_chain.morph
 
-      - name: Deterministic TeX proof-environment compilation (M5a)
+      - name: Deterministic TeX proof-environment compilation
         run: ./morph verify examples/forward/tex_proof_am_gm.tex --frontend tex --profile lean-core
 
       - name: Deterministic reverse compilation (exposition level)

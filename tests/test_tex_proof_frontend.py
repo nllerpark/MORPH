@@ -1,4 +1,4 @@
-"""M5a TeX proof-environment frontend tests.
+"""TeX proof-environment frontend tests.
 
 Covers the two accepted proof shapes of the TeX frontend:
 
@@ -176,6 +176,19 @@ class TestLineDiscourseConversion(unittest.TestCase):
         self.assertEqual(text.splitlines(), ["ok", "", "bad"])
         self.assertEqual(diag_codes(diags), [("UNSUPPORTED_PROPOSITION_FORM", 11)])
 
+    def test_numeric_product_requires_unambiguous_declared_names(self) -> None:
+        proof = "Have h: 2xy = 2*x*y."
+        text, diags = tex_proof_to_discourse(proof, scalar_variables=frozenset({"x", "y"}))
+        self.assertEqual((text, diags), ("Have h: 2*x*y = 2*x*y.", []))
+        for variables in (frozenset({"x"}), frozenset({"x", "y", "xy"})):
+            with self.subTest(variables=variables):
+                self.assertEqual(tex_proof_to_discourse(proof, scalar_variables=variables), (proof, []))
+
+    def test_product_expansion_preserves_valid_numeric_tokens_and_proof_names(self) -> None:
+        proof = "Have h2x: 0xff = 2e3."
+        variables = frozenset({"xff", "e3", "x"})
+        self.assertEqual(tex_proof_to_discourse(proof, scalar_variables=variables), (proof, []))
+
     def test_commented_begin_is_inert_for_locator(self) -> None:
         env, diags = _locate_proof_env("% \\begin{proof}\nHello\n", "t.tex")
         self.assertIsNone(env)
@@ -328,6 +341,17 @@ class TestStatementWithProof(unittest.TestCase):
     def test_statement_body_is_theorem_fragment(self) -> None:
         res = self.parse(AM_GM_THM + "\\begin{proof}\n" + AM_GM_STEPS + "\\end{proof}")
         self.assertIn("\\forall a, b", res.statement_body)
+
+    def test_theorem_binders_resolve_proof_products(self) -> None:
+        res = self.parse(r"""\begin{theorem}[product_order]
+\forall x, y \in \mathbb{Z}, 3xy = y \cdot x \cdot 3
+\end{theorem}
+\begin{proof}
+Have h: 3xy = y*x*3.
+QED.
+\end{proof}""")
+        self.assertIsNotNone(res.theorem, res.diagnostics)
+        self.assertEqual(res.diagnostics, [])
 
     def test_theorem_line_in_proof_conflicts(self) -> None:
         src = AM_GM_THM + "\\begin{proof}\nTheorem bench_b_tex:\n" + AM_GM_STEPS + "\\end{proof}"

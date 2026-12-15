@@ -1,6 +1,0 @@
-Theorem IntegerMidpointInequality:
-Let a, b in Int. 
-Assume h1: a ≤ b. 
-Goal: 2a ≤ a + b. 
-Therefore a ≤ b → 2a ≤ a + b.
-QED.

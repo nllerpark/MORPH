@@ -4,7 +4,7 @@ import MorphRuntime
 /-!
 # MORPH Certified 2×2 Matrix Translation Validation (`MorphMatrixCert`)
 
-Round 8 M3: the first **independently certified non-scalar semantic
+: the first **independently certified non-scalar semantic
 fragment**.  This module provides a kernel-verified denotational model of
 exact 2×2 matrix statements plus a decidable certificate validator and its
 machine-checked soundness proof, mirroring the architecture of

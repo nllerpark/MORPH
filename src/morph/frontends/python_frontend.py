@@ -573,7 +573,10 @@ class PythonMathParser:
             elif kw.arg == "name":
                 pass
             else:
-                self._err("UNKNOWN_KWARG", f"Unknown keyword argument `{kw.arg}`.", kw)
+                self._err(
+                    "UNKNOWN_KWARG", f"Unknown keyword argument `{kw.arg}`.", kw,
+                    repair_hint="Put the proposition in the first argument. Use `by`, `using`, `theorem`, `args`, or `witness` to describe its proof.",
+                )
 
         return rule, tuple(deps), thm_name, tuple(thm_args), witness
 
@@ -586,7 +589,10 @@ class PythonMathParser:
                 elif isinstance(elt, ast.Constant) and isinstance(elt.value, str):
                     deps.append(elt.value)
                 else:
-                    self._err("INVALID_DEP", "Proof dependencies must be hypothesis names.", elt)
+                    self._err(
+                        "INVALID_DEP", "Proof dependencies must be hypothesis names.", elt,
+                        repair_hint="Prove an intermediate proposition with `h = have(P)` before citing `using=[h]`.",
+                    )
         elif isinstance(node, ast.Name):
             deps.append(node.id)
         elif isinstance(node, ast.Constant) and isinstance(node.value, str):

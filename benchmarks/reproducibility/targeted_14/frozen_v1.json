@@ -1,0 +1,10 @@
+{
+  "schema": "morph-benchmark-lock-v1",
+  "suite_id": "morph-expanded-140-v1-common-support-14",
+  "suite_status": "externally_sourced_unestablished_independence_common_support_slice",
+  "case_count": 14,
+  "cases_sha256": "be5f3f1b36192408c0250f33d64028cc4c5bb757ded9dc3aa97c152fdcb0cb27",
+  "models_sha256": "08c5fd7529c610db205caad1bc79898529bc6afc2439ea2468f2f1c4e5dfbe55",
+  "runner_sha256": "159f9409dc79e747700c8998d4c8b26afee99479b50a243e628763b07c737177",
+  "source_spec_sha256": "8f5948a40a9f89c444a78b58b8976df85878ca952a20dae2019ec77001e16c1e"
+}

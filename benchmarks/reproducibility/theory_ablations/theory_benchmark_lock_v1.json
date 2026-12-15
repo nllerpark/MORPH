@@ -1,0 +1,13 @@
+{
+  "schema": "morph-theory-benchmark-lock-v1",
+  "suite_id": "morph-theory-causal-paired-v1",
+  "status": "preregistered_frozen_theory_sensitive",
+  "spec_sha256": "36e0622446e3627f67333c8f51f5d52d6c1a4f1974a60cfdd1003e808bcd4c9b",
+  "counts": {
+    "family_A_valid": 6,
+    "family_A_negative": 6,
+    "family_B_valid": 10,
+    "family_B_negative": 3,
+    "family_C_scaling": 5
+  }
+}

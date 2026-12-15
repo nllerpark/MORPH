@@ -1,0 +1,1541 @@
+{
+  "schema": "morph-theory-sensitive-results-v1",
+  "suite_id": "morph-theory-causal-paired-v1",
+  "spec_sha256": "36e0622446e3627f67333c8f51f5d52d6c1a4f1974a60cfdd1003e808bcd4c9b",
+  "family_A_valid": [
+    {
+      "id": "wire_valid_01_fin_zero_id",
+      "arms": {
+        "pre_theory_baseline": {
+          "ok": true,
+          "extracted_ok": true,
+          "has_wire_cert_feature": false,
+          "wire_applicable": false,
+          "wire_accepted": false,
+          "wire_bytes": 0,
+          "wire_reason": "feature_absent_or_disabled",
+          "peak_rss_bytes": 29622272,
+          "wall_seconds": 7.6327
+        },
+        "current_full": {
+          "ok": true,
+          "extracted_ok": true,
+          "has_wire_cert_feature": true,
+          "wire_applicable": true,
+          "wire_accepted": true,
+          "wire_bytes": 1755,
+          "wire_reason": "accepted",
+          "peak_rss_bytes": 30294016,
+          "wall_seconds": 14.7206
+        },
+        "ablation_no_serialized_wire_cert": {
+          "ok": true,
+          "extracted_ok": true,
+          "has_wire_cert_feature": true,
+          "wire_applicable": false,
+          "wire_accepted": false,
+          "wire_bytes": 0,
+          "wire_reason": "feature_absent_or_disabled",
+          "peak_rss_bytes": 29982720,
+          "wall_seconds": 5.6743
+        }
+      }
+    },
+    {
+      "id": "wire_valid_02_fin_zero_add_const",
+      "arms": {
+        "pre_theory_baseline": {
+          "ok": true,
+          "extracted_ok": true,
+          "has_wire_cert_feature": false,
+          "wire_applicable": false,
+          "wire_accepted": false,
+          "wire_bytes": 0,
+          "wire_reason": "feature_absent_or_disabled",
+          "peak_rss_bytes": 29343744,
+          "wall_seconds": 4.6194
+        },
+        "current_full": {
+          "ok": true,
+          "extracted_ok": true,
+          "has_wire_cert_feature": true,
+          "wire_applicable": false,
+          "wire_accepted": false,
+          "wire_bytes": 0,
+          "wire_reason": "Fin zero value or positivity evidence does not match its bound",
+          "peak_rss_bytes": 30375936,
+          "wall_seconds": 8.0738
+        },
+        "ablation_no_serialized_wire_cert": {
+          "ok": true,
+          "extracted_ok": true,
+          "has_wire_cert_feature": true,
+          "wire_applicable": false,
+          "wire_accepted": false,
+          "wire_bytes": 0,
+          "wire_reason": "feature_absent_or_disabled",
+          "peak_rss_bytes": 29982720,
+          "wall_seconds": 8.4245
+        }
+      }
+    },
+    {
+      "id": "wire_valid_03_fin_zero_succ_double",
+      "arms": {
+        "pre_theory_baseline": {
+          "ok": true,
+          "extracted_ok": true,
+          "has_wire_cert_feature": false,
+          "wire_applicable": false,
+          "wire_accepted": false,
+          "wire_bytes": 0,
+          "wire_reason": "feature_absent_or_disabled",
+          "peak_rss_bytes": 29392896,
+          "wall_seconds": 8.6361
+        },
+        "current_full": {
+          "ok": true,
+          "extracted_ok": true,
+          "has_wire_cert_feature": true,
+          "wire_applicable": false,
+          "wire_accepted": false,
+          "wire_bytes": 0,
+          "wire_reason": "Fin zero value or positivity evidence does not match its bound",
+          "peak_rss_bytes": 30162944,
+          "wall_seconds": 10.8517
+        },
+        "ablation_no_serialized_wire_cert": {
+          "ok": true,
+          "extracted_ok": true,
+          "has_wire_cert_feature": true,
+          "wire_applicable": false,
+          "wire_accepted": false,
+          "wire_bytes": 0,
+          "wire_reason": "feature_absent_or_disabled",
+          "peak_rss_bytes": 30113792,
+          "wall_seconds": 10.1805
+        }
+      }
+    },
+    {
+      "id": "wire_valid_04_nat_succ_add_lam",
+      "arms": {
+        "pre_theory_baseline": {
+          "ok": true,
+          "extracted_ok": true,
+          "has_wire_cert_feature": false,
+          "wire_applicable": false,
+          "wire_accepted": false,
+          "wire_bytes": 0,
+          "wire_reason": "feature_absent_or_disabled",
+          "peak_rss_bytes": 29573120,
+          "wall_seconds": 7.6924
+        },
+        "current_full": {
+          "ok": true,
+          "extracted_ok": true,
+          "has_wire_cert_feature": true,
+          "wire_applicable": false,
+          "wire_accepted": false,
+          "wire_bytes": 0,
+          "wire_reason": "Nat operation has unexpected universe or identity metadata",
+          "peak_rss_bytes": 30179328,
+          "wall_seconds": 8.9898
+        },
+        "ablation_no_serialized_wire_cert": {
+          "ok": true,
+          "extracted_ok": true,
+          "has_wire_cert_feature": true,
+          "wire_applicable": false,
+          "wire_accepted": false,
+          "wire_bytes": 0,
+          "wire_reason": "feature_absent_or_disabled",
+          "peak_rss_bytes": 30294016,
+          "wall_seconds": 8.8687
+        }
+      }
+    },
+    {
+      "id": "wire_valid_05_nat_beta_app",
+      "arms": {
+        "pre_theory_baseline": {
+          "ok": true,
+          "extracted_ok": true,
+          "has_wire_cert_feature": false,
+          "wire_applicable": false,
+          "wire_accepted": false,
+          "wire_bytes": 0,
+          "wire_reason": "feature_absent_or_disabled",
+          "peak_rss_bytes": 29442048,
+          "wall_seconds": 7.8731
+        },
+        "current_full": {
+          "ok": true,
+          "extracted_ok": true,
+          "has_wire_cert_feature": true,
+          "wire_applicable": false,
+          "wire_accepted": false,
+          "wire_bytes": 0,
+          "wire_reason": "Nat operation has unexpected universe or identity metadata",
+          "peak_rss_bytes": 30244864,
+          "wall_seconds": 9.7111
+        },
+        "ablation_no_serialized_wire_cert": {
+          "ok": true,
+          "extracted_ok": true,
+          "has_wire_cert_feature": true,
+          "wire_applicable": false,
+          "wire_accepted": false,
+          "wire_bytes": 0,
+          "wire_reason": "feature_absent_or_disabled",
+          "peak_rss_bytes": 29966336,
+          "wall_seconds": 10.4085
+        }
+      }
+    },
+    {
+      "id": "wire_valid_06_nat_nested_add",
+      "arms": {
+        "pre_theory_baseline": {
+          "ok": true,
+          "extracted_ok": true,
+          "has_wire_cert_feature": false,
+          "wire_applicable": false,
+          "wire_accepted": false,
+          "wire_bytes": 0,
+          "wire_reason": "feature_absent_or_disabled",
+          "peak_rss_bytes": 29458432,
+          "wall_seconds": 9.2383
+        },
+        "current_full": {
+          "ok": true,
+          "extracted_ok": true,
+          "has_wire_cert_feature": true,
+          "wire_applicable": false,
+          "wire_accepted": false,
+          "wire_bytes": 0,
+          "wire_reason": "Nat operation has unexpected universe or identity metadata",
+          "peak_rss_bytes": 30277632,
+          "wall_seconds": 9.3415
+        },
+        "ablation_no_serialized_wire_cert": {
+          "ok": true,
+          "extracted_ok": true,
+          "has_wire_cert_feature": true,
+          "wire_applicable": false,
+          "wire_accepted": false,
+          "wire_bytes": 0,
+          "wire_reason": "feature_absent_or_disabled",
+          "peak_rss_bytes": 30294016,
+          "wall_seconds": 9.4309
+        }
+      }
+    }
+  ],
+  "family_A_negative": [
+    {
+      "id": "wire_neg_01_unbound_local",
+      "arms": {
+        "pre_theory_baseline": {
+          "ok": true,
+          "has_wire_checker": false,
+          "invalid_accepted": false,
+          "invalid_rejected": false,
+          "reason": "unavailable:ImportError",
+          "peak_rss_bytes": 17301504,
+          "wall_seconds": 0.6563
+        },
+        "current_full": {
+          "ok": true,
+          "has_wire_checker": true,
+          "invalid_accepted": false,
+          "invalid_rejected": true,
+          "wire_bytes": 2155,
+          "reason": "wire_rejected_by_lean_checker",
+          "peak_rss_bytes": 29491200,
+          "wall_seconds": 8.3531
+        },
+        "ablation_no_serialized_wire_cert": {
+          "ok": true,
+          "has_wire_checker": false,
+          "invalid_accepted": false,
+          "invalid_rejected": false,
+          "reason": "wire_cert_disabled_by_ablation",
+          "peak_rss_bytes": 16924672,
+          "wall_seconds": 0.8124
+        }
+      }
+    },
+    {
+      "id": "wire_neg_02_mismatched_positivity",
+      "arms": {
+        "pre_theory_baseline": {
+          "ok": true,
+          "has_wire_checker": false,
+          "invalid_accepted": false,
+          "invalid_rejected": false,
+          "reason": "unavailable:ImportError",
+          "peak_rss_bytes": 17039360,
+          "wall_seconds": 0.9164
+        },
+        "current_full": {
+          "ok": true,
+          "has_wire_checker": true,
+          "invalid_accepted": false,
+          "invalid_rejected": true,
+          "wire_bytes": 2354,
+          "reason": "wire_rejected_by_lean_checker",
+          "peak_rss_bytes": 29638656,
+          "wall_seconds": 8.9465
+        },
+        "ablation_no_serialized_wire_cert": {
+          "ok": true,
+          "has_wire_checker": false,
+          "invalid_accepted": false,
+          "invalid_rejected": false,
+          "reason": "wire_cert_disabled_by_ablation",
+          "peak_rss_bytes": 17137664,
+          "wall_seconds": 0.5776
+        }
+      }
+    },
+    {
+      "id": "wire_neg_03_wrong_universe",
+      "arms": {
+        "pre_theory_baseline": {
+          "ok": true,
+          "has_wire_checker": false,
+          "invalid_accepted": false,
+          "invalid_rejected": false,
+          "reason": "unavailable:ImportError",
+          "peak_rss_bytes": 17137664,
+          "wall_seconds": 0.5976
+        },
+        "current_full": {
+          "ok": true,
+          "has_wire_checker": true,
+          "invalid_accepted": false,
+          "invalid_rejected": true,
+          "wire_bytes": 2149,
+          "reason": "wire_rejected_by_lean_checker",
+          "peak_rss_bytes": 29409280,
+          "wall_seconds": 8.2816
+        },
+        "ablation_no_serialized_wire_cert": {
+          "ok": true,
+          "has_wire_checker": false,
+          "invalid_accepted": false,
+          "invalid_rejected": false,
+          "reason": "wire_cert_disabled_by_ablation",
+          "peak_rss_bytes": 17121280,
+          "wall_seconds": 0.6278
+        }
+      }
+    },
+    {
+      "id": "wire_neg_04_duplicate_json_key",
+      "arms": {
+        "pre_theory_baseline": {
+          "ok": true,
+          "has_wire_checker": false,
+          "invalid_accepted": false,
+          "invalid_rejected": false,
+          "reason": "unavailable:ImportError",
+          "peak_rss_bytes": 17170432,
+          "wall_seconds": 0.6161
+        },
+        "current_full": {
+          "ok": true,
+          "has_wire_checker": true,
+          "invalid_accepted": false,
+          "invalid_rejected": true,
+          "wire_bytes": 2160,
+          "reason": "wire_rejected_by_lean_checker",
+          "peak_rss_bytes": 29704192,
+          "wall_seconds": 7.9321
+        },
+        "ablation_no_serialized_wire_cert": {
+          "ok": true,
+          "has_wire_checker": false,
+          "invalid_accepted": false,
+          "invalid_rejected": false,
+          "reason": "wire_cert_disabled_by_ablation",
+          "peak_rss_bytes": 17285120,
+          "wall_seconds": 0.7195
+        }
+      }
+    },
+    {
+      "id": "wire_neg_05_unknown_extra_field",
+      "arms": {
+        "pre_theory_baseline": {
+          "ok": true,
+          "has_wire_checker": false,
+          "invalid_accepted": false,
+          "invalid_rejected": false,
+          "reason": "unavailable:ImportError",
+          "peak_rss_bytes": 16973824,
+          "wall_seconds": 0.6511
+        },
+        "current_full": {
+          "ok": true,
+          "has_wire_checker": true,
+          "invalid_accepted": false,
+          "invalid_rejected": true,
+          "wire_bytes": 2157,
+          "reason": "wire_rejected_by_lean_checker",
+          "peak_rss_bytes": 29687808,
+          "wall_seconds": 8.0344
+        },
+        "ablation_no_serialized_wire_cert": {
+          "ok": true,
+          "has_wire_checker": false,
+          "invalid_accepted": false,
+          "invalid_rejected": false,
+          "reason": "wire_cert_disabled_by_ablation",
+          "peak_rss_bytes": 17104896,
+          "wall_seconds": 0.5871
+        }
+      }
+    },
+    {
+      "id": "wire_neg_06_forged_index_field",
+      "arms": {
+        "pre_theory_baseline": {
+          "ok": true,
+          "has_wire_checker": false,
+          "invalid_accepted": false,
+          "invalid_rejected": false,
+          "reason": "unavailable:ImportError",
+          "peak_rss_bytes": 17104896,
+          "wall_seconds": 0.5038
+        },
+        "current_full": {
+          "ok": true,
+          "has_wire_checker": true,
+          "invalid_accepted": false,
+          "invalid_rejected": true,
+          "wire_bytes": 2157,
+          "reason": "wire_rejected_by_lean_checker",
+          "peak_rss_bytes": 29523968,
+          "wall_seconds": 7.7914
+        },
+        "ablation_no_serialized_wire_cert": {
+          "ok": true,
+          "has_wire_checker": false,
+          "invalid_accepted": false,
+          "invalid_rejected": false,
+          "reason": "wire_cert_disabled_by_ablation",
+          "peak_rss_bytes": 17022976,
+          "wall_seconds": 0.5533
+        }
+      }
+    }
+  ],
+  "family_B_valid": [
+    {
+      "id": "struct_01_linear_map_sub",
+      "category": "algebraic_typeclass",
+      "arms": {
+        "pre_theory_baseline": {
+          "ok": true,
+          "uncertified_ablation_only": false,
+          "extracted_ok": false,
+          "clean_axioms": false,
+          "axioms": [],
+          "fully_decoded": false,
+          "opaque_count": 1,
+          "semantic_hazards": [],
+          "statement_certified": false,
+          "derivation_certified": false,
+          "roundtrip_verified": false,
+          "roundtrip_status": null,
+          "highest_status": "UNSUPPORTED",
+          "proof_bytes": 929,
+          "derivation_steps": 1,
+          "compressed_steps": 1,
+          "peak_rss_bytes": 29753344,
+          "wall_seconds": 16.8211
+        },
+        "current_full": {
+          "ok": true,
+          "uncertified_ablation_only": false,
+          "extracted_ok": false,
+          "clean_axioms": false,
+          "axioms": [],
+          "fully_decoded": false,
+          "opaque_count": 1,
+          "semantic_hazards": [],
+          "statement_certified": false,
+          "derivation_certified": false,
+          "roundtrip_verified": false,
+          "roundtrip_status": "KERNEL_RECONSTRUCTION_FAILED",
+          "highest_status": "UNSUPPORTED",
+          "proof_bytes": 1519,
+          "derivation_steps": 1,
+          "compressed_steps": 1,
+          "peak_rss_bytes": 30949376,
+          "wall_seconds": 16.8398
+        },
+        "ablation_no_compression": {
+          "ok": true,
+          "uncertified_ablation_only": false,
+          "extracted_ok": false,
+          "clean_axioms": false,
+          "axioms": [],
+          "fully_decoded": false,
+          "opaque_count": 1,
+          "semantic_hazards": [],
+          "statement_certified": false,
+          "derivation_certified": false,
+          "roundtrip_verified": false,
+          "roundtrip_status": "KERNEL_RECONSTRUCTION_FAILED",
+          "highest_status": "UNSUPPORTED",
+          "proof_bytes": 1519,
+          "derivation_steps": 1,
+          "compressed_steps": 1,
+          "peak_rss_bytes": 30720000,
+          "wall_seconds": 16.5004
+        }
+      }
+    },
+    {
+      "id": "struct_02_tensor_tmul_add",
+      "category": "algebraic_typeclass",
+      "arms": {
+        "pre_theory_baseline": {
+          "ok": true,
+          "uncertified_ablation_only": false,
+          "extracted_ok": true,
+          "clean_axioms": true,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fully_decoded": false,
+          "opaque_count": 1,
+          "semantic_hazards": [],
+          "statement_certified": false,
+          "derivation_certified": false,
+          "roundtrip_verified": false,
+          "roundtrip_status": null,
+          "highest_status": "PARTIAL_EXPOSITION",
+          "proof_bytes": 1631,
+          "derivation_steps": 4,
+          "compressed_steps": 1,
+          "peak_rss_bytes": 29949952,
+          "wall_seconds": 18.0349
+        },
+        "current_full": {
+          "ok": true,
+          "uncertified_ablation_only": false,
+          "extracted_ok": true,
+          "clean_axioms": true,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fully_decoded": true,
+          "opaque_count": 0,
+          "semantic_hazards": [
+            "TENSOR_PRODUCT_TMUL_OUTSIDE_CERT_FRAGMENT"
+          ],
+          "statement_certified": false,
+          "derivation_certified": false,
+          "roundtrip_verified": false,
+          "roundtrip_status": "KERNEL_RECONSTRUCTION_FAILED",
+          "highest_status": "PARTIAL_EXPOSITION",
+          "proof_bytes": 2065,
+          "derivation_steps": 4,
+          "compressed_steps": 1,
+          "peak_rss_bytes": 31244288,
+          "wall_seconds": 31.6859
+        },
+        "ablation_no_compression": {
+          "ok": true,
+          "uncertified_ablation_only": false,
+          "extracted_ok": true,
+          "clean_axioms": true,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fully_decoded": true,
+          "opaque_count": 0,
+          "semantic_hazards": [
+            "TENSOR_PRODUCT_TMUL_OUTSIDE_CERT_FRAGMENT"
+          ],
+          "statement_certified": false,
+          "derivation_certified": false,
+          "roundtrip_verified": false,
+          "roundtrip_status": "KERNEL_RECONSTRUCTION_FAILED",
+          "highest_status": "PARTIAL_EXPOSITION",
+          "proof_bytes": 2065,
+          "derivation_steps": 4,
+          "compressed_steps": 4,
+          "peak_rss_bytes": 31358976,
+          "wall_seconds": 20.2398
+        }
+      }
+    },
+    {
+      "id": "struct_03_nat_card_eq",
+      "category": "algebraic_typeclass",
+      "arms": {
+        "pre_theory_baseline": {
+          "ok": true,
+          "uncertified_ablation_only": false,
+          "extracted_ok": true,
+          "clean_axioms": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "fully_decoded": false,
+          "opaque_count": 1,
+          "semantic_hazards": [
+            "CLASSICAL_CHOICE_AXIOM"
+          ],
+          "statement_certified": false,
+          "derivation_certified": false,
+          "roundtrip_verified": false,
+          "roundtrip_status": null,
+          "highest_status": "PARTIAL_EXPOSITION",
+          "proof_bytes": 1382,
+          "derivation_steps": 2,
+          "compressed_steps": 1,
+          "peak_rss_bytes": 29655040,
+          "wall_seconds": 18.6318
+        },
+        "current_full": {
+          "ok": true,
+          "uncertified_ablation_only": false,
+          "extracted_ok": true,
+          "clean_axioms": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "fully_decoded": false,
+          "opaque_count": 1,
+          "semantic_hazards": [
+            "CLASSICAL_CHOICE_AXIOM"
+          ],
+          "statement_certified": false,
+          "derivation_certified": false,
+          "roundtrip_verified": false,
+          "roundtrip_status": "KERNEL_RECONSTRUCTION_FAILED",
+          "highest_status": "PARTIAL_EXPOSITION",
+          "proof_bytes": 1375,
+          "derivation_steps": 2,
+          "compressed_steps": 1,
+          "peak_rss_bytes": 33226752,
+          "wall_seconds": 24.5354
+        },
+        "ablation_no_compression": {
+          "ok": true,
+          "uncertified_ablation_only": false,
+          "extracted_ok": true,
+          "clean_axioms": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "fully_decoded": false,
+          "opaque_count": 1,
+          "semantic_hazards": [
+            "CLASSICAL_CHOICE_AXIOM"
+          ],
+          "statement_certified": false,
+          "derivation_certified": false,
+          "roundtrip_verified": false,
+          "roundtrip_status": "KERNEL_RECONSTRUCTION_FAILED",
+          "highest_status": "PARTIAL_EXPOSITION",
+          "proof_bytes": 1375,
+          "derivation_steps": 2,
+          "compressed_steps": 2,
+          "peak_rss_bytes": 33603584,
+          "wall_seconds": 19.2828
+        }
+      }
+    },
+    {
+      "id": "struct_04_fintype_card_fin",
+      "category": "algebraic_typeclass",
+      "arms": {
+        "pre_theory_baseline": {
+          "ok": true,
+          "uncertified_ablation_only": false,
+          "extracted_ok": true,
+          "clean_axioms": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "fully_decoded": false,
+          "opaque_count": 1,
+          "semantic_hazards": [
+            "CLASSICAL_CHOICE_AXIOM"
+          ],
+          "statement_certified": false,
+          "derivation_certified": false,
+          "roundtrip_verified": false,
+          "roundtrip_status": null,
+          "highest_status": "PARTIAL_EXPOSITION",
+          "proof_bytes": 1411,
+          "derivation_steps": 2,
+          "compressed_steps": 1,
+          "peak_rss_bytes": 29622272,
+          "wall_seconds": 11.4471
+        },
+        "current_full": {
+          "ok": true,
+          "uncertified_ablation_only": false,
+          "extracted_ok": true,
+          "clean_axioms": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "fully_decoded": false,
+          "opaque_count": 1,
+          "semantic_hazards": [
+            "CLASSICAL_CHOICE_AXIOM"
+          ],
+          "statement_certified": false,
+          "derivation_certified": false,
+          "roundtrip_verified": false,
+          "roundtrip_status": "KERNEL_RECONSTRUCTION_FAILED",
+          "highest_status": "PARTIAL_EXPOSITION",
+          "proof_bytes": 1404,
+          "derivation_steps": 2,
+          "compressed_steps": 1,
+          "peak_rss_bytes": 31424512,
+          "wall_seconds": 34.8848
+        },
+        "ablation_no_compression": {
+          "ok": true,
+          "uncertified_ablation_only": false,
+          "extracted_ok": true,
+          "clean_axioms": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "fully_decoded": false,
+          "opaque_count": 1,
+          "semantic_hazards": [
+            "CLASSICAL_CHOICE_AXIOM"
+          ],
+          "statement_certified": false,
+          "derivation_certified": false,
+          "roundtrip_verified": false,
+          "roundtrip_status": "KERNEL_RECONSTRUCTION_FAILED",
+          "highest_status": "PARTIAL_EXPOSITION",
+          "proof_bytes": 1404,
+          "derivation_steps": 2,
+          "compressed_steps": 2,
+          "peak_rss_bytes": 31522816,
+          "wall_seconds": 24.3134
+        }
+      }
+    },
+    {
+      "id": "struct_05_ring_hom_add",
+      "category": "algebraic_typeclass",
+      "arms": {
+        "pre_theory_baseline": {
+          "ok": true,
+          "uncertified_ablation_only": false,
+          "extracted_ok": true,
+          "clean_axioms": true,
+          "axioms": [],
+          "fully_decoded": true,
+          "opaque_count": 0,
+          "semantic_hazards": [],
+          "statement_certified": true,
+          "derivation_certified": false,
+          "roundtrip_verified": false,
+          "roundtrip_status": null,
+          "highest_status": "PARTIAL_EXPOSITION",
+          "proof_bytes": 1383,
+          "derivation_steps": 4,
+          "compressed_steps": 1,
+          "peak_rss_bytes": 29900800,
+          "wall_seconds": 13.2158
+        },
+        "current_full": {
+          "ok": true,
+          "uncertified_ablation_only": false,
+          "extracted_ok": true,
+          "clean_axioms": true,
+          "axioms": [],
+          "fully_decoded": true,
+          "opaque_count": 0,
+          "semantic_hazards": [
+            "TYPED_MAP_APPLICATION_OUTSIDE_CERT_FRAGMENT"
+          ],
+          "statement_certified": false,
+          "derivation_certified": false,
+          "roundtrip_verified": false,
+          "roundtrip_status": "KERNEL_RECONSTRUCTION_FAILED",
+          "highest_status": "PARTIAL_EXPOSITION",
+          "proof_bytes": 3350,
+          "derivation_steps": 4,
+          "compressed_steps": 1,
+          "peak_rss_bytes": 31358976,
+          "wall_seconds": 32.5399
+        },
+        "ablation_no_compression": {
+          "ok": true,
+          "uncertified_ablation_only": false,
+          "extracted_ok": true,
+          "clean_axioms": true,
+          "axioms": [],
+          "fully_decoded": true,
+          "opaque_count": 0,
+          "semantic_hazards": [
+            "TYPED_MAP_APPLICATION_OUTSIDE_CERT_FRAGMENT"
+          ],
+          "statement_certified": false,
+          "derivation_certified": false,
+          "roundtrip_verified": false,
+          "roundtrip_status": "KERNEL_RECONSTRUCTION_FAILED",
+          "highest_status": "PARTIAL_EXPOSITION",
+          "proof_bytes": 3350,
+          "derivation_steps": 4,
+          "compressed_steps": 4,
+          "peak_rss_bytes": 31490048,
+          "wall_seconds": 31.9343
+        }
+      }
+    },
+    {
+      "id": "struct_06_submodule_zero",
+      "category": "algebraic_typeclass",
+      "arms": {
+        "pre_theory_baseline": {
+          "ok": true,
+          "uncertified_ablation_only": false,
+          "extracted_ok": false,
+          "clean_axioms": false,
+          "axioms": [
+            "sorryAx"
+          ],
+          "fully_decoded": false,
+          "opaque_count": 1,
+          "semantic_hazards": [],
+          "statement_certified": false,
+          "derivation_certified": false,
+          "roundtrip_verified": false,
+          "roundtrip_status": null,
+          "highest_status": "UNSUPPORTED",
+          "proof_bytes": 1218,
+          "derivation_steps": 1,
+          "compressed_steps": 1,
+          "peak_rss_bytes": 29818880,
+          "wall_seconds": 12.2581
+        },
+        "current_full": {
+          "ok": true,
+          "uncertified_ablation_only": false,
+          "extracted_ok": false,
+          "clean_axioms": false,
+          "axioms": [
+            "sorryAx"
+          ],
+          "fully_decoded": false,
+          "opaque_count": 1,
+          "semantic_hazards": [],
+          "statement_certified": false,
+          "derivation_certified": false,
+          "roundtrip_verified": false,
+          "roundtrip_status": "KERNEL_RECONSTRUCTION_FAILED",
+          "highest_status": "UNSUPPORTED",
+          "proof_bytes": 1449,
+          "derivation_steps": 1,
+          "compressed_steps": 1,
+          "peak_rss_bytes": 31277056,
+          "wall_seconds": 27.8456
+        },
+        "ablation_no_compression": {
+          "ok": true,
+          "uncertified_ablation_only": false,
+          "extracted_ok": false,
+          "clean_axioms": false,
+          "axioms": [
+            "sorryAx"
+          ],
+          "fully_decoded": false,
+          "opaque_count": 1,
+          "semantic_hazards": [],
+          "statement_certified": false,
+          "derivation_certified": false,
+          "roundtrip_verified": false,
+          "roundtrip_status": "KERNEL_RECONSTRUCTION_FAILED",
+          "highest_status": "UNSUPPORTED",
+          "proof_bytes": 1449,
+          "derivation_steps": 1,
+          "compressed_steps": 1,
+          "peak_rss_bytes": 31375360,
+          "wall_seconds": 36.8576
+        }
+      }
+    },
+    {
+      "id": "struct_07_dependent_fin_lt",
+      "category": "dependent_higher",
+      "arms": {
+        "pre_theory_baseline": {
+          "ok": true,
+          "uncertified_ablation_only": false,
+          "extracted_ok": true,
+          "clean_axioms": true,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fully_decoded": false,
+          "opaque_count": 1,
+          "semantic_hazards": [],
+          "statement_certified": false,
+          "derivation_certified": false,
+          "roundtrip_verified": false,
+          "roundtrip_status": null,
+          "highest_status": "PARTIAL_EXPOSITION",
+          "proof_bytes": 1510,
+          "derivation_steps": 4,
+          "compressed_steps": 2,
+          "peak_rss_bytes": 29933568,
+          "wall_seconds": 8.8978
+        },
+        "current_full": {
+          "ok": true,
+          "uncertified_ablation_only": false,
+          "extracted_ok": true,
+          "clean_axioms": true,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fully_decoded": false,
+          "opaque_count": 1,
+          "semantic_hazards": [
+            "UNINTERPRETED_LEAN_EXPR_OUTSIDE_SEMANTIC_MODEL"
+          ],
+          "statement_certified": false,
+          "derivation_certified": false,
+          "roundtrip_verified": false,
+          "roundtrip_status": "KERNEL_RECONSTRUCTION_FAILED",
+          "highest_status": "PARTIAL_EXPOSITION",
+          "proof_bytes": 1882,
+          "derivation_steps": 4,
+          "compressed_steps": 2,
+          "peak_rss_bytes": 30916608,
+          "wall_seconds": 12.1477
+        },
+        "ablation_no_compression": {
+          "ok": true,
+          "uncertified_ablation_only": false,
+          "extracted_ok": true,
+          "clean_axioms": true,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fully_decoded": false,
+          "opaque_count": 1,
+          "semantic_hazards": [
+            "UNINTERPRETED_LEAN_EXPR_OUTSIDE_SEMANTIC_MODEL"
+          ],
+          "statement_certified": false,
+          "derivation_certified": false,
+          "roundtrip_verified": false,
+          "roundtrip_status": "KERNEL_RECONSTRUCTION_FAILED",
+          "highest_status": "PARTIAL_EXPOSITION",
+          "proof_bytes": 1882,
+          "derivation_steps": 4,
+          "compressed_steps": 4,
+          "peak_rss_bytes": 31162368,
+          "wall_seconds": 11.576
+        }
+      }
+    },
+    {
+      "id": "struct_08_dependent_sigma_eta",
+      "category": "dependent_higher",
+      "arms": {
+        "pre_theory_baseline": {
+          "ok": true,
+          "uncertified_ablation_only": false,
+          "extracted_ok": true,
+          "clean_axioms": true,
+          "axioms": [],
+          "fully_decoded": false,
+          "opaque_count": 1,
+          "semantic_hazards": [],
+          "statement_certified": false,
+          "derivation_certified": false,
+          "roundtrip_verified": false,
+          "roundtrip_status": null,
+          "highest_status": "PARTIAL_EXPOSITION",
+          "proof_bytes": 1377,
+          "derivation_steps": 3,
+          "compressed_steps": 1,
+          "peak_rss_bytes": 30048256,
+          "wall_seconds": 8.1509
+        },
+        "current_full": {
+          "ok": true,
+          "uncertified_ablation_only": false,
+          "extracted_ok": true,
+          "clean_axioms": true,
+          "axioms": [],
+          "fully_decoded": false,
+          "opaque_count": 1,
+          "semantic_hazards": [
+            "UNINTERPRETED_LEAN_EXPR_OUTSIDE_SEMANTIC_MODEL"
+          ],
+          "statement_certified": false,
+          "derivation_certified": false,
+          "roundtrip_verified": false,
+          "roundtrip_status": "KERNEL_RECONSTRUCTION_FAILED",
+          "highest_status": "PARTIAL_EXPOSITION",
+          "proof_bytes": 1571,
+          "derivation_steps": 3,
+          "compressed_steps": 1,
+          "peak_rss_bytes": 30834688,
+          "wall_seconds": 9.3636
+        },
+        "ablation_no_compression": {
+          "ok": true,
+          "uncertified_ablation_only": false,
+          "extracted_ok": true,
+          "clean_axioms": true,
+          "axioms": [],
+          "fully_decoded": false,
+          "opaque_count": 1,
+          "semantic_hazards": [
+            "UNINTERPRETED_LEAN_EXPR_OUTSIDE_SEMANTIC_MODEL"
+          ],
+          "statement_certified": false,
+          "derivation_certified": false,
+          "roundtrip_verified": false,
+          "roundtrip_status": "KERNEL_RECONSTRUCTION_FAILED",
+          "highest_status": "PARTIAL_EXPOSITION",
+          "proof_bytes": 1571,
+          "derivation_steps": 3,
+          "compressed_steps": 3,
+          "peak_rss_bytes": 31260672,
+          "wall_seconds": 9.7667
+        }
+      }
+    },
+    {
+      "id": "struct_09_dependent_subtype_ext",
+      "category": "dependent_higher",
+      "arms": {
+        "pre_theory_baseline": {
+          "ok": true,
+          "uncertified_ablation_only": false,
+          "extracted_ok": true,
+          "clean_axioms": true,
+          "axioms": [],
+          "fully_decoded": false,
+          "opaque_count": 1,
+          "semantic_hazards": [],
+          "statement_certified": false,
+          "derivation_certified": false,
+          "roundtrip_verified": false,
+          "roundtrip_status": null,
+          "highest_status": "PARTIAL_EXPOSITION",
+          "proof_bytes": 1111,
+          "derivation_steps": 5,
+          "compressed_steps": 2,
+          "peak_rss_bytes": 29736960,
+          "wall_seconds": 17.2189
+        },
+        "current_full": {
+          "ok": true,
+          "uncertified_ablation_only": false,
+          "extracted_ok": true,
+          "clean_axioms": true,
+          "axioms": [],
+          "fully_decoded": false,
+          "opaque_count": 1,
+          "semantic_hazards": [
+            "UNINTERPRETED_LEAN_EXPR_OUTSIDE_SEMANTIC_MODEL"
+          ],
+          "statement_certified": false,
+          "derivation_certified": false,
+          "roundtrip_verified": false,
+          "roundtrip_status": "KERNEL_RECONSTRUCTION_FAILED",
+          "highest_status": "PARTIAL_EXPOSITION",
+          "proof_bytes": 1267,
+          "derivation_steps": 5,
+          "compressed_steps": 2,
+          "peak_rss_bytes": 31129600,
+          "wall_seconds": 8.8074
+        },
+        "ablation_no_compression": {
+          "ok": true,
+          "uncertified_ablation_only": false,
+          "extracted_ok": true,
+          "clean_axioms": true,
+          "axioms": [],
+          "fully_decoded": false,
+          "opaque_count": 1,
+          "semantic_hazards": [
+            "UNINTERPRETED_LEAN_EXPR_OUTSIDE_SEMANTIC_MODEL"
+          ],
+          "statement_certified": false,
+          "derivation_certified": false,
+          "roundtrip_verified": false,
+          "roundtrip_status": "KERNEL_RECONSTRUCTION_FAILED",
+          "highest_status": "PARTIAL_EXPOSITION",
+          "proof_bytes": 1267,
+          "derivation_steps": 5,
+          "compressed_steps": 5,
+          "peak_rss_bytes": 30982144,
+          "wall_seconds": 8.6081
+        }
+      }
+    },
+    {
+      "id": "struct_10_topology_open_inter",
+      "category": "topology_typeclass",
+      "arms": {
+        "pre_theory_baseline": {
+          "ok": true,
+          "uncertified_ablation_only": false,
+          "extracted_ok": true,
+          "clean_axioms": true,
+          "axioms": [],
+          "fully_decoded": false,
+          "opaque_count": 1,
+          "semantic_hazards": [],
+          "statement_certified": false,
+          "derivation_certified": false,
+          "roundtrip_verified": false,
+          "roundtrip_status": null,
+          "highest_status": "PARTIAL_EXPOSITION",
+          "proof_bytes": 1418,
+          "derivation_steps": 5,
+          "compressed_steps": 1,
+          "peak_rss_bytes": 29556736,
+          "wall_seconds": 14.4488
+        },
+        "current_full": {
+          "ok": true,
+          "uncertified_ablation_only": false,
+          "extracted_ok": true,
+          "clean_axioms": true,
+          "axioms": [],
+          "fully_decoded": false,
+          "opaque_count": 1,
+          "semantic_hazards": [
+            "UNINTERPRETED_LEAN_EXPR_OUTSIDE_SEMANTIC_MODEL"
+          ],
+          "statement_certified": false,
+          "derivation_certified": false,
+          "roundtrip_verified": false,
+          "roundtrip_status": "KERNEL_RECONSTRUCTION_FAILED",
+          "highest_status": "PARTIAL_EXPOSITION",
+          "proof_bytes": 1588,
+          "derivation_steps": 5,
+          "compressed_steps": 1,
+          "peak_rss_bytes": 30932992,
+          "wall_seconds": 34.7915
+        },
+        "ablation_no_compression": {
+          "ok": true,
+          "uncertified_ablation_only": false,
+          "extracted_ok": true,
+          "clean_axioms": true,
+          "axioms": [],
+          "fully_decoded": false,
+          "opaque_count": 1,
+          "semantic_hazards": [
+            "UNINTERPRETED_LEAN_EXPR_OUTSIDE_SEMANTIC_MODEL"
+          ],
+          "statement_certified": false,
+          "derivation_certified": false,
+          "roundtrip_verified": false,
+          "roundtrip_status": "KERNEL_RECONSTRUCTION_FAILED",
+          "highest_status": "PARTIAL_EXPOSITION",
+          "proof_bytes": 1588,
+          "derivation_steps": 5,
+          "compressed_steps": 5,
+          "peak_rss_bytes": 31129600,
+          "wall_seconds": 31.2062
+        }
+      }
+    }
+  ],
+  "family_B_negative": [
+    {
+      "id": "struct_neg_01_sorry_theorem",
+      "arms": {
+        "pre_theory_baseline": {
+          "ok": true,
+          "uncertified_ablation_only": false,
+          "extracted_ok": true,
+          "clean_axioms": false,
+          "axioms": [
+            "sorryAx"
+          ],
+          "fully_decoded": true,
+          "opaque_count": 0,
+          "semantic_hazards": [],
+          "statement_certified": true,
+          "derivation_certified": false,
+          "roundtrip_verified": false,
+          "roundtrip_status": "OPEN",
+          "highest_status": "EXPOSITION_SEMANTICALLY_CERTIFIED",
+          "proof_bytes": 1306,
+          "derivation_steps": 2,
+          "compressed_steps": 1,
+          "peak_rss_bytes": 30081024,
+          "wall_seconds": 10.751
+        },
+        "current_full": {
+          "ok": true,
+          "uncertified_ablation_only": false,
+          "extracted_ok": true,
+          "clean_axioms": false,
+          "axioms": [
+            "sorryAx"
+          ],
+          "fully_decoded": true,
+          "opaque_count": 0,
+          "semantic_hazards": [],
+          "statement_certified": true,
+          "derivation_certified": false,
+          "roundtrip_verified": false,
+          "roundtrip_status": "KERNEL_RECONSTRUCTION_FAILED",
+          "highest_status": "EXPOSITION_SEMANTICALLY_CERTIFIED",
+          "proof_bytes": 1299,
+          "derivation_steps": 2,
+          "compressed_steps": 1,
+          "peak_rss_bytes": 31358976,
+          "wall_seconds": 7.4075
+        }
+      }
+    },
+    {
+      "id": "struct_neg_02_custom_axiom",
+      "arms": {
+        "pre_theory_baseline": {
+          "ok": true,
+          "uncertified_ablation_only": false,
+          "extracted_ok": true,
+          "clean_axioms": false,
+          "axioms": [
+            "badMagic"
+          ],
+          "fully_decoded": true,
+          "opaque_count": 0,
+          "semantic_hazards": [],
+          "statement_certified": true,
+          "derivation_certified": false,
+          "roundtrip_verified": false,
+          "roundtrip_status": "OPEN",
+          "highest_status": "EXPOSITION_SEMANTICALLY_CERTIFIED",
+          "proof_bytes": 1316,
+          "derivation_steps": 2,
+          "compressed_steps": 1,
+          "peak_rss_bytes": 30195712,
+          "wall_seconds": 8.1302
+        },
+        "current_full": {
+          "ok": true,
+          "uncertified_ablation_only": false,
+          "extracted_ok": true,
+          "clean_axioms": false,
+          "axioms": [
+            "badMagic"
+          ],
+          "fully_decoded": true,
+          "opaque_count": 0,
+          "semantic_hazards": [],
+          "statement_certified": true,
+          "derivation_certified": false,
+          "roundtrip_verified": false,
+          "roundtrip_status": "KERNEL_RECONSTRUCTION_FAILED",
+          "highest_status": "EXPOSITION_SEMANTICALLY_CERTIFIED",
+          "proof_bytes": 1309,
+          "derivation_steps": 2,
+          "compressed_steps": 1,
+          "peak_rss_bytes": 31113216,
+          "wall_seconds": 6.058
+        }
+      }
+    },
+    {
+      "id": "struct_neg_03_hazard_without_kernel_replay",
+      "arms": {
+        "pre_theory_baseline": {
+          "ok": true,
+          "uncertified_ablation_only": false,
+          "extracted_ok": true,
+          "clean_axioms": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "fully_decoded": false,
+          "opaque_count": 1,
+          "semantic_hazards": [
+            "CLASSICAL_CHOICE_AXIOM"
+          ],
+          "statement_certified": false,
+          "derivation_certified": false,
+          "roundtrip_verified": false,
+          "roundtrip_status": null,
+          "highest_status": "PARTIAL_EXPOSITION",
+          "proof_bytes": 1418,
+          "derivation_steps": 2,
+          "compressed_steps": 1,
+          "peak_rss_bytes": 29720576,
+          "wall_seconds": 13.3346
+        },
+        "current_full": {
+          "ok": true,
+          "uncertified_ablation_only": false,
+          "extracted_ok": true,
+          "clean_axioms": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "fully_decoded": false,
+          "opaque_count": 1,
+          "semantic_hazards": [
+            "CLASSICAL_CHOICE_AXIOM"
+          ],
+          "statement_certified": false,
+          "derivation_certified": false,
+          "roundtrip_verified": false,
+          "roundtrip_status": null,
+          "highest_status": "PARTIAL_EXPOSITION",
+          "proof_bytes": 1411,
+          "derivation_steps": 2,
+          "compressed_steps": 1,
+          "peak_rss_bytes": 30638080,
+          "wall_seconds": 17.2161
+        },
+        "ablation_no_hazard_gate": {
+          "ok": true,
+          "uncertified_ablation_only": true,
+          "extracted_ok": true,
+          "clean_axioms": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "fully_decoded": false,
+          "opaque_count": 1,
+          "semantic_hazards": [
+            "CLASSICAL_CHOICE_AXIOM"
+          ],
+          "statement_certified": false,
+          "derivation_certified": false,
+          "roundtrip_verified": false,
+          "roundtrip_status": null,
+          "highest_status": "PARTIAL_EXPOSITION",
+          "proof_bytes": 1411,
+          "derivation_steps": 2,
+          "compressed_steps": 1,
+          "peak_rss_bytes": 30490624,
+          "wall_seconds": 17.1983
+        }
+      }
+    }
+  ],
+  "family_C_scaling": [
+    {
+      "id": "dag_scale_d04",
+      "depth": 4,
+      "arms": {
+        "pre_theory_baseline": {
+          "ok": true,
+          "has_kernel_certificate_dag": false,
+          "dag_nodes": 0,
+          "tree_expansion_size": 0,
+          "emitted_proof_bytes": 0,
+          "kernel_verified": false,
+          "reason": "no_kernel_certificate_or_dag_sharing_in_pretheory_baseline",
+          "peak_rss_bytes": 18972672,
+          "wall_seconds": 0.5097
+        },
+        "current_full": {
+          "ok": true,
+          "has_kernel_certificate_dag": true,
+          "dag_nodes": 18,
+          "tree_expansion_size": 78,
+          "emitted_proof_bytes": 908,
+          "kernel_verified": true,
+          "reason": "verified",
+          "peak_rss_bytes": 30261248,
+          "wall_seconds": 9.0832
+        },
+        "ablation_no_dag_sharing": {
+          "ok": true,
+          "has_kernel_certificate_dag": true,
+          "dag_nodes": 18,
+          "tree_expansion_size": 78,
+          "emitted_proof_bytes": 985,
+          "kernel_verified": true,
+          "reason": "verified",
+          "peak_rss_bytes": 30441472,
+          "wall_seconds": 11.5518
+        }
+      }
+    },
+    {
+      "id": "dag_scale_d08",
+      "depth": 8,
+      "arms": {
+        "pre_theory_baseline": {
+          "ok": true,
+          "has_kernel_certificate_dag": false,
+          "dag_nodes": 0,
+          "tree_expansion_size": 0,
+          "emitted_proof_bytes": 0,
+          "kernel_verified": false,
+          "reason": "no_kernel_certificate_or_dag_sharing_in_pretheory_baseline",
+          "peak_rss_bytes": 19038208,
+          "wall_seconds": 0.4948
+        },
+        "current_full": {
+          "ok": true,
+          "has_kernel_certificate_dag": true,
+          "dag_nodes": 22,
+          "tree_expansion_size": 130,
+          "emitted_proof_bytes": 1461,
+          "kernel_verified": true,
+          "reason": "verified",
+          "peak_rss_bytes": 30507008,
+          "wall_seconds": 14.9416
+        },
+        "ablation_no_dag_sharing": {
+          "ok": true,
+          "has_kernel_certificate_dag": true,
+          "dag_nodes": 22,
+          "tree_expansion_size": 130,
+          "emitted_proof_bytes": 1681,
+          "kernel_verified": true,
+          "reason": "verified",
+          "peak_rss_bytes": 30310400,
+          "wall_seconds": 15.1036
+        }
+      }
+    },
+    {
+      "id": "dag_scale_d12",
+      "depth": 12,
+      "arms": {
+        "pre_theory_baseline": {
+          "ok": true,
+          "has_kernel_certificate_dag": false,
+          "dag_nodes": 0,
+          "tree_expansion_size": 0,
+          "emitted_proof_bytes": 0,
+          "kernel_verified": false,
+          "reason": "no_kernel_certificate_or_dag_sharing_in_pretheory_baseline",
+          "peak_rss_bytes": 19021824,
+          "wall_seconds": 0.7114
+        },
+        "current_full": {
+          "ok": true,
+          "has_kernel_certificate_dag": true,
+          "dag_nodes": 26,
+          "tree_expansion_size": 182,
+          "emitted_proof_bytes": 2021,
+          "kernel_verified": true,
+          "reason": "verified",
+          "peak_rss_bytes": 30408704,
+          "wall_seconds": 13.9101
+        },
+        "ablation_no_dag_sharing": {
+          "ok": true,
+          "has_kernel_certificate_dag": true,
+          "dag_nodes": 26,
+          "tree_expansion_size": 182,
+          "emitted_proof_bytes": 2385,
+          "kernel_verified": true,
+          "reason": "verified",
+          "peak_rss_bytes": 30457856,
+          "wall_seconds": 11.5197
+        }
+      }
+    },
+    {
+      "id": "dag_scale_d16",
+      "depth": 16,
+      "arms": {
+        "pre_theory_baseline": {
+          "ok": true,
+          "has_kernel_certificate_dag": false,
+          "dag_nodes": 0,
+          "tree_expansion_size": 0,
+          "emitted_proof_bytes": 0,
+          "kernel_verified": false,
+          "reason": "no_kernel_certificate_or_dag_sharing_in_pretheory_baseline",
+          "peak_rss_bytes": 19136512,
+          "wall_seconds": 0.5652
+        },
+        "current_full": {
+          "ok": false,
+          "error": "exit_1",
+          "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 88, in <module>\n    rendered = kc._render_kernel_expr_dag(dag, [], [0], share_threshold=4, minimum_expansion=16)\n  File \"<REPO_ROOT>/src/morph/reverse/kernel_certificate.py\", line 360, in _render_kernel_expr_dag\n    raise ValueError(\"proof Expr DAG is truncated or malformed\")\nValueError: proof Expr DAG is truncated or malformed\n",
+          "wall_seconds": 7.9162
+        },
+        "ablation_no_dag_sharing": {
+          "ok": false,
+          "error": "exit_1",
+          "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 85, in <module>\n    rendered = kc._render_kernel_expr_dag(dag, [], [0], share_threshold=10**9, minimum_expansion=10**9)\n  File \"<REPO_ROOT>/src/morph/reverse/kernel_certificate.py\", line 360, in _render_kernel_expr_dag\n    raise ValueError(\"proof Expr DAG is truncated or malformed\")\nValueError: proof Expr DAG is truncated or malformed\n",
+          "wall_seconds": 8.6649
+        }
+      }
+    },
+    {
+      "id": "dag_scale_d20",
+      "depth": 20,
+      "arms": {
+        "pre_theory_baseline": {
+          "ok": true,
+          "has_kernel_certificate_dag": false,
+          "dag_nodes": 0,
+          "tree_expansion_size": 0,
+          "emitted_proof_bytes": 0,
+          "kernel_verified": false,
+          "reason": "no_kernel_certificate_or_dag_sharing_in_pretheory_baseline",
+          "peak_rss_bytes": 18972672,
+          "wall_seconds": 0.6128
+        },
+        "current_full": {
+          "ok": false,
+          "error": "exit_1",
+          "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 88, in <module>\n    rendered = kc._render_kernel_expr_dag(dag, [], [0], share_threshold=4, minimum_expansion=16)\n  File \"<REPO_ROOT>/src/morph/reverse/kernel_certificate.py\", line 360, in _render_kernel_expr_dag\n    raise ValueError(\"proof Expr DAG is truncated or malformed\")\nValueError: proof Expr DAG is truncated or malformed\n",
+          "wall_seconds": 8.9194
+        },
+        "ablation_no_dag_sharing": {
+          "ok": false,
+          "error": "exit_1",
+          "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 85, in <module>\n    rendered = kc._render_kernel_expr_dag(dag, [], [0], share_threshold=10**9, minimum_expansion=10**9)\n  File \"<REPO_ROOT>/src/morph/reverse/kernel_certificate.py\", line 360, in _render_kernel_expr_dag\n    raise ValueError(\"proof Expr DAG is truncated or malformed\")\nValueError: proof Expr DAG is truncated or malformed\n",
+          "wall_seconds": 8.8806
+        }
+      }
+    }
+  ]
+}

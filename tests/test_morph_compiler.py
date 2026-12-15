@@ -1,11 +1,11 @@
-"""Comprehensive executable test suite for MORPH Round 1.
+"""Comprehensive executable test suite for MORPH .
 
 Covers:
 - Python, TeX, and Controlled Mathematical Discourse frontends
 - Bidirectional type checking & division-obligation detection
 - Scoped dependency analysis & topological scheduling
 - Statement preservation checker (including mutation detection)
-- All 12 positive benchmarks (A–L) verified by the actual Lean 4 compiler
+- Positive compiler regression cases verified by Lean 4
 - All 7 negative tests (N1–N7) properly rejected / reported as OPEN or TESTED
 - Multi-frontend independence (Python + Discourse + TeX -> identical statement hash & PROVED)
 - Bounded local repair of a single failing IR node
@@ -20,7 +20,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from benchmarks.suite import NEGATIVE_TESTS, POSITIVE_BENCHMARKS
+from tests.regression_suites.suite import NEGATIVE_TESTS, POSITIVE_REGRESSION_CASES
 from src.morph.diagnostics import ProofStatus
 from src.morph.pipeline import MorphCompiler
 from src.morph.protocol import process_submission
@@ -28,15 +28,15 @@ from src.morph.protocol import process_submission
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
-class TestMorphBenchmarksAndCore(unittest.TestCase):
+class TestMorphRegressionAndCore(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         cls.compiler = MorphCompiler(REPO_ROOT)
 
-    def test_all_positive_benchmarks_A_through_L(self) -> None:
-        """Every benchmark A–L must compile, preserve its TeX statement, pass axiom audit, and reach PROVED."""
-        for case in POSITIVE_BENCHMARKS:
-            with self.subTest(benchmark=f"{case.id}: {case.category}"):
+    def test_positive_regression_cases_compile(self) -> None:
+        """Each case must preserve its statement and reach the checked proof status."""
+        for case in POSITIVE_REGRESSION_CASES:
+            with self.subTest(case=f"{case.id}: {case.category}"):
                 res = self.compiler.compile_and_verify(
                     proof_source=case.python_proof,
                     proof_frontend="python",
@@ -62,10 +62,10 @@ class TestMorphBenchmarksAndCore(unittest.TestCase):
 
     def test_multi_frontend_independence_discourse_and_python(self) -> None:
         """Equivalent Python and Controlled Mathematical Discourse proofs yield identical normalized statements and PROVED Lean output."""
-        for case in POSITIVE_BENCHMARKS:
+        for case in POSITIVE_REGRESSION_CASES:
             if case.discourse_proof is None:
                 continue
-            with self.subTest(benchmark=case.id):
+            with self.subTest(case=case.id):
                 py_res = self.compiler.compile_and_verify(
                     proof_source=case.python_proof,
                     proof_frontend="python",
@@ -201,9 +201,9 @@ def local_repair_demo(a: Int, b: Int) -> Prop:
 
     def test_local_llm_json_protocol(self) -> None:
         req = {
-            "proof_source": POSITIVE_BENCHMARKS[1].python_proof,
+            "proof_source": POSITIVE_REGRESSION_CASES[1].python_proof,
             "proof_frontend": "python",
-            "statement_source": POSITIVE_BENCHMARKS[1].tex_statement,
+            "statement_source": POSITIVE_REGRESSION_CASES[1].tex_statement,
             "statement_frontend": "tex",
             "verify": True,
         }
@@ -233,8 +233,8 @@ def local_repair_demo(a: Int, b: Int) -> Prop:
             lean_out = td_path / "out.lean"
             diag_json = td_path / "diag.json"
 
-            stmt.write_text(POSITIVE_BENCHMARKS[1].tex_statement, encoding="utf-8")
-            proof.write_text(POSITIVE_BENCHMARKS[1].python_proof, encoding="utf-8")
+            stmt.write_text(POSITIVE_REGRESSION_CASES[1].tex_statement, encoding="utf-8")
+            proof.write_text(POSITIVE_REGRESSION_CASES[1].python_proof, encoding="utf-8")
 
             p1 = subprocess.run(
                 [str(REPO_ROOT / "morph"), "parse", str(stmt)],

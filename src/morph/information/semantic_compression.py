@@ -6,10 +6,9 @@ Implements two complementary, soundness-preserving compression mechanisms:
    eliminates redundant derivations, and rewires downstream `deps` to the canonical earlier
    proof value — backed by `Morph.Complexity.dag_sharing_sound` in `MorphRepComplexity.lean`.
    Never hoists or merges across lexical branch boundaries (`CaseSplitNode`, `InductionNode`).
-2. **Compact Canonical MORPH Prompt Specification (`COMPACT_MORPH_SPEC`)**:
-   Directly addresses Round 3's measured input-token overhead (~700 tokens/prompt in Arm B)
-   by compressing the grammar prompt to ~210 tokens while retaining 100% of the formal
-   syntax required for zero-distortion Python/Discourse proof emission.
+2. **Compact Canonical MORPH Grammar Specification (`COMPACT_MORPH_SPEC`)**:
+   Provides a concise grammar description for Python and controlled-discourse
+   proof emission while retaining the required supported syntax.
 """
 
 from __future__ import annotations
@@ -201,7 +200,7 @@ def compress_proof_dag(ir: ProofIR) -> DAGCompressionStats:
 
 
 # ---------------------------------------------------------------------------
-# Compact Canonical MORPH Grammar Specification (Round 4 MDL Compression)
+# Compact Canonical MORPH Grammar Specification ( MDL Compression)
 # ---------------------------------------------------------------------------
 
 COMPACT_MORPH_SPEC = """MORPH Python Proof Spec (compact):

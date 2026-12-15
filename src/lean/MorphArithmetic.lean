@@ -3,8 +3,7 @@ import MorphRuntime
 /-!
 # MORPH Arithmetic Certificate Metatheory (`MorphArithmetic`)
 
-Round 8 metatheory for the M1 arithmetic certificate-reconstruction
-milestone (OB-R6-01 closure).
+Metatheory for arithmetic certificate reconstruction.
 
 The reverse compiler emits two statement-driven arithmetic certificate
 families, each with an explicit mathematical derivation rather than an

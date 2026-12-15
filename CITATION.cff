@@ -14,8 +14,8 @@ url: "https://github.com/nllerpark/MORPH"
 authors:
   - family-names: "Junhu"
     given-names: "Park"
-version: "0.7.0"
-date-released: "2026-12-09"
+version: "0.8.0"
+date-released: "2026-12-15"
 abstract: >-
   MORPH is a mathematically grounded, model-independent bidirectional infrastructure
   for compiling human mathematical representations (Python, TeX, and controlled

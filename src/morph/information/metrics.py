@@ -249,7 +249,7 @@ def compute_proof_complexity(
     source_text: str = "",
     lean_text: str = "",
 ) -> ProofComplexityProfile:
-    """Compute complete Round 4 vector proof complexity & PRISM realization metrics."""
+    """Compute complete  vector proof complexity & PRISM realization metrics."""
     ir_text = print_ir(ir)
     total_nodes, have_cnt, unique_have = _count_nodes_and_unique(ir.nodes)
     peak_live, avg_live = compute_peak_live_context(ir.nodes)

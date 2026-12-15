@@ -36,9 +36,11 @@ from ..pipeline import MorphCompiler
 from ..semantics.tree_transducer import prop_to_debruijn, transduce_db_prop
 from .expression_decoder import DecodedStatement, decode_lean_declaration
 from .lean_environment import (
+    AmbiguousDeclarationError,
     ExtractedDeclaration,
     discover_declarations_in_lean_source,
     extract_declarations,
+    resolve_theorem_names,
 )
 from .proof_term_decoder import ScopedDerivation, decompile_proof_term
 from .status import ReconstructionKind, ReverseStatus, ReverseTrustLedger
@@ -46,7 +48,7 @@ from .status import ReconstructionKind, ReverseStatus, ReverseTrustLedger
 
 @dataclass
 class ReverseCompilationResult:
-    """Complete deterministic output of MORPH Round 5 reverse compilation for one declaration."""
+    """Complete deterministic output of MORPH  reverse compilation for one declaration."""
 
     extracted: ExtractedDeclaration
     decoded: DecodedStatement
@@ -63,6 +65,8 @@ class ReverseCompilationResult:
     montague_digest: str
     level: str
     roundtrip_status: str | None = None
+    kernel_certificate_receipts: list[dict[str, Any]] = field(default_factory=list)
+    serialized_wire_certificate: dict[str, Any] | None = None
     elapsed_s: float = 0.0
 
     def to_dict(self) -> dict[str, Any]:
@@ -74,6 +78,8 @@ class ReverseCompilationResult:
             "debruijn_hash": self.debruijn_hash,
             "montague_digest": self.montague_digest,
             "roundtrip_status": self.roundtrip_status,
+            "kernel_certificate_receipts": list(self.kernel_certificate_receipts),
+            "serialized_wire_certificate": self.serialized_wire_certificate,
             "elapsed_s": round(self.elapsed_s, 3),
             "extracted": self.extracted.to_dict(),
             "decoded": self.decoded.to_dict(),
@@ -98,6 +104,21 @@ def _compute_decoded_debruijn_hash(decoded: DecodedStatement) -> str:
     return hashlib.sha256(json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()[:24]
 
 
+def _has_certification_fragment_hazard(decoded: DecodedStatement) -> bool:
+    return any(
+        hazard in decoded.semantic_hazards
+        for hazard in (
+            "NAT_CARD_OUTSIDE_CERT_FRAGMENT",
+            "FINTYPE_CARD_OUTSIDE_CERT_FRAGMENT",
+            "TENSOR_PRODUCT_TMUL_OUTSIDE_CERT_FRAGMENT",
+            "LINEAR_MAP_RTENSOR_OUTSIDE_CERT_FRAGMENT",
+            "TYPED_MAP_APPLICATION_OUTSIDE_CERT_FRAGMENT",
+            "IDEAL_SPAN_OUTSIDE_CERT_FRAGMENT",
+            "UNINTERPRETED_LEAN_EXPR_OUTSIDE_SEMANTIC_MODEL",
+        )
+    )
+
+
 class MorphReverseCompiler:
     """Deterministic, LLM-independent reverse proof compiler built on shared MORPH semantics."""
 
@@ -109,12 +130,14 @@ class MorphReverseCompiler:
         enable_compression: bool = True,
         enable_discourse_drs: bool = True,
         enable_prism_audit: bool = True,
+        enable_serialized_wire_cert: bool = True,
     ) -> None:
         self.repo_root = (repo_root or Path.cwd()).resolve()
         self.profile = profile
         self.enable_compression = enable_compression
         self.enable_discourse_drs = enable_discourse_drs
         self.enable_prism_audit = enable_prism_audit
+        self.enable_serialized_wire_cert = enable_serialized_wire_cert
 
     def decompile_extracted(
         self,
@@ -122,6 +145,8 @@ class MorphReverseCompiler:
         *,
         level: str = "exposition",
         roundtrip: bool = False,
+        kernel_workspace: Path | None = None,
+        kernel_bundle: list[ExtractedDeclaration] | None = None,
     ) -> ReverseCompilationResult:
         """Decompile an already-extracted `ExtractedDeclaration` deterministically."""
         t0 = time.perf_counter()
@@ -142,7 +167,7 @@ class MorphReverseCompiler:
         montague_dig = ""
         if decoded.conclusion is not None:
             _, montague_dig = semantic_normal_form(decoded.conclusion)
-            if decoded.fully_decoded:
+            if decoded.fully_decoded and not _has_certification_fragment_hazard(decoded):
                 trust.statement_semantically_certified = True
 
         # 3. Curry–Howard Proof-Term & Tactic Certificate Decompilation
@@ -152,6 +177,7 @@ class MorphReverseCompiler:
             if (
                 trust.clean_axioms
                 and decoded.fully_decoded
+                and not _has_certification_fragment_hazard(decoded)
                 and derivation.primary_kind in (
                     ReconstructionKind.EXACT_TRACE_RECONSTRUCTION,
                     ReconstructionKind.CERTIFIED_ALTERNATIVE_DERIVATION,
@@ -171,7 +197,7 @@ class MorphReverseCompiler:
         discourse = generate_discourse_from_derivation(decoded, active_deriv)
         if discourse.controlled_discourse:
             trust.controlled_discourse_generated = True
-        # Round 6 (OB-R5-02/OB-R5-04 integrity): an incomplete justification never
+        # an incomplete justification never
         # collapses into a silent success — the gap is recorded as an explicit
         # unresolved obligation in the trust ledger.
         if not discourse.justification_complete:
@@ -179,7 +205,7 @@ class MorphReverseCompiler:
             trust.unresolved_obligations.extend(f"DERIVATION_NOTE: {n}" for n in discourse.discourse_notes)
 
         # 6. Independent Forward Re-Parse Verification of Generated Controlled Discourse!
-        #    (Non-circular: parses generated controlled discourse with Round 4 Lambek+DRT parser
+        #    (Non-circular: parses generated controlled discourse with  Lambek+DRT parser
         #     and compares alpha-invariant De Bruijn statement hash against decoded Lean statement!)
         if decoded.fully_decoded and decoded.conclusion is not None and not decoded.type_params:
             re_parsed = parse_rich_discourse(discourse.controlled_discourse)
@@ -197,7 +223,33 @@ class MorphReverseCompiler:
 
         # 7. Optional True Round-Trip Verification through Forward MORPH + Lean 4 Kernel!
         rt_status: str | None = None
-        if roundtrip and trust.controlled_discourse_generated and decoded.fully_decoded and not decoded.type_params:
+        certificate_receipts: list[dict[str, Any]] = []
+        if roundtrip and kernel_workspace is not None:
+            from .kernel_certificate import reconstruct_and_kernel_check, validate_kernel_receipt
+
+            certificate = reconstruct_and_kernel_check(
+                kernel_workspace,
+                extracted,
+                bundle=kernel_bundle,
+            )
+            rt_status = "KERNEL_RECONSTRUCTION_FAILED"
+            if certificate.succeeded:
+                valid_receipts = [r for r in certificate.receipts if validate_kernel_receipt(r)]
+                certificate_receipts = [r.to_dict() for r in valid_receipts]
+                target_receipt = next(
+                    (r for r in valid_receipts if r.declaration == extracted.name), None
+                )
+                if target_receipt is not None:
+                    rt_status = "KERNEL_RECONSTRUCTION_VERIFIED"
+                    trust.statement_semantically_certified = True
+                    trust.derivation_certified = True
+                    trust.round_trip_verified = True
+                    trust.exposition_semantically_certified = True
+            if not certificate.succeeded:
+                trust.unresolved_obligations.append(
+                    "KERNEL_CERTIFICATE_REJECTED: " + "; ".join(certificate.errors)
+                )
+        elif roundtrip and trust.controlled_discourse_generated and decoded.fully_decoded and not decoded.type_params:
             fwd = MorphCompiler(self.repo_root, profile=self.profile)
             fwd_res = fwd.compile_and_verify(
                 proof_source=discourse.controlled_discourse,
@@ -208,6 +260,34 @@ class MorphReverseCompiler:
             if fwd_res.status == ProofStatus.PROVED and fwd_res.trust_stages.semantically_certified:
                 trust.round_trip_verified = True
                 trust.exposition_semantically_certified = True
+
+        # 7b. Production Serialized Wire Certification (`MorphSerializedWire.lean`)
+        #     For declarations whose extracted value expression lies in the closed
+        #     Nat/Fin/Pi fragment, independently check canonical wire JSON via
+        #     `MorphSerializedWire.certifyClosedWireWithBinding` (backed by
+        #     `certificate_source_semantics`). Outside that fragment, record
+        #     `applicable=False` honestly without claiming wire certification.
+        wire_cert_dict: dict[str, Any] | None = None
+        if self.enable_serialized_wire_cert and extracted.value_expr is not None:
+            from .dependent_nat_bridge import (
+                certify_serialized_wire_in_lean,
+                extract_closed_syntax_node,
+            )
+
+            syntax_node = extract_closed_syntax_node(extracted.value_expr)
+            if syntax_node is not None:
+                wire_receipt = certify_serialized_wire_in_lean(syntax_node, self.repo_root)
+                wire_cert_dict = wire_receipt.to_dict()
+                if wire_receipt.applicable and not wire_receipt.accepted:
+                    trust.unresolved_obligations.append(
+                        f"SERIALIZED_WIRE_CERTIFICATE_REJECTED: {wire_receipt.reason}"
+                    )
+            else:
+                wire_cert_dict = {
+                    "applicable": False,
+                    "accepted": False,
+                    "reason": "value_expr_outside_reifiable_syntax",
+                }
 
         # 8. Build Sync Provenance Manifest & Render TeX + Markdown
         manifest = build_sync_manifest(
@@ -225,6 +305,10 @@ class MorphReverseCompiler:
             source_file=extracted.source_file,
             module_imports=extracted.module_imports,
         )
+        if certificate_receipts:
+            manifest["kernel_certificate_receipts"] = certificate_receipts
+        if wire_cert_dict is not None:
+            manifest["serialized_wire_certificate"] = wire_cert_dict
 
         tex_out = emit_exposition_tex(
             extracted, decoded, active_deriv, discourse, trust, level=level, sync_manifest=manifest
@@ -252,6 +336,8 @@ class MorphReverseCompiler:
             montague_digest=montague_dig,
             level=level,
             roundtrip_status=rt_status,
+            kernel_certificate_receipts=certificate_receipts,
+            serialized_wire_certificate=wire_cert_dict,
             elapsed_s=time.perf_counter() - t0,
         )
 
@@ -266,7 +352,8 @@ class MorphReverseCompiler:
     ) -> list[ReverseCompilationResult]:
         """Extract & deterministically decompile one or more declarations from a `.lean` file."""
         src = lean_file.read_text(encoding="utf-8")
-        names = theorem_names or discover_declarations_in_lean_source(src)
+        available = discover_declarations_in_lean_source(src)
+        names = resolve_theorem_names(theorem_names, available) if theorem_names else available
         extracted_list = extract_declarations(
             names,
             self.repo_root,

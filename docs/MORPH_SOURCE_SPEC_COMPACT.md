@@ -1,19 +1,33 @@
-# MORPH Compact Canonical Source Specification (Round 4 MDL-Compressed)
+# MORPH source and compiler overview
 
-Compresses the prompt-level grammar description by >68% relative to `MORPH_SOURCE_SPEC.md`
-while preserving zero-distortion coverage of every MORPH Python proof construct.
+MORPH translates a documented subset of mathematical Python, controlled
+mathematical discourse, and TeX into a shared typed representation and Lean 4.
+The reverse path reads elaborated Lean declarations and emits structured
+mathematical exposition when the source expression remains representable.
 
-```text
-MORPH Python Proof Spec (compact):
-Output ONLY one ```python ... ``` block containing `def name(params) -> Prop:`.
-Types: Nat, Int, Rat, Real, Complex, Bool, Prop, Set[T], Mat2[T].
-Ops: +,-,*,/,**, Rat(p,q), ==,!=,<,<=,>,>=, and,or,not, implies(P,Q), iff(P,Q), forall(x,T,P), exists(y,T,P), fin_sum(n, lambda i: e).
-Proof API:
-- `h = assume(P)` (ONLY hypotheses stated in the theorem)
-- `h1 = have(P)` or `h1 = have(P, using=[h])` or `h1 = have(exists(y,Int,Q), witness=w)`
-- `h1 = certify(P)` (concrete ground arithmetic, no vars)
-- `with case_split(C, proves=G):` / `with case_pos() as hp:` / `with case_neg() as hn:`
-- `with induction(n):` / `with base_case():` / `with inductive_step() as (k, ih):`
-- `return h_final` (or `return <conclusion_prop>`)
-Rules: No imports, no floats, no loops, no extra assumptions/params, no sorry.
-```
+## Main components
+
+- `src/morph/frontends/`: parsers for Python, discourse, and TeX.
+- `src/morph/ast_nodes.py`, `types.py`, and `ir.py`: shared syntax and typed IR.
+- `src/morph/passes/`: validation, lowering, dependency analysis, and
+  transformations.
+- `src/morph/backend/lean_emitter.py`: Lean source generation.
+- `src/morph/reverse/`: Lean environment extraction, expression decoding,
+  proof reconstruction, and certificate validation.
+- `src/lean/`: formal models and checked metatheory.
+
+## Compilation stages
+
+Parsing, type checking, semantic validation, statement preservation, Lean
+elaboration, kernel verification, and dependency/axiom auditing are distinct
+stages. A caller must inspect the stage-specific status; no earlier stage stands
+in for a later one. The supported fragments and their proof boundary are
+specified in [SUPPORTED_FRAGMENT.md](SUPPORTED_FRAGMENT.md).
+
+## Fail-closed behavior
+
+Unknown syntax is preserved as opaque only where the reverse representation can
+retain it exactly; otherwise decoding fails. A semantic hazard blocks
+certification. Instance arguments, binder identities, universes, and dependent
+indices are retained when the decoder has evidence for them. Pretty-printed
+names alone are not identity evidence.

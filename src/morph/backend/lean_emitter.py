@@ -22,10 +22,19 @@ from ..ast_nodes import (
     Compare,
     Expr,
     FinSumExpr,
+    FintypeCardExpr,
+    IdealSpanExpr,
+    TensorProductTmulExpr,
+    NatCardExpr,
     InSet,
     IntLit,
     LambdaExpr,
+    LeanExprSyntax,
+    LeanExprSyntaxNode,
     LogicOp,
+    LeanPropSyntax,
+    LinearMapRTensorExpr,
+    TypedMapApplicationExpr,
     NotProp,
     PredicateProp,
     PropExpr,
@@ -50,11 +59,17 @@ from ..ir import (
     IRNode,
     LetVarNode,
     ProofIR,
+    TypedBinder,
 )
 from ..passes.theorem_registry import TheoremRegistry
 from ..types import (
     COMPLEX,
     ENNREAL,
+    FinIndexType,
+    FinsuppType,
+    ModuleFinrank,
+    LeanTypeExpr,
+    UniverseType,
     INT,
     NAT,
     RAT,
@@ -82,6 +97,7 @@ class EmittedLean:
     profile: str
     fingerprint: str
     imports: tuple[str, ...] = ()
+    statement_type: str = ""
 
 
 def _collect_space_types(ty: MathType, out: dict[str, SpaceType]) -> None:
@@ -120,6 +136,25 @@ def _walk_expr_tags(e: Expr, tags: set[str]) -> None:
         _walk_expr_tags(e.lower, tags)
         _walk_expr_tags(e.upper, tags)
         _walk_expr_tags(e.body, tags)
+    elif isinstance(e, NatCardExpr):
+        tags.add("nat_card")
+        if isinstance(e.arg_type, FinsuppType):
+            tags.add("finsupp")
+            if isinstance(e.arg_type.index_type, FinIndexType) and isinstance(
+                e.arg_type.index_type.bound, ModuleFinrank
+            ):
+                tags.add("module_finrank")
+    elif isinstance(e, FintypeCardExpr):
+        tags.add("fintype_card")
+    elif isinstance(e, TensorProductTmulExpr):
+        tags.add("tensor_product_tmul")
+    elif isinstance(e, LinearMapRTensorExpr):
+        tags.add("linear_map_rtensor")
+    elif isinstance(e, TypedMapApplicationExpr):
+        tags.add("typed_map_application")
+        tags.add(f"map_kind:{e.map_kind}")
+    elif isinstance(e, IdealSpanExpr):
+        tags.add("ideal_span")
 
 
 def _walk_prop_tags(p: PropExpr, tags: set[str]) -> None:
@@ -239,6 +274,14 @@ def select_mathlib_imports(ir: ProofIR) -> list[str]:
         imports.append("Mathlib.Analysis.Normed.Operator.Basic")
     if "group" in tags:
         imports.append("Mathlib.Algebra.Group.Hom.Defs")
+    if "nat_card" in tags:
+        imports.append("Mathlib.SetTheory.Cardinal.Finite")
+    if "finsupp" in tags:
+        imports.append("Mathlib.Data.Finsupp.Basic")
+    if "module_finrank" in tags:
+        imports.append("Mathlib.LinearAlgebra.Dimension.Finrank")
+    if "linear_map_rtensor" in tags:
+        imports.append("Mathlib.LinearAlgebra.TensorProduct.Map")
     if "zmod" in tags:
         imports.append("Mathlib.Data.ZMod.Basic")
     if "pred:congr_mod" in tags:
@@ -270,6 +313,8 @@ class _LeanEmitter:
         cert_bundle=None,
         matrix_bundle=None,
         oracle_statement: str | None = None,
+        verified_proof_term: str | None = None,
+        statement_alias_name: str | None = None,
     ) -> None:
         self.ir = ir
         self.registry = registry
@@ -280,9 +325,21 @@ class _LeanEmitter:
         self.cert_bundle = cert_bundle
         self.matrix_bundle = matrix_bundle
         self.oracle_statement = oracle_statement
+        self.verified_proof_term = verified_proof_term
+        self.statement_alias_name = statement_alias_name
         self.lines: list[str] = []
         self.source_map = SourceMap()
         self.var_types: dict[str, MathType] = {b.name: b.ty for b in ir.binders}
+        self._local_id_names = (
+            set(ir.telescope_order)
+            | {binder.name for binder in ir.binders}
+            | {assumption.name for assumption in ir.assumptions}
+            | {
+                constraint.binder_name
+                for constraint in ir.typeclass_constraints
+                if constraint.binder_name is not None
+            }
+        )
         self.selected_imports: list[str] = []
 
     def _emit(
@@ -402,7 +459,122 @@ class _LeanEmitter:
             if self._expr_uses_int(e.body, inner_env):
                 return f"(Morph.finSumInt {upper} (fun {e.var} => {body}))"
             return f"(Morph.finSumNat {upper} (fun {e.var} => {body}))"
+        if isinstance(e, NatCardExpr):
+            return f"(Nat.card ({self._render_type(e.arg_type)}))"
+        if isinstance(e, FintypeCardExpr):
+            if e.instance_binder is not None:
+                return f"(@Fintype.card {self._render_type(e.arg_type)} {e.instance_binder})"
+            return f"(Fintype.card ({self._render_type(e.arg_type)}))"
+        if isinstance(e, TensorProductTmulExpr):
+            args = (
+                e.scalar_type,
+                e.scalar_ring_evidence,
+                e.left_type,
+                e.right_type,
+                e.left_add_monoid_evidence,
+                e.right_add_monoid_evidence,
+                e.left_module_evidence,
+                e.right_module_evidence,
+                e.left_value,
+                e.right_value,
+            )
+            return "(@_root_.TensorProduct.tmul " + " ".join(args) + ")"
+        if isinstance(e, LinearMapRTensorExpr):
+            scope_names = self._local_id_names | set(env)
+            bound_names = frozenset(env)
+            missing = set(e.local_dependencies) - scope_names
+            if missing:
+                raise ValueError("rTensor references unknown local identities: " + ", ".join(sorted(missing)))
+            head = "@_root_.LinearMap.rTensor"
+            if e.universe_levels:
+                head += ".{" + ", ".join(e.universe_levels) + "}"
+            args = (
+                e.scalar_type, e.scalar_semiring_evidence, e.factor_type,
+                e.source_type, e.target_type, e.factor_add_comm_monoid_evidence,
+                e.source_add_comm_monoid_evidence, e.target_add_comm_monoid_evidence,
+                e.factor_module_evidence, e.source_module_evidence,
+                e.target_module_evidence, e.linear_map,
+            )
+            rendered = [self._render_lean_expr_syntax(arg, bound_names) for arg in args]
+            if e.application_argument is not None:
+                rendered.append(self._render_lean_expr_syntax(e.application_argument, bound_names))
+            return "(" + head + " " + " ".join(rendered) + ")"
+        if isinstance(e, TypedMapApplicationExpr):
+            if e.map_kind not in {
+                "DFunLike", "LinearMap", "MonoidHom", "RingHom", "RingEquiv",
+                "LinearEquiv", "AlgHom", "Equiv",
+            }:
+                raise ValueError(f"unsupported typed map kind: {e.map_kind}")
+            scope_names = self._local_id_names | set(env)
+            bound_names = frozenset(env)
+            missing = set(e.local_dependencies) - scope_names
+            if missing:
+                raise ValueError("typed map application references unknown local identities: " + ", ".join(sorted(missing)))
+            fn = self._render_lean_expr_syntax(e.function, bound_names)
+            arg = self._render_lean_expr_syntax(e.argument, bound_names)
+            return f"(({fn}) ({arg}))"
+        if isinstance(e, IdealSpanExpr):
+            scope_names = self._local_id_names | set(env)
+            bound_names = frozenset(env)
+            missing = set(e.local_dependencies) - scope_names
+            if missing:
+                raise ValueError("Ideal.span references unknown local identities: " + ", ".join(sorted(missing)))
+            args = (e.ring_type, e.semiring_evidence, e.generators)
+            rendered = [self._render_lean_expr_syntax(arg, bound_names) for arg in args]
+            return "(@_root_.Ideal.span " + " ".join(rendered) + ")"
+        if isinstance(e, LeanExprSyntax):
+            scope_names = self._local_id_names | set(env)
+            bound_names = frozenset(env)
+            missing = set(e.local_dependencies) - scope_names
+            if missing:
+                raise ValueError("reified Lean expression references unknown local identities: " + ", ".join(sorted(missing)))
+            return self._render_lean_expr_syntax(e.node, bound_names)
         raise ValueError(f"Cannot render expression {e!r}")
+
+    def _render_lean_expr_syntax(
+        self, node: LeanExprSyntaxNode, bound_names: frozenset[str] = frozenset()
+    ) -> str:
+        if node.kind == "const":
+            suffix = ".{" + ", ".join(node.levels) + "}" if node.levels else ""
+            return f"_root_.{node.name}{suffix}"
+        if node.kind == "local":
+            if node.local_id not in bound_names and node.local_id not in self._local_id_names:
+                raise ValueError(f"reified Lean expression references unknown local identity `{node.local_id}`")
+            return node.local_id
+        if node.kind == "nat":
+            return str(node.value)
+        if node.kind == "sort":
+            return f"(Sort ({node.levels[0]}))"
+        if node.kind == "app":
+            if not node.children:
+                raise ValueError("reified Lean application is missing its function")
+            fn_node = node.children[0]
+            fn = self._render_lean_expr_syntax(fn_node, bound_names)
+            if fn_node.kind == "const":
+                fn = "@" + fn
+            args = [self._render_lean_expr_syntax(arg, bound_names) for arg in node.children[1:]]
+            suffix = " " + " ".join(args) if args else ""
+            return f"({fn}{suffix})"
+        if node.kind == "proj":
+            value = self._render_lean_expr_syntax(node.children[0], bound_names)
+            return f"(_root_.{node.name}.proj_{node.value} {value})"
+        if node.kind in ("lam", "forall"):
+            domain = self._render_lean_expr_syntax(node.children[0], bound_names)
+            body = self._render_lean_expr_syntax(node.children[1], bound_names | {node.name})
+            binder = f"{{{node.name} : {domain}}}" if node.binder_info == "implicit" else (
+                f"⦃{node.name} : {domain}⦄" if node.binder_info == "strictImplicit" else (
+                    f"[{node.name} : {domain}]" if node.binder_info == "instImplicit" else f"({node.name} : {domain})"
+                )
+            )
+            if node.kind == "lam":
+                return f"(fun {binder} => {body})"
+            return f"(∀ {binder}, {body})"
+        if node.kind == "let":
+            ty = self._render_lean_expr_syntax(node.children[0], bound_names)
+            value = self._render_lean_expr_syntax(node.children[1], bound_names)
+            body = self._render_lean_expr_syntax(node.children[2], bound_names | {node.name})
+            return f"(let {node.name} : {ty} := {value}; {body})"
+        raise ValueError(f"unsupported reified Lean syntax node `{node.kind}`")
 
     def _expr_uses_int(self, e: Expr, env: dict[str, MathType]) -> bool:
         if isinstance(e, IntLit):
@@ -416,6 +588,12 @@ class _LeanEmitter:
         return False
 
     def _render_prop(self, p: PropExpr, env: dict[str, MathType]) -> str:
+        if isinstance(p, LeanPropSyntax):
+            bound_names = frozenset(env)
+            missing = set(p.local_dependencies) - self._local_id_names - set(env)
+            if missing:
+                raise ValueError("reified Lean proposition references unknown local identities: " + ", ".join(sorted(missing)))
+            return self._render_lean_expr_syntax(p.node, bound_names)
         if isinstance(p, PropLit):
             return "True" if p.value else "False"
         if isinstance(p, PropVar):
@@ -540,7 +718,7 @@ class _LeanEmitter:
             return [node.rule] if self.is_mathlib else ["grind"]
         if node.rule == "field_simp":
             # `<;>` (not `;`): `field_simp` may already close the goal, in which case
-            # `; ring` fails with "No goals to be solved" (Round 6 OB-R5-02 fix).
+            # `; ring` fails with "No goals to be solved" (  fix).
             return ["field_simp <;> ring"] if self.is_mathlib else ["grind"]
         if node.rule == "positivity":
             if self.is_mathlib:
@@ -718,7 +896,7 @@ class _LeanEmitter:
         if gc == "poly_eq":
             return ["ring"]
         if gc == "field_div":
-            # `<;>` tolerates `field_simp` already closing the goal (Round 6 fix).
+            # `<;>` tolerates `field_simp` already closing the goal ( fix).
             return ["field_simp <;> ring"]
         if gc == "ordered_ring_ineq":
             return ["nlinarith"]
@@ -973,8 +1151,181 @@ class _LeanEmitter:
                 params.append(f"{{{n} : Type}} [MeasurableSpace {n}]")
         return params
 
+    def _typeclass_binders(self) -> list[str]:
+        """Emit named telescope evidence retained by the reverse decoder."""
+        params: list[str] = []
+        for constraint in self.ir.typeclass_constraints:
+            if constraint.binder_name is None:
+                continue
+            name = constraint.class_name.split(".")[-1]
+            rendered_args = [
+                f"({arg})" if " " in arg and not (arg.startswith("(") and arg.endswith(")")) else arg
+                for arg in constraint.args
+            ]
+            class_type = name if not rendered_args else f"{name} {' '.join(rendered_args)}"
+            params.append(f"[{constraint.binder_name} : {class_type}]")
+        return params
+
+    def _render_typeclass_constraint(self, constraint) -> str:
+        # Reverse-decoded instance constraints carry the fully reified Lean
+        # domain. Keep that term intact: reducing a class application to its
+        # short head/argument list loses projections and dictionary identity
+        # (notably for dependent Module.Finite/Algebra/IsLocalRing binders).
+        if constraint.exact_type is not None:
+            return f"[{constraint.binder_name} : {constraint.exact_type}]"
+        name = (
+            "Module.Finite"
+            if constraint.class_name.endswith(".Module.Finite") or constraint.class_name == "Module.Finite"
+            else constraint.class_name.split(".")[-1]
+        )
+        rendered_args = [
+            f"({arg})" if " " in arg and not (arg.startswith("(") and arg.endswith(")")) else arg
+            for arg in constraint.args
+        ]
+        class_type = name if not rendered_args else f"{name} {' '.join(rendered_args)}"
+        return f"[{constraint.binder_name} : {class_type}]"
+
+    def _render_binder_info(self, name: str, ty: MathType, binder_info: str) -> str:
+        rendered = self._render_type(ty)
+        if binder_info == "implicit":
+            return f"{{{name} : {rendered}}}"
+        if binder_info == "strictImplicit":
+            return f"⦃{name} : {rendered}⦄"
+        return f"({name} : {rendered})"
+
+    def _ordered_mathlib_binders(self) -> list[str]:
+        """Place type/term parameters before exactly the named instances they depend on."""
+        if self.ir.telescope_order:
+            if len(set(self.ir.telescope_order)) != len(self.ir.telescope_order):
+                raise ValueError("Mathlib telescope contains a duplicate local binder identity")
+            binders = {binder.name: binder for binder in self.ir.binders}
+            assumptions = {assumption.name: assumption for assumption in self.ir.assumptions}
+            if len(binders) != len(self.ir.binders) or len(assumptions) != len(self.ir.assumptions):
+                raise ValueError("Mathlib telescope contains a duplicate local declaration identity")
+            named_constraints = [
+                constraint for constraint in self.ir.typeclass_constraints
+                if constraint.binder_name is not None
+            ]
+            if len(named_constraints) != len(self.ir.typeclass_constraints):
+                raise ValueError("ordered Mathlib telescope contains an instance without a dictionary identity")
+            constraint_names = [constraint.binder_name for constraint in named_constraints]
+            if len(set(constraint_names)) != len(constraint_names):
+                raise ValueError("Mathlib telescope contains a duplicate dictionary identity")
+            constraints = {
+                constraint.binder_name: constraint
+                for constraint in named_constraints
+            }
+            local_names = [*binders, *assumptions, *constraints]
+            if len(set(local_names)) != len(local_names):
+                raise ValueError("Mathlib telescope contains a duplicate local identity")
+            missing_locals = set(local_names) - set(self.ir.telescope_order)
+            if missing_locals:
+                raise ValueError(
+                    "Mathlib telescope omits local declarations: "
+                    + ", ".join(sorted(missing_locals))
+                )
+            positions = {name: index for index, name in enumerate(self.ir.telescope_order)}
+            for name in self.ir.telescope_order:
+                categories = int(name in binders) + int(name in assumptions) + int(name in constraints)
+                if categories != 1:
+                    raise ValueError(f"telescope identity `{name}` is missing or collides across local declarations")
+            for constraint in named_constraints:
+                binder_name = constraint.binder_name
+                assert binder_name is not None
+                if binder_name not in positions:
+                    raise ValueError(f"typeclass dictionary `{binder_name}` is absent from telescope")
+                position = positions[binder_name]
+                for dependency in constraint.local_dependencies:
+                    if dependency not in positions or positions[dependency] >= position:
+                        raise ValueError(
+                            f"dictionary `{binder_name}` depends on `{dependency}` outside its prior scope"
+                        )
+            rendered: list[str] = []
+            for name in self.ir.telescope_order:
+                if name in binders:
+                    binder = binders[name]
+                    rendered.append(self._render_binder_info(name, binder.ty, binder.binder_info))
+                elif name in assumptions:
+                    assumption = assumptions[name]
+                    prop_s = self._render_prop(assumption.prop, self.var_types)
+                    if assumption.binder_info == "implicit":
+                        rendered.append(f"{{{name} : {prop_s}}}")
+                    elif assumption.binder_info == "strictImplicit":
+                        rendered.append(f"⦃{name} : {prop_s}⦄")
+                    else:
+                        rendered.append(f"({name} : {prop_s})")
+                elif name in constraints:
+                    rendered.append(self._render_typeclass_constraint(constraints[name]))
+                else:
+                    raise ValueError(f"telescope order references unknown binder `{name}`")
+            return rendered
+        # Named dictionary binders are only needed when a typed cardinality node
+        # emits an explicit projection/application. Preserve the long-standing
+        # binder path for every other Mathlib declaration; reordering inferred
+        # geometric/analysis parameters can change instance synthesis.
+        if not self._has_explicit_typed_cardinality_evidence():
+            return []
+        type_params = [
+            binder for binder in self.ir.binders
+            if isinstance(binder.ty, UniverseType)
+            or (
+                isinstance(binder.ty, SpaceType)
+                and binder.ty.name == "Type"
+                and binder.ty.structure_kind == "Type"
+            )
+        ]
+        terms = [binder for binder in self.ir.binders if binder not in type_params]
+        instance_dependencies = {
+            token
+            for constraint in self.ir.typeclass_constraints
+            if constraint.binder_name is not None
+            for arg in constraint.args
+            for token in re.findall(r"[A-Za-z_][A-Za-z_0-9']*", arg)
+        }
+        before_instances = [binder for binder in terms if binder.name in instance_dependencies]
+        after_instances = [binder for binder in terms if binder.name not in instance_dependencies]
+
+        def render_binder(binder: TypedBinder) -> str:
+            if binder in type_params:
+                return f"{{{binder.name} : {self._render_type(binder.ty)}}}"
+            return f"({binder.name} : {self._render_type(binder.ty)})"
+
+        params = [render_binder(binder) for binder in type_params]
+        params.extend(render_binder(binder) for binder in before_instances)
+        params.extend(self._typeclass_binders())
+        params.extend(render_binder(binder) for binder in after_instances)
+        return params
+
+    def _has_explicit_typed_cardinality_evidence(self) -> bool:
+        from ..ast_nodes import FintypeCardExpr, NatCardExpr
+        from ..types import FinsuppType, ModuleFinrank
+
+        def typed_type(ty: Any) -> bool:
+            if isinstance(ty, (FinsuppType, ModuleFinrank)):
+                return True
+            if isinstance(ty, FinsuppType):
+                return typed_type(ty.index_type) or typed_type(ty.value_type)
+            return False
+
+        def walk(value: Any) -> bool:
+            if isinstance(value, FintypeCardExpr):
+                return value.instance_binder is not None
+            if isinstance(value, NatCardExpr):
+                return typed_type(value.arg_type)
+            if isinstance(value, (list, tuple)):
+                return any(walk(item) for item in value)
+            if hasattr(value, "__dict__"):
+                return any(walk(item) for item in vars(value).values())
+            return False
+
+        return (
+            walk(self.ir.conclusion)
+            or walk(self.ir.assumptions)
+            or walk(self.ir.nodes)
+        )
+
     def _add_theorem_module_imports(self, imports: list[str]) -> list[str]:
-        """Round 6: ensure the module providing each environment-resolved theorem
+        """: ensure the module providing each environment-resolved theorem
         reference (`By theorem <name>`) is imported by the generated file.
 
         Never fabricates module names: only registry-resolved entries (statically
@@ -998,6 +1349,42 @@ class _LeanEmitter:
 
         walk(self.ir.nodes)
         return imports
+
+    def _statement_universe_parameters(self) -> tuple[str, ...]:
+        found: list[str] = []
+        ignored = {"max", "imax", "Type", "Sort", "Prop"}
+
+        def add_level(level: str) -> None:
+            for name in re.findall(r"[A-Za-z_][A-Za-z_0-9']*", level):
+                if name not in ignored and name not in found:
+                    found.append(name)
+
+        def visit(value: Any) -> None:
+            if isinstance(value, UniverseType):
+                add_level(value.lean_type)
+            elif isinstance(value, LeanTypeExpr):
+                for level in re.findall(r"\.\{([^}]*)\}", value.lean_expression):
+                    add_level(level)
+                for level in re.findall(r"\b(?:Type|Sort)\s*\(?\s*([A-Za-z_][A-Za-z_0-9']*)", value.lean_expression):
+                    add_level(level)
+            elif isinstance(value, LeanExprSyntaxNode):
+                for level in value.levels:
+                    add_level(level)
+                for child in value.children:
+                    visit(child)
+            elif isinstance(value, dict):
+                for item in value.values():
+                    visit(item)
+            elif isinstance(value, (list, tuple)):
+                for item in value:
+                    visit(item)
+            elif hasattr(value, "__dict__"):
+                for key, item in vars(value).items():
+                    if key != "span":
+                        visit(item)
+
+        visit(self.ir)
+        return tuple(found)
 
     def emit(self) -> EmittedLean:
         fp = hashlib.sha256(self.source_text.encode("utf-8")).hexdigest()
@@ -1028,7 +1415,9 @@ class _LeanEmitter:
 
         params: list[str] = []
         if self.is_mathlib:
-            params.extend(self._space_binders())
+            if not self.ir.telescope_order:
+                params.extend(self._space_binders())
+            params.extend(self._ordered_mathlib_binders())
         elif self.ir.uses_real:
             params.append(
                 f"{{{self.real_param} : Type}} [Lean.Grind.Field {self.real_param}] "
@@ -1037,15 +1426,35 @@ class _LeanEmitter:
                 f"[Lean.Grind.OrderedRing {self.real_param}]"
             )
 
-        for b in self.ir.binders:
+        # An extracted telescope already emitted every local in its original
+        # order. Never append `ir.binders` a second time. The cardinality scan
+        # remains the fallback for IRs without telescope metadata.
+        ordered_or_explicit_cardinality_binders = self.is_mathlib and (
+            bool(self.ir.telescope_order)
+            or self._has_explicit_typed_cardinality_evidence()
+        )
+        for b in ([] if ordered_or_explicit_cardinality_binders else self.ir.binders):
             params.append(f"({b.name} : {self._render_type(b.ty)})")
             if self.is_mathlib and isinstance(b.ty, SubspaceType) and b.ty.complete:
                 params.append(f"[{b.name}.HasOrthogonalProjection]")
-        for a in self.ir.assumptions:
-            params.append(f"({a.name} : {self._render_prop(a.prop, self.var_types)})")
+        if not self.ir.telescope_order:
+            for a in self.ir.assumptions:
+                params.append(f"({a.name} : {self._render_prop(a.prop, self.var_types)})")
 
         concl_s = self._render_prop(self.ir.conclusion, self.var_types)
         sig_params = " ".join(params)
+        statement_type = f"(∀ {sig_params}, {concl_s})" if sig_params else concl_s
+        if self.statement_alias_name is not None:
+            if not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9']*", self.statement_alias_name):
+                raise ValueError("statement alias name is not a safe Lean identifier")
+            universe_params = self._statement_universe_parameters()
+            universe_suffix = ".{" + ", ".join(universe_params) + "}" if universe_params else ""
+            self._emit(
+                f"def {self.statement_alias_name}{universe_suffix} : Prop := {statement_type}",
+                ir_node_id="statement_refinement_alias",
+                role="statement_refinement_alias",
+                description="unproved proposition alias used only for exact Lean statement comparison",
+            )
         if sig_params:
             header = f"theorem {self.ir.theorem_name} {sig_params} : {concl_s} := by"
         else:
@@ -1059,7 +1468,16 @@ class _LeanEmitter:
             description=f"theorem {self.ir.theorem_name}",
         )
 
-        res = self._emit_nodes(self.ir.nodes, self.var_types, indent="  ", target_goal=self.ir.conclusion)
+        if self.verified_proof_term is not None:
+            self._emit(
+                f"  exact {self.verified_proof_term}",
+                ir_node_id="kernel_reconstructed_proof",
+                role="kernel_reconstructed_proof",
+                description="exact extracted proof term replayed through a verified local certificate",
+            )
+            res = "__CLOSED__"
+        else:
+            res = self._emit_nodes(self.ir.nodes, self.var_types, indent="  ", target_goal=self.ir.conclusion)
 
         if res != "__CLOSED__":
             if res is not None:
@@ -1173,6 +1591,7 @@ class _LeanEmitter:
             profile=self.profile,
             fingerprint=fp,
             imports=tuple(self.selected_imports),
+            statement_type=statement_type,
         )
 
     def _select_closing_tactics(self, prop: PropExpr) -> list[str]:
@@ -1202,6 +1621,8 @@ def emit_lean(
     cert_bundle=None,
     matrix_bundle=None,
     oracle_statement: str | None = None,
+    verified_proof_term: str | None = None,
+    statement_alias_name: str | None = None,
 ) -> EmittedLean:
     """Emit standard Lean 4 source code and a line-level `SourceMap` from `ProofIR`."""
     return _LeanEmitter(
@@ -1211,4 +1632,6 @@ def emit_lean(
         cert_bundle=cert_bundle,
         matrix_bundle=matrix_bundle,
         oracle_statement=oracle_statement,
+        verified_proof_term=verified_proof_term,
+        statement_alias_name=statement_alias_name,
     ).emit()

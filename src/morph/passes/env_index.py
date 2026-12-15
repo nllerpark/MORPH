@@ -1,6 +1,6 @@
 """Persistent environment-backed theorem index for the `lean-mathlib` profile.
 
-Round 8 (M4, OB-R6-03): the live-resolution path used to try a small
+: the live-resolution path used to try a small
 domain-mapped candidate import set, so genuine Mathlib names reachable only
 through other imports failed honestly (UNKNOWN_THEOREM). This module builds a
 one-time indexed scan of the *actual* installed Lean/Mathlib environment:
@@ -34,9 +34,11 @@ import json
 import os
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import time
+from contextlib import suppress
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
@@ -321,23 +323,35 @@ class TheoremIndex:
             return False
         script = _LEAN_INDEX_BUILD.replace("__OUT_PATH__", out_path)
         t0 = time.perf_counter()
+        separate_process_group = os.name == "posix"
         try:
-            proc = subprocess.run(
+            with subprocess.Popen(
                 ["lake", "env", "lean", "--stdin"],
                 cwd=str(env_info.workspace_dir),
-                input=script,
-                capture_output=True,
+                stdin=subprocess.PIPE,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
                 text=True,
-                timeout=timeout,
-                check=False,
-            )
+                start_new_session=separate_process_group,
+            ) as proc:
+                try:
+                    output, _ = proc.communicate(script, timeout=timeout)
+                except subprocess.TimeoutExpired:
+                    # Lake can leave Lean running after Lake itself exits or is killed.
+                    if separate_process_group:
+                        with suppress(ProcessLookupError):
+                            os.killpg(proc.pid, signal.SIGKILL)
+                    else:
+                        proc.kill()
+                    proc.communicate()
+                    return False
         except Exception:
             return False
         wall_ms = int((time.perf_counter() - t0) * 1000)
         if proc.returncode != 0 or not raw.exists():
             return False
         stats: dict[str, int] = {}
-        for line in proc.stdout.splitlines():
+        for line in output.splitlines():
             if line.startswith("MORPH_INDEX_STATS|"):
                 for part in line.split("|")[1:]:
                     if "=" in part:

@@ -25,7 +25,9 @@ TeX source lines.
 
 from __future__ import annotations
 
+import io
 import re
+import tokenize
 from dataclasses import dataclass, field, replace
 
 from ..ast_nodes import (
@@ -650,7 +652,35 @@ def _tex_convert_fragment(text: str, filename: str, line: int) -> tuple[str | No
     return "".join(out), diags
 
 
-def _tex_line_to_discourse(raw: str, filename: str, abs_line: int) -> tuple[str | None, list[Diagnostic]]:
+def _expand_numeric_products(text: str, scalar_variables: frozenset[str]) -> str:
+    """Expand an integer coefficient followed by unambiguous scalar names."""
+    if not scalar_variables:
+        return text
+    try:
+        tokens = list(tokenize.generate_tokens(io.StringIO(text).readline))
+    except (IndentationError, tokenize.TokenError):
+        return text
+
+    parts: list[str] = []
+    cursor = 0
+    for number, name in zip(tokens, tokens[1:]):
+        if number.type != tokenize.NUMBER or name.type != tokenize.NAME:
+            continue
+        if not number.string.isascii() or not number.string.isdecimal() or number.end != name.start:
+            continue
+        exact_name = name.string in scalar_variables
+        separate_letters = len(name.string) > 1 and all(letter in scalar_variables for letter in name.string)
+        if exact_name == separate_letters:
+            continue
+        product = name.string if exact_name else "*".join(name.string)
+        parts.append(text[cursor:number.end[1]] + "*" + product)
+        cursor = name.end[1]
+    return "".join([*parts, text[cursor:]])
+
+
+def _tex_line_to_discourse(
+    raw: str, filename: str, abs_line: int, scalar_variables: frozenset[str] = frozenset(),
+) -> tuple[str | None, list[Diagnostic]]:
     """Convert one raw proof-environment line into controlled discourse text."""
     s = _strip_tex_comment(raw)
     for delim in ("\\(", "\\)", "\\[", "\\]", "$"):
@@ -659,11 +689,12 @@ def _tex_line_to_discourse(raw: str, filename: str, abs_line: int) -> tuple[str 
     if conv is None:
         return None, diags
     conv = re.sub(r"\s+\.$", ".", conv)
-    return conv.strip(), diags
+    return _expand_numeric_products(conv.strip(), scalar_variables), diags
 
 
 def tex_proof_to_discourse(
-    body: str, filename: str = "<tex>", line_base: int = 1
+    body: str, filename: str = "<tex>", line_base: int = 1, *,
+    scalar_variables: frozenset[str] = frozenset(),
 ) -> tuple[str, list[Diagnostic]]:
     """Convert a `\\begin{proof}` body into line-preserving controlled discourse.
 
@@ -681,7 +712,7 @@ def tex_proof_to_discourse(
         if not stripped or stripped.startswith("%"):
             out_lines.append("")
             continue
-        conv, ldiags = _tex_line_to_discourse(raw, filename, abs_line)
+        conv, ldiags = _tex_line_to_discourse(raw, filename, abs_line, scalar_variables)
         diags.extend(ldiags)
         out_lines.append(conv if conv is not None else "")
     return "\n".join(out_lines), diags
@@ -1094,7 +1125,10 @@ class TexParser:
         stmt = stmt_res.theorem
         if stmt is None:
             return stmt_res
-        disc_text, conv_diags = tex_proof_to_discourse(env.text, self.filename, env.body_line_base)
+        scalar_variables = frozenset(binder.name for binder in stmt.binders if binder.ty in (NAT, INT, RAT, REAL))
+        disc_text, conv_diags = tex_proof_to_discourse(
+            env.text, self.filename, env.body_line_base, scalar_variables=scalar_variables,
+        )
         if conv_diags:
             # A proof line whose mathematics cannot be interpreted voids the
             # whole proof: a partially readable proof is not a completed one.

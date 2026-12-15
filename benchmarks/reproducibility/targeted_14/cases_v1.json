@@ -1,0 +1,335 @@
+{
+  "schema": "morph-benchmark-cases-v1",
+  "suite_id": "morph-expanded-140-v1-common-support-14",
+  "status": "externally_sourced_unestablished_independence_common_support_slice",
+  "provenance": {
+    "status": "externally_sourced_unestablished_independence",
+    "construction": "New Lean statements were authored around topic families in external mathematics texts and course notes. These are topical sources; the rows are not quotations or copied exercises. Reference proof witnesses stay outside model prompts.",
+    "independence": "Source selection does not use internal MORPH fixtures or scores. Independence from model training, commonly known mathematical identities, and prior development examples with related ideas is unestablished. Do not call this a held-out evaluation.",
+    "reference_proof_check": "140/140 kernel-verified in pinned Lean 4.35.0 + Mathlib 56a00585 with zero sorry/errors/warnings; proofs excluded from model prompts.",
+    "sources": {
+      "arithmetic": {
+        "title": "Abhinav Kumar, Theory of Numbers, MIT OCW",
+        "url": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+        "scope": "Lectures 1–4 on divisibility, Diophantine equations, GCD, primes and congruences."
+      },
+      "algebra": {
+        "title": "Thomas W. Judson, Abstract Algebra: Theory and Applications",
+        "url": "https://twjudson.github.io/aata.html",
+        "scope": "Groups, rings, integral domains, fields and homomorphisms."
+      },
+      "linear_algebra": {
+        "title": "Jim Hefferon, Linear Algebra",
+        "url": "https://hefferon.net/linearalgebra/",
+        "scope": "Vector spaces, linear maps, matrix operations and determinants."
+      },
+      "analysis": {
+        "title": "Casey Rodriguez, Real Analysis, MIT OCW",
+        "url": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+        "scope": "Real inequalities and absolute values, sequences, metric notions and continuity."
+      },
+      "logic": {
+        "title": "forall x: Calgary, Open Logic Project",
+        "url": "https://forallx.openlogicproject.org/html/",
+        "scope": "Natural deduction for truth-functional and first-order logic with identity."
+      },
+      "topology": {
+        "title": "James Munkres, Introduction to Topology, MIT OCW",
+        "url": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/pages/lecture-notes/",
+        "scope": "Open and closed sets, closure, continuous maps, Hausdorff spaces and compactness."
+      },
+      "dependent_higher": {
+        "title": "The Univalent Foundations Program, Homotopy Type Theory",
+        "url": "https://homotopytypetheory.org/book/",
+        "scope": "Chapter 1 on dependent functions, dependent pairs and inductive data. The suite uses Lean's standard foundations."
+      }
+    },
+    "slice_rule": "Exact set of all cases in frozen morph-expanded-140-v1 (cases_sha256=b392d65322aaf24bd7caaf000ceb431fff8a641eff90177ad66e462a1bcc60a5) with verified support probes across all 5 arms (no cherry-picking). Full-suite denominator is 140; paired common-support denominator is 14.",
+    "parent_suite_cases_sha256": "b392d65322aaf24bd7caaf000ceb431fff8a641eff90177ad66e462a1bcc60a5",
+    "full_suite_denominator": 140,
+    "common_support_denominator": 14
+  },
+  "controls": [
+    {
+      "case_id": "analysis_01",
+      "arm": "direct_lean",
+      "source": "import Mathlib.Data.Real.Basic\nimport Mathlib.Tactic.Positivity\ntheorem exp_analysis_01 : ∀ x : ℝ, 0 ≤ (x-3)^2 := by intro x; positivity"
+    },
+    {
+      "case_id": "analysis_01",
+      "arm": "search_assisted_lean",
+      "source": "import Mathlib.Data.Real.Basic\nimport Mathlib.Tactic.Positivity\ntheorem exp_analysis_01 : ∀ x : ℝ, 0 ≤ (x-3)^2 := by intro x; positivity"
+    },
+    {
+      "case_id": "analysis_01",
+      "arm": "morph_python",
+      "source": "def exp_analysis_01(x: Real) -> Prop:\n    h = have(0 <= (x - 3) ** 2)\n    return h\n"
+    },
+    {
+      "case_id": "analysis_01",
+      "arm": "morph_discourse",
+      "source": "Theorem exp_analysis_01:\nLet x in Real.\nGoal: 0 <= (x - 3)^2.\nHave h: 0 <= (x - 3)^2.\nQED.\n"
+    },
+    {
+      "case_id": "analysis_01",
+      "arm": "morph_tex",
+      "source": "\\begin{theorem}[exp_analysis_01]\n\\forall x \\in \\mathbb{R}, 0 \\le (x - 3)^2\n\\end{theorem}\n\\begin{proof}\nHave h: 0 <= (x - 3)^2.\nQED.\n\\end{proof}\n"
+    }
+  ],
+  "cases": [
+    {
+      "id": "arithmetic_14",
+      "domain": "arithmetic",
+      "topic": "integer-order",
+      "name": "exp_arithmetic_14",
+      "title": "arithmetic 14 (integer-order)",
+      "problem": "Prove the following arithmetic proposition about integer order.",
+      "expected_type": "∀ k : Int, 4*k - 7 < 4*k + 9",
+      "checker_imports": [],
+      "retrieval": "Use linear integer/natural arithmetic (`omega` or `linarith`).",
+      "support_probes": {
+        "python": "def exp_arithmetic_14(k: Int) -> Prop:\n    h = have(4 * k - 7 < 4 * k + 9)\n    return h\n",
+        "discourse": "Theorem exp_arithmetic_14:\nLet k in Int.\nGoal: 4*k - 7 < 4*k + 9.\nHave h: 4*k - 7 < 4*k + 9.\nQED.\n",
+        "tex": "\\begin{theorem}[exp_arithmetic_14]\n\\forall k \\in \\mathbb{Z}, 4k - 7 < 4k + 9\n\\end{theorem}\n\\begin{proof}\nHave h: 4*k - 7 < 4*k + 9.\nQED.\n\\end{proof}\n"
+      },
+      "statement_source": "\\forall k \\in \\mathbb{Z}, 4k - 7 < 4k + 9"
+    },
+    {
+      "id": "arithmetic_15",
+      "domain": "arithmetic",
+      "topic": "integer-order",
+      "name": "exp_arithmetic_15",
+      "title": "arithmetic 15 (integer-order)",
+      "problem": "Prove the following arithmetic proposition about integer order.",
+      "expected_type": "∀ a b : Int, a+3 ≤ b → 3*a+8 ≤ 3*b",
+      "checker_imports": [],
+      "retrieval": "Use linear integer/natural arithmetic (`omega` or `linarith`).",
+      "support_probes": {
+        "python": "def exp_arithmetic_15(a: Int, b: Int) -> Prop:\n    h1 = assume(a + 3 <= b)\n    h2 = have(3 * a + 8 <= 3 * b, using=[h1])\n    return h2\n",
+        "discourse": "Theorem exp_arithmetic_15:\nLet a, b in Int.\nAssume h1: a + 3 <= b.\nGoal: 3*a + 8 <= 3*b.\nSince h1, h2: 3*a + 8 <= 3*b.\nQED.\n",
+        "tex": "\\begin{theorem}[exp_arithmetic_15]\n\\forall a, b \\in \\mathbb{Z}, a + 3 \\le b \\to 3a + 8 \\le 3b\n\\end{theorem}\n\\begin{proof}\nHave h2: 3*a + 8 <= 3*b.\nQED.\n\\end{proof}\n"
+      },
+      "statement_source": "\\forall a, b \\in \\mathbb{Z}, a + 3 \\le b \\to 3a + 8 \\le 3b"
+    },
+    {
+      "id": "arithmetic_16",
+      "domain": "arithmetic",
+      "topic": "integer-order",
+      "name": "exp_arithmetic_16",
+      "title": "arithmetic 16 (integer-order)",
+      "problem": "Prove the following arithmetic proposition about integer order.",
+      "expected_type": "∀ a b : Nat, 2*a ≤ 2*b + 1 → a ≤ b",
+      "checker_imports": [],
+      "retrieval": "Use linear integer/natural arithmetic (`omega` or `linarith`).",
+      "support_probes": {
+        "python": "def exp_arithmetic_16(a: Nat, b: Nat) -> Prop:\n    h1 = assume(2 * a <= 2 * b + 1)\n    h2 = have(a <= b, using=[h1])\n    return h2\n",
+        "discourse": "Theorem exp_arithmetic_16:\nLet a, b in Nat.\nAssume h1: 2*a <= 2*b + 1.\nGoal: a <= b.\nSince h1, h2: a <= b.\nQED.\n",
+        "tex": "\\begin{theorem}[exp_arithmetic_16]\n\\forall a, b \\in \\mathbb{N}, 2a \\le 2b + 1 \\to a \\le b\n\\end{theorem}\n\\begin{proof}\nHave h2: a <= b.\nQED.\n\\end{proof}\n"
+      },
+      "statement_source": "\\forall a, b \\in \\mathbb{N}, 2a \\le 2b + 1 \\to a \\le b"
+    },
+    {
+      "id": "arithmetic_20",
+      "domain": "arithmetic",
+      "topic": "cancellation",
+      "name": "exp_arithmetic_20",
+      "title": "arithmetic 20 (cancellation)",
+      "problem": "Prove the following arithmetic proposition about cancellation.",
+      "expected_type": "∀ m n : Nat, m + 11 = n + 11 → m = n",
+      "checker_imports": [],
+      "retrieval": "Use additive cancellation (`Nat.add_right_cancel` or `omega`).",
+      "support_probes": {
+        "python": "def exp_arithmetic_20(m: Nat, n: Nat) -> Prop:\n    h1 = assume(m + 11 == n + 11)\n    h2 = have(m == n, using=[h1])\n    return h2\n",
+        "discourse": "Theorem exp_arithmetic_20:\nLet m, n in Nat.\nAssume h1: m + 11 = n + 11.\nGoal: m = n.\nSince h1, h2: m = n.\nQED.\n",
+        "tex": "\\begin{theorem}[exp_arithmetic_20]\n\\forall m, n \\in \\mathbb{N}, m + 11 = n + 11 \\to m = n\n\\end{theorem}\n\\begin{proof}\nHave h2: m = n.\nQED.\n\\end{proof}\n"
+      },
+      "statement_source": "\\forall m, n \\in \\mathbb{N}, m + 11 = n + 11 \\to m = n"
+    },
+    {
+      "id": "algebra_07",
+      "domain": "algebra",
+      "topic": "polynomials",
+      "name": "exp_algebra_07",
+      "title": "algebra 07 (polynomials)",
+      "problem": "Prove the following algebra proposition about polynomials.",
+      "expected_type": "∀ x : Int, (x+3)^2 - (x+1)^2 = 4*x+8",
+      "checker_imports": [],
+      "retrieval": "Use commutative ring normalization (`ring` in `Mathlib.Tactic.Ring`).",
+      "support_probes": {
+        "python": "def exp_algebra_07(x: Int) -> Prop:\n    h = have((x + 3) ** 2 - (x + 1) ** 2 == 4 * x + 8, by='ring')\n    return h\n",
+        "discourse": "Theorem exp_algebra_07:\nLet x in Int.\nGoal: (x + 3)^2 - (x + 1)^2 = 4*x + 8.\nHave h: (x + 3)^2 - (x + 1)^2 = 4*x + 8.\nQED.\n",
+        "tex": "\\begin{theorem}[exp_algebra_07]\n\\forall x \\in \\mathbb{Z}, (x + 3)^2 - (x + 1)^2 = 4x + 8\n\\end{theorem}\n\\begin{proof}\nHave h: (x + 3)^2 - (x + 1)^2 = 4*x + 8.\nQED.\n\\end{proof}\n"
+      },
+      "statement_source": "\\forall x \\in \\mathbb{Z}, (x + 3)^2 - (x + 1)^2 = 4x + 8"
+    },
+    {
+      "id": "algebra_08",
+      "domain": "algebra",
+      "topic": "polynomials",
+      "name": "exp_algebra_08",
+      "title": "algebra 08 (polynomials)",
+      "problem": "Prove the following algebra proposition about polynomials.",
+      "expected_type": "∀ a b : Rat, (a+2*b)*(a-b) = a^2 + a*b - 2*b^2",
+      "checker_imports": [
+        "Mathlib.Data.Rat.Init"
+      ],
+      "retrieval": "Use commutative ring normalization (`ring` in `Mathlib.Tactic.Ring`).",
+      "support_probes": {
+        "python": "def exp_algebra_08(a: Rat, b: Rat) -> Prop:\n    h = have((a + 2 * b) * (a - b) == a ** 2 + a * b - 2 * b ** 2, by='ring')\n    return h\n",
+        "discourse": "Theorem exp_algebra_08:\nLet a, b in Rat.\nGoal: (a + 2*b)*(a - b) = a^2 + a*b - 2*b^2.\nHave h: (a + 2*b)*(a - b) = a^2 + a*b - 2*b^2.\nQED.\n",
+        "tex": "\\begin{theorem}[exp_algebra_08]\n\\forall a, b \\in \\mathbb{Q}, (a + 2b)(a - b) = a^2 + ab - 2b^2\n\\end{theorem}\n\\begin{proof}\nHave h: (a + 2*b)*(a - b) = a^2 + a*b - 2*b^2.\nQED.\n\\end{proof}\n"
+      },
+      "statement_source": "\\forall a, b \\in \\mathbb{Q}, (a + 2b)(a - b) = a^2 + ab - 2b^2"
+    },
+    {
+      "id": "algebra_09",
+      "domain": "algebra",
+      "topic": "polynomials",
+      "name": "exp_algebra_09",
+      "title": "algebra 09 (polynomials)",
+      "problem": "Prove the following algebra proposition about polynomials.",
+      "expected_type": "∀ x y : Int, (x+y)*(x^2-x*y+y^2) = x^3+y^3",
+      "checker_imports": [],
+      "retrieval": "Use commutative ring normalization (`ring` in `Mathlib.Tactic.Ring`).",
+      "support_probes": {
+        "python": "def exp_algebra_09(x: Int, y: Int) -> Prop:\n    h = have((x + y) * (x ** 2 - x * y + y ** 2) == x ** 3 + y ** 3, by='ring')\n    return h\n",
+        "discourse": "Theorem exp_algebra_09:\nLet x, y in Int.\nGoal: (x + y)*(x^2 - x*y + y^2) = x^3 + y^3.\nHave h: (x + y)*(x^2 - x*y + y^2) = x^3 + y^3.\nQED.\n",
+        "tex": "\\begin{theorem}[exp_algebra_09]\n\\forall x, y \\in \\mathbb{Z}, (x + y)(x^2 - xy + y^2) = x^3 + y^3\n\\end{theorem}\n\\begin{proof}\nHave h: (x + y)*(x^2 - x*y + y^2) = x^3 + y^3.\nQED.\n\\end{proof}\n"
+      },
+      "statement_source": "\\forall x, y \\in \\mathbb{Z}, (x + y)(x^2 - xy + y^2) = x^3 + y^3"
+    },
+    {
+      "id": "analysis_01",
+      "domain": "analysis",
+      "topic": "ordered-field",
+      "name": "exp_analysis_01",
+      "title": "analysis 01 (ordered-field)",
+      "problem": "Prove the following analysis proposition about ordered field.",
+      "expected_type": "∀ x : ℝ, 0 ≤ (x-3)^2",
+      "checker_imports": [
+        "Mathlib.Data.Real.Basic"
+      ],
+      "retrieval": "Use `Mathlib.Data.Real.Basic` and ordered-ring tactics (`positivity`, `linarith`, `nlinarith`, `sq_nonneg`).",
+      "support_probes": {
+        "python": "def exp_analysis_01(x: Real) -> Prop:\n    h = have(0 <= (x - 3) ** 2)\n    return h\n",
+        "discourse": "Theorem exp_analysis_01:\nLet x in Real.\nGoal: 0 <= (x - 3)^2.\nHave h: 0 <= (x - 3)^2.\nQED.\n",
+        "tex": "\\begin{theorem}[exp_analysis_01]\n\\forall x \\in \\mathbb{R}, 0 \\le (x - 3)^2\n\\end{theorem}\n\\begin{proof}\nHave h: 0 <= (x - 3)^2.\nQED.\n\\end{proof}\n"
+      },
+      "statement_source": "\\forall x \\in \\mathbb{R}, 0 \\le (x - 3)^2"
+    },
+    {
+      "id": "analysis_02",
+      "domain": "analysis",
+      "topic": "ordered-field",
+      "name": "exp_analysis_02",
+      "title": "analysis 02 (ordered-field)",
+      "problem": "Prove the following analysis proposition about ordered field.",
+      "expected_type": "∀ x y : ℝ, 0 ≤ (x+2*y)^2 + (x-y)^2",
+      "checker_imports": [
+        "Mathlib.Data.Real.Basic"
+      ],
+      "retrieval": "Use `Mathlib.Data.Real.Basic` and ordered-ring tactics (`positivity`, `linarith`, `nlinarith`, `sq_nonneg`).",
+      "support_probes": {
+        "python": "def exp_analysis_02(x: Real, y: Real) -> Prop:\n    h1 = have(0 <= (x + 2 * y) ** 2)\n    h2 = have(0 <= (x - y) ** 2)\n    h3 = have(0 <= (x + 2 * y) ** 2 + (x - y) ** 2, using=[h1, h2])\n    return h3\n",
+        "discourse": "Theorem exp_analysis_02:\nLet x, y in Real.\nGoal: 0 <= (x + 2*y)^2 + (x - y)^2.\nHave h1: 0 <= (x + 2*y)^2.\nHave h2: 0 <= (x - y)^2.\nSince h1, h2, h3: 0 <= (x + 2*y)^2 + (x - y)^2.\nQED.\n",
+        "tex": "\\begin{theorem}[exp_analysis_02]\n\\forall x, y \\in \\mathbb{R}, 0 \\le (x + 2y)^2 + (x - y)^2\n\\end{theorem}\n\\begin{proof}\nHave h1: 0 <= (x + 2*y)^2.\nHave h2: 0 <= (x - y)^2.\nSince h1, h2, h3: 0 <= (x + 2*y)^2 + (x - y)^2.\nQED.\n\\end{proof}\n"
+      },
+      "statement_source": "\\forall x, y \\in \\mathbb{R}, 0 \\le (x + 2y)^2 + (x - y)^2"
+    },
+    {
+      "id": "analysis_03",
+      "domain": "analysis",
+      "topic": "ordered-field",
+      "name": "exp_analysis_03",
+      "title": "analysis 03 (ordered-field)",
+      "problem": "Prove the following analysis proposition about ordered field.",
+      "expected_type": "∀ x : ℝ, x^2 - 8*x + 16 ≥ 0",
+      "checker_imports": [
+        "Mathlib.Data.Real.Basic"
+      ],
+      "retrieval": "Use `Mathlib.Data.Real.Basic` and ordered-ring tactics (`positivity`, `linarith`, `nlinarith`, `sq_nonneg`).",
+      "support_probes": {
+        "python": "def exp_analysis_03(x: Real) -> Prop:\n    h1 = have(0 <= (x - 4) ** 2)\n    h2 = have((x - 4) ** 2 == x ** 2 - 8 * x + 16, by='ring')\n    h3 = have(x ** 2 - 8 * x + 16 >= 0, using=[h1, h2])\n    return h3\n",
+        "discourse": "Theorem exp_analysis_03:\nLet x in Real.\nGoal: x^2 - 8*x + 16 >= 0.\nHave h1: 0 <= (x - 4)^2.\nHave h2: (x - 4)^2 = x^2 - 8*x + 16.\nSince h1, h2, h3: x^2 - 8*x + 16 >= 0.\nQED.\n",
+        "tex": "\\begin{theorem}[exp_analysis_03]\n\\forall x \\in \\mathbb{R}, x^2 - 8x + 16 \\ge 0\n\\end{theorem}\n\\begin{proof}\nHave h1: 0 <= (x - 4)^2.\nHave h2: (x - 4)^2 = x^2 - 8*x + 16.\nSince h1, h2, h3: x^2 - 8*x + 16 >= 0.\nQED.\n\\end{proof}\n"
+      },
+      "statement_source": "\\forall x \\in \\mathbb{R}, x^2 - 8x + 16 \\ge 0"
+    },
+    {
+      "id": "analysis_04",
+      "domain": "analysis",
+      "topic": "ordered-field",
+      "name": "exp_analysis_04",
+      "title": "analysis 04 (ordered-field)",
+      "problem": "Prove the following analysis proposition about ordered field.",
+      "expected_type": "∀ x : ℝ, 0 < x^2 + (2 : ℝ)",
+      "checker_imports": [
+        "Mathlib.Data.Real.Basic"
+      ],
+      "retrieval": "Use `Mathlib.Data.Real.Basic` and ordered-ring tactics (`positivity`, `linarith`, `nlinarith`, `sq_nonneg`).",
+      "support_probes": {
+        "python": "def exp_analysis_04(x: Real) -> Prop:\n    h1 = have(0 <= x ** 2)\n    h2 = have(0 < x ** 2 + 2, using=[h1])\n    return h2\n",
+        "discourse": "Theorem exp_analysis_04:\nLet x in Real.\nGoal: 0 < x^2 + 2.\nHave h1: 0 <= x^2.\nSince h1, h2: 0 < x^2 + 2.\nQED.\n",
+        "tex": "\\begin{theorem}[exp_analysis_04]\n\\forall x \\in \\mathbb{R}, 0 < x^2 + 2\n\\end{theorem}\n\\begin{proof}\nHave h1: 0 <= x^2.\nSince h1, h2: 0 < x^2 + 2.\nQED.\n\\end{proof}\n"
+      },
+      "statement_source": "\\forall x \\in \\mathbb{R}, 0 < x^2 + 2"
+    },
+    {
+      "id": "analysis_05",
+      "domain": "analysis",
+      "topic": "ordered-field",
+      "name": "exp_analysis_05",
+      "title": "analysis 05 (ordered-field)",
+      "problem": "Prove the following analysis proposition about ordered field.",
+      "expected_type": "∀ x y : ℝ, x ≤ y → 5*x-3 ≤ 5*y-3",
+      "checker_imports": [
+        "Mathlib.Data.Real.Basic"
+      ],
+      "retrieval": "Use `Mathlib.Data.Real.Basic` and ordered-ring tactics (`positivity`, `linarith`, `nlinarith`, `sq_nonneg`).",
+      "support_probes": {
+        "python": "def exp_analysis_05(x: Real, y: Real) -> Prop:\n    h1 = assume(x <= y)\n    h2 = have(5 * x - 3 <= 5 * y - 3, using=[h1])\n    return h2\n",
+        "discourse": "Theorem exp_analysis_05:\nLet x, y in Real.\nAssume h1: x <= y.\nGoal: 5*x - 3 <= 5*y - 3.\nSince h1, h2: 5*x - 3 <= 5*y - 3.\nQED.\n",
+        "tex": "\\begin{theorem}[exp_analysis_05]\n\\forall x, y \\in \\mathbb{R}, x \\le y \\to 5x - 3 \\le 5y - 3\n\\end{theorem}\n\\begin{proof}\nHave h2: 5*x - 3 <= 5*y - 3.\nQED.\n\\end{proof}\n"
+      },
+      "statement_source": "\\forall x, y \\in \\mathbb{R}, x \\le y \\to 5x - 3 \\le 5y - 3"
+    },
+    {
+      "id": "analysis_06",
+      "domain": "analysis",
+      "topic": "ordered-field",
+      "name": "exp_analysis_06",
+      "title": "analysis 06 (ordered-field)",
+      "problem": "Prove the following analysis proposition about ordered field.",
+      "expected_type": "∀ x y : ℝ, 0 ≤ x → 0 ≤ y → 0 ≤ 3*x*y",
+      "checker_imports": [
+        "Mathlib.Data.Real.Basic"
+      ],
+      "retrieval": "Use `Mathlib.Data.Real.Basic` and ordered-ring tactics (`positivity`, `linarith`, `nlinarith`, `sq_nonneg`).",
+      "support_probes": {
+        "python": "def exp_analysis_06(x: Real, y: Real) -> Prop:\n    h1 = assume(0 <= x)\n    h2 = assume(0 <= y)\n    h3 = have(0 <= 3 * x * y, using=[h1, h2])\n    return h3\n",
+        "discourse": "Theorem exp_analysis_06:\nLet x, y in Real.\nAssume h1: 0 <= x.\nAssume h2: 0 <= y.\nGoal: 0 <= 3*x*y.\nSince h1, h2, h3: 0 <= 3*x*y.\nQED.\n",
+        "tex": "\\begin{theorem}[exp_analysis_06]\n\\forall x, y \\in \\mathbb{R}, 0 \\le x \\to 0 \\le y \\to 0 \\le 3xy\n\\end{theorem}\n\\begin{proof}\nHave h3: 0 <= 3*x*y.\nQED.\n\\end{proof}\n"
+      },
+      "statement_source": "\\forall x, y \\in \\mathbb{R}, 0 \\le x \\to 0 \\le y \\to 0 \\le 3xy"
+    },
+    {
+      "id": "analysis_07",
+      "domain": "analysis",
+      "topic": "absolute-value",
+      "name": "exp_analysis_07",
+      "title": "analysis 07 (absolute-value)",
+      "problem": "Prove the following analysis proposition about absolute value.",
+      "expected_type": "∀ x : ℝ, |x-7| ≥ 0",
+      "checker_imports": [
+        "Mathlib.Data.Real.Basic"
+      ],
+      "retrieval": "Use `Mathlib.Data.Real.Basic` absolute value lemmas (`abs_nonneg`, `abs_neg`, `abs_add_le`, `abs_sub_comm`).",
+      "support_probes": {
+        "python": "def exp_analysis_07(x: Real) -> Prop:\n    h = have(abs(x - 7) >= 0)\n    return h\n",
+        "discourse": "Theorem exp_analysis_07:\nLet x in Real.\nGoal: abs(x - 7) >= 0.\nHave h: abs(x - 7) >= 0.\nQED.\n",
+        "tex": "\\begin{theorem}[exp_analysis_07]\n\\forall x \\in \\mathbb{R}, \\operatorname{abs}(x - 7) \\ge 0\n\\end{theorem}\n\\begin{proof}\nHave h: abs(x - 7) >= 0.\nQED.\n\\end{proof}\n"
+      },
+      "statement_source": "\\forall x \\in \\mathbb{R}, \\operatorname{abs}(x - 7) \\ge 0"
+    }
+  ]
+}

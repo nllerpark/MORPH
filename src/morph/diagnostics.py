@@ -174,7 +174,7 @@ class AxiomAudit:
 
 @dataclass
 class TrustStages:
-    """Five-stage trust boundary mandated by Round 2 security & soundness policy.
+    """Five-stage trust boundary mandated by  security & soundness policy.
 
     Stages are tracked independently and never collapsed into a single boolean:
     - SOURCE_VALIDATED: security scan + frontend parse succeeded

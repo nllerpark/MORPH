@@ -1,139 +1,86 @@
 # Changelog
 
-All notable research and engineering milestones of MORPH are documented in this file.
-Versioning tracks private research milestones and does not imply production readiness or complete mathematical coverage.
+All notable research and engineering milestones of MORPH are documented in this
+file. Versioning tracks research milestones and does not imply production
+readiness or complete mathematical coverage.
 
-## [v0.7.0] — 2026-12-09 (Round 8: Higher-Order Semantics & Certificate Reconstruction)
+## [v0.8.0] — 2026-12-15 (Delta from `v0.7.0` / `2b07517`)
 
-### M1 — Arithmetic Certificate Reconstruction (OB-R6-01 discharged, 2026-12-08)
-- **Ring normal-form chains**: hypothesis-free equations over genuine commutative-ring binders (`Int`/`Rat`/`Real`/`Complex`) now emit explicit discourse chains `Have h_nf_lhs: L = N.` / `Have h_nf_rhs: R = N.` / `Since h_nf_lhs, h_nf_rhs, h_final: L = R.`, computed by an exact integer-polynomial engine (coefficient-exact comparison; Lean's `ring` never invoked).
-- **Linear difference certificates**: hypothesis-free relational goals over `Int` binders emit `Have h_diff: (R - L) = c.` / `Since h_diff, h_final: <goal>.` with the full orientation table (`lt`/`le`/`gt`/`ge`/`eq`/`ne`); sound-but-incomplete by design (non-constant differences honestly yield no certificate).
-- **Plumbing gate**: traces whose only non-intro steps cite pure tactic plumbing (named decidability heads `Decidable.byContradiction`/`byCases`/`decide`, `of_decide_eq_true`, plus anonymous tactic-synthesized `<theorem>._proof_…` auxiliary declarations created by `omega` for `≠` goals) are superseded by statement-driven certificates when available; otherwise untouched.
-- **Integrity gates**: discourse chains emit only when machine-readable certificate data is present and consistent with claim strings and the realized goal; corrupted data falls through to the honest note path.
-- **`src/lean/MorphArithmetic.lean`** (18th module; 38 build jobs): J4 `normal_form_chain_sound` (axiom-free), J5 `difference_certificate_{lt,le,gt,ge,eq,ne}` (`[propext, Quot.sound]`).
-- **Verification**: 10/10 round-trip targets re-verified (`benchmarks/round8_roundtrip_results.json`; Round 6 results preserved); `elem_01_sq_sum`/`elem_14_int_succ_lt`/`elem_15_int_odd_ne_even` now fully justified; suite **112/112 OK** (23 new Round 8 tests); report `docs/ROUND8_CERTIFICATE_RECONSTRUCTION.md`.
-- **Honesty**: all reconstructed chain steps are `CERTIFIED_ALTERNATIVE_DERIVATION` — never an exact recovery of `ring`/`omega` internals; `Nat` binders, hypothesis-bearing goals, and resource-capped expressions are honestly excluded (boundaries documented).
+### Formal Theory & Lean 4 Verification (`19 → 23` Modules, `318` Verified Top-Level `theorem` Declarations)
+- **Intrinsically typed dependent `Nat`/`Fin`/`Pi` core**: added
+  `src/lean/MorphDependentCore.lean` (`64` theorems) and
+  `src/lean/MorphDependent.lean` (`81` theorems) proving context-indexed
+  renaming, simultaneous substitution, codomain transport, application
+  coherence, and rescoring obstruction boundaries.
+- **Canonical serialized wire preservation**: added
+  `src/lean/MorphSerializedDependent.lean` (`9` theorems) and
+  `src/lean/MorphSerializedWire.lean` (`14` theorems, including
+  `certificate_source_semantics`), covering closed `Nat` literals (including
+  Lean-elaborated nonzero `OfNat.ofNat.{0} Nat k (instOfNatNat k)`),
+  `Nat.succ`, `Nat.add`, Lean-elaborated `HAdd.hAdd.{0,0,0}`, `Nat`-domain
+  lambdas/applications, and `Fin.mk` zero witnesses with matching `Nat.succ_pos`
+  evidence.
+- **Repo-wide axiom audit**: `318 / 318` top-level `theorem` declarations (`0`
+  `lemma` declarations) across `23` modules pass `scripts/audit_axioms.py`
+  under Lean `v4.36.0` with transitive axioms
+  `⊆ {propext, Classical.choice, Quot.sound}` and zero `sorry`/`admit`/custom
+  axioms.
 
-### M2 — Structured Case Analysis & Induction (OB-R6-02 discharged, 2026-12-08)
-- **Case-split discourse emission**: decompiled `Classical.byCases`/`Decidable.byCases`/`dite` splits now emit the explicit controlled structure `Consider two cases: <cond>.` / `Case 1 (h_pos): …` / `Case 2 (h_neg): …`. The condition is the machine-checked `case_condition` `PropExpr` (never prose scraped from a branch label), so the emitted discourse re-parses to the same condition and the DRT scope/discharge gates apply unchanged. Branch-internal traces are deliberately not rendered: branch conclusions are re-derived kernel-checkable obligations (backed by `Morph.Metatheory.scoped_case_split_sound` + `scope_weakening`).
-- **Genuine `Nat.rec` induction decoding**: the extracted motive is beta-instantiated at `0`, `k`, and `k + 1` by a new capture-avoiding named-substitution engine (`src/morph/semantics/substitution.py`; quantifier/lambda capture avoidance, shadowed binders, and a `SubstitutionUnsupported` guard for binder types mentioning the substituted name). The induction variable is resolved from the recursor target through the ambient binder context. A conservative motive-is-goal syntactic gate refuses goal-family discourse for non-matching motives; unrecognizable shapes yield an honest `PARTIAL_EXPLANATION` disclosure — fabricated placeholder branches are gone.
-- **Induction discourse emission**: `By induction on <n>:` / `Base case: <base>.` / `Inductive step (k, ih): <step>.` with faithful motive instances; a data-consistency integrity gate re-checks that the three motive instances agree under `k`-substitution before emission, and fresh successor/IH names are chosen under collision.
-- **Compression propagation**: `case_condition` and `induction_data` survive certified exposition compression (branch-bearing reconstruction path).
-- **Honesty fix**: hand-written `rfl` proof terms now decode as definitional-equality steps (previously mislabeled theorem references).
-- **Verification**: kernel round trips `struct_04_case_sign` (case split), `struct_06_ind_add_zero` and `struct_07_ind_zero_add` (induction) — all `ROUND_TRIP_VERIFIED` with `justification_complete=True`, no unresolved obligations; `struct_05_nested_cases` (conjunction of cross-theorem subproofs) keeps the honest disclosure note and `DERIVATION_NOT_EXPRESSED_IN_DISCOURSE` obligation. 10/10 Round 5 targets re-verified unchanged. Suite **136/136 OK** (24 new Round 8 M2 tests). Report: `docs/ROUND8_STRUCTURED_DISCOURSE.md`.
+### Production Compiler, Reverse Pipeline & Trust Boundaries
+- **Serialized wire production integration**: wired
+  `src/morph/reverse/dependent_nat_bridge.py` (`certify_serialized_wire_in_lean`,
+  `certify_raw_wire_json_in_lean`) directly into
+  `MorphReverseCompiler.decompile_extracted` with an isolated
+  `enable_serialized_wire_cert` toggle and fail-closed
+  `serialized_wire_certificate` receipts.
+- **Bounded DAG extraction & scope-safe sharing**: added
+  `src/morph/reverse/kernel_certificate.py` (`reconstruct_and_kernel_check`,
+  `_render_kernel_expr_dag`) and bounded `value_depth ∈ [1, 1024]`,
+  `max_dag_nodes ∈ [1, 200_000]`, `node_limit`/`depth_limit` sentinels, and
+  `max_emitted_bytes` fail-closed guards in `lean_environment.py` and
+  `kernel_certificate.py`.
+- **Algebraic/typeclass reverse decoding & hazard gating**: added typed reverse
+  decoding for `LinearMap`, `TensorProduct`, `Nat.card`, and `Fintype.card`
+  (`ast_nodes.py`, `types.py`, `expression_decoder.py`, `lean_emitter.py`) with
+  fail-closed certification hazards retained until discharged by exact isolated
+  kernel replay (replay explicitly separated from independent synthesis).
+- **Generic frontend & spec improvements**: added unambiguous declared-scalar
+  numeric product expansion (`_expand_numeric_products`) in `tex_frontend.py`,
+  structured parser repair hints in `python_frontend.py`, and explicit grammar
+  documentation (`Assume`, `Therefore`, Python syntax constraints) in
+  `docs/MORPH_SOURCE_SPEC.md`.
 
-### M3 — Certified Exact 2×2 Matrix Fragment (OB-R4-02 advanced, 2026-12-09)
-- **`src/lean/MorphMatrixCert.lean`** (19th module; 40 build jobs; 0 errors/warnings): independent compositional model of exact 2×2 matrices (`Mx4` with entrywise `mxAdd/mxSub/mxMul/mxTranspose/mxTrace/mxDet`), fragment syntax (`MatExpr`/`ScalExpr`/`MatProp`), name-erased monomorphic certificates, executable `decide`-able validator (`validateMatStmtCert`), and machine-checked soundness theorems with **zero `sorry`, zero custom axioms**. `MatSemanticallyEquivalent` is a direct semantic bi-implication under the independent denotation — never defined in terms of validation (non-circularity). Recursive soundness carries **two environments + `MatEnvAgrees`** (a single shared environment would be unsound for binder rename chains); `noBinderCapture` rejects captured correspondences; the faithful bridge to `Morph.Mat2` (`evalMat2_eq_denoteMat`, axiom-free) ties the model to the runtime type. Certificate obligations depend only on the policy-standard `[propext, Classical.choice, Quot.sound]` set — isolated-source investigation shows the profile comes from Lean core `String` `BEq`/`List.lookup` reduction and matches the scalar `validateStmtCert` obligations exactly (matrix fragment adds nothing new).
-- **Matrix certificate builder**: `MatrixCertificateBundle` + `build_matrix_translation_certificate` (`src/morph/passes/cert_builder.py`) walks source statement and target IR in parallel over `Mat2[Int/Nat/Rat]` binders (exact entry-type equality required), emitting `.meq`/`.seq`/`.mtr`/`.sdet`/`.strace`/`.sadd`/`.smul`/`.impP` certificates; binder names may differ between source and target (the validator derives correspondence from the `forallMat` structure). Every `None` result is an explicit unsupported reason (matrix literals, general dimensions, mixed/`Real`/`Complex` entries, scalar literals, subspaces, linear maps, finite sums, analytic functions) — never a silent drop, never "statement false".
-- **Kernel obligation emission**: supported matrix statements emit `<name>_mat_src/_mat_tgt/_mat_cert` plus `<name>_mat_cert_valid := by decide` and `<name>_mat_sem_equiv` (from `validateMatStmtCert_sound`) in the same compiled file; the `MorphMatrixCert` import is emitted **only when the fragment applies**, keeping scalar-only output byte-identical to Round 7. `equivalence_certified` now includes the matrix disjunct — sound because the obligations are kernel-enforced within the same file (a failing `decide` fails verification).
-- **`try grind` tactic-sequence fix**: `_tactic_for_matrix` guards the trailing `grind` against the entrywise `simp` pass already closing the goal (e.g. `transpose (transpose A) = A` previously failed with "no goals to be solved"); kernel-checked that `try grind` does not hide genuine failures (unsolved goals still error).
-- **Reverse decoding**: `Morph.Mat2` binder types decode to `Mat2Type`; `Morph.Mat2.det/trace/transpose/mk` heads decode to fragment `CallExpr`s; probe theorems `mt_det_transpose`/`mt_trace_id` reach `fully_decoded=True` + `ROUND_TRIP_VERIFIED` with clean axioms.
-- **Verification**: 7 matrix identities compile `PROVED` with kernel-verified matrix certificates (distributivity, det-multiplicativity, trace-additivity, transpose involution, det-transpose, assumption-folded det-congruence, `Mat2[Nat]` trace commutativity); kernel adversarial controls (corrupted certificate, mutated statement, binder capture) rejected; pure renaming validated positively. 22 new tests (`tests/test_round8_matrix_certification.py`); suite **158/158 OK**. Report: `docs/ROUND8_NONSCALAR_CERTIFICATION.md`. **OB-R4-02 advanced (matrices instance); Hilbert spaces, filters, measures, and abstract Mathlib spaces remain open.**
+### Benchmarks & Documentation Consolidation
+- **Local-only frozen benchmark harness**: added `benchmarks/run_local.py`,
+  `benchmarks/models.json`, and `tests/test_local_benchmark.py` enforcing
+  loopback-only Ollama inference, full SHA-256 model digest checks, and frozen
+  suite locks.
+- **Consolidated public documentation**: synthesized
+  [THEORETICAL_FOUNDATIONS.md](docs/THEORETICAL_FOUNDATIONS.md),
+  [ARCHITECTURE.md](docs/ARCHITECTURE.md),
+  [FORMAL_VERIFICATION.md](docs/FORMAL_VERIFICATION.md), and
+  [BENCHMARKS.md](docs/BENCHMARKS.md), replacing sprawling per-round working
+  notes while preserving historical results, causal ablations, and explicit
+  limitations.
 
-### M4 — Environment-Backed Mathlib Semantic Linker (OB-R6-03 discharged, 2026-12-09)
-- **Persistent theorem index**: `src/morph/passes/env_index.py` folds every live `.thmInfo` declaration (name, declaring module, conclusion relation, instance-binder typeclasses, explicit-binder arity) into a version-keyed gzip cache under `.morph_cache/env_index/`. Pinned environment (`leanprover/lean4:v4.35.0-rc2` + Mathlib `06535612`): 783,048 constants scanned, **504,733 theorems indexed**, **37,769 unsafe names skipped and honestly counted** (sum = exact live `.thmInfo` total, verified at build), 10,764 modules; one-time build ~83 s, load median ~1.24 s, exact lookup ~0 ms, full-index token search ~80–83 ms.
-- **Schema v1→v2 defect fix**: the v1 fold matched only bare `.const` conclusion heads; applied `.app` spines (`Eq.{1} Nat …`) yielded `relation="?"` and empty typeclasses. A spine-walking head extractor fixes both; the schema bump deletes stale v1 content — version-keyed invalidation working as designed.
-- **Linker integration** (`src/morph/passes/linker.py`): exact-name verification elaborates index hits **under their indexed declaring module** (tri-state: elaborated / authoritative not-found / check-failed with no negative caching); search spans the whole environment with bounded (≤48 names, ≤6 modules) one-batch Lean enrichment and the established Round-2 scoring; empty index hits are never cached negative (unsafe names stay legacy-reachable). `get_index()` returns `None` on core profile, missing Mathlib, `MORPH_NO_ENV_INDEX=1`, or build failure — the legacy path is the exact fallback; the index only ever widens resolution.
-- **Registry honesty** (`src/morph/passes/theorem_registry.py`): every entry records `retrieval_source` (`static` / `env_index` / `live_lean` / `concept_linker`); concept fallback and live resolution use the index; new `describe_theorem(name)` emits `EXACT THEOREM RETRIEVAL` with “MORPH did not construct, re-prove, or modify this statement”, module, typeclass constraints, assumptions, conclusion, and the kernel axioms actually relied on — unknown names get `UNKNOWN THEOREM` and nothing else.
-- **Closure evidence**: Cauchy–Schwarz via `by_theorem("abs_real_inner_le_norm", x, y, proves=…)` compiles `PROVED` (all five trust stages; clean axioms `propext, Classical.choice, Quot.sound`; linker-chosen import `Mathlib.Analysis.InnerProductSpace.Basic`; `exact abs_real_inner_le_norm x y`). Same source with `MORPH_NO_ENV_INDEX=1` fails honestly (`UNKNOWN_THEOREM`) — the closed gap demonstrated from both sides. Fabricated names never resolve at any entry point.
-- **Verification**: 14 new regression tests (`tests/test_round8_mathlib_linker.py`); suite **172/172 OK** (171.6 s). Measured costs: `benchmarks/results/round08/env_index_report.json` via `benchmarks/scripts/index_env_report.py`. Report: `docs/ROUND8_MATHLIB_SEMANTIC_LINKER.md`. **OB-R6-03 discharged**; residual limits (definitions/axioms not indexed, unsafe-name theorems legacy-only, bounded enrichment, statement-level retrieval only) documented in the report.
+## [v0.7.0] — 2026-12-09 (Tag `7d8eb7c`; `origin/main` at `2b07517`)
 
-### M5a — TeX Proof-Environment Frontend (2026-12-09)
-- **Two proof shapes**: (P1) a `theorem`/`lemma`/`proposition` environment that uniquely fixes name, binders, hypotheses, and conclusion, plus a bare `\begin{proof}...\end{proof}` environment contributing proof steps only; and (P2) a proof-environment-only document whose body is a complete controlled mathematical discourse document with inline TeX mathematics. Ambiguous or malformed structures are rejected explicitly (`AMBIGUOUS_TEX`, `STRUCTURE`, `UNSUPPORTED_TEX_ENV`).
-- **Line-preserving discourse lowering**: each supported TeX proof line converts to a controlled discourse line with line numbers preserved; IR spans remap through the conversion so diagnostics point at original TeX lines. Unsupported proposition forms and macros are rejected explicitly (`UNSUPPORTED_PROPOSITION_FORM`, `UNSUPPORTED_TEX_MACRO`, `UNRECOGNIZED_DISCOURSE`).
-- **Statement-integrity gates**: theorem-environment vs proof-assumption conflict → `TEX_PROOF_STATEMENT_CONFLICT`; Goal line vs established theorem → `TEX_PROOF_GOAL_MISMATCH`; unreadable/empty proof body → `MISSING_CONCLUSION` (never a vacuous QED).
-- **Brace tightening**: unclosed `{` / stray `}` in proof lines produce explicit `UNBALANCED_BRACES` diagnostics with source columns.
-- **Fragment-level certification**: the frontend emits a `FrontendTransducerCertificate` (AST→IR De Bruijn hash; `transducer_preserves_statement`) checked against `independent_oracle.py`; the surface-lexing TCB is unchanged (OB-R4-01 remains open) — no unrestricted TeX compilation is claimed.
-- **Verification**: 54 new tests (`tests/test_tex_proof_frontend.py`) including 4 kernel-verified end-to-end compilations (AM-GM, documentation proof, induction, case analysis — all `PROVED`, clean axiom audits), a two-file statement-preservation case, and discourse-equivalence transducer-certificate equality; full-suite collection 240 → **243**. Report: `docs/ROUND8_TEX_PROOF_FRONTEND.md`.
+- Added arithmetic certificate reconstruction (`MorphArithmetic.lean`),
+  structured case-split and `Nat.rec` induction discourse decompilation,
+  exact `2×2` matrix certificates (`MorphMatrixCert.lean`), environment-backed
+  Mathlib semantic linking, TeX proof frontend (`tex_frontend.py`), and
+  deterministic CI verification (`19` Lean modules).
+- Commit `2b07517` added BSD-3-Clause community metadata (`SECURITY.md`,
+  `CONTRIBUTING.md`, `CITATION.cff`).
 
-### Benchmark Reporting Erratum — Published (2026-12-09)
-- **Public correction**: the reporting-path repair of invalid `[0–0]` Wilson confidence intervals together with the verified Arm B vs. Arm E complementarity analysis (local `8036ec8`) was published to public `main` as **`f9b580a`** — a fast-forward cherry-pick onto the public baseline `c34d172`, prepared in an isolated worktree so no unfinished Round 8 or M5a compiler work could be included.
-- **Pre-push verification in the publish worktree**: benchmark-reporting tests **14/14 OK**; `benchmarks/scripts/report_benchmarks.py --check` **42/42** (exit 0); diff against the public baseline confined to exactly four reporting files (`README.md`, `docs/SMALL_MODEL_RESULTS.md`, `benchmarks/scripts/report_benchmarks.py`, `tests/test_benchmark_reporting.py`); no compiler, prompt, raw-record, frozen-manifest, or inference-result changes; no models rerun.
-- **Divergence note**: local `main` (`8036ec8`) and public `main` (`f9b580a`) now carry identical erratum content under different commit SHAs. This is recorded for the consolidated release gate; no force-push and no silent rebase will be performed.
+## [v0.6.0] — 2026-12-07
 
-### Author & Citation Metadata Correction (2026-12-09)
-- **CITATION.cff**: bibliographic name fields corrected to the author's canonical convention — `family-names: "Junhu"`, `given-names: "Park"` (APA `Junhu, P.`; BibTeX `author = {Junhu, Park}`; author–year `Junhu (2026)`; mathematical bibliography `P. Junhu`). This is an explicit authorial decision for bibliographic distinguishability, not a naming error; an in-file comment records the convention so downstream tooling does not reorder the fields.
-- **SPDX**: added the `license: "BSD-3-Clause"` identifier alongside the existing license URL; `type: software` retained.
-- **Version sync**: `version` updated `0.5.0` → `0.6.0` with `date-released: 2026-12-08`, matching the published v0.6.0 public research preview (release commit `1bcacbf`). No new release is published by this correction.
-- **README**: canonical citation examples added under §12 (Citation).
-- **Historical records preserved**: release manifests, publication records, audits, and © notices continue to use the full legal name Park Junhu and are unchanged.
+- Added justification-preserving round-trip semantics (`MorphJustification.lean`),
+  trust-boundary closure, and local-model self-hosting pilot.
 
-### Test Infrastructure & Documentation Consolidation (2026-12-09)
-- **Translator test-collection fix** (`8b5f597`): `src/morph_translator.py` `translate()` previously dropped assignment-only sources ("no expression found"); it now collects `lets` and uses the first assignment when no expression is present. `tests/test_translator.py` rewritten as a proper `unittest.TestCase` with tempfile isolation; the three original assertions preserved; the only in-repo consumer (`semantic_integrity.py`) passes 2/2. Full-suite collection 240 → **243**.
-- **Documentation consolidation**: README §3 rewritten as a structured mathematical-foundations map (10 subsections) with a new §4 Original Mathematical Contributions (12 result families + formalized negative-results table); `docs/THEOREM_INVENTORY.md` extended to 19 modules / 40 jobs with Round 8 tables (`MorphArithmetic` J4/J5, `MorphMatrixCert`) and the `morphed_type_soundness` attribution corrected to `MorphMetatheory.lean`; `docs/MATHEMATICAL_FOUNDATIONS.md` gains Round 6, Round 8, and integrated-framework sections; `PROGRESS.md` gains Round 7/8 entries; `PROOF_LEDGER.md` gains M5a and consolidation entries; `OPEN_OBLIGATIONS.md` OB-R4-01 annotated for the M5a certified boundary; Round 7 manifest header metadata resolved without altering any experimental observation; `benchmarks/results/round08/CORRECTIONS.md` records the M4 commit-amendment provenance (`b80e34c` → `b1321a8`); canonical phrasing "off-the-shelf local models without MORPH-specific fine-tuning" replaces "untrained local models" in live methodology/provenance documents (historical round records preserved verbatim).
-- **Round 8 verification (fresh)**: `lake build Morphed` **19 modules / 40 jobs**, 0 errors/warnings; full regression suite **243/243 OK**; benchmark report consistency check **42/42**; obligations discharged OB-R6-01 / OB-R6-02 / OB-R6-03, OB-R4-02 advanced (exact 2×2 matrix instance). Consolidated `v0.7.0` candidate prepared — **unpublished pending explicit author authorization**.
+## [v0.5.0] — 2026-12-06
 
-### Public Deterministic CI Verification Infrastructure (2026-12-09)
-- **`lean-toolchain` pin** (`leanprover/lean4:v4.36.0`); `lake build Morphed` green offline (40 jobs, 0 errors/warnings).
-- **`benchmarks/scripts/audit_axioms.py`**: repo-wide per-declaration transitive axiom audit over all 19 metatheory modules (namespace/section-stack aware collection, comment-stripped, 142 theorem/lemma declarations; `#print axioms` per declaration through `lake env lean`). **Result: 142/142 PASS** — every declaration depends only on `{propext, Quot.sound, Classical.choice}`; profiles: 59× full classical, 38× none, 26× propext, 19× Quot.sound+propext. `sorryAx`, `sorry`, `admit`, custom-axiom declarations, `unsafe`, and `implemented_by` are rejected; `native_decide` is reported informationally with actual transitive dependencies inspected. Generates `docs/AXIOM_AUDIT.md` and `benchmarks/results/axiom_audit_latest.json`.
-- **`.github/workflows/lean-core-verification.yml`** (push/PR to main + dispatch): official elan installer (no third-party Lean actions), warning/error-enforced build, axiom audit, full unittest suite (Mathlib-dependent tests self-skip without a prebuilt workspace), report consistency check, and five deterministic demonstrations (forward Python, controlled discourse, M5a TeX, decompile, round-trip). No LLM server required.
-- **`.github/workflows/mathlib-profile.yml`** (workflow_dispatch only, experimental): consumer workspace against pinned Mathlib `v4.35.0-rc2` (`06535612`) via `lake exe cache get`; runs the three Mathlib test modules. Honestly marked as not yet executed on GitHub.
-- **Test gating**: five genuinely Mathlib-dependent test methods gated with `skipUnless(_MATHLIB_READY, ...)` after a clean-checkout simulation exposed 33 subtest failures; verified locally 243/243 OK and in simulation 243 collected / 0 failed / 31 skipped.
-- **README / docs**: new §8 "Public Verification (CI)" subsection; `docs/reproducibility.md` §1/§2/§2b/§2c/§4 updated; `docs/DOCUMENTATION_INDEX.md` lists `AXIOM_AUDIT.md`.
-
-### Post-Milestone Frozen Benchmark Rerun — Completed (2026-12-09)
-- **Runner** (`3092b44`): `benchmarks/scripts/run_post_milestone_baseline.py` imports the frozen Round 7 runner module verbatim and re-executes the identical protocol (suite digest `sha256:594dc86e…`, statements digest `sha256:bebf4a64…`, 40 problem IDs, prompts, sampling controls, repair budgets, kernel verification, independent axiom audit, independent statement-equivalence checker). Aborts unless protocol identity holds; never touches round07 records; arms D/F remain explicitly pending (no placeholder numbers).
-- **Run `post_milestone_full`**: 480/480 cells (40 × 3 models × 4 arms), 909 raw rows, wall 1974.5 s (frozen 1711.9 s); integrity gate PASSED (0 api errors, 0 statement-check disagreements); compiler/harness `3092b44`; frozen baseline recorded unmodified.
-- **Results (frozen → rerun kernel-verified /40)**: llama3.1:8b A 1→1, B 5→5, C 7→7, E 9→9; qwen3.5:9b A 12→10, B 20→20, C 12→8, E 20→21; qwen3.5:4b A 1→1, B 0→0, C 6→6, E 3→3. llama3.1:8b and qwen3.5:4b reproduce bit-identically in all arms; qwen3.5:9b shows backend nondeterminism under fixed sampling controls. Paired exact McNemar: A p=0.625, B p=1, C p=0.289, E p=1 — **no significant paired change in either direction**; recorded as a longitudinal development-suite comparison, not a held-out evaluation.
-- **Reporting** (`63da155` + validator fix): `report_benchmarks.py` gains the `round08_post_compiler` manifest family (protocol-identity validator, raw-row recompute with rows↔cells cross-check), the frozen-vs-rerun longitudinal table (pp deltas, McNemar b/c + exact p, Wilson 95% CIs with no-fallback policy, certified/comparable-certified counts, tokens, latency), a longitudinal SVG chart, the README Round 8 subsection, and `docs/SMALL_MODEL_RESULTS.md` §5. Seven new reporting tests (synthetic validator rejections, synthetic known-value table, real-run activation test); module 21/21 OK; `--check` passes (42/42 historical claims + round08 identity).
-
-## [v0.6.0] — 2026-12-07 (Round 6: Justification-Preserving Round-Trip, Trust-Boundary Closure & Local-Model Self-Hosting Pilot)
-
-### Fixed
-- **OB-R5-02 discharged**: the last two open true-round-trip targets (`elem_07_am_gm_2`, `elem_11_rat_div_cancel`) now reach `ROUND_TRIP_VERIFIED` with explicit kernel-checkable justification chains (10/10 targets verified against the actual Lean 4 kernel).
-- **Vacuous-QED exposition eliminated**: a bare `Therefore <goal>. QED.` without reconstructible steps is never emitted; incomplete justifications produce explicit `# [MORPH] derivation note` lines and `DERIVATION_NOT_EXPRESSED_IN_DISCOURSE` trust-ledger obligations.
-- **Opaque tactic-certificate wrapper suppression**: traces whose only non-intro step is a wrapper (`le_of_not_gt`, `of_eq_true`, `id`, `congrArg`) with kernel `proof_deps` family evidence are replaced by honestly labeled family reconstruction instead of an unjustified `VERIFIED_THEOREM_REFERENCE`.
-- **`lean-mathlib` profile separation**: MORPH-local `Morph.*` names are never emitted into a Mathlib-workspace target (previously produced `sorryAx`-dependent artifacts); theorem references resolve against the live environment or fail honestly (`UNKNOWN_THEOREM`); resolved reference modules are imported by the generated file.
-- **Emitter tactic sequencing**: `field_simp; ring` → `field_simp <;> ring` (`field_simp` may already close the goal).
-- **Fabrication vector closed**: the substring-style AM-GM fragment gate is replaced by a structural (association/commutativity-aware) match; its necessity is proven by kernel-checked counterexample J3.
-
-### Added
-- **`src/lean/MorphJustification.lean`** (17th module; 36 build jobs; 0 errors/warnings; axioms `[propext, Classical.choice, Quot.sound]`): J1 `sos_chain_inference_preserving` (premise-driven emitted-chain soundness), J2 `chain_premises_kernel_discharged` (emitted premises are `MorphRuntime` theorems), J3 `loose_fragment_not_inferential` (Int counterexample x=5, y=z=1).
-- **Explicit-justification controlled discourse**: `By theorem sq_nonneg(a - b), h_sos / Have h_expand / Since h_sos, h_expand, h_final` chains and `Since <nonzero>, h_field` field steps; `GeneratedDiscourse.justification_complete` / `discourse_notes`; TeX/Markdown derivation-note rendering.
-- **Shared-grammar parity**: `Have <h>: <prop>.` marker added to the Lambek grammar and the rich re-parser (with DRS fact registration).
-- **9 Round 6 tests** (`tests/test_round6_justification_roundtrip.py`); suite **89/89**.
-- **Verification artifacts**: `benchmarks/round6_roundtrip_verification.py` + `round6_roundtrip_results.json` (10/10); `benchmarks/round6_local_model_pilot.py` + `round6_local_model_pilot_results.json` + 52 raw artifacts in `round6_pilot_artifacts/`.
-- **9 Round 6 reports** (`docs/ROUND6_*.md`): baseline audit, trust-boundary map, bidirectional theorems, compiler improvements, local-model experiment, counterexamples, verification, remaining obligations, final verdict.
-
-### Measured (local-model self-hosting pilot, `qwen4:35b-a3b-nvfp4`, N=10)
-- Direct Lean 5/10 (50%); MORPH Python 6/10 (60%, **100% statement-certified**); MORPH Discourse 5/10 (50%, **100% certified**, best first-pass 4/10); deterministic reverse interpretation 27/27 clean-axiom extractions; true round-trip of compiled output **6/6**. Live integrity catches: 2 statement-drift attempts and 2 `sorry` attempts detected and never counted as success. Effective context inspected at 131,072 tokens (the reported 1M window was not assumed).
-
-### License & Public Preview (2026-12-08)
-- **LICENSE**: BSD 3-Clause License added (© 2026 Park Junhu), selected by the author.
-- **Visibility**: repository `nllerpark/MORPH` flipped from private to **public** on explicit author authorization (independent public research preview; sole target).
-- **Docs**: README/`docs` licensing statements updated from "licensing undecided" to BSD 3-Clause; `docs/RELEASE_PREVIEW.md` publication record added; historical audit preserved with addendum (`docs/REPOSITORY_AUDIT.md`).
-
-## [v0.5.0] — 2026-12-07 (Round 5: Certified Proof Decompilation, Bidirectional Semantics & Consolidation)
-
-### Added
-- **Lean 4 Bidirectional Metatheory (5 new modules; 16 total, 34 build jobs, 23 new verified declarations, zero `sorry`/custom axioms)**:
-  - `src/lean/MorphReverseSemantics.lean`: Partial reverse decoder `D_Lean`, **Theorem A** (`reverse_statement_soundness`), **Theorem D** (`forward_reverse_semantic_stability`), and opaque/`Nat.sub` safety.
-  - `src/lean/MorphProofDecompilation.lean`: Curry–Howard scoped proof-term decompiler, **Theorem B** (`proof_decompilation_soundness`), **Theorem G** (`decompile_scope_preservation`), **Theorem H** (`compositional_decompilation`).
-  - `src/lean/MorphSemanticGeneration.lean`: Non-circular controlled discourse generation soundness (**Theorem C**) and one-to-many realization (`discourse_non_uniqueness`).
-  - `src/lean/MorphExpositionCompression.lean`: Unused-step elimination (**Theorem F1**), equality-chain compression (**Theorem F2**), and vector human-cost tradeoff (`shortest_not_clearest_tradeoff`).
-  - `src/lean/MorphBidirectional.lean`: **Theorem E** (`reverse_forward_verification`), semantic quotient retraction (`quotient_roundtrip_id`), non-injectivity information-loss impossibility (`forward_non_injective_info_loss`), and PRISM deterministic exposition sufficiency.
-- **Deterministic LLM-Independent Reverse Compiler (`src/morph/reverse/`)**:
-  - Direct `Lean.Environment` / `ConstantInfo` / `Lean.Expr` / `Lean.collectAxioms` extraction for human-written `.lean` files, prebuilt Mathlib `.olean` modules, and project modules.
-  - Reverse mathematical semantics (`expression_decoder.py`), Curry–Howard proof-term decompiler (`proof_term_decoder.py`), tactic-certificate reconstruction (`certificate_decoder.py`), 12-state verification status lattice (`status.py`), and `MorphReverseCompiler` (`reverse_pipeline.py`).
-- **Reverse Linguistics & Exposition Stack (`src/morph/linguistics/`, `src/morph/exposition/`)**:
-  - Reverse Lambek/Montague/DRT realization (`semantic_generation.py`, `discourse_generation.py`), certified exposition compression (`proof_compression.py`), PRISM exposition audit & human vector complexity (`exposition_metrics.py`), Levels 1–6 TeX & Markdown backends (`tex_emitter.py`, `markdown_emitter.py`, `document_builder.py`), and synchronization/stale-document change classifier (`synchronization.py`).
-- **CLI Commands**: `morph decompile`, `morph document`, `morph roundtrip`, `morph audit-exposition`, `morph sync`.
-- **Verification, Benchmarks & Consolidation**:
-  - 25 new Round 5 tests (`test_round5_reverse_compiler.py` + 19-category `test_round5_adversarial.py`), bringing total regression suite to **80/80**.
-  - 104-declaration 4-tier benchmark (`benchmarks/round5_benchmark.py`) with 102/104 extracted, 93/102 fully decoded, 9/102 partial opaque, 8/10 true Lean-kernel round-trip verified, and -44.57% step / -20.00% TeX-byte compression at 0.9979 PRISM sufficiency.
-  - Consolidated documentation hierarchy, runnable Examples A–F, security/hygiene audit, and release verification manifest.
-
-## [v0.4.0] — Round 4: Mathematical Linguistics, Information Theory & Representation Complexity
-- Added 4 Lean 4 modules (`MorphLambek.lean`, `MorphDiscourse.lean`, `MorphInformation.lean`, `MorphRepComplexity.lean`; 27 verified declarations).
-- Implemented noncommutative CKY Lambek chart parser, Montague compositional semantics & scope-ambiguity enumerator, multi-paragraph DRT anaphora engine, attribute grammar (partial vs totalized division), De Bruijn tree transducers, common subproof DAG sharing, context-pressure-aware scoped scheduling, and compact canonical prompt spec (-70.24% static tokens).
-- Ran 7-arm × 20-fresh-held-out-theorem × 2-model experiment (280 trials) and deterministic causal ablations.
-
-## [v0.3.0] — Round 3: Certified Translation Validation & Scoped Scheduling Invariance
-- Added `MorphCertValidator.lean` (`validateStmtCert_sound`, non-circular independent source/target semantics) and `MorphScheduling.lean` (`scoped_block_scheduling_invariance`).
-- Added certificate-producing emitter + independent `P_oracle ↔ Q_emitted` oracle, 10/10 research-level Mathlib benchmarks (`R1–R10`), 12/12 adversarial mutation detection, and 40-theorem × 3-arm × 2-model controlled experiment.
-
-## [v0.2.0] — Round 2: Mathlib Integration & Model-Independent Formalization
-- Added dual `lean-core` / `lean-mathlib` profiles reusing prebuilt local Mathlib, live environment-backed theorem linker, independent elaborated-type audit, 20/20 Mathlib benchmarks (`A–O` + `H1–H5`), and initial local-LLM blind benchmark.
-
-## [v0.1.0] — Round 1: Initial Multi-Frontend Forward Proof Compiler
-- Built Python, TeX, and controlled discourse frontends, unified AST, SSA-style Typed Proof IR, scoped dependency scheduler, Lean 4 emitter/verifier, bounded local repair, CLI (`./morph`), 12/12 core benchmarks (`A–L`), 7/7 negative rejection cases (`N1–N7`), and initial Lean metatheory (`Morphed`, `SemanticIntegrity`, `RepresentationBoundary`, `MorphRuntime`, `MorphMetatheory`).
+- Added bidirectional reverse compilation (`MorphReverseSemantics.lean`,
+  `MorphProofDecompilation.lean`, `MorphSemanticGeneration.lean`,
+  `MorphExpositionCompression.lean`, `MorphBidirectional.lean`) and exposition
+  generation (controlled discourse, LaTeX, Markdown).

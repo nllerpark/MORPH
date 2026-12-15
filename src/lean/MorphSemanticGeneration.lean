@@ -2,7 +2,7 @@ import Std
 import MorphProofDecompilation
 
 /-!
-# MORPH Round 5 — Reverse Semantic Generation & Controlled Discourse Soundness (`Morph.SemGen`)
+# MORPH  — Reverse Semantic Generation & Controlled Discourse Soundness (`Morph.SemGen`)
 
 Formalizes deterministic controlled mathematical discourse generation from valid
 natural-deduction derivations with an **independently defined** semantic interpretation

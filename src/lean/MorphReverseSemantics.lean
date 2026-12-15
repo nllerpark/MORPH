@@ -2,7 +2,7 @@ import Std
 import MorphCertValidator
 
 /-!
-# MORPH Round 5 — Reverse Mathematical Semantics (`Morph.Reverse`)
+# MORPH  — Reverse Mathematical Semantics (`Morph.Reverse`)
 
 Formalizes the partial reverse interpretation `D_Lean : LeanPropAST ⇀ SourceProp`
 and forward interpretation `E_Lean : SourceProp → LeanPropAST` over the certified

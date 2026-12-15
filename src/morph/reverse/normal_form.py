@@ -1,8 +1,7 @@
 """Integer polynomial normal forms and linear difference certificates.
 
-Round 8, Milestone M1 (OB-R6-01): the reusable mathematical reconstruction
-engines behind the controlled-discourse chains emitted for the `ring` and
-hypothesis-free `omega` certificate families.
+These reusable mathematical reconstruction engines support the `ring` and
+hypothesis-free `omega` certificate families in the reverse compiler.
 
 Two engines, each with explicit soundness preconditions:
 
@@ -36,7 +35,7 @@ Two engines, each with explicit soundness preconditions:
    The certificate is sound but deliberately incomplete: goals whose
    difference is non-constant (e.g. ``2*n + 1 != 4*n``, `D = 2*n - 1`, which
    is never zero on the integers) honestly yield `None` instead of attempting
-   a general decision procedure. `Nat` binders are excluded for M1 (truncated
+   a general decision procedure. `Nat` binders are excluded here because truncated
    subtraction makes the emitted ``R - L = c`` claim unprovable by the forward
    `ring` discharge); ground (binder-free) goals are discharged by the
    computational-certificate branch instead.

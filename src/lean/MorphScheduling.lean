@@ -3,7 +3,7 @@ import Std
 /-!
 # MORPH Scoped Proof Scheduling Invariance (`MorphScheduling`)
 
-Generalizes Round 1's `independent_swap_sound` into a full **global proof scheduling
+Generalizes  `independent_swap_sound` into a full **global proof scheduling
 invariance theorem** over scoped dependency graphs accounting for:
 - explicit proof dependencies (`using=[...]`)
 - implicit dependencies (local value bindings, shared metavariables, shared typeclass constraints)
