@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
+import re
 from typing import Any
 
 from .diagnostics import SourceSpan
@@ -82,10 +83,10 @@ class LeanExprSyntaxNode:
             children=tuple(cls.from_dict(child) for child in children),
             binder_info=binder_info,
         )
-        node.validate_shape()
+        node.validate_shape(recursive=False)
         return node
 
-    def validate_shape(self) -> None:
+    def validate_shape(self, *, recursive: bool = True) -> None:
         """Check constructor arities and binder metadata before re-emission."""
         arities = {"local": 0, "const": 0, "nat": 0, "sort": 0, "app": -1,
                    "proj": 1, "lam": 2, "forall": 2, "let": 3}
@@ -108,8 +109,18 @@ class LeanExprSyntaxNode:
             raise ValueError("unsupported Lean binder information")
         if self.kind in ("lam", "forall", "let") and not self.name:
             raise ValueError("Lean binder has no emitted name")
-        for child in self.children:
-            child.validate_shape()
+        if self.kind in ("lam", "forall", "let"):
+            if self.name == "_" or not re.fullmatch(r"(?:[^\W\d]|_)[\w']*", self.name):
+                raise ValueError("invalid Lean binder name")
+        if self.kind in ("const", "proj") and not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9'.]*", self.name):
+            raise ValueError("invalid Lean constant or projection identity")
+        if self.kind == "proj" and self.value < 0:
+            raise ValueError("negative Lean projection index")
+        if any(not re.fullmatch(r"[A-Za-z_0-9'()+ ]+", level) for level in self.levels):
+            raise ValueError("invalid Lean universe expression")
+        if recursive:
+            for child in self.children:
+                child.validate_shape()
 
 
 @dataclass(frozen=True)
@@ -884,33 +895,35 @@ def _subst_expr(e: Expr, mapping: dict[str, str]) -> Expr:
 def _subst_lean_expr_syntax(
     node: LeanExprSyntaxNode, mapping: dict[str, str]
 ) -> LeanExprSyntaxNode:
-    if node.kind == "local":
-        return LeanExprSyntaxNode("local", local_id=mapping.get(node.local_id, node.local_id))
-    if node.kind in ("lam", "forall"):
-        inner = dict(mapping)
-        inner.pop(node.name, None)
-        return LeanExprSyntaxNode(
-            node.kind, name=node.name, levels=node.levels,
-            children=(_subst_lean_expr_syntax(node.children[0], mapping),
-                     _subst_lean_expr_syntax(node.children[1], inner)),
-            binder_info=node.binder_info,
-        )
-    if node.kind == "let":
-        inner = dict(mapping)
-        inner.pop(node.name, None)
-        return LeanExprSyntaxNode(
-            "let", name=node.name, levels=node.levels,
-            children=(_subst_lean_expr_syntax(node.children[0], mapping),
-                     _subst_lean_expr_syntax(node.children[1], mapping),
-                     _subst_lean_expr_syntax(node.children[2], inner)),
-            binder_info=node.binder_info,
-        )
-    return LeanExprSyntaxNode(
-        node.kind, name=node.name, local_id=node.local_id, value=node.value,
-        levels=node.levels,
-        children=tuple(_subst_lean_expr_syntax(child, mapping) for child in node.children),
-        binder_info=node.binder_info,
-    )
+    if not mapping:
+        return node
+    used = set(mapping) | set(mapping.values())
+    pending = [node]
+    while pending:
+        current = pending.pop()
+        used.update((current.name, current.local_id))
+        pending.extend(current.children)
+
+    def visit(current: LeanExprSyntaxNode, scope: dict[str, str]) -> LeanExprSyntaxNode:
+        if current.kind == "local":
+            return replace(current, local_id=scope.get(current.local_id, current.local_id))
+        if current.kind not in ("lam", "forall", "let"):
+            return replace(current, children=tuple(visit(child, scope) for child in current.children))
+        name = current.name
+        inner = dict(scope)
+        inner.pop(name, None)
+        if name in inner.values():
+            index = 1
+            while f"{name}_{index}" in used:
+                index += 1
+            fresh = f"{name}_{index}"
+            used.add(fresh)
+            inner[name] = fresh
+            name = fresh
+        prefix = tuple(visit(child, scope) for child in current.children[:-1])
+        return replace(current, name=name, children=(*prefix, visit(current.children[-1], inner)))
+
+    return visit(node, mapping)
 
 
 def alpha_canonical_prop(

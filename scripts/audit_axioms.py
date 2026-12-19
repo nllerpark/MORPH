@@ -49,6 +49,9 @@ MODULES = [
     "MorphExpositionCompression", "MorphBidirectional", "MorphJustification",
     "MorphArithmetic", "MorphMatrixCert", "MorphDependent",
     "MorphDependentCore", "MorphSerializedDependent", "MorphSerializedWire",
+    "MorphScopedLogic", "MorphDependentExtension", "MorphNatWireRoundtrip", "MorphIndependentAudit",
+    "MorphExecutableRefinement", "MorphForwardWire", "MorphRawSourceParser",
+    "MorphSymbolicRoundtrip", "MorphNatArithmetic",
 ]
 
 NS_OPEN = re.compile(r"^namespace\s+([A-Za-z0-9_.]+)\s*$")

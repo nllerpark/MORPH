@@ -131,6 +131,8 @@ class MorphReverseCompiler:
         enable_discourse_drs: bool = True,
         enable_prism_audit: bool = True,
         enable_serialized_wire_cert: bool = True,
+        enable_proof_normalization: bool = True,
+        structured_statement_replay: bool = False,
     ) -> None:
         self.repo_root = (repo_root or Path.cwd()).resolve()
         self.profile = profile
@@ -138,6 +140,8 @@ class MorphReverseCompiler:
         self.enable_discourse_drs = enable_discourse_drs
         self.enable_prism_audit = enable_prism_audit
         self.enable_serialized_wire_cert = enable_serialized_wire_cert
+        self.enable_proof_normalization = enable_proof_normalization
+        self.structured_statement_replay = structured_statement_replay
 
     def decompile_extracted(
         self,
@@ -231,6 +235,7 @@ class MorphReverseCompiler:
                 kernel_workspace,
                 extracted,
                 bundle=kernel_bundle,
+                **({"structured_statement": True} if self.structured_statement_replay else {}),
             )
             rt_status = "KERNEL_RECONSTRUCTION_FAILED"
             if certificate.succeeded:
@@ -244,7 +249,8 @@ class MorphReverseCompiler:
                     trust.statement_semantically_certified = True
                     trust.derivation_certified = True
                     trust.round_trip_verified = True
-                    trust.exposition_semantically_certified = True
+                    if not self.structured_statement_replay:
+                        trust.exposition_semantically_certified = True
             if not certificate.succeeded:
                 trust.unresolved_obligations.append(
                     "KERNEL_CERTIFICATE_REJECTED: " + "; ".join(certificate.errors)
@@ -274,10 +280,15 @@ class MorphReverseCompiler:
                 extract_closed_syntax_node,
             )
 
-            syntax_node = extract_closed_syntax_node(extracted.value_expr)
+            normalized = extracted.normalized_value_expr if self.enable_proof_normalization and extracted.clean_axioms else None
+            syntax_node = extract_closed_syntax_node(normalized or extracted.value_expr)
             if syntax_node is not None:
                 wire_receipt = certify_serialized_wire_in_lean(syntax_node, self.repo_root)
                 wire_cert_dict = wire_receipt.to_dict()
+                if normalized is not None:
+                    wire_cert_dict["normalization"] = "lean_meta_checked_defeq"
+                    wire_cert_dict["original_proof_digest"] = extracted.proof_digest
+                    wire_cert_dict["certificate_scope"] = "normalized_wire"
                 if wire_receipt.applicable and not wire_receipt.accepted:
                     trust.unresolved_obligations.append(
                         f"SERIALIZED_WIRE_CERTIFICATE_REJECTED: {wire_receipt.reason}"

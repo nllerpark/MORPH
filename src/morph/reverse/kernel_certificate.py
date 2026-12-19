@@ -29,6 +29,7 @@ from .expression_decoder import (
     LeanExprDecoder,
     _universe_level_expr,
     decode_lean_declaration,
+    decode_structured_lean_statement,
 )
 from .lean_environment import ExtractedDeclaration, extract_declarations, resolve_environment
 
@@ -286,12 +287,17 @@ def _render_kernel_expr(node: dict[str, Any], ctx: list[str], fresh: list[int]) 
         if level is None:
             raise ValueError("proof expression contains an unresolved universe level")
         return f"(Sort ({level}))"
+    if kind == "proj":
+        index = node.get("i")
+        if type(index) is not int or index < 0 or not isinstance(node.get("e"), dict):
+            raise ValueError("malformed projection in extracted proof expression")
+        return f"(({_render_kernel_expr(node['e'], ctx, fresh)}).{index + 1})"
     if kind == "app":
         fn_node, args = node.get("fn"), node.get("args")
         if not isinstance(fn_node, dict) or not isinstance(args, list):
             raise ValueError("malformed application in extracted proof expression")
         head = _render_kernel_expr(fn_node, ctx, fresh)
-        if fn_node.get("k") == "const":
+        if fn_node.get("k") in ("const", "bvar"):
             head = "@" + head
         rendered = [_render_kernel_expr(arg, ctx, fresh) for arg in args]
         return f"({head}{(' ' + ' '.join(rendered)) if rendered else ''})"
@@ -416,7 +422,10 @@ def _render_kernel_expr_dag(
         if kind in {"nat", "str", "sort", "fvar", "mvar"}:
             return _render_kernel_expr(node, local_ctx, fresh)
         if kind == "proj":
-            return f"({node['s']}.{node['i']} {render(node['e'], local_ctx, local_shared)})"
+            position, value = node.get("i"), node.get("e")
+            if type(position) is not int or position < 0 or type(value) is not int:
+                raise ValueError("malformed projection in proof DAG")
+            return f"(({render(value, local_ctx, local_shared)}).{position + 1})"
         if kind == "app":
             fn_id, args = node.get("fn"), node.get("args")
             if not isinstance(fn_id, int) or not isinstance(args, list):
@@ -472,7 +481,7 @@ def _render_kernel_expr_dag(
                 bindings.append((name, value))
             rendered_args = [render(arg, local_ctx, scoped) for arg in args]
             fn = render(fn_id, local_ctx, scoped)
-            if nodes[fn_id].get("k") == "const":
+            if nodes[fn_id].get("k") in ("const", "bvar"):
                 fn = "@" + fn
             body = f"({fn}{(' ' + ' '.join(rendered_args)) if rendered_args else ''})"
             for name, value in reversed(bindings):
@@ -791,6 +800,7 @@ def reconstruct_and_kernel_check(
     source: ExtractedDeclaration,
     *,
     bundle: list[ExtractedDeclaration] | None = None,
+    structured_statement: bool = False,
 ) -> KernelCertificateResult:
     """Replay a fresh declaration bundle through MORPH and check it in Lean.
 
@@ -882,9 +892,17 @@ def reconstruct_and_kernel_check(
                 raise ValueError(f"{name}: proof expression is truncated")
             if not extracted.clean_axioms:
                 raise ValueError(f"{name}: source proof contains an unacceptable axiom")
-            decoded = decode_lean_declaration(extracted)
             theorem_name = emitted_names[name].rsplit(".", 1)[-1]
-            decoded, ir = _decode_supported_ir(extracted, theorem_name)
+            if structured_statement:
+                ir = ProofIR(
+                    theorem_name=theorem_name, binders=[], assumptions=[],
+                    conclusion=decode_structured_lean_statement(extracted),
+                    frontend="lean-structured-statement",
+                )
+                telescope = []
+            else:
+                decoded, ir = _decode_supported_ir(extracted, theorem_name)
+                telescope = decoded.telescope_arguments
             replay_leaf = replay_names[name].rsplit(".", 1)[-1]
             expected = set(extracted.proof_deps)
             remap: dict[str, str] = {}
@@ -911,7 +929,7 @@ def reconstruct_and_kernel_check(
             exact_type = _render_kernel_expr(extracted.type_expr, [], [0])
             replay_source = _replay_declaration(replay_leaf, exact_type, proof_term)
             expected_dependencies[name] = tuple(sorted(expected))
-            proof_term = _proof_call(replay_leaf, decoded.telescope_arguments)
+            proof_term = _proof_call(replay_leaf, telescope) if telescope else f"@MorphCertificate.{replay_leaf}"
             alias_leaf = statement_alias_names[name].rsplit(".", 1)[-1]
             emitted = emit_lean(
                 ir,

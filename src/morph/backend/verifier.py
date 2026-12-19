@@ -209,14 +209,15 @@ def verify_lean_code(
             ],
             lean_file=str(lean_file),
         )
-    except subprocess.TimeoutExpired:
+    except subprocess.TimeoutExpired as exc:
         if temp_dir is not None:
             temp_dir.cleanup()
+        # subprocess supplies bytes for partial output even in text mode.
         return VerificationResult(
             succeeded=False,
             exit_code=-1,
-            stdout="",
-            stderr="Lean verification timed out",
+            stdout=(exc.stdout or b"").decode("utf-8", errors="replace"),
+            stderr=(exc.stderr or b"").decode("utf-8", errors="replace") or "Lean verification timed out",
             diagnostics=[
                 Diagnostic(
                     code="VERIFICATION_TIMEOUT",
@@ -243,7 +244,16 @@ def verify_lean_code(
         entry = source_map.lookup_lean_line(lean_line)
         role = entry.role if entry else "unknown"
         desc = entry.description if entry else ""
-        code, math_msg, hint = translate_lean_error(raw_msg, role, desc)
+        if sev_str == "warning":
+            if "is not explicitly referenced" in raw_msg.lower() or "unused variable" in raw_msg.lower():
+                code = "LEAN_UNUSED_BINDER"
+                hint = "An unused hypothesis is valid; retain it when required by the intended statement."
+            else:
+                code = "LEAN_VERIFICATION_WARNING"
+                hint = None
+            math_msg = f"Lean warning at `{desc or role}`: {raw_msg.strip()}"
+        else:
+            code, math_msg, hint = translate_lean_error(raw_msg, role, desc)
         diagnostics.append(
             Diagnostic(
                 code=code,

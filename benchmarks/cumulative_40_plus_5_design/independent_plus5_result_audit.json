@@ -1,0 +1,1218 @@
+{
+  "schema": "morph-cumulative-40-plus-5-independent-result-audit-v1",
+  "audited_utc": "2026-12-18T17:56:19.747634+00:00",
+  "new_llm_calls": 0,
+  "all_audit_gates_passed": false,
+  "lock_sha256_match": true,
+  "lock_sha256": "ee36e25a9896e22b427d69347fa9912291ac8036502142a6166eba1472b39ace",
+  "results_sha256": "f67fc1f4a266a060bfe79c1d604c2e94512d9c07542b3897ab5b532170e36a72",
+  "upstream_hash_checks": {
+    "manifest.json": {
+      "match": true,
+      "sha256": "66ef7d2dc7590f66e23118ef2a54f37f382bf2b504f49a6be47ef8ad486b5cfe"
+    },
+    "preflight_receipts.json": {
+      "match": true,
+      "sha256": "43fac076c89a13a7e05687dd1bbe090f599d72c7fcd9f7d00c4e60ef87c5f90f"
+    },
+    "saved_results_audit.json": {
+      "match": true,
+      "sha256": "cdf4b8f01cdc36ec54ef123fdbabe820fd0a4dfbb68a85469dee7d86cabd4bde"
+    },
+    "independent_design_audit.json": {
+      "match": true,
+      "sha256": "7b196fbfef6f94e401a9915ac296d91d7a4d8196aef6655a0175d761a3f4fec6"
+    }
+  },
+  "cell_count": 111,
+  "cells_complete_111": true,
+  "unique_request_keys_verified": 231,
+  "missing_cache_entries": [],
+  "llm_timeouts": [],
+  "compile_timeouts": [
+    {
+      "cell": [
+        "llama3.1:8b",
+        "T42",
+        "A_direct_lean"
+      ],
+      "phase": "pass1"
+    }
+  ],
+  "summary_exact_match": true,
+  "standalone_lean_replays_count": 6,
+  "standalone_lean_replays_all_ok": true,
+  "standalone_lean_replays": [
+    {
+      "model": "qwen3.5:4b",
+      "case_id": "T43",
+      "arm": "B_assisted_lean",
+      "winning_phase": "pass1",
+      "extraction": "tagged",
+      "theorem_name": "integer_parity_scaling_chain",
+      "standalone_lean_rc": 0,
+      "audit_ok": true,
+      "audit_variant": 0,
+      "clean_axioms": null,
+      "raw_lean_bytes": 210,
+      "code_sha256": "8889cb6fdf5fca4190c3c5f26e77167e35ff801da3e44e49b99cac0a06ae2f1f"
+    },
+    {
+      "model": "qwen3.5:4b",
+      "case_id": "T45",
+      "arm": "B_assisted_lean",
+      "winning_phase": "pass1",
+      "extraction": "tagged",
+      "theorem_name": "nonnegative_real_product_monotonicity",
+      "standalone_lean_rc": 0,
+      "audit_ok": true,
+      "audit_variant": 0,
+      "clean_axioms": null,
+      "raw_lean_bytes": 259,
+      "code_sha256": "b334e4df3286cf38e1e3d69e0c3471030058e3476a5d1e4e969809b3d43e96d5"
+    },
+    {
+      "model": "qwen3.5:9b",
+      "case_id": "T41",
+      "arm": "B_assisted_lean",
+      "winning_phase": "pass1",
+      "extraction": "tagged",
+      "theorem_name": "two_var_am_gm_plus_abs_diff",
+      "standalone_lean_rc": 0,
+      "audit_ok": true,
+      "audit_variant": 0,
+      "clean_axioms": null,
+      "raw_lean_bytes": 276,
+      "code_sha256": "6928f39c8e7e7223fa5e820e7684216ffc9f245d869607468de0ed25ba9329eb"
+    },
+    {
+      "model": "qwen3.5:9b",
+      "case_id": "T42",
+      "arm": "B_assisted_lean",
+      "winning_phase": "pass1",
+      "extraction": "tagged",
+      "theorem_name": "two_denominator_rational_clearing",
+      "standalone_lean_rc": 0,
+      "audit_ok": true,
+      "audit_variant": 0,
+      "clean_axioms": null,
+      "raw_lean_bytes": 221,
+      "code_sha256": "b5355198641a18a40660d281af8bf15c5705bed07a6269def6ed2b5d3658f493"
+    },
+    {
+      "model": "qwen3.5:9b",
+      "case_id": "T43",
+      "arm": "B_assisted_lean",
+      "winning_phase": "pass2",
+      "extraction": "tagged",
+      "theorem_name": "integer_parity_scaling_chain",
+      "standalone_lean_rc": 0,
+      "audit_ok": true,
+      "audit_variant": 0,
+      "clean_axioms": null,
+      "raw_lean_bytes": 202,
+      "code_sha256": "1caaed5d426dcdb5a0d6f214f14adcb6a110972363625e9ffb94b1333a59baee"
+    },
+    {
+      "model": "qwen3.5:9b",
+      "case_id": "T45",
+      "arm": "B_assisted_lean",
+      "winning_phase": "pass1",
+      "extraction": "tagged",
+      "theorem_name": "nonneg_product_monotonicity",
+      "standalone_lean_rc": 0,
+      "audit_ok": true,
+      "audit_variant": 0,
+      "clean_axioms": null,
+      "raw_lean_bytes": 304,
+      "code_sha256": "36c846226cb5c5c8449f834e0633e07c7aaa3086a0af0e2588f63002432aedd2"
+    }
+  ],
+  "v080_vs_current_discordances": [
+    {
+      "model": "qwen3.5:4b",
+      "case_id": "T43",
+      "arm": "D_morph_tex_v2",
+      "p1_v080": false,
+      "p1_current": true,
+      "final_v080": false,
+      "final_current": true,
+      "p1_v080_diag": [
+        "UNRECOGNIZED_DISCOURSE",
+        "UNRECOGNIZED_DISCOURSE"
+      ],
+      "p1_current_diag": [
+        "LEAN_VERIFICATION_WARNING",
+        "LEAN_VERIFICATION_WARNING",
+        "LEAN_VERIFICATION_WARNING",
+        "LEAN_VERIFICATION_WARNING"
+      ],
+      "pass1_extracted_source": "\\begin{theorem}[T43_thm]\n\\forall a, b, c \\in \\mathbb{Z}, 2*a \\le b + 1 \\to b \\le 2*c - 3 \\to a \\le c - 1\n\\end{theorem}\n\\begin{proof}\nHave h1: 2*a <= b + 1.\nSince h1, 2*a <= b + 1.\nHave h2: b <= 2*c - 3.\nSince h2, b <= 2*c - 3.\nHave h3: a <= c - 1.\nQED.\n\\end{proof}"
+    }
+  ],
+  "paired_analysis": {
+    "qwen3.5:4b": {
+      "C_morph_python": {
+        "pass1": {
+          "A_ids": [],
+          "B_ids": [
+            "T43",
+            "T45"
+          ],
+          "v080_ids": [],
+          "current_ids": [],
+          "v080_to_cur_gain": [],
+          "v080_to_cur_loss": [],
+          "B_gap_closure_B_and_not_v080_and_cur": [],
+          "B_and_cur_overlap": [],
+          "B_only_not_cur": [
+            "T43",
+            "T45"
+          ],
+          "cur_only_not_B": [],
+          "cur_only_not_A": []
+        },
+        "final": {
+          "A_ids": [],
+          "B_ids": [
+            "T43",
+            "T45"
+          ],
+          "v080_ids": [
+            "T42"
+          ],
+          "current_ids": [
+            "T42"
+          ],
+          "v080_to_cur_gain": [],
+          "v080_to_cur_loss": [],
+          "B_gap_closure_B_and_not_v080_and_cur": [],
+          "B_and_cur_overlap": [],
+          "B_only_not_cur": [
+            "T43",
+            "T45"
+          ],
+          "B_only_root_causes": {
+            "T43": {
+              "p1_current_status": "OPEN",
+              "p1_current_diag": [
+                "UNSUPPORTED_PROP_CALL"
+              ],
+              "p2_current_status": "OPEN",
+              "p2_current_diag": [
+                "UNSUPPORTED_WITH"
+              ]
+            },
+            "T45": {
+              "p1_current_status": "OPEN",
+              "p1_current_diag": [
+                "PYTHON_SYNTAX_ERROR"
+              ],
+              "p2_current_status": "OPEN",
+              "p2_current_diag": [
+                "PYTHON_SYNTAX_ERROR"
+              ]
+            }
+          },
+          "cur_only_not_B": [
+            "T42"
+          ],
+          "cur_only_not_A": [
+            "T42"
+          ]
+        }
+      },
+      "D_morph_tex_v2": {
+        "pass1": {
+          "A_ids": [],
+          "B_ids": [
+            "T43",
+            "T45"
+          ],
+          "v080_ids": [
+            "T42"
+          ],
+          "current_ids": [
+            "T42",
+            "T43"
+          ],
+          "v080_to_cur_gain": [
+            "T43"
+          ],
+          "v080_to_cur_loss": [],
+          "B_gap_closure_B_and_not_v080_and_cur": [
+            "T43"
+          ],
+          "B_and_cur_overlap": [
+            "T43"
+          ],
+          "B_only_not_cur": [
+            "T45"
+          ],
+          "cur_only_not_B": [
+            "T42"
+          ],
+          "cur_only_not_A": [
+            "T42",
+            "T43"
+          ]
+        },
+        "final": {
+          "A_ids": [],
+          "B_ids": [
+            "T43",
+            "T45"
+          ],
+          "v080_ids": [
+            "T42"
+          ],
+          "current_ids": [
+            "T42",
+            "T43"
+          ],
+          "v080_to_cur_gain": [
+            "T43"
+          ],
+          "v080_to_cur_loss": [],
+          "B_gap_closure_B_and_not_v080_and_cur": [
+            "T43"
+          ],
+          "B_and_cur_overlap": [
+            "T43"
+          ],
+          "B_only_not_cur": [
+            "T45"
+          ],
+          "B_only_root_causes": {
+            "T45": {
+              "p1_current_status": "OPEN",
+              "p1_current_diag": [
+                "DUPLICATE_PROOF_NAME"
+              ],
+              "p2_current_status": "OPEN",
+              "p2_current_diag": [
+                "DUPLICATE_PROOF_NAME"
+              ]
+            }
+          },
+          "cur_only_not_B": [
+            "T42"
+          ],
+          "cur_only_not_A": [
+            "T42",
+            "T43"
+          ]
+        }
+      },
+      "E_morph_discourse": {
+        "pass1": {
+          "A_ids": [],
+          "B_ids": [
+            "T43",
+            "T45"
+          ],
+          "v080_ids": [],
+          "current_ids": [],
+          "v080_to_cur_gain": [],
+          "v080_to_cur_loss": [],
+          "B_gap_closure_B_and_not_v080_and_cur": [],
+          "B_and_cur_overlap": [],
+          "B_only_not_cur": [
+            "T43",
+            "T45"
+          ],
+          "cur_only_not_B": [],
+          "cur_only_not_A": []
+        },
+        "final": {
+          "A_ids": [],
+          "B_ids": [
+            "T43",
+            "T45"
+          ],
+          "v080_ids": [],
+          "current_ids": [],
+          "v080_to_cur_gain": [],
+          "v080_to_cur_loss": [],
+          "B_gap_closure_B_and_not_v080_and_cur": [],
+          "B_and_cur_overlap": [],
+          "B_only_not_cur": [
+            "T43",
+            "T45"
+          ],
+          "B_only_root_causes": {
+            "T43": {
+              "p1_current_status": "OPEN",
+              "p1_current_diag": [
+                "LAMBEK_PARSE_ERROR",
+                "DISCOURSE_PROP_SYNTAX",
+                "MISSING_CONCLUSION"
+              ],
+              "p2_current_status": "OPEN",
+              "p2_current_diag": [
+                "RAW_LEAN_INJECTION"
+              ]
+            },
+            "T45": {
+              "p1_current_status": "OPEN",
+              "p1_current_diag": [
+                "UNKNOWN_TYPE",
+                "DISCOURSE_PROP_SYNTAX",
+                "MISSING_CONCLUSION"
+              ],
+              "p2_current_status": "OPEN",
+              "p2_current_diag": [
+                "UNKNOWN_TYPE",
+                "DISCOURSE_PROP_SYNTAX",
+                "MISSING_CONCLUSION"
+              ]
+            }
+          },
+          "cur_only_not_B": [],
+          "cur_only_not_A": []
+        }
+      }
+    },
+    "llama3.1:8b": {
+      "C_morph_python": {
+        "pass1": {
+          "A_ids": [],
+          "B_ids": [],
+          "v080_ids": [],
+          "current_ids": [],
+          "v080_to_cur_gain": [],
+          "v080_to_cur_loss": [],
+          "B_gap_closure_B_and_not_v080_and_cur": [],
+          "B_and_cur_overlap": [],
+          "B_only_not_cur": [],
+          "cur_only_not_B": [],
+          "cur_only_not_A": []
+        },
+        "final": {
+          "A_ids": [],
+          "B_ids": [],
+          "v080_ids": [],
+          "current_ids": [],
+          "v080_to_cur_gain": [],
+          "v080_to_cur_loss": [],
+          "B_gap_closure_B_and_not_v080_and_cur": [],
+          "B_and_cur_overlap": [],
+          "B_only_not_cur": [],
+          "B_only_root_causes": {},
+          "cur_only_not_B": [],
+          "cur_only_not_A": []
+        }
+      },
+      "D_morph_tex_v2": {
+        "pass1": {
+          "A_ids": [],
+          "B_ids": [],
+          "v080_ids": [
+            "T45"
+          ],
+          "current_ids": [
+            "T45"
+          ],
+          "v080_to_cur_gain": [],
+          "v080_to_cur_loss": [],
+          "B_gap_closure_B_and_not_v080_and_cur": [],
+          "B_and_cur_overlap": [],
+          "B_only_not_cur": [],
+          "cur_only_not_B": [
+            "T45"
+          ],
+          "cur_only_not_A": [
+            "T45"
+          ]
+        },
+        "final": {
+          "A_ids": [],
+          "B_ids": [],
+          "v080_ids": [
+            "T45"
+          ],
+          "current_ids": [
+            "T45"
+          ],
+          "v080_to_cur_gain": [],
+          "v080_to_cur_loss": [],
+          "B_gap_closure_B_and_not_v080_and_cur": [],
+          "B_and_cur_overlap": [],
+          "B_only_not_cur": [],
+          "B_only_root_causes": {},
+          "cur_only_not_B": [
+            "T45"
+          ],
+          "cur_only_not_A": [
+            "T45"
+          ]
+        }
+      },
+      "E_morph_discourse": {
+        "pass1": {
+          "A_ids": [],
+          "B_ids": [],
+          "v080_ids": [],
+          "current_ids": [],
+          "v080_to_cur_gain": [],
+          "v080_to_cur_loss": [],
+          "B_gap_closure_B_and_not_v080_and_cur": [],
+          "B_and_cur_overlap": [],
+          "B_only_not_cur": [],
+          "cur_only_not_B": [],
+          "cur_only_not_A": []
+        },
+        "final": {
+          "A_ids": [],
+          "B_ids": [],
+          "v080_ids": [],
+          "current_ids": [],
+          "v080_to_cur_gain": [],
+          "v080_to_cur_loss": [],
+          "B_gap_closure_B_and_not_v080_and_cur": [],
+          "B_and_cur_overlap": [],
+          "B_only_not_cur": [],
+          "B_only_root_causes": {},
+          "cur_only_not_B": [],
+          "cur_only_not_A": []
+        }
+      }
+    },
+    "qwen3.5:9b": {
+      "C_morph_python": {
+        "pass1": {
+          "A_ids": [],
+          "B_ids": [
+            "T41",
+            "T42",
+            "T45"
+          ],
+          "v080_ids": [],
+          "current_ids": [],
+          "v080_to_cur_gain": [],
+          "v080_to_cur_loss": [],
+          "B_gap_closure_B_and_not_v080_and_cur": [],
+          "B_and_cur_overlap": [],
+          "B_only_not_cur": [
+            "T41",
+            "T42",
+            "T45"
+          ],
+          "cur_only_not_B": [],
+          "cur_only_not_A": []
+        },
+        "final": {
+          "A_ids": [],
+          "B_ids": [
+            "T41",
+            "T42",
+            "T43",
+            "T45"
+          ],
+          "v080_ids": [
+            "T42",
+            "T43"
+          ],
+          "current_ids": [
+            "T42",
+            "T43"
+          ],
+          "v080_to_cur_gain": [],
+          "v080_to_cur_loss": [],
+          "B_gap_closure_B_and_not_v080_and_cur": [],
+          "B_and_cur_overlap": [
+            "T42",
+            "T43"
+          ],
+          "B_only_not_cur": [
+            "T41",
+            "T45"
+          ],
+          "B_only_root_causes": {
+            "T41": {
+              "p1_current_status": "OPEN",
+              "p1_current_diag": [
+                "UNSUPPORTED_WITH",
+                "UNSUPPORTED_WITH",
+                "MISSING_CONCLUSION"
+              ],
+              "p2_current_status": "OPEN",
+              "p2_current_diag": [
+                "INVALID_ASSIGN_TARGET",
+                "UNSUPPORTED_OPERATION",
+                "INVALID_CASE_BODY",
+                "INVALID_CASE_BODY"
+              ]
+            },
+            "T45": {
+              "p1_current_status": "OPEN",
+              "p1_current_diag": [
+                "PYTHON_SYNTAX_ERROR"
+              ],
+              "p2_current_status": "OPEN",
+              "p2_current_diag": [
+                "PYTHON_SYNTAX_ERROR"
+              ]
+            }
+          },
+          "cur_only_not_B": [],
+          "cur_only_not_A": [
+            "T42",
+            "T43"
+          ]
+        }
+      },
+      "D_morph_tex_v2": {
+        "pass1": {
+          "A_ids": [],
+          "B_ids": [
+            "T41",
+            "T42",
+            "T45"
+          ],
+          "v080_ids": [
+            "T42",
+            "T43",
+            "T45"
+          ],
+          "current_ids": [
+            "T42",
+            "T43",
+            "T45"
+          ],
+          "v080_to_cur_gain": [],
+          "v080_to_cur_loss": [],
+          "B_gap_closure_B_and_not_v080_and_cur": [],
+          "B_and_cur_overlap": [
+            "T42",
+            "T45"
+          ],
+          "B_only_not_cur": [
+            "T41"
+          ],
+          "cur_only_not_B": [
+            "T43"
+          ],
+          "cur_only_not_A": [
+            "T42",
+            "T43",
+            "T45"
+          ]
+        },
+        "final": {
+          "A_ids": [],
+          "B_ids": [
+            "T41",
+            "T42",
+            "T43",
+            "T45"
+          ],
+          "v080_ids": [
+            "T42",
+            "T43",
+            "T45"
+          ],
+          "current_ids": [
+            "T42",
+            "T43",
+            "T45"
+          ],
+          "v080_to_cur_gain": [],
+          "v080_to_cur_loss": [],
+          "B_gap_closure_B_and_not_v080_and_cur": [],
+          "B_and_cur_overlap": [
+            "T42",
+            "T43",
+            "T45"
+          ],
+          "B_only_not_cur": [
+            "T41"
+          ],
+          "B_only_root_causes": {
+            "T41": {
+              "p1_current_status": "OPEN",
+              "p1_current_diag": [
+                "LEAN_VERIFICATION_WARNING",
+                "LEAN_VERIFICATION_ERROR",
+                "LEAN_VERIFICATION_WARNING",
+                "LEAN_VERIFICATION_WARNING"
+              ],
+              "p2_current_status": "OPEN",
+              "p2_current_diag": [
+                "LEAN_VERIFICATION_WARNING",
+                "LEAN_VERIFICATION_ERROR",
+                "LEAN_VERIFICATION_WARNING",
+                "LEAN_VERIFICATION_WARNING"
+              ]
+            }
+          },
+          "cur_only_not_B": [],
+          "cur_only_not_A": [
+            "T42",
+            "T43",
+            "T45"
+          ]
+        }
+      },
+      "E_morph_discourse": {
+        "pass1": {
+          "A_ids": [],
+          "B_ids": [
+            "T41",
+            "T42",
+            "T45"
+          ],
+          "v080_ids": [
+            "T45"
+          ],
+          "current_ids": [
+            "T45"
+          ],
+          "v080_to_cur_gain": [],
+          "v080_to_cur_loss": [],
+          "B_gap_closure_B_and_not_v080_and_cur": [],
+          "B_and_cur_overlap": [
+            "T45"
+          ],
+          "B_only_not_cur": [
+            "T41",
+            "T42"
+          ],
+          "cur_only_not_B": [],
+          "cur_only_not_A": [
+            "T45"
+          ]
+        },
+        "final": {
+          "A_ids": [],
+          "B_ids": [
+            "T41",
+            "T42",
+            "T43",
+            "T45"
+          ],
+          "v080_ids": [
+            "T45"
+          ],
+          "current_ids": [
+            "T45"
+          ],
+          "v080_to_cur_gain": [],
+          "v080_to_cur_loss": [],
+          "B_gap_closure_B_and_not_v080_and_cur": [],
+          "B_and_cur_overlap": [
+            "T45"
+          ],
+          "B_only_not_cur": [
+            "T41",
+            "T42",
+            "T43"
+          ],
+          "B_only_root_causes": {
+            "T41": {
+              "p1_current_status": "OPEN",
+              "p1_current_diag": [
+                "DISCOURSE_PROP_SYNTAX",
+                "LAMBEK_PARSE_ERROR",
+                "LAMBEK_PARSE_ERROR",
+                "DISCOURSE_PROP_SYNTAX"
+              ],
+              "p2_current_status": "OPEN",
+              "p2_current_diag": [
+                "DISCOURSE_PROP_SYNTAX",
+                "LAMBEK_PARSE_ERROR",
+                "LAMBEK_PARSE_ERROR",
+                "DISCOURSE_PROP_SYNTAX"
+              ]
+            },
+            "T42": {
+              "p1_current_status": "OPEN",
+              "p1_current_diag": [
+                "LAMBEK_PARSE_ERROR",
+                "MISSING_PROOF_OBLIGATION",
+                "MISSING_PROOF_OBLIGATION",
+                "MISSING_PROOF_OBLIGATION"
+              ],
+              "p2_current_status": "OPEN",
+              "p2_current_diag": [
+                "DUPLICATE_PROOF_NAME"
+              ]
+            },
+            "T43": {
+              "p1_current_status": "OPEN",
+              "p1_current_diag": [
+                "STATEMENT_MISMATCH"
+              ],
+              "p2_current_status": "OPEN",
+              "p2_current_diag": [
+                "LAMBEK_PARSE_ERROR",
+                "LAMBEK_PARSE_ERROR",
+                "LAMBEK_PARSE_ERROR",
+                "MISSING_HYPOTHESIS"
+              ]
+            }
+          },
+          "cur_only_not_B": [],
+          "cur_only_not_A": [
+            "T45"
+          ]
+        }
+      }
+    }
+  },
+  "hard_case_diagnostics_T41_T44": {
+    "T41": {
+      "qwen3.5:4b": {
+        "A_direct_lean": {
+          "final_accepted": false,
+          "p1_err": "<stdin>:2:25: error: unexpected token '|'; expected term\n"
+        },
+        "B_assisted_lean": {
+          "final_accepted": false,
+          "p1_err": "<stdin>:1:0: warning: \n'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Real.Basic\n<stdin>:7:3: error: unknown tactic\n<stdin>:6:12"
+        },
+        "C_morph_python": {
+          "v080_final": false,
+          "cur_final": false,
+          "p1_v080_diag": [
+            "TEX_EXPR_ERROR"
+          ],
+          "p1_cur_diag": [
+            "UNSUPPORTED_PROP",
+            "MISSING_CONCLUSION"
+          ],
+          "p2_cur_diag": [
+            "UNSUPPORTED_PROP",
+            "MISSING_CONCLUSION"
+          ]
+        },
+        "D_morph_tex_v2": {
+          "v080_final": false,
+          "cur_final": false,
+          "p1_v080_diag": [
+            "TEX_EXPR_ERROR"
+          ],
+          "p1_cur_diag": [
+            "LEAN_VERIFICATION_WARNING",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_WARNING",
+            "LEAN_VERIFICATION_WARNING"
+          ],
+          "p2_cur_diag": [
+            "UNKNOWN_FUNCTION"
+          ]
+        },
+        "E_morph_discourse": {
+          "v080_final": false,
+          "cur_final": false,
+          "p1_v080_diag": [
+            "TEX_EXPR_ERROR"
+          ],
+          "p1_cur_diag": [
+            "UNKNOWN_TYPE",
+            "DISCOURSE_PROP_SYNTAX",
+            "DISCOURSE_PROP_SYNTAX",
+            "MISSING_CONCLUSION"
+          ],
+          "p2_cur_diag": [
+            "DISCOURSE_PROP_SYNTAX",
+            "DISCOURSE_PROP_SYNTAX",
+            "MISSING_CONCLUSION"
+          ]
+        }
+      },
+      "llama3.1:8b": {
+        "A_direct_lean": {
+          "final_accepted": false,
+          "p1_err": "<stdin>:1:0: error: unknown module prefix 'data'\n\nNo directory 'data' or file 'data.olean' in the search path entries:\n/private/tmp/morph-mathlib-isolated/.lake/packages/Cli/.lake/"
+        },
+        "B_assisted_lean": {
+          "final_accepted": false,
+          "p1_err": "<stdin>:1:0: warning: \n'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Real.Basic\n<stdin>:5:0: error(lean.unknownIdentifier): Unk"
+        },
+        "C_morph_python": {
+          "v080_final": false,
+          "cur_final": false,
+          "p1_v080_diag": [
+            "TEX_EXPR_ERROR"
+          ],
+          "p1_cur_diag": [
+            "INVALID_DEP",
+            "INVALID_DEP",
+            "UNSUPPORTED_PROP",
+            "UNSUPPORTED_STATEMENT"
+          ],
+          "p2_cur_diag": [
+            "UNSUPPORTED_PROP",
+            "UNSUPPORTED_STATEMENT",
+            "UNSUPPORTED_STATEMENT",
+            "INVALID_INDUCTION"
+          ]
+        },
+        "D_morph_tex_v2": {
+          "v080_final": false,
+          "cur_final": false,
+          "p1_v080_diag": [
+            "TEX_EXPR_ERROR"
+          ],
+          "p1_cur_diag": [
+            "TEX_PROOF_GOAL_MISMATCH"
+          ],
+          "p2_cur_diag": [
+            "TEX_PROOF_GOAL_MISMATCH"
+          ]
+        },
+        "E_morph_discourse": {
+          "v080_final": false,
+          "cur_final": false,
+          "p1_v080_diag": [
+            "TEX_EXPR_ERROR"
+          ],
+          "p1_cur_diag": [
+            "DISCOURSE_PROP_SYNTAX",
+            "DISCOURSE_PROP_SYNTAX",
+            "DISCOURSE_PROP_SYNTAX",
+            "MISSING_CONCLUSION"
+          ],
+          "p2_cur_diag": [
+            "DISCOURSE_PROP_SYNTAX",
+            "DISCOURSE_PROP_SYNTAX",
+            "DISCOURSE_PROP_SYNTAX",
+            "MISSING_CONCLUSION"
+          ]
+        }
+      },
+      "qwen3.5:9b": {
+        "A_direct_lean": {
+          "final_accepted": false,
+          "p1_err": "<stdin>:1:75: error: unexpected token '|'; expected term\n"
+        },
+        "B_assisted_lean": {
+          "final_accepted": true,
+          "p1_err": ""
+        },
+        "C_morph_python": {
+          "v080_final": false,
+          "cur_final": false,
+          "p1_v080_diag": [
+            "TEX_EXPR_ERROR"
+          ],
+          "p1_cur_diag": [
+            "UNSUPPORTED_WITH",
+            "UNSUPPORTED_WITH",
+            "MISSING_CONCLUSION"
+          ],
+          "p2_cur_diag": [
+            "INVALID_ASSIGN_TARGET",
+            "UNSUPPORTED_OPERATION",
+            "INVALID_CASE_BODY",
+            "INVALID_CASE_BODY"
+          ]
+        },
+        "D_morph_tex_v2": {
+          "v080_final": false,
+          "cur_final": false,
+          "p1_v080_diag": [
+            "TEX_EXPR_ERROR"
+          ],
+          "p1_cur_diag": [
+            "LEAN_VERIFICATION_WARNING",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_WARNING",
+            "LEAN_VERIFICATION_WARNING"
+          ],
+          "p2_cur_diag": [
+            "LEAN_VERIFICATION_WARNING",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_WARNING",
+            "LEAN_VERIFICATION_WARNING"
+          ]
+        },
+        "E_morph_discourse": {
+          "v080_final": false,
+          "cur_final": false,
+          "p1_v080_diag": [
+            "TEX_EXPR_ERROR"
+          ],
+          "p1_cur_diag": [
+            "DISCOURSE_PROP_SYNTAX",
+            "LAMBEK_PARSE_ERROR",
+            "LAMBEK_PARSE_ERROR",
+            "DISCOURSE_PROP_SYNTAX"
+          ],
+          "p2_cur_diag": [
+            "DISCOURSE_PROP_SYNTAX",
+            "LAMBEK_PARSE_ERROR",
+            "LAMBEK_PARSE_ERROR",
+            "DISCOURSE_PROP_SYNTAX"
+          ]
+        }
+      }
+    },
+    "T44": {
+      "qwen3.5:4b": {
+        "A_direct_lean": {
+          "final_accepted": false,
+          "p1_err": "<stdin>:13:2: error: Duplicate alternative name `intro`\n<stdin>:10:2: error: Invalid alternative name `intro`: Expected `inl` or `inr`\n<stdin>:9:2: error: Alternative `inl` has not"
+        },
+        "B_assisted_lean": {
+          "final_accepted": false,
+          "p1_err": "<stdin>:1:0: error: unknown module prefix 'Mathlogic'\n\nNo directory 'Mathlogic' or file 'Mathlogic.olean' in the search path entries:\n/private/tmp/morph-mathlib-isolated/.lake/pack"
+        },
+        "C_morph_python": {
+          "v080_final": false,
+          "cur_final": false,
+          "p1_v080_diag": [
+            "PYTHON_SYNTAX_ERROR"
+          ],
+          "p1_cur_diag": [
+            "PYTHON_SYNTAX_ERROR"
+          ],
+          "p2_cur_diag": [
+            "PYTHON_SYNTAX_ERROR"
+          ]
+        },
+        "D_morph_tex_v2": {
+          "v080_final": false,
+          "cur_final": false,
+          "p1_v080_diag": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR"
+          ],
+          "p1_cur_diag": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_WARNING",
+            "LEAN_VERIFICATION_WARNING"
+          ],
+          "p2_cur_diag": [
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_ERROR",
+            "LEAN_VERIFICATION_WARNING",
+            "LEAN_VERIFICATION_WARNING"
+          ]
+        },
+        "E_morph_discourse": {
+          "v080_final": false,
+          "cur_final": false,
+          "p1_v080_diag": [
+            "DISCOURSE_PROP_SYNTAX",
+            "STATEMENT_MISMATCH",
+            "STATEMENT_MISMATCH"
+          ],
+          "p1_cur_diag": [
+            "DISCOURSE_PROP_SYNTAX",
+            "STATEMENT_MISMATCH",
+            "STATEMENT_MISMATCH"
+          ],
+          "p2_cur_diag": [
+            "DISCOURSE_PROP_SYNTAX",
+            "STATEMENT_MISMATCH",
+            "STATEMENT_MISMATCH"
+          ]
+        }
+      },
+      "llama3.1:8b": {
+        "A_direct_lean": {
+          "final_accepted": false,
+          "p1_err": "<stdin>:8:17: error: unknown tactic\n"
+        },
+        "B_assisted_lean": {
+          "final_accepted": false,
+          "p1_err": "<stdin>:5:0: error(lean.unknownIdentifier): Unknown identifier `begin`\n<stdin>:6:15: error: unexpected token 'with'; expected command\n"
+        },
+        "C_morph_python": {
+          "v080_final": false,
+          "cur_final": false,
+          "p1_v080_diag": [
+            "PYTHON_SYNTAX_ERROR"
+          ],
+          "p1_cur_diag": [
+            "PYTHON_SYNTAX_ERROR"
+          ],
+          "p2_cur_diag": [
+            "PYTHON_SYNTAX_ERROR"
+          ]
+        },
+        "D_morph_tex_v2": {
+          "v080_final": false,
+          "cur_final": false,
+          "p1_v080_diag": [
+            "UNSUPPORTED_TEX_MACRO",
+            "UNSUPPORTED_PROPOSITION_FORM",
+            "UNSUPPORTED_PROPOSITION_FORM",
+            "UNSUPPORTED_PROPOSITION_FORM"
+          ],
+          "p1_cur_diag": [
+            "UNSUPPORTED_PROPOSITION_FORM",
+            "UNSUPPORTED_PROPOSITION_FORM",
+            "UNSUPPORTED_PROPOSITION_FORM",
+            "UNSUPPORTED_PROPOSITION_FORM"
+          ],
+          "p2_cur_diag": [
+            "TEX_ENV_STRUCTURE_ERROR"
+          ]
+        },
+        "E_morph_discourse": {
+          "v080_final": false,
+          "cur_final": false,
+          "p1_v080_diag": [
+            "LAMBEK_PARSE_ERROR",
+            "DISCOURSE_PROP_SYNTAX",
+            "STATEMENT_MISMATCH",
+            "STATEMENT_MISMATCH"
+          ],
+          "p1_cur_diag": [
+            "LAMBEK_PARSE_ERROR",
+            "DISCOURSE_PROP_SYNTAX",
+            "STATEMENT_MISMATCH",
+            "STATEMENT_MISMATCH"
+          ],
+          "p2_cur_diag": [
+            "LAMBEK_PARSE_ERROR",
+            "DISCOURSE_PROP_SYNTAX",
+            "DISCOURSE_PROP_SYNTAX",
+            "DISCOURSE_PROP_SYNTAX"
+          ]
+        }
+      },
+      "qwen3.5:9b": {
+        "A_direct_lean": {
+          "final_accepted": false,
+          "p1_err": "<stdin>:7:4: error: Type mismatch\n  h\nhas type\n  P ∨ Q\nbut is expected to have type\n  P\n<stdin>:12:12: error: Function expected at\n  h\nbut this term has type\n  P ∨ Q\n\nNote: Expecte"
+        },
+        "B_assisted_lean": {
+          "final_accepted": false,
+          "p1_err": "<stdin>:7:13: error: Application type mismatch: The argument\n  h2\nhas type\n  P → R\nbut is expected to have type\n  R\nin the application\n  h4 h2\n<stdin>:8:13: error: Application type"
+        },
+        "C_morph_python": {
+          "v080_final": false,
+          "cur_final": false,
+          "p1_v080_diag": [
+            "PYTHON_SYNTAX_ERROR"
+          ],
+          "p1_cur_diag": [
+            "PYTHON_SYNTAX_ERROR"
+          ],
+          "p2_cur_diag": [
+            "PYTHON_SYNTAX_ERROR"
+          ]
+        },
+        "D_morph_tex_v2": {
+          "v080_final": false,
+          "cur_final": false,
+          "p1_v080_diag": [
+            "UNSUPPORTED_TEX_MACRO"
+          ],
+          "p1_cur_diag": [
+            "UNSUPPORTED_TEX_MACRO"
+          ],
+          "p2_cur_diag": [
+            "UNSUPPORTED_TEX_MACRO"
+          ]
+        },
+        "E_morph_discourse": {
+          "v080_final": false,
+          "cur_final": false,
+          "p1_v080_diag": [
+            "DISCOURSE_PROP_SYNTAX",
+            "DISCOURSE_PROP_SYNTAX",
+            "DISCOURSE_PROP_SYNTAX",
+            "DISCOURSE_PROP_SYNTAX"
+          ],
+          "p1_cur_diag": [
+            "DISCOURSE_PROP_SYNTAX",
+            "DISCOURSE_PROP_SYNTAX",
+            "DISCOURSE_PROP_SYNTAX",
+            "DISCOURSE_PROP_SYNTAX"
+          ],
+          "p2_cur_diag": [
+            "DISCOURSE_PROP_SYNTAX",
+            "DISCOURSE_PROP_SYNTAX",
+            "DISCOURSE_PROP_SYNTAX",
+            "DISCOURSE_PROP_SYNTAX"
+          ]
+        }
+      }
+    }
+  },
+  "token_stats_by_model_arm": {
+    "qwen3.5:4b|A_direct_lean": {
+      "prompt_tokens": 4606,
+      "completion_tokens": 3359,
+      "calls": 16
+    },
+    "qwen3.5:4b|B_assisted_lean": {
+      "prompt_tokens": 2224,
+      "completion_tokens": 1175,
+      "calls": 8
+    },
+    "qwen3.5:4b|C_morph_python": {
+      "prompt_tokens": 15058,
+      "completion_tokens": 5276,
+      "calls": 24
+    },
+    "qwen3.5:4b|D_morph_tex_v2": {
+      "prompt_tokens": 18743,
+      "completion_tokens": 2835,
+      "calls": 21
+    },
+    "qwen3.5:4b|E_morph_discourse": {
+      "prompt_tokens": 13468,
+      "completion_tokens": 2986,
+      "calls": 24
+    },
+    "llama3.1:8b|A_direct_lean": {
+      "prompt_tokens": 4851,
+      "completion_tokens": 3838,
+      "calls": 16
+    },
+    "llama3.1:8b|B_assisted_lean": {
+      "prompt_tokens": 3131,
+      "completion_tokens": 1229,
+      "calls": 10
+    },
+    "llama3.1:8b|C_morph_python": {
+      "prompt_tokens": 15460,
+      "completion_tokens": 7017,
+      "calls": 24
+    },
+    "llama3.1:8b|D_morph_tex_v2": {
+      "prompt_tokens": 19619,
+      "completion_tokens": 4091,
+      "calls": 22
+    },
+    "llama3.1:8b|E_morph_discourse": {
+      "prompt_tokens": 12436,
+      "completion_tokens": 3977,
+      "calls": 24
+    },
+    "qwen3.5:9b|A_direct_lean": {
+      "prompt_tokens": 4482,
+      "completion_tokens": 2902,
+      "calls": 16
+    },
+    "qwen3.5:9b|B_assisted_lean": {
+      "prompt_tokens": 1630,
+      "completion_tokens": 694,
+      "calls": 7
+    },
+    "qwen3.5:9b|C_morph_python": {
+      "prompt_tokens": 16609,
+      "completion_tokens": 7337,
+      "calls": 24
+    },
+    "qwen3.5:9b|D_morph_tex_v2": {
+      "prompt_tokens": 15490,
+      "completion_tokens": 2445,
+      "calls": 18
+    },
+    "qwen3.5:9b|E_morph_discourse": {
+      "prompt_tokens": 11902,
+      "completion_tokens": 4267,
+      "calls": 22
+    }
+  }
+}

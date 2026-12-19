@@ -222,7 +222,9 @@ _TEX_REL_MAP = {
     "\\cdot": "*",
     "\\times": "*",
     "\\wedge": " and ",
+    "\\land": " and ",
     "\\vee": " or ",
+    "\\lor": " or ",
     "\\neg": "not ",
     "\\in": " in ",
 }
@@ -513,6 +515,35 @@ def _tex_convert_fragment(text: str, filename: str, line: int) -> tuple[str | No
                     i,
                     "State the sum identity at theorem level, or expand the sum into explicit addends.",
                 )
+            if cmd == "\\lvert":
+                depth = 1
+                j = i + len(cmd)
+                inner_start = j
+                while j < n and depth > 0:
+                    if text.startswith("\\lvert", j) and (j + 6 == n or not text[j + 6].isalpha()):
+                        depth += 1
+                        j += 6
+                    elif text.startswith("\\rvert", j) and (j + 6 == n or not text[j + 6].isalpha()):
+                        depth -= 1
+                        if depth == 0:
+                            break
+                        j += 6
+                    else:
+                        j += 1
+                if depth != 0:
+                    return err("AMBIGUOUS_TEX", "Unclosed `\\lvert` delimiter in TeX proof line.", i)
+                inner_raw = text[inner_start:j].strip()
+                if not inner_raw:
+                    return err("AMBIGUOUS_TEX", "Empty `\\lvert \\rvert` absolute value in TeX proof line.", i)
+                inner_conv, i_diags = _tex_convert_fragment(inner_raw, filename, line)
+                if inner_conv is None:
+                    diags.extend(i_diags)
+                    return None, diags
+                out.append(f"abs({inner_conv.strip()})")
+                i = j + 6
+                continue
+            if cmd == "\\rvert":
+                return err("AMBIGUOUS_TEX", "Unmatched `\\rvert` delimiter in TeX proof line.", i)
             if cmd in {"\\forall", "\\exists"}:
                 qm = _TEX_QUANT_RE.match(text, i)
                 if qm is None:
@@ -640,6 +671,50 @@ def _tex_convert_fragment(text: str, filename: str, line: int) -> tuple[str | No
                 "Unbalanced `}` in a proof line: no matching `{`.",
                 i,
             )
+        if ch == "|":
+            prev_text = "".join(out).rstrip()
+            if prev_text and (prev_text[-1].isalnum() or prev_text[-1] in {")", "]"}):
+                return err(
+                    "AMBIGUOUS_TEX",
+                    "Ambiguous vertical bar `|` after an expression; use `\\lvert ... \\rvert` or `abs(...)`.",
+                    i,
+                )
+            j = i + 1
+            pdepth = 0
+            close_pos = -1
+            while j < n:
+                cj = text[j]
+                if cj == "(":
+                    pdepth += 1
+                elif cj == ")":
+                    pdepth -= 1
+                elif cj == "|" and pdepth == 0:
+                    close_pos = j
+                    break
+                j += 1
+            if close_pos == -1:
+                return err("AMBIGUOUS_TEX", "Unclosed vertical bar `|` in TeX proof line.", i)
+            inner_raw = text[i + 1 : close_pos].strip()
+            if not inner_raw or "|" in inner_raw:
+                return err(
+                    "AMBIGUOUS_TEX",
+                    "Empty or nested vertical-bar `|...|` expression is ambiguous; use `\\lvert ... \\rvert` or `abs(...)`.",
+                    i,
+                )
+            rest_after = text[close_pos + 1 :].lstrip()
+            if rest_after.startswith("|"):
+                return err(
+                    "AMBIGUOUS_TEX",
+                    "Adjacent `|...| |...|` without an explicit operator is ambiguous.",
+                    close_pos,
+                )
+            inner_conv, i_diags = _tex_convert_fragment(inner_raw, filename, line)
+            if inner_conv is None:
+                diags.extend(i_diags)
+                return None, diags
+            out.append(f"abs({inner_conv.strip()})")
+            i = close_pos + 1
+            continue
         out.append(ch)
         i += 1
     if open_brace is not None:
@@ -1649,7 +1724,34 @@ class TexParser:
             e = self._parse_expr()
             self._expect("SYM", "}")
             return e
+        if t.kind == "SYM" and t.value == "|":
+            if getattr(self, "_in_abs_bar", False):
+                raise TexParseError(
+                    "AMBIGUOUS_TEX",
+                    "Nested or ambiguous vertical-bar `|...|` absolute value; use `\\lvert ... \\rvert` or `\\operatorname{abs}(...)`.",
+                    t.line,
+                    t.col,
+                )
+            self._advance()
+            if self._peek().kind == "SYM" and self._peek().value == "|":
+                raise TexParseError("AMBIGUOUS_TEX", "Empty `||` vertical-bar expression is invalid.", t.line, t.col)
+            self._in_abs_bar = True
+            try:
+                inner = self._parse_expr()
+            finally:
+                self._in_abs_bar = False
+            self._expect("SYM", "|")
+            if self._peek().kind == "SYM" and self._peek().value == "|":
+                raise TexParseError("AMBIGUOUS_TEX", "Adjacent vertical bars `|...||...|` without an operator are ambiguous.", t.line, t.col)
+            return CallExpr("abs", (inner,), span=self._span_at(t))
         if t.kind == "CMD":
+            if t.value == "\\lvert":
+                self._advance()
+                if self._peek().kind == "CMD" and self._peek().value == "\\rvert":
+                    raise TexParseError("AMBIGUOUS_TEX", "Empty `\\lvert \\rvert` absolute value is invalid.", t.line, t.col)
+                inner = self._parse_expr()
+                self._expect("CMD", "\\rvert")
+                return CallExpr("abs", (inner,), span=self._span_at(t))
             if t.value == "\\frac":
                 self._advance()
                 self._expect("SYM", "{")

@@ -580,15 +580,16 @@ def _is_prop_like(node: dict[str, Any] | None, ctx: list[str], prop_vars: set[st
         ) or head.endswith(".IsSymmetric") or head.endswith(".PosSemidef")
     if k == "forall":
         # A `forall` whose body is Prop-like is itself a Prop (implication or universal quantifier)
-        bn = str(node.get("n", "_"))
-        return _is_prop_like(node.get("body"), [bn] + ctx, prop_vars)
+        bn = _clean_binder_name(str(node.get("n", "")), "x", set(ctx) | prop_vars)
+        local_props = prop_vars | {bn} if _sort_type_syntax(node.get("dom")) == "Prop" else prop_vars
+        return _is_prop_like(node.get("body"), [bn] + ctx, local_props)
     return False
 
 
 class LeanExprDecoder:
     """Stateful reverse semantic decoder `D_Lean` preserving opaque obligations & semantic hazards."""
 
-    def __init__(self) -> None:
+    def __init__(self, *, synthetic_binders: bool = False) -> None:
         self.opaque_terms: list[str] = []
         self.structured_syntax_terms: list[str] = []
         self.semantic_hazards: list[str] = []
@@ -597,6 +598,7 @@ class LeanExprDecoder:
         self.type_params: dict[str, str] = {}
         self.var_types: dict[str, MathType] = {}
         self.inst_binders: dict[str, tuple[str, tuple[Any, ...]]] = {}
+        self.synthetic_binders = synthetic_binders
 
     def _record_opaque(self, name: str) -> None:
         if name not in self.opaque_terms:
@@ -620,8 +622,8 @@ class LeanExprDecoder:
             return None
         kind = node.get("k")
         if kind == "bvar":
-            index = int(node.get("i", -1))
-            if index < 0:
+            index = node.get("i")
+            if type(index) is not int or index < 0:
                 return None
             if index < len(bound):
                 return LeanExprSyntaxNode("local", local_id=bound[index])
@@ -637,14 +639,15 @@ class LeanExprDecoder:
                 return None
             return LeanExprSyntaxNode("const", name=name, levels=rendered_levels)
         if kind == "nat":
-            return LeanExprSyntaxNode("nat", value=int(node.get("v", 0)))
+            value = node.get("v")
+            return LeanExprSyntaxNode("nat", value=value) if type(value) is int and value >= 0 else None
         if kind == "sort":
             level = _universe_level_expr(node.get("level"))
             return LeanExprSyntaxNode("sort", levels=(level,)) if level is not None else None
         if kind == "app":
             fn = self._decode_lean_syntax(node.get("fn"), ctx, bound)
             args = node.get("args")
-            if fn is None or not isinstance(args, list):
+            if fn is None or not isinstance(args, list) or not args:
                 return None
             decoded_args = [self._decode_lean_syntax(arg, ctx, bound) for arg in args]
             if any(arg is None for arg in decoded_args):
@@ -652,14 +655,15 @@ class LeanExprDecoder:
             return LeanExprSyntaxNode("app", children=(fn, *decoded_args))
         if kind == "proj":
             structure = str(node.get("s", ""))
-            index = int(node.get("i", -1))
+            index = node.get("i")
             value = self._decode_lean_syntax(node.get("e"), ctx, bound)
-            if not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9'.]*", structure) or index < 0 or value is None:
+            if (not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9'.]*", structure)
+                or type(index) is not int or index < 0 or value is None):
                 return None
             return LeanExprSyntaxNode("proj", name=structure, value=index, children=(value,))
         if kind in ("lam", "forall"):
             raw_name = str(node.get("n", "x"))
-            name = _clean_binder_name(raw_name, "x", set(self.used_names) | set(ctx) | set(bound))
+            name = self._syntax_binder_name(raw_name, ctx, bound)
             domain = self._decode_lean_syntax(node.get("dom"), ctx, bound)
             body = self._decode_lean_syntax(node.get("body"), ctx, [name, *bound])
             binder_info = str(node.get("bi", "default"))
@@ -667,7 +671,7 @@ class LeanExprDecoder:
                 return None
             return LeanExprSyntaxNode(kind, name=name, children=(domain, body), binder_info=binder_info)
         if kind == "let":
-            name = _clean_binder_name(str(node.get("n", "x")), "x", set(self.used_names) | set(ctx) | set(bound))
+            name = self._syntax_binder_name(str(node.get("n", "x")), ctx, bound)
             ty = self._decode_lean_syntax(node.get("ty"), ctx, bound)
             value = self._decode_lean_syntax(node.get("val"), ctx, bound)
             body = self._decode_lean_syntax(node.get("body"), ctx, [name, *bound])
@@ -675,6 +679,11 @@ class LeanExprDecoder:
                 return None
             return LeanExprSyntaxNode("let", name=name, children=(ty, value, body))
         return None
+
+    def _syntax_binder_name(self, raw: str, ctx: list[str], bound: list[str]) -> str:
+        if self.synthetic_binders:
+            raw = f"morph_local_{len(bound)}"
+        return _clean_binder_name(raw, "x", set(self.used_names) | set(ctx) | set(bound))
 
     @staticmethod
     def _syntax_local_dependencies(node: LeanExprSyntaxNode) -> tuple[str, ...]:
@@ -817,7 +826,7 @@ class LeanExprDecoder:
 
         if k == "lam":
             raw_n = str(node.get("n", "x"))
-            vn = _clean_binder_name(raw_n, "x", set(self.used_names))
+            vn = _clean_binder_name(raw_n, "x", self.used_names)
             vty = _decode_type(node.get("dom"), ctx, self.type_params)
             body = self.decode_expr(node.get("body"), [vn] + ctx)
             return LambdaExpr(vn, body, var_type=vty)
@@ -1129,16 +1138,7 @@ class LeanExprDecoder:
                 return PropLit(True)
             if cn == "False":
                 return PropLit(False)
-            syntax = self._decode_lean_syntax(node, ctx)
-            if syntax is not None:
-                self._record_hazard("UNINTERPRETED_LEAN_EXPR_OUTSIDE_SEMANTIC_MODEL")
-                head = _head_const(node) or cn
-                self._record_opaque(head)
-                if head not in self.structured_syntax_terms:
-                    self.structured_syntax_terms.append(head)
-                return LeanPropSyntax(syntax, self._syntax_local_dependencies(syntax))
-            self._record_opaque(cn)
-            return PredicateProp(f"opaque:{cn.split('.')[-1]}", ())
+            return self._structured_prop(node, ctx)
 
         if k == "bvar":
             idx = int(node.get("i", 0))
@@ -1152,18 +1152,15 @@ class LeanExprDecoder:
             body = node.get("body")
             bi = str(node.get("bi", "default"))
             raw_n = str(node.get("n", "x"))
-            if _is_prop_like(dom, ctx, self.prop_vars):
+            proof_domain = _is_prop_like(dom, ctx, self.prop_vars)
+            if proof_domain and bi == "default" and not _mentions_bound(body):
                 lhs = self.decode_prop(dom, ctx)
-                rhs = self.decode_prop(body, ["_h"] + ctx)
+                name = _clean_binder_name(raw_n, "h", self.used_names)
+                rhs = self.decode_prop(body, [name, *ctx])
                 return LogicOp("implies", lhs, rhs)
-            if _is_typeclass_dom(dom, bi):
-                return self.decode_prop(body, ["_inst"] + ctx)
-            vn = _clean_binder_name(raw_n, "x", set(self.used_names))
-            vty = _decode_type(dom, ctx, self.type_params)
-            self.var_types[vn] = vty
-            if vty == PROP:
-                self.prop_vars.add(vn)
-            return Quantifier("forall", vn, vty, self.decode_prop(body, [vn] + ctx))
+            if bi != "default" or proof_domain:
+                return self._structured_prop(node, ctx)
+            return self._decode_quantifier("forall", raw_n, dom, body, ctx)
 
         if k == "app":
             head = _head_const(node) or ""
@@ -1196,12 +1193,9 @@ class LeanExprDecoder:
                 return LogicOp("iff", self.decode_prop(args[-2], ctx), self.decode_prop(args[-1], ctx))
 
             if head == "Exists" and len(args) >= 2:
-                dom_ty = _decode_type(args[0], ctx, self.type_params)
                 lam = args[-1]
                 if isinstance(lam, dict) and lam.get("k") == "lam":
-                    vn = _clean_binder_name(str(lam.get("n", "y")), "y", set(self.used_names))
-                    self.var_types[vn] = dom_ty
-                    return Quantifier("exists", vn, dom_ty, self.decode_prop(lam.get("body"), [vn] + ctx))
+                    return self._decode_quantifier("exists", str(lam.get("n", "y")), args[0], lam.get("body"), ctx)
 
             if head == "Membership.mem" and len(args) >= 2:
                 return InSet(self.decode_expr(args[-1], ctx), self.decode_expr(args[-2], ctx))
@@ -1211,8 +1205,8 @@ class LeanExprDecoder:
                 return PredicateProp("dvd", (self.decode_expr(args[-2], ctx), self.decode_expr(args[-1], ctx)))
             if head == "Continuous" and args:
                 return PredicateProp("continuous", (self.decode_expr(args[-1], ctx),))
-            if head == "Filter.Tendsto" and len(args) >= 3:
-                return PredicateProp("tendsto", (self.decode_expr(args[-3], ctx),))
+            if head == "Filter.Tendsto":
+                return self._structured_prop(node, ctx)
             if head == "LinearMap.IsSymmetric" and args:
                 return PredicateProp("is_symmetric", (self.decode_expr(args[-1], ctx),))
             if head == "Matrix.PosSemidef" and args:
@@ -1240,28 +1234,55 @@ class LeanExprDecoder:
                 fname = ctx[f_idx] if 0 <= f_idx < len(ctx) else f"P_{f_idx}"
                 return PredicateProp(fname, tuple(self.decode_expr(a, ctx) for a in args))
 
-            syntax = self._decode_lean_syntax(node, ctx)
-            if syntax is not None:
-                self._record_hazard("UNINTERPRETED_LEAN_EXPR_OUTSIDE_SEMANTIC_MODEL")
-                label = head or "structured_lean_prop"
-                self._record_opaque(label)
-                if label not in self.structured_syntax_terms:
-                    self.structured_syntax_terms.append(label)
-                return LeanPropSyntax(syntax, self._syntax_local_dependencies(syntax))
-            tag = head or "prop_app"
-            self._record_opaque(tag)
-            return PredicateProp(f"opaque:{tag.split('.')[-1]}", ())
+        return self._structured_prop(node, ctx)
 
-        syntax = self._decode_lean_syntax(node, ctx)
+    def _decode_quantifier(self, quantifier: str, raw: str, domain: Any, body: Any, ctx: list[str]) -> PropExpr:
+        name = _clean_binder_name(raw, "x", self.used_names)
+        ty = PROP if _sort_type_syntax(domain) == "Prop" else _decode_type(domain, ctx, self.type_params)
+        self.var_types[name] = ty
+        if ty == PROP:
+            self.prop_vars.add(name)
+        try:
+            return Quantifier(quantifier, name, ty, self.decode_prop(body, [name, *ctx]))
+        finally:
+            self.var_types.pop(name)
+            self.prop_vars.discard(name)
+
+    def _structured_prop(self, node: dict[str, Any], ctx: list[str]) -> PropExpr:
+        syntax = self._opaque_syntax(node, ctx)
         if syntax is not None:
-            self._record_hazard("UNINTERPRETED_LEAN_EXPR_OUTSIDE_SEMANTIC_MODEL")
-            label = head or "structured_lean_prop"
-            self._record_opaque(label)
-            if label not in self.structured_syntax_terms:
-                self.structured_syntax_terms.append(label)
-            return LeanPropSyntax(syntax, self._syntax_local_dependencies(syntax))
-        self._record_opaque(f"prop:{k}")
-        return PredicateProp(f"opaque:{k}", ())
+            return LeanPropSyntax(syntax.node, syntax.local_dependencies)
+        label = _head_const(node) or str(node.get("k"))
+        self._record_opaque(f"prop:{label}")
+        return PredicateProp(f"opaque:{label}", ())
+
+
+def _mentions_bound(node: Any, depth: int = 0) -> bool:
+    if not isinstance(node, dict):
+        return False
+    kind = node.get("k")
+    if kind == "bvar":
+        return node.get("i") == depth
+    if kind in ("lam", "forall", "let"):
+        return (_mentions_bound(node.get("body"), depth + 1)
+                or any(_mentions_bound(node.get(key), depth) for key in ("dom", "ty", "val")))
+    if kind == "app":
+        return _mentions_bound(node.get("fn"), depth) or any(
+            _mentions_bound(arg, depth) for arg in node.get("args", [])
+        )
+    return kind == "proj" and _mentions_bound(node.get("e"), depth)
+
+
+def decode_structured_lean_statement(extracted: ExtractedDeclaration) -> LeanPropSyntax:
+    """Transport a closed elaborated type. Lean must check its sort and defeq."""
+    if not extracted.ok:
+        raise ValueError(extracted.error or "Lean statement extraction failed")
+    decoder = LeanExprDecoder(synthetic_binders=True)
+    syntax = decoder._decode_lean_syntax(extracted.type_expr, [])
+    if syntax is None:
+        raise ValueError("unsupported or out-of-scope node in elaborated Lean statement")
+    syntax = LeanExprSyntaxNode.from_dict(syntax.to_dict())
+    return LeanPropSyntax(syntax)
 
 
 def _is_cert_fragment_type(ty: MathType) -> bool:
@@ -1298,6 +1319,19 @@ def decode_lean_declaration(extracted: ExtractedDeclaration) -> DecodedStatement
         dom = cur.get("dom")
         body = cur.get("body")
 
+        # Sort 0 is Prop: its inhabitants are proposition variables, not
+        # universe/type parameters. Register them before decoding hypotheses.
+        if _is_sort_type(dom) and _sort_type_syntax(dom) == "Prop":
+            vn = _clean_binder_name(raw_n, "p", decoder.used_names)
+            decoder.var_types[vn] = PROP
+            decoder.prop_vars.add(vn)
+            binders.append(Binder(vn, PROP, binder_info=bi))
+            telescope_arguments.append(vn)
+            telescope_binder_info[vn] = bi
+            ctx.insert(0, vn)
+            cur = body
+            continue
+
         if _is_sort_type(dom):
             tp = _clean_binder_name(raw_n, "α", decoder.used_names)
             sort_syntax = _sort_type_syntax(dom)
@@ -1315,7 +1349,7 @@ def decode_lean_declaration(extracted: ExtractedDeclaration) -> DecodedStatement
 
         if _is_typeclass_dom(dom, bi):
             tc = _decode_typeclass(dom, ctx)
-            iname = f"_inst_{len(tc_constraints) + 1}"
+            iname = _clean_binder_name(f"_inst_{len(tc_constraints) + 1}", "_inst", decoder.used_names)
             exact_class_type = _render_exact_lean_term(dom, ctx)
             if exact_class_type is None:
                 decoder._record_opaque("instance_type_expression")

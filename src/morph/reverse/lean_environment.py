@@ -44,6 +44,7 @@ class ExtractedDeclaration:
     type_pp: str
     has_value: bool
     value_expr: dict[str, Any] | None
+    normalized_value_expr: dict[str, Any] | None = None
     value_expr_dag: dict[str, Any] | None = None
     proof_expr_hash: str = ""
     value_pp: str | None = None
@@ -83,6 +84,7 @@ class ExtractedDeclaration:
             "type_expr": self.type_expr,
             "has_value": self.has_value,
             "value_expr": self.value_expr,
+            "normalized_value_expr": self.normalized_value_expr,
             "value_expr_dag": self.value_expr_dag,
             "proof_expr_hash": self.proof_expr_hash,
             "value_pp": self.value_pp,
@@ -322,6 +324,31 @@ private def _mExtractOne (declName : Name) (valDepth maxDagNodes : Nat) (include
       let valFmt ← if dependencyOnly || proofDag then pure "" else match valOpt with
         | some v => (toString <$> ppExpr v)
         | none => pure ""
+      -- Normalize only a closed, checked Fin constructor proof argument.
+      -- Keep the original expression and audit dependencies unchanged.
+      let normalizedJson ← if dependencyOnly || proofDag then pure "null" else
+        match valOpt with
+        | none => pure "null"
+        | some original =>
+          try
+            let candidate := original.replace fun e =>
+              let args := e.getAppArgs
+              if e.getAppFn.isConstOf ``Fin.mk && args.size == 3 then
+                let bound := args[0]!
+                let proof := args[2]!
+                let bargs := bound.getAppArgs
+                if bound.getAppFn.isConstOf ``Nat.succ && bargs.size == 1 &&
+                    !proof.getAppFn.isConstOf ``Nat.succ_pos then
+                  some (mkAppN e.getAppFn #[bound, args[1]!, mkApp (mkConst ``Nat.succ_pos) bargs[0]!])
+                else none
+              else none
+            if candidate == original then pure "null" else
+              check candidate
+              let candidateTy ← inferType candidate
+              if (← isDefEq candidateTy ty) && (← isDefEq original candidate) then
+                pure (_mExprJson candidate valDepth)
+              else pure "null"
+          catch _ => pure "null"
       let axArr ← Lean.collectAxioms declName
       let axList := axArr.toList.map (fun n => _mStr (toString n))
       return ("{" ++
@@ -331,6 +358,7 @@ private def _mExtractOne (declName : Name) (valDepth maxDagNodes : Nat) (include
         "\"type_expr\":" ++ tyJson ++ "," ++
         "\"has_value\":" ++ (if hasVal then "true" else "false") ++ "," ++
         "\"value_expr\":" ++ (if proofDag then "null" else valJson) ++ "," ++
+        "\"normalized_value_expr\":" ++ normalizedJson ++ "," ++
         "\"value_expr_dag\":" ++ (if proofDag then valJson else "null") ++ "," ++
         "\"proof_expr_hash\":" ++ (match valOpt with | some v => _mStr (toString (hash v)) | none => "null") ++ "," ++
         "\"value_pp\":" ++ _mStr (toString valFmt) ++ "," ++
@@ -343,17 +371,21 @@ private def _mExtractOne (declName : Name) (valDepth maxDagNodes : Nat) (include
         "\"axioms\":" ++ _mList axList ++
       "}", cache)
 
+private def _mRigidLevels (count : Nat) : List Level :=
+  (List.range count).map fun i => .param (.num `morphCompareUniverse i)
+
 private def _mCompareDeclarationTypes (leftName rightName : Name) : MetaM String := do
   let env ← getEnv
   match env.find? leftName, env.find? rightName with
   | some leftInfo, some rightInfo =>
       let leftParams := leftInfo.levelParams
       let rightParams := rightInfo.levelParams
-      let levels ← mkFreshLevelMVars (max leftParams.length rightParams.length)
+      let levels := _mRigidLevels (max leftParams.length rightParams.length)
       let leftType := leftInfo.type.instantiateLevelParams leftParams (levels.take leftParams.length)
       let rightType := rightInfo.type.instantiateLevelParams rightParams (levels.take rightParams.length)
       let syntaxEqual := leftType == rightType
-      let definitionallyEqual ← isDefEq leftType rightType
+      let definitionallyEqual ← if leftParams.length == rightParams.length then
+        isDefEq leftType rightType else pure false
       let leftFmt ← ppExpr leftType
       let rightFmt ← ppExpr rightType
       return "{\"left\":" ++ _mStr (toString leftName) ++
@@ -375,11 +407,12 @@ private def _mCompareDeclarationTypeToValue (leftName rightName : Name) : MetaM 
   | some leftInfo, some (.defnInfo rightInfo) =>
       let leftParams := leftInfo.levelParams
       let rightParams := rightInfo.levelParams
-      let levels ← mkFreshLevelMVars (max leftParams.length rightParams.length)
+      let levels := _mRigidLevels (max leftParams.length rightParams.length)
       let leftType := leftInfo.type.instantiateLevelParams leftParams (levels.take leftParams.length)
       let rightValue := rightInfo.value.instantiateLevelParams rightParams (levels.take rightParams.length)
       let syntaxEqual := leftType == rightValue
-      let definitionallyEqual ← isDefEq leftType rightValue
+      let definitionallyEqual ← if leftParams.length == rightParams.length then
+        isDefEq leftType rightValue else pure false
       let leftFmt ← ppExpr leftType
       let rightFmt ← ppExpr rightValue
       return "{\"left\":" ++ _mStr (toString leftName) ++
@@ -510,8 +543,11 @@ def extract_declarations(
     Zero LLM involvement; zero regex-only statement parsing.
     Enforces explicit bounded depth/node/time budgets and fails closed on budget exhaustion.
     """
-    if not (1 <= int(value_depth) <= MAX_ALLOWED_VALUE_DEPTH):
-        raise ValueError(f"value_depth must be within [1, {MAX_ALLOWED_VALUE_DEPTH}]")
+    # Dependency-only extraction does not serialize a value tree. Zero is
+    # therefore a valid sentinel in this mode, not an unlimited depth budget.
+    minimum_depth = 0 if dependency_only else 1
+    if not (minimum_depth <= int(value_depth) <= MAX_ALLOWED_VALUE_DEPTH):
+        raise ValueError(f"value_depth must be within [{minimum_depth}, {MAX_ALLOWED_VALUE_DEPTH}]")
     if not (1 <= int(max_dag_nodes) <= MAX_ALLOWED_DAG_NODES):
         raise ValueError(f"max_dag_nodes must be within [1, {MAX_ALLOWED_DAG_NODES}]")
     env_info = resolve_environment(repo_root, profile=profile)
@@ -729,6 +765,7 @@ elab "#morph_extract" : command => Lean.Elab.Command.liftTermElabM do
                 type_pp=item.get("type_pp", ""),
                 has_value=bool(item.get("has_value", False)),
                 value_expr=val_expr,
+                normalized_value_expr=item.get("normalized_value_expr") if clean_ax and proc.returncode == 0 else None,
                 value_expr_dag=item.get("value_expr_dag"),
                 proof_expr_hash=str(item.get("proof_expr_hash") or ""),
                 value_pp=item.get("value_pp") or None,

@@ -57,14 +57,56 @@ def run_dag_scaling_check() -> dict:
 def run_heldout_wire_checks() -> dict:
     """Run Lean serialized-wire checks on the held-out v2 negative wire mutations."""
     spec = json.loads((ABLA_DIR / "theory_benchmark_heldout_v2.json").read_text(encoding="utf-8"))
+    from tempfile import TemporaryDirectory
+    from morph.reverse.reverse_pipeline import MorphReverseCompiler
+    from morph.ast_nodes import LeanExprSyntaxNode as Node
+    from morph.reverse.dependent_nat_bridge import canonical_wire_json
+
+    valid_results = []
+    with TemporaryDirectory() as directory:
+        compiler = MorphReverseCompiler(repo_root=REPO_ROOT, profile="lean-core")
+        for case in spec["wire_valid"]:
+            path = pathlib.Path(directory) / (case["decl_name"] + ".lean")
+            path.write_text(case["lean_source"], encoding="utf-8")
+            results = compiler.decompile_lean_file(path, theorem_names=[case["decl_name"]])
+            cert = results[0].serialized_wire_certificate if len(results) == 1 else None
+            valid_results.append({"id": case["id"], "accepted": bool(cert and cert["accepted"])})
+
+    def const(name, levels=()):
+        return Node("const", name=name, levels=levels)
+    def nat(value):
+        return Node("nat", value=value)
+    def app(head, *args):
+        return Node("app", children=(head, *args))
+    def literal(value, instance_value):
+        return app(const("OfNat.ofNat", ("0",)), const("Nat"), nat(value),
+                   app(const("instOfNatNat"), nat(instance_value)))
+    def hadd(levels, instance):
+        return app(const("HAdd.hAdd", levels), const("Nat"), const("Nat"),
+                   const("Nat"), instance, nat(2), nat(3))
+    good_instance = app(const("instHAdd", ("0",)), const("Nat"), const("instAddNat"))
+    mutations = {
+        "mismatched_ofnat_val": (literal(2, 2), literal(2, 3)),
+        "wrong_hadd_levels": (hadd(("0", "0", "0"), good_instance), hadd(("1", "0", "0"), good_instance)),
+        "wrong_hadd_inst": (hadd(("0", "0", "0"), good_instance), hadd(("0", "0", "0"), const("instAddNat"))),
+    }
     neg_results = []
-    for case in spec.get("wire_negative", []):
-        if "wire_json" in case:
-            res = certify_raw_wire_json_in_lean(case["wire_json"])
-            neg_results.append({"id": case["id"], "accepted": bool(res.accepted), "reason": res.reason})
+    for case in spec["wire_negative"]:
+        good, bad = mutations[case["kind"]]
+        control = certify_raw_wire_json_in_lean(canonical_wire_json(good), REPO_ROOT)
+        res = certify_raw_wire_json_in_lean(canonical_wire_json(bad), REPO_ROOT)
+        neg_results.append({"id": case["id"], "accepted": res.accepted,
+                            "control_accepted": control.accepted,
+                            "rejected": res.lean_exit_code == 0 and res.reason == "wire_rejected_by_lean_checker",
+                            "reason": res.reason})
+    if not all(row["accepted"] for row in valid_results):
+        raise RuntimeError(f"heldout valid certification failed: {valid_results}")
+    if not all(row["control_accepted"] and row["rejected"] for row in neg_results):
+        raise RuntimeError(f"heldout negative certification failed: {neg_results}")
     return {
         "heldout_v2_suite_id": spec["suite_id"],
-        "heldout_v2_wire_valid_count": len(spec.get("wire_valid", [])),
+        "heldout_v2_wire_valid_count": len(valid_results),
+        "heldout_v2_wire_valid_checked": valid_results,
         "heldout_v2_wire_negative_checked": neg_results,
     }
 

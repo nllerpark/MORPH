@@ -1,0 +1,86 @@
+{
+  "schema": "morph-cumulative-40-plus-5-independent-design-audit-v1",
+  "created_utc": "2026-12-18T14:07:51.372737+00:00",
+  "new_llm_calls": 0,
+  "all_gates_passed": true,
+  "historical_prompt_sha_verification": {
+    "A_direct_lean": {
+      "system_sha_match": true,
+      "user_template_sha_match": true,
+      "system_sha256": "318d66521f689e55ef9194edf4c097e96a7daabc0ee1a2aca7399c32dc803feb"
+    },
+    "B_assisted_lean": {
+      "system_sha_match": true,
+      "user_template_sha_match": true,
+      "system_sha256": "4b7107b881c5d6f1f5ae516e3d07ebeaf1520cfb2d499a9e994940427ca89c2e"
+    },
+    "C_morph_python": {
+      "system_sha_match": true,
+      "user_template_sha_match": true,
+      "system_sha256": "5707e0abb57d32080035733d04806d9037fa7db55f9bc556fc462decd6a37bb6"
+    },
+    "E_morph_discourse": {
+      "system_sha_match": true,
+      "user_template_sha_match": true,
+      "system_sha256": "d12a67460aed482ac3596799b7629fdcb43b9b4cfc9e79b25ed268a931568d74"
+    },
+    "D_morph_tex_v2": {
+      "system_sha_match": true,
+      "system_sha256": "8eca88de4754aa340619adb62f52f54f5ba974617f4a5f58f9fe1f1f370da891"
+    }
+  },
+  "dv2_observed_fence_tags": {
+    "tex": 180
+  },
+  "symmetric_fence_alias_policy": {
+    "direct_lean": [
+      "lean",
+      "lean4",
+      ""
+    ],
+    "morph_tex": [
+      "tex",
+      "latex",
+      ""
+    ],
+    "morph_python": [
+      "python",
+      "py",
+      ""
+    ],
+    "morph_discourse": [
+      "discourse",
+      "morph",
+      "text",
+      ""
+    ]
+  },
+  "corpora_checked_for_novelty": [
+    "expanded_local_v2",
+    "frozen",
+    "new_capabilities_v1",
+    "nl_e2e_v6",
+    "partB_matched_v5_1",
+    "primary_supported_v4",
+    "suite_140"
+  ],
+  "novelty_overlap_hits": {
+    "T41": [],
+    "T42": [],
+    "T43": [],
+    "T44": [],
+    "T45": []
+  },
+  "statement_assistance_explicitly_labeled": true,
+  "target_lean_privacy_check_passed": true,
+  "preflight_summary": {
+    "positive_total": 5,
+    "native_lean_positive_accepted": 5,
+    "v080_native_positive_accepted": 5,
+    "current_native_positive_accepted": 5,
+    "negative_total": 3,
+    "native_lean_negative_false_accepts": 0,
+    "v080_native_negative_false_accepts": 0,
+    "current_native_negative_false_accepts": 0
+  }
+}

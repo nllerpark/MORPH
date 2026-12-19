@@ -1,0 +1,11 @@
+{
+  "schema": "morph-cumulative-40-plus-5-lock-v1",
+  "sealed_utc": "2026-12-18T14:07:51.374015+00:00",
+  "new_llm_calls": 0,
+  "manifest_sha256": "66ef7d2dc7590f66e23118ef2a54f37f382bf2b504f49a6be47ef8ad486b5cfe",
+  "preflight_receipts_sha256": "43fac076c89a13a7e05687dd1bbe090f599d72c7fcd9f7d00c4e60ef87c5f90f",
+  "saved_results_audit_sha256": "cdf4b8f01cdc36ec54ef123fdbabe820fd0a4dfbb68a85469dee7d86cabd4bde",
+  "independent_design_audit_sha256": "7b196fbfef6f94e401a9915ac296d91d7a4d8196aef6655a0175d761a3f4fec6",
+  "v080_fingerprint": "ee71e5f9ed9677e2922af7a8e4655bce52d24aa3dd6c2ac409d8dfd138a67085",
+  "current_fingerprint": "aa684811d63f3450323b30e9ac40b908417512e00e02c87c2f854783d507e6e8"
+}

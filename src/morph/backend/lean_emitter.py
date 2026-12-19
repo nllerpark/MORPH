@@ -534,10 +534,13 @@ class _LeanEmitter:
     def _render_lean_expr_syntax(
         self, node: LeanExprSyntaxNode, bound_names: frozenset[str] = frozenset()
     ) -> str:
+        node.validate_shape(recursive=False)
         if node.kind == "const":
             suffix = ".{" + ", ".join(node.levels) + "}" if node.levels else ""
             return f"_root_.{node.name}{suffix}"
         if node.kind == "local":
+            if not re.fullmatch(r"(?:[^\W\d]|_)[\w']*", node.local_id) or node.local_id == "_":
+                raise ValueError("invalid emitted Lean local identity")
             if node.local_id not in bound_names and node.local_id not in self._local_id_names:
                 raise ValueError(f"reified Lean expression references unknown local identity `{node.local_id}`")
             return node.local_id
@@ -550,14 +553,14 @@ class _LeanEmitter:
                 raise ValueError("reified Lean application is missing its function")
             fn_node = node.children[0]
             fn = self._render_lean_expr_syntax(fn_node, bound_names)
-            if fn_node.kind == "const":
-                fn = "@" + fn
+            # The extracted arguments include implicits for local functions too.
+            fn = "@" + fn
             args = [self._render_lean_expr_syntax(arg, bound_names) for arg in node.children[1:]]
             suffix = " " + " ".join(args) if args else ""
             return f"({fn}{suffix})"
         if node.kind == "proj":
             value = self._render_lean_expr_syntax(node.children[0], bound_names)
-            return f"(_root_.{node.name}.proj_{node.value} {value})"
+            return f"(({value}).{node.value + 1})"
         if node.kind in ("lam", "forall"):
             domain = self._render_lean_expr_syntax(node.children[0], bound_names)
             body = self._render_lean_expr_syntax(node.children[1], bound_names | {node.name})
@@ -890,6 +893,23 @@ class _LeanEmitter:
         # Standard Mathlib algebraic/arithmetic goal classes
         gc = node.goal_class
         if gc == "sq_nonneg":
+            return ["positivity"]
+        if isinstance(node.prop, Compare) and (
+            (
+                node.prop.op == "le"
+                and isinstance(node.prop.left, IntLit)
+                and node.prop.left.value == 0
+                and isinstance(node.prop.right, CallExpr)
+                and node.prop.right.func == "abs"
+            )
+            or (
+                node.prop.op == "ge"
+                and isinstance(node.prop.right, IntLit)
+                and node.prop.right.value == 0
+                and isinstance(node.prop.left, CallExpr)
+                and node.prop.left.func == "abs"
+            )
+        ):
             return ["positivity"]
         if gc == "linear_nat_int":
             return ["omega"]
@@ -1480,6 +1500,11 @@ class _LeanEmitter:
             res = self._emit_nodes(self.ir.nodes, self.var_types, indent="  ", target_goal=self.ir.conclusion)
 
         if res != "__CLOSED__":
+            if res is None:
+                for a in reversed(self.ir.assumptions):
+                    if a.prop == self.ir.conclusion:
+                        res = a.name
+                        break
             if res is not None:
                 self._emit(
                     f"  exact {res}",

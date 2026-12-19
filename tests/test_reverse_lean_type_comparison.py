@@ -14,6 +14,8 @@ abbrev Alias (α : Type uM) := α
 def source (α : Type uM) : α → α := id
 def defeq_variant (β : Type vM) : Alias β → β := id
 def mutated (β : Type vM) : Alias β → Bool := fun _ => true
+def monomorphic (α : Type) : α → α := id
+def shifted (α : Type (uM + 1)) : α → α := id
 namespace CollisionA
 def same : Nat → Nat := id
 end CollisionA
@@ -41,6 +43,8 @@ class TestLeanDefinitionalTypeComparison(unittest.TestCase):
                 "MorphTypeComparisonFixture.CollisionA.same",
                 "MorphTypeComparisonFixture.CollisionB.same",
             ),
+            ("MorphTypeComparisonFixture.source", "MorphTypeComparisonFixture.monomorphic"),
+            ("MorphTypeComparisonFixture.source", "MorphTypeComparisonFixture.shifted"),
         ]
         names = [name for pair in cls.pairs for name in pair]
         cls.declarations = extract_declarations(
@@ -74,6 +78,11 @@ class TestLeanDefinitionalTypeComparison(unittest.TestCase):
             "MorphTypeComparisonFixture.CollisionA.same|MorphTypeComparisonFixture.CollisionB.same"
         ]
         self.assertFalse(result["definitional_equal"])
+
+    def test_universes_cannot_be_solved_to_match_specialized_statements(self) -> None:
+        for name in ("monomorphic", "shifted"):
+            pair = f"MorphTypeComparisonFixture.source|MorphTypeComparisonFixture.{name}"
+            self.assertFalse(self.comparisons[pair]["definitional_equal"])
 
     def test_unqualified_comparison_names_are_rejected(self) -> None:
         with self.assertRaisesRegex(ValueError, "qualified Lean identifiers"):

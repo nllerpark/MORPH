@@ -150,6 +150,7 @@ class PythonMathParser:
         self.diagnostics: list[Diagnostic] = []
         self._auto_counter = 0
         self._callable_vars: set[str] = set()
+        self._source_names: set[str] = set()
 
     def _span(self, node: ast.AST) -> SourceSpan:
         line = getattr(node, "lineno", 1)
@@ -185,8 +186,11 @@ class PythonMathParser:
         )
 
     def _fresh_name(self, prefix: str = "h") -> str:
-        self._auto_counter += 1
-        return f"{prefix}_{self._auto_counter}"
+        while True:
+            self._auto_counter += 1
+            name = f"{prefix}_{self._auto_counter}"
+            if name not in self._source_names:
+                return name
 
     def parse(self) -> ParseResult:
         try:
@@ -345,6 +349,13 @@ class PythonMathParser:
         return None
 
     def _parse_theorem_func(self, fn: ast.FunctionDef) -> TheoremAST | None:
+        for node in ast.walk(fn):
+            if isinstance(node, ast.Name):
+                self._source_names.add(node.id)
+            elif isinstance(node, ast.arg):
+                self._source_names.add(node.arg)
+            elif isinstance(node, ast.Constant) and isinstance(node.value, str) and node.value.isidentifier():
+                self._source_names.add(node.value)
         binders: list[Binder] = []
         for arg in fn.args.args:
             ty = self._parse_type(arg.annotation, arg)
@@ -384,13 +395,33 @@ class PythonMathParser:
                 return acc
             return self._parse_prop(expr_node)
 
-        def process_stmts(stmt_list: list[ast.stmt]) -> None:
-            nonlocal conclusion
+        def assumption_context(stmt: ast.stmt) -> ast.withitem | None:
+            if isinstance(stmt, ast.With) and len(stmt.items) == 1:
+                item = stmt.items[0]
+                if isinstance(item.context_expr, ast.Call) and self._call_name(item.context_expr) == "assume":
+                    return item
+            return None
+
+        def has_theorem_return(stmt_list: list[ast.stmt]) -> bool:
             for stmt in stmt_list:
                 if isinstance(stmt, ast.Return):
+                    return True
+                if (isinstance(stmt, ast.If) and not stmt.orelse) or assumption_context(stmt):
+                    if has_theorem_return(stmt.body):
+                        return True
+            return False
+
+        def process_stmts(stmt_list: list[ast.stmt]) -> None:
+            nonlocal conclusion
+            for index, stmt in enumerate(stmt_list):
+                final = index == len(stmt_list) - 1
+                if isinstance(stmt, ast.Return):
+                    if not final:
+                        self._err("NONTERMINAL_RETURN", "The theorem return must end its proof block.", stmt)
+                        return
                     if stmt.value is None:
                         self._err("EMPTY_RETURN", "Theorem must return its conclusion proposition.", stmt)
-                        continue
+                        return
                     if isinstance(stmt.value, ast.Call) and self._call_name(stmt.value) == "prove":
                         step, prop = self._parse_prove_call(stmt.value, stmt)
                         if prop is not None:
@@ -401,34 +432,37 @@ class PythonMathParser:
                     else:
                         conclusion = _resolve_prop_or_handle(stmt.value)
                 elif self._is_top_level_assume(stmt):
+                    if steps:
+                        self._err("LATE_ASSUMPTION", "Theorem hypotheses must precede proof steps.", stmt)
+                        return
                     asm = self._parse_assume_stmt(stmt)
                     if asm is not None:
                         assumptions.append(asm)
                         proof_props[asm.name] = asm.prop
-                elif (
-                    isinstance(stmt, ast.If)
-                    and not stmt.orelse
-                    and any(isinstance(s, ast.Return) for s in stmt.body)
+                elif (item := assumption_context(stmt)) or (
+                    isinstance(stmt, ast.If) and not stmt.orelse and has_theorem_return(stmt.body)
                 ):
-                    # Ergonomic Python idiom: `if b != 0: ... return concl` -> top-level implication hypothesis
-                    cond = self._parse_prop(stmt.test)
-                    if cond is not None:
-                        aname = self._fresh_name("h_asm")
-                        assumptions.append(Assumption(aname, cond, span=self._span(stmt)))
-                        proof_props[aname] = cond
-                    process_stmts(stmt.body)
-                elif (
-                    isinstance(stmt, ast.With)
-                    and len(stmt.items) == 1
-                    and isinstance(stmt.items[0].context_expr, ast.Call)
-                    and self._call_name(stmt.items[0].context_expr) == "assume"
-                ):
-                    call = stmt.items[0].context_expr
-                    opt_var = stmt.items[0].optional_vars
-                    if not call.args:
-                        self._err("INVALID_ASSUME", "`with assume(...)` requires a proposition.", stmt)
-                        continue
-                    prop = self._parse_prop(call.args[0])
+                    # Only a terminal chain can be lifted to the theorem telescope.
+                    if not final or steps:
+                        self._err(
+                            "NONTERMINAL_ASSUMPTION",
+                            "An assumption block must contain the rest of the theorem proof and precede proof steps.",
+                            stmt,
+                        )
+                        return
+                    if item is not None:
+                        call = item.context_expr
+                        opt_var = item.optional_vars
+                        if len(call.args) != 1 or call.keywords or (
+                            opt_var is not None and not isinstance(opt_var, ast.Name)
+                        ):
+                            self._err("INVALID_ASSUME", "Use `with assume(proposition)` with an optional local name.", stmt)
+                            return
+                        condition = call.args[0]
+                    else:
+                        opt_var = None
+                        condition = stmt.test
+                    prop = self._parse_prop(condition)
                     if prop is not None:
                         aname = opt_var.id if isinstance(opt_var, ast.Name) else self._fresh_name("h_asm")
                         assumptions.append(Assumption(aname, prop, span=self._span(stmt)))

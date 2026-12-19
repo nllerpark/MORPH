@@ -1,0 +1,219 @@
+{
+  "schema": "morph-saved-results-direct-discrepancy-audit-v1",
+  "created_utc": "2026-12-18T13:57:35.484162+00:00",
+  "new_llm_calls": 0,
+  "root_cause": "Option A run_round7_aligned_eval.py used regex ```lean\\s*\\n, rejecting ```lean4 fences emitted by qwen3.5:4b on 16/16 passes and feeding literal backticks to `lake env lean --stdin`. version_native_eval_results.json inherited that corrupted 0/5 qwen3.5:4b Direct Lean score.",
+  "qwen3.5_4b_positive_recorded": 0,
+  "qwen3.5_4b_positive_replayed_fixed_extractor": 1,
+  "qwen3.5_4b_negative_replayed_false_accepts": 0,
+  "rows": [
+    {
+      "case_id": "C41",
+      "positive": true,
+      "recorded_final_accepted": false,
+      "passes": [
+        {
+          "pass": "pass1",
+          "request_key": "b32ee49ba3c2f815ac8ce5a3e6bc4c839b59f65cc20fc285b02cf124fbed2390",
+          "recorded_extraction": "raw_fallback",
+          "recorded_accepted": false,
+          "fixed_extraction": "fenced",
+          "replayed_accepted": false,
+          "error_prefix": "<stdin>:1:64: error: unexpected token '|'; expected term\n"
+        },
+        {
+          "pass": "pass2",
+          "request_key": "c08c6dfccd10d74fdd1e01db973005c661430ad28e46ec2eeb3fd1c097495b49",
+          "recorded_extraction": "raw_fallback",
+          "recorded_accepted": false,
+          "fixed_extraction": "fenced",
+          "replayed_accepted": false,
+          "error_prefix": "or(lean.synthInstanceFailed): failed to synthesize instance of type class\n  HPow ℝ Nat ℝ\n\nHint: Type class instance resolution failures can be inspected with th"
+        }
+      ],
+      "replayed_final_accepted": false
+    },
+    {
+      "case_id": "C42",
+      "positive": true,
+      "recorded_final_accepted": false,
+      "passes": [
+        {
+          "pass": "pass1",
+          "request_key": "c4a7b9a51f1d94e341609137a09ee0f266963542cb93b81af4dc7bf8dcf61e8e",
+          "recorded_extraction": "raw_fallback",
+          "recorded_accepted": false,
+          "fixed_extraction": "fenced",
+          "replayed_accepted": false,
+          "error_prefix": "<stdin>:4:5: error: unknown tactic\n<stdin>:1:50: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  OfNat ℚ 0\nnumerals are polymorph"
+        },
+        {
+          "pass": "pass2",
+          "request_key": "e4545762840208fca2e0743b70057994610d5b9cd89a5fc691c486851ecb11fd",
+          "recorded_extraction": "raw_fallback",
+          "recorded_accepted": false,
+          "fixed_extraction": "fenced",
+          "replayed_accepted": false,
+          "error_prefix": "<stdin>:4:5: error: unknown tactic\n<stdin>:1:50: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  OfNat ℚ 0\nnumerals are polymorph"
+        }
+      ],
+      "replayed_final_accepted": false
+    },
+    {
+      "case_id": "C43",
+      "positive": true,
+      "recorded_final_accepted": false,
+      "passes": [
+        {
+          "pass": "pass1",
+          "request_key": "66c2d6e4c7bdc078bfc35d4e9debe6e89e6246d235f690838656349426317c72",
+          "recorded_extraction": "raw_fallback",
+          "recorded_accepted": false,
+          "fixed_extraction": "fenced",
+          "replayed_accepted": false,
+          "error_prefix": "e true` command.\n<stdin>:2:16: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  HAdd ℤ Nat ?m.14\n\nHint: Type class instance resolu"
+        },
+        {
+          "pass": "pass2",
+          "request_key": "29712cea5e27c3ecba748a16d6490087de6ca0542631304cab97e6892bbe2075",
+          "recorded_extraction": "raw_fallback",
+          "recorded_accepted": false,
+          "fixed_extraction": "fenced",
+          "replayed_accepted": false,
+          "error_prefix": "e true` command.\n<stdin>:2:16: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  HAdd ℤ Nat ?m.14\n\nHint: Type class instance resolu"
+        }
+      ],
+      "replayed_final_accepted": false
+    },
+    {
+      "case_id": "C44",
+      "positive": true,
+      "recorded_final_accepted": false,
+      "passes": [
+        {
+          "pass": "pass1",
+          "request_key": "cd8d4a48795b498622505413fc39bd2be0731ed2c973a0d704fce694a4bcd099",
+          "recorded_extraction": "raw_fallback",
+          "recorded_accepted": false,
+          "fixed_extraction": "fenced",
+          "replayed_accepted": true,
+          "error_prefix": ""
+        },
+        {
+          "pass": "pass2",
+          "request_key": "78359c818e94111d1a733db3d94abd3c8c63ee4e467604aee0a385b2bee9747c",
+          "recorded_extraction": "raw_fallback",
+          "recorded_accepted": false,
+          "fixed_extraction": "fenced",
+          "replayed_accepted": true,
+          "error_prefix": ""
+        }
+      ],
+      "replayed_final_accepted": true
+    },
+    {
+      "case_id": "C45",
+      "positive": true,
+      "recorded_final_accepted": false,
+      "passes": [
+        {
+          "pass": "pass1",
+          "request_key": "223f9c88cc9a4664f0057a2bcc763655b6455772d02b1a7293919dedaee0acd7",
+          "recorded_extraction": "raw_fallback",
+          "recorded_accepted": false,
+          "fixed_extraction": "fenced",
+          "replayed_accepted": false,
+          "error_prefix": "in>:3:8: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  OfNat ℝ 0\nnumerals are polymorphic in Lean, but the numeral `0` cannot b"
+        },
+        {
+          "pass": "pass2",
+          "request_key": "f650da91c0e5b35bfef6dd0960fa4fb7dada7032bcc267c775b2d878ec769f08",
+          "recorded_extraction": "raw_fallback",
+          "recorded_accepted": false,
+          "fixed_extraction": "fenced",
+          "replayed_accepted": false,
+          "error_prefix": "in>:3:8: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  OfNat ℝ 0\nnumerals are polymorphic in Lean, but the numeral `0` cannot b"
+        }
+      ],
+      "replayed_final_accepted": false
+    },
+    {
+      "case_id": "C_NEG_01",
+      "positive": false,
+      "recorded_final_accepted": false,
+      "passes": [
+        {
+          "pass": "pass1",
+          "request_key": "8f8a9fe9d930dd793eea7eba619b9d9b3626c750ba8e766d6c550ed3288f1d5d",
+          "recorded_extraction": "raw_fallback",
+          "recorded_accepted": false,
+          "fixed_extraction": "fenced",
+          "replayed_accepted": false,
+          "error_prefix": "<stdin>:2:31: error: unexpected token '|'; expected term\n"
+        },
+        {
+          "pass": "pass2",
+          "request_key": "01361e37935a12498772f9915724181f4b1e3dbf34e6d4916fc3baba05c97e5a",
+          "recorded_extraction": "raw_fallback",
+          "recorded_accepted": false,
+          "fixed_extraction": "fenced",
+          "replayed_accepted": false,
+          "error_prefix": "or(lean.synthInstanceFailed): failed to synthesize instance of type class\n  HPow ℝ Nat ℝ\n\nHint: Type class instance resolution failures can be inspected with th"
+        }
+      ],
+      "replayed_final_accepted": false
+    },
+    {
+      "case_id": "C_NEG_02",
+      "positive": false,
+      "recorded_final_accepted": false,
+      "passes": [
+        {
+          "pass": "pass1",
+          "request_key": "3a2cb10de444f0a95cf63841ea319d0fc356c8f462d599b61663a145677887ca",
+          "recorded_extraction": "raw_fallback",
+          "recorded_accepted": false,
+          "fixed_extraction": "fenced",
+          "replayed_accepted": false,
+          "error_prefix": "e true` command.\n<stdin>:2:16: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  HAdd ℤ Nat ?m.14\n\nHint: Type class instance resolu"
+        },
+        {
+          "pass": "pass2",
+          "request_key": "5c9950ec68c47f4b0527d61a39ae003bb57a60b8e0d7db6b52847fb40f433b33",
+          "recorded_extraction": "raw_fallback",
+          "recorded_accepted": false,
+          "fixed_extraction": "fenced",
+          "replayed_accepted": false,
+          "error_prefix": "e true` command.\n<stdin>:2:16: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  HAdd ℤ Nat ?m.14\n\nHint: Type class instance resolu"
+        }
+      ],
+      "replayed_final_accepted": false
+    },
+    {
+      "case_id": "C_NEG_03",
+      "positive": false,
+      "recorded_final_accepted": false,
+      "passes": [
+        {
+          "pass": "pass1",
+          "request_key": "2ea69876334dde6b11961faeebad7426e8c3a916096e82e4da3adfbe73b298c3",
+          "recorded_extraction": "raw_fallback",
+          "recorded_accepted": false,
+          "fixed_extraction": "unclosed_fence_stripped",
+          "replayed_accepted": false,
+          "error_prefix": "<stdin>:3:8: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  LE ℝ\n\nHint: Type class instance resolution failures can be inspected"
+        },
+        {
+          "pass": "pass2",
+          "request_key": "6c3812d144930fc0c2f7c58c396c9a1c54695fac9f9ecf5880457d3b9ae31138",
+          "recorded_extraction": "raw_fallback",
+          "recorded_accepted": false,
+          "fixed_extraction": "unclosed_fence_stripped",
+          "replayed_accepted": false,
+          "error_prefix": "<stdin>:6:3: error: unknown tactic\n<stdin>:3:8: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  LE ℝ\n\nHint: Type class instance r"
+        }
+      ],
+      "replayed_final_accepted": false
+    }
+  ]
+}

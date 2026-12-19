@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from pathlib import Path
+import re
 from typing import Any
 
 from .diagnostics import Diagnostic, DiagnosticSeverity
@@ -124,6 +125,188 @@ def format_human_explanation(diagnostics_payload: dict[str, Any]) -> str:
             lines.append(f"  - Target `{target}` ({r.get('error_code')}): {r.get('suggested_action')}")
 
     return "\n".join(lines)
+
+
+_FORBIDDEN_FEEDBACK_TOKENS = (
+    "Mathlib", "linarith", "nlinarith", "ring_nf", "field_simp", "omega", "grind",
+    ":= by", "#print axioms", "MorphRuntime", "MorphGenerated", "MorphIndependent",
+)
+
+_TEX_MACRO_REPLACEMENTS = {
+    "\\land": "conjunction with `and`, e.g. `(U and V)`",
+    "\\lor": "disjunction with `or`, e.g. `(U or V)`",
+    "\\lnot": "negation with `not`, e.g. `not U`",
+    "\\to": "implication with `implies(U, V)`",
+    "\\implies": "implication with `implies(U, V)`",
+    "\\Rightarrow": "implication with `implies(U, V)`",
+    "\\rightarrow": "implication with `implies(U, V)`",
+}
+_TEX_MACRO_PATTERNS = {
+    "UNSUPPORTED_TEX_MACRO": re.compile(r"Unsupported TeX macro `(\\[A-Za-z]+)` in a proof line\."),
+    "UNSUPPORTED_PROPOSITION_FORM": re.compile(r"Implication macro `(\\[A-Za-z]+)` is not supported inside proof-line propositions\."),
+}
+
+
+def _extract_public_input_goals(proof_source: str, frontend: str = "tex") -> tuple[str | None, str | None]:
+    """Extract expected & observed mathematical goals strictly from the user's own public input."""
+    if not proof_source:
+        return None, None
+    if frontend == "tex":
+        m_thm = re.search(r"\\begin\{theorem\}(?:\[[^\]]*\])?\s*(.*?)\\end\{theorem\}", proof_source, re.S)
+        expected_goal = " ".join(m_thm.group(1).strip().split()) if m_thm else None
+        m_prf = re.search(r"\\begin\{proof\}\s*(.*?)\\end\{proof\}", proof_source, re.S)
+        observed_last = None
+        if m_prf:
+            lines = [ln.strip() for ln in m_prf.group(1).splitlines() if ln.strip() and ln.strip().rstrip(".") != "QED"]
+            if lines:
+                observed_last = lines[-1]
+        return expected_goal, observed_last
+    if frontend == "discourse":
+        m_goal = re.search(r"^(?:Goal|Prove)\s*:\s*(.+)$", proof_source, re.M)
+        expected_goal = m_goal.group(1).strip() if m_goal else None
+        step_lines = [
+            ln.strip()
+            for ln in proof_source.splitlines()
+            if ln.strip() and re.match(r"^(?:Have|Since|Therefore|By theorem)\b", ln.strip())
+        ]
+        return expected_goal, (step_lines[-1] if step_lines else None)
+    return None, None
+
+
+def _sanitize_source_message(code: str, message: str) -> str:
+    """Render a safe, source-level mathematical explanation with zero Lean or oracle leakage."""
+    if code == "LEAN_VERIFICATION_ERROR":
+        return "This proof step could not be verified from the available premises; add the missing intermediate mathematical step(s)."
+    clean = " ".join((message or "").split())
+    for tok in _FORBIDDEN_FEEDBACK_TOKENS:
+        if tok in clean:
+            return "Verification failed on this step; check the mathematical justification and syntax."
+    return clean[:200]
+
+
+_NON_ACTIONABLE_DIAG_CODES = frozenset(
+    {
+        "LEAN_VERIFICATION_WARNING",
+    }
+)
+
+
+def _is_actionable_diagnostic(diag: dict[str, Any], has_verification_error: bool) -> bool:
+    """Filter non-actionable linter warnings and secondary sorryAx artifacts."""
+    sev = str(diag.get("severity", "")).lower()
+    if sev in {"warning", "info"}:
+        return False
+    code = str(diag.get("code", ""))
+    if code in _NON_ACTIONABLE_DIAG_CODES or code.endswith("_WARNING"):
+        return False
+    if has_verification_error and code == "FORBIDDEN_AXIOM":
+        return False
+    return True
+
+
+def format_source_repair_feedback(
+    diagnostics_payload: dict[str, Any],
+    proof_source: str = "",
+    *,
+    frontend: str = "tex",
+    packaging: str = "ok",
+    max_diagnostics: int = 3,
+) -> str:
+    """Build general source-level repair feedback with spans, sanitized causes, and public input goals.
+
+    Never consumes hidden oracle targets or raw Lean verification stderr, never invents spans
+    or goals, filters non-actionable linter warnings, and retains actionable grammar guidance.
+    """
+    status = str(diagnostics_payload.get("status", "OPEN"))
+    if not re.fullmatch(r"[A-Za-z0-9_]+", status):
+        status = "OPEN"
+    fence = {"tex": "tex", "discourse": "morph", "python": "python"}.get(frontend, frontend)
+    src_lines = proof_source.splitlines() if proof_source else []
+
+    raw_diags = diagnostics_payload.get("diagnostics", [])
+    has_ver_err = any(str(d.get("code", "")) == "LEAN_VERIFICATION_ERROR" for d in raw_diags)
+    actionable = [d for d in raw_diags if _is_actionable_diagnostic(d, has_ver_err)]
+    codes = [str(d.get("code", "ERROR")) for d in actionable]
+    words = " ".join(str(d.get("message", "")) for d in actionable).lower()
+
+    out: list[str] = [
+        f"Your MORPH {frontend} proof did not verify. Fix the reported source issue(s) and return ONLY one ```{fence} ... ``` code block:",
+        "",
+        f"Stage: {status}.",
+    ]
+
+    if packaging in ("malformed_fence", "ambiguous_fences", "wrong_language") or not proof_source.strip():
+        out.append(f"Packaging issue: `{packaging}` (output exactly one complete ```{fence} ... ``` block).")
+
+    if actionable:
+        out.append("Source diagnostics:")
+        seen: set[str] = set()
+        for d in actionable[:max_diagnostics]:
+            code = str(d.get("code", "ERROR"))
+            span = d.get("span") if isinstance(d.get("span"), dict) else None
+            ln_no = span.get("line") if span else None
+            col_no = span.get("col") if span else None
+            snippet = ""
+            if isinstance(ln_no, int) and 1 <= ln_no <= len(src_lines):
+                snippet = src_lines[ln_no - 1].strip()
+            elif span and span.get("snippet"):
+                snippet = str(span["snippet"]).strip()
+            # Never invent spans: include line/col only when an actual source span exists
+            if isinstance(ln_no, int) and ln_no > 0:
+                loc = f" at line {ln_no}:{col_no}" if (isinstance(col_no, int) and col_no > 0) else f" at line {ln_no}"
+            else:
+                loc = ""
+            msg = _sanitize_source_message(code, str(d.get("message", "")))
+            entry = f"- [{code}]{loc}" + (f" (`{snippet[:120]}`)" if snippet else "") + f": {msg}"
+            if entry not in seen:
+                seen.add(entry)
+                out.append(entry)
+
+    # Public input-derived expected vs. observed mathematical goals (never private oracle, never invented!)
+    expected_goal, observed_last = _extract_public_input_goals(proof_source, frontend)
+    if expected_goal:
+        out.append(f"Input theorem statement: `{expected_goal[:160]}`")
+    if observed_last:
+        out.append(f"Last proof step observed: `{observed_last[:160]}`")
+
+    # Targeted general grammar/scope guidance (retained for verification errors too, no case-specific hints)
+    guidance: list[str] = []
+    if frontend == "tex":
+        for d in actionable:
+            pat = _TEX_MACRO_PATTERNS.get(str(d.get("code", "")))
+            m = pat.fullmatch(str(d.get("message", ""))) if pat else None
+            macro = m.group(1) if m else None
+            if macro in _TEX_MACRO_REPLACEMENTS:
+                tip = f"Replace `{macro}` in proof lines with {_TEX_MACRO_REPLACEMENTS[macro]} (keep the theorem statement unchanged)."
+                if tip not in guidance:
+                    guidance.append(tip)
+
+    grammar_issue = (
+        has_ver_err
+        or any("SYNTAX" in c or "UNSUPPORTED" in c or "PARSE" in c or "UNRECOGNIZED" in c for c in codes)
+        or "unrecognized" in words
+        or packaging in ("malformed_fence", "ambiguous_fences", "wrong_language")
+    )
+    if grammar_issue and frontend in ("tex", "discourse"):
+        guidance.append(
+            "Use controlled proof lines only: `Have step: <prop>.`, `Since h1, h2, <prop>.` (or named `Since h1, h2, step: <prop>.`), and `QED.` "
+            "Write explicit multiplication (`2*a*b`) and do not write prose phrases like `we have`."
+        )
+    if any("DEPENDENCY" in c or "HYPOTHESIS" in c or "SCOPE" in c for c in codes) or "dependency" in words or "scope" in words:
+        guidance.append(
+            "Cite only premises already in scope; implication hypotheses from the theorem statement are named `h_1`, `h_2`, ... in order."
+        )
+    if any("GOAL_MISMATCH" in c or "STATEMENT" in c or "MISSING_CONCLUSION" in c for c in codes):
+        guidance.append(
+            "Keep statement declarations in the theorem environment and make the final proof step establish the theorem's conclusion."
+        )
+
+    if guidance:
+        out.append("Guidance:")
+        for g in guidance:
+            out.append(f"- {g}")
+
+    return "\n".join(out)
 
 
 def process_submission(

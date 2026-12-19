@@ -52,11 +52,19 @@ def _lambda(name: str, body: LeanExprSyntaxNode, *, domain: LeanExprSyntaxNode |
     )
 
 
+def _lean_wire_node(node: LeanExprSyntaxNode) -> str:
+    children = ", ".join(_lean_wire_node(child) for child in node.children)
+    return (
+        f"⟨{json.dumps(node.kind)}, {json.dumps(node.name)}, {json.dumps(node.local_id)}, "
+        f"{node.value}, {json.dumps(node.levels)}, [{children}], {json.dumps(node.binder_info)}⟩"
+    )
+
+
 class TestDependentNatSyntaxBridge(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         result = subprocess.run(
-            ["lake", "build", "MorphSerializedWire"],
+            ["lake", "build", "MorphNatWireRoundtrip"],
             cwd=Path(__file__).resolve().parents[1],
             text=True,
             capture_output=True,
@@ -64,6 +72,85 @@ class TestDependentNatSyntaxBridge(unittest.TestCase):
         )
         if result.returncode:
             raise RuntimeError(result.stdout + result.stderr)
+
+    def test_arithmetic_roundtrips_bind_actual_python_wire_in_lean(self) -> None:
+        from src.morph.reverse.dependent_nat_bridge import (
+            certify_serialized_wire_in_lean,
+            extract_closed_syntax_node,
+        )
+        from src.morph.reverse.lean_environment import extract_declarations
+
+        repo_root = Path(__file__).resolve().parents[1]
+        source = "namespace NatWireProbe\ndef original : Nat := Nat.succ (2 + 3) + 4\nend NatWireProbe"
+        actual, = extract_declarations(["NatWireProbe.original"], repo_root, lean_source=source)
+        self.assertTrue(actual.ok, actual.error)
+        self.assertIsNotNone(actual.value_expr)
+        node = extract_closed_syntax_node(actual.value_expr)
+        self.assertIsNotNone(node)
+        original_wire = canonical_wire_json(node)
+        receipt = certify_serialized_wire_in_lean(node, repo_root)
+        self.assertTrue(receipt.accepted, receipt.to_dict())
+
+        canonical = _app("Nat.add", _app("Nat.succ", _app("Nat.add", _nat(2), _nat(3))), _nat(4))
+        canonical_wire = canonical_wire_json(canonical)
+        self.assertNotEqual(original_wire, canonical_wire)
+        rendered = decode_nat_expr(node, ()).render_lean((), {})
+        checks = source + f"""
+namespace NatWireProbe
+open Morph.DependentCore Morph.DependentCore.Serialized Morph.DependentCore.Serialized.Wire
+def originalWire : String := {json.dumps(original_wire)}
+def canonicalWire : String := {json.dumps(canonical_wire)}
+def expected : NatExpr 0 := .add (.successor (.add (.literal 2) (.literal 3))) (.literal 4)
+def pythonEmitted : Nat := {rendered}
+def receivedNode : Node := {_lean_wire_node(node)}
+def canonicalNode : Node := {_lean_wire_node(canonical)}
+
+theorem canonicalEncoding : canonicalNode = encodeNatNode emptyScope expected := rfl
+
+theorem receivedSourceRoundtrip :
+    NatSourceEquiv emptyScope 511 (natWireDepth expected) receivedNode canonicalNode :=
+  sourceNat_roundtrip emptyScope 511 receivedNode expected rfl
+
+theorem targetRoundtrip : compileNatNode 511 emptyScope canonicalNode = some expected :=
+  compileNatNode_complete emptyScope 511 expected (by decide)
+
+theorem emittedValuesAgree :
+    original = evalNatExpr expected Fin.elim0 ∧ pythonEmitted = evalNatExpr expected Fin.elim0 :=
+  ⟨rfl, rfl⟩
+
+theorem semanticEquivalenceCanReorderSlots :
+    let x : NatExpr 2 := .var 0
+    let y : NatExpr 2 := .var 1
+    NatTargetEquiv (.add x y) (.add y x) ∧ targetNatSlots (.add x y) ≠ targetNatSlots (.add y x) := by
+  exact ⟨fun env => Nat.add_comm (env 0) (env 1), by decide⟩
+
+def checkReceipt (wire : String) : Bool :=
+  match certifyClosedWireWithBinding wire with
+  | .ok ⟨original, _, _, ⟨.natural, .natural term⟩⟩ => original == wire && term == expected
+  | _ => false
+end NatWireProbe
+"""
+        names = ("canonicalEncoding", "receivedSourceRoundtrip", "targetRoundtrip",
+                 "emittedValuesAgree", "semanticEquivalenceCanReorderSlots")
+        checked = extract_declarations(
+            [f"NatWireProbe.{name}" for name in names], repo_root,
+            imports=["MorphNatWireRoundtrip"], lean_source=checks, timeout=120, value_depth=1,
+        )
+        self.assertEqual(len(checked), len(names))
+        for item in checked:
+            self.assertTrue(item.ok, item.error)
+            self.assertTrue(item.clean_axioms, (item.name, item.axioms))
+
+        wire_check = subprocess.run(
+            ["lake", "env", "lean", "--stdin"], cwd=repo_root, text=True, capture_output=True,
+            input="import MorphNatWireRoundtrip\n" + checks + (
+                "#eval NatWireProbe.checkReceipt NatWireProbe.originalWire"
+                " && NatWireProbe.checkReceipt NatWireProbe.canonicalWire\n"
+            ),
+            timeout=120, check=False,
+        )
+        self.assertEqual(wire_check.returncode, 0, wire_check.stdout + wire_check.stderr)
+        self.assertEqual(wire_check.stdout.strip(), "true")
 
     def test_serialized_ir_resolves_stable_ids_and_compiles_emitted_lean(self) -> None:
         source_node = _app(

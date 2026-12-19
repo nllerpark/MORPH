@@ -135,6 +135,54 @@ def _parse_type_str(ty_str: str) -> MathType | None:
     return None
 
 
+_SINCE_RESERVED_DEP_WORDS = frozenset(
+    {
+        "and", "or", "not", "implies", "True", "False",
+        "we", "have", "by", "from", "the", "for", "all", "exists", "is", "in",
+    }
+)
+_IDENT_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
+
+
+def _split_anonymous_since(line: str) -> tuple[tuple[str, ...], str] | None:
+    """Parse an unambiguous anonymous `Since d1, ..., dk, <prop>.` line (no `:`)."""
+    if not line.startswith("Since ") or ":" in line:
+        return None
+    body = line[len("Since ") :].strip()
+    if not body:
+        return None
+    segments: list[str] = []
+    cur: list[str] = []
+    depth = 0
+    for ch in body:
+        if ch in "([{":
+            depth += 1
+            cur.append(ch)
+        elif ch in ")]}":
+            depth -= 1
+            if depth < 0:
+                return None
+            cur.append(ch)
+        elif ch == "," and depth == 0:
+            segments.append("".join(cur).strip())
+            cur = []
+        else:
+            cur.append(ch)
+    if depth != 0:
+        return None
+    segments.append("".join(cur).strip())
+    if len(segments) < 2:
+        return None
+    raw_deps = segments[:-1]
+    prop_text = segments[-1]
+    if not prop_text:
+        return None
+    for d in raw_deps:
+        if not _IDENT_RE.fullmatch(d) or d in _SINCE_RESERVED_DEP_WORDS:
+            return None
+    return tuple(raw_deps), prop_text
+
+
 def parse_discourse(source: str, filename: str = "<discourse>") -> DiscourseParseResult:
     """Parse controlled mathematical discourse into `TheoremAST`."""
     diagnostics: list[Diagnostic] = []
@@ -147,11 +195,16 @@ def parse_discourse(source: str, filename: str = "<discourse>") -> DiscoursePars
     top_steps: list[ProofStepAST] = []
 
     auto_id = 0
+    reserved_names: set[str] = set(re.findall(r"\b[A-Za-z_][A-Za-z0-9_]*\b", source))
 
     def fresh(prefix: str) -> str:
         nonlocal auto_id
-        auto_id += 1
-        return f"{prefix}_{auto_id}"
+        while True:
+            auto_id += 1
+            cand = f"{prefix}_{auto_id}"
+            if cand not in reserved_names:
+                reserved_names.add(cand)
+                return cand
 
     # Track nested block context (case split or induction)
     active_block: dict | None = None
@@ -362,12 +415,24 @@ def parse_discourse(source: str, filename: str = "<discourse>") -> DiscoursePars
                 )
             continue
 
-        # Since h1, h2: <h>: <prop>.  OR  Since h1, h2, <h>: <prop>.  OR  Since h1, <prop>.
+        # Since h1, h2: <h>: <prop>.  OR  Since h1, h2, <h>: <prop>.
         m = re.match(r"^Since\s+([A-Za-z0-9_,\s]+?)\s*(?:,\s*([A-Za-z_][A-Za-z0-9_]*)\s*:\s*|:\s*)(.+)$", line)
         if m:
             deps = tuple(d.strip() for d in m.group(1).split(",") if d.strip())
             hname = m.group(2) or fresh("h_since")
             prop = _parse_math_prop(m.group(3), filename, lineno, diagnostics)
+            if prop is not None:
+                target_list().append(
+                    HaveStepAST(name=hname, prop=prop, justification="auto", deps=deps, span=span)
+                )
+            continue
+
+        # Anonymous Since d1, ..., dk, <prop>. (no `:`, hygienic fresh name)
+        anon_since = _split_anonymous_since(line)
+        if anon_since is not None:
+            deps, prop_text = anon_since
+            hname = fresh("h_since")
+            prop = _parse_math_prop(prop_text, filename, lineno, diagnostics)
             if prop is not None:
                 target_list().append(
                     HaveStepAST(name=hname, prop=prop, justification="auto", deps=deps, span=span)

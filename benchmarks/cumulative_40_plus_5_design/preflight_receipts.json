@@ -1,0 +1,259 @@
+{
+  "schema": "morph-cumulative-40-plus-5-preflight-receipts-v1",
+  "created_utc": "2026-12-18T14:07:51.131450+00:00",
+  "new_llm_calls": 0,
+  "v080_fingerprint": "ee71e5f9ed9677e2922af7a8e4655bce52d24aa3dd6c2ac409d8dfd138a67085",
+  "current_fingerprint": "aa684811d63f3450323b30e9ac40b908417512e00e02c87c2f854783d507e6e8",
+  "summary": {
+    "positive_total": 5,
+    "native_lean_positive_accepted": 5,
+    "v080_native_positive_accepted": 5,
+    "current_native_positive_accepted": 5,
+    "negative_total": 3,
+    "native_lean_negative_false_accepts": 0,
+    "v080_native_negative_false_accepts": 0,
+    "current_native_negative_false_accepts": 0
+  },
+  "rows": [
+    {
+      "id": "T41",
+      "source_id": "C41",
+      "family": "real_ineq",
+      "positive": true,
+      "native_lean_ref_accepted": true,
+      "v080_native_ref": {
+        "frontend": "tex",
+        "statement_uses_v080_abs_compat": true,
+        "status": "PROVED",
+        "accepted": true,
+        "statement_preserved": true,
+        "diag_codes": [
+          "LEAN_VERIFICATION_ERROR",
+          "LEAN_VERIFICATION_ERROR",
+          "LEAN_VERIFICATION_ERROR"
+        ]
+      },
+      "current_native_ref": {
+        "frontend": "tex",
+        "status": "PROVED",
+        "accepted": true,
+        "statement_preserved": true,
+        "diag_codes": [
+          "LEAN_VERIFICATION_WARNING",
+          "LEAN_VERIFICATION_WARNING",
+          "LEAN_VERIFICATION_WARNING"
+        ]
+      }
+    },
+    {
+      "id": "T42",
+      "source_id": "C42",
+      "family": "rat_arith",
+      "positive": true,
+      "native_lean_ref_accepted": true,
+      "v080_native_ref": {
+        "frontend": "tex",
+        "statement_uses_v080_abs_compat": false,
+        "status": "PROVED",
+        "accepted": true,
+        "statement_preserved": true,
+        "diag_codes": [
+          "LEAN_VERIFICATION_ERROR",
+          "LEAN_VERIFICATION_ERROR",
+          "LEAN_VERIFICATION_ERROR"
+        ]
+      },
+      "current_native_ref": {
+        "frontend": "tex",
+        "status": "PROVED",
+        "accepted": true,
+        "statement_preserved": true,
+        "diag_codes": [
+          "LEAN_VERIFICATION_WARNING",
+          "LEAN_VERIFICATION_WARNING",
+          "LEAN_VERIFICATION_WARNING"
+        ]
+      }
+    },
+    {
+      "id": "T43",
+      "source_id": "C43",
+      "family": "int_arith",
+      "positive": true,
+      "native_lean_ref_accepted": true,
+      "v080_native_ref": {
+        "frontend": "tex",
+        "statement_uses_v080_abs_compat": false,
+        "status": "PROVED",
+        "accepted": true,
+        "statement_preserved": true,
+        "diag_codes": [
+          "LEAN_VERIFICATION_ERROR",
+          "LEAN_VERIFICATION_ERROR",
+          "LEAN_VERIFICATION_ERROR"
+        ]
+      },
+      "current_native_ref": {
+        "frontend": "tex",
+        "status": "PROVED",
+        "accepted": true,
+        "statement_preserved": true,
+        "diag_codes": [
+          "LEAN_VERIFICATION_WARNING",
+          "LEAN_VERIFICATION_WARNING",
+          "LEAN_VERIFICATION_WARNING"
+        ]
+      }
+    },
+    {
+      "id": "T44",
+      "source_id": "C44",
+      "family": "logic",
+      "positive": true,
+      "native_lean_ref_accepted": true,
+      "v080_native_ref": {
+        "frontend": "tex",
+        "statement_uses_v080_abs_compat": false,
+        "status": "PROVED",
+        "accepted": true,
+        "statement_preserved": true,
+        "diag_codes": [
+          "LEAN_VERIFICATION_ERROR",
+          "LEAN_VERIFICATION_ERROR",
+          "LEAN_VERIFICATION_ERROR"
+        ]
+      },
+      "current_native_ref": {
+        "frontend": "tex",
+        "status": "PROVED",
+        "accepted": true,
+        "statement_preserved": true,
+        "diag_codes": [
+          "LEAN_VERIFICATION_WARNING",
+          "LEAN_VERIFICATION_WARNING",
+          "LEAN_VERIFICATION_WARNING"
+        ]
+      }
+    },
+    {
+      "id": "T45",
+      "source_id": "C45",
+      "family": "real_ineq",
+      "positive": true,
+      "native_lean_ref_accepted": true,
+      "v080_native_ref": {
+        "frontend": "python",
+        "statement_uses_v080_abs_compat": false,
+        "status": "PROVED",
+        "accepted": true,
+        "statement_preserved": true,
+        "diag_codes": [
+          "LEAN_VERIFICATION_ERROR",
+          "LEAN_VERIFICATION_ERROR",
+          "LEAN_VERIFICATION_ERROR"
+        ]
+      },
+      "current_native_ref": {
+        "frontend": "python",
+        "status": "PROVED",
+        "accepted": true,
+        "statement_preserved": true,
+        "diag_codes": [
+          "LEAN_VERIFICATION_WARNING",
+          "LEAN_VERIFICATION_WARNING",
+          "LEAN_VERIFICATION_WARNING"
+        ]
+      }
+    },
+    {
+      "id": "NEG_01",
+      "source_id": "C_NEG_01",
+      "family": "real_ineq",
+      "positive": false,
+      "native_lean_ref_accepted": false,
+      "v080_native_ref": {
+        "frontend": "tex",
+        "statement_uses_v080_abs_compat": true,
+        "status": "OPEN",
+        "accepted": false,
+        "statement_preserved": true,
+        "diag_codes": [
+          "LEAN_VERIFICATION_ERROR",
+          "LEAN_VERIFICATION_ERROR",
+          "LEAN_VERIFICATION_ERROR"
+        ]
+      },
+      "current_native_ref": {
+        "frontend": "tex",
+        "status": "OPEN",
+        "accepted": false,
+        "statement_preserved": true,
+        "diag_codes": [
+          "LEAN_VERIFICATION_WARNING",
+          "LEAN_VERIFICATION_ERROR",
+          "LEAN_VERIFICATION_WARNING"
+        ]
+      }
+    },
+    {
+      "id": "NEG_02",
+      "source_id": "C_NEG_02",
+      "family": "int_arith",
+      "positive": false,
+      "native_lean_ref_accepted": false,
+      "v080_native_ref": {
+        "frontend": "tex",
+        "statement_uses_v080_abs_compat": false,
+        "status": "OPEN",
+        "accepted": false,
+        "statement_preserved": true,
+        "diag_codes": [
+          "LEAN_VERIFICATION_ERROR",
+          "LEAN_VERIFICATION_ERROR",
+          "LEAN_VERIFICATION_ERROR"
+        ]
+      },
+      "current_native_ref": {
+        "frontend": "tex",
+        "status": "OPEN",
+        "accepted": false,
+        "statement_preserved": true,
+        "diag_codes": [
+          "LEAN_VERIFICATION_ERROR",
+          "LEAN_VERIFICATION_WARNING",
+          "LEAN_VERIFICATION_WARNING"
+        ]
+      }
+    },
+    {
+      "id": "NEG_03",
+      "source_id": "C_NEG_03",
+      "family": "real_ineq",
+      "positive": false,
+      "native_lean_ref_accepted": false,
+      "v080_native_ref": {
+        "frontend": "python",
+        "statement_uses_v080_abs_compat": false,
+        "status": "OPEN",
+        "accepted": false,
+        "statement_preserved": true,
+        "diag_codes": [
+          "LEAN_VERIFICATION_ERROR",
+          "LEAN_VERIFICATION_ERROR",
+          "LEAN_VERIFICATION_ERROR"
+        ]
+      },
+      "current_native_ref": {
+        "frontend": "python",
+        "status": "OPEN",
+        "accepted": false,
+        "statement_preserved": true,
+        "diag_codes": [
+          "LEAN_VERIFICATION_WARNING",
+          "LEAN_VERIFICATION_ERROR",
+          "LEAN_VERIFICATION_WARNING"
+        ]
+      }
+    }
+  ]
+}

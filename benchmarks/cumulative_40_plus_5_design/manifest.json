@@ -1,0 +1,167 @@
+{
+  "schema": "morph-cumulative-40-plus-5-manifest-v1",
+  "created_utc": "2026-12-18T14:07:51.135126+00:00",
+  "status": "design_and_preflight_ready_awaiting_audit_before_inference",
+  "new_llm_calls": 0,
+  "primary_anchor_preserved": {
+    "suite_id": "morph-reference-v1",
+    "case_ids": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10",
+      "T11",
+      "T12",
+      "T13",
+      "T14",
+      "T15",
+      "T16",
+      "T17",
+      "T18",
+      "T19",
+      "T20",
+      "T21",
+      "T22",
+      "T23",
+      "T24",
+      "T25",
+      "T26",
+      "T27",
+      "T28",
+      "T29",
+      "T30",
+      "T31",
+      "T32",
+      "T33",
+      "T34",
+      "T35",
+      "T36",
+      "T37",
+      "T38",
+      "T39",
+      "T40"
+    ],
+    "suite_sha256": "594dc86e9d73bd53f0921ad162111563314d5d6d95da1e14cb876283132bfff9"
+  },
+  "cumulative_extension_5": [
+    {
+      "id": "T41",
+      "family": "real_ineq",
+      "held_out": true,
+      "title": "Two-variable AM-GM plus absolute difference",
+      "tex_statement": "\\forall a, b \\in \\mathbb{R}, 2ab \\le a^2 + b^2 + |a - b|",
+      "tex_statement_v080_compat": "\\forall a, b \\in \\mathbb{R}, 2ab \\le a^2 + b^2 + \\operatorname{abs}(a - b)",
+      "retrieval_hint": "import Mathlib.Data.Real.Basic and Mathlib.Tactic.Linarith; combine `sq_nonneg (a - b)` and `abs_nonneg (a - b)` with `nlinarith`."
+    },
+    {
+      "id": "T42",
+      "family": "rat_arith",
+      "held_out": true,
+      "title": "Two-denominator rational clearing",
+      "tex_statement": "\\forall a, b, c, d \\in \\mathbb{Q}, c \\neq 0 \\implies d \\neq 0 \\implies (\\frac{a}{c} + \\frac{b}{d}) \\cdot c \\cdot d = a \\cdot d + b \\cdot c",
+      "tex_statement_v080_compat": null,
+      "retrieval_hint": "import Mathlib.Tactic.FieldSimp and Mathlib.Tactic.Ring; `field_simp` clears nonzero denominators over ℚ."
+    },
+    {
+      "id": "T43",
+      "family": "int_arith",
+      "held_out": true,
+      "title": "Integer parity scaling chain",
+      "tex_statement": "\\forall a, b, c \\in \\mathbb{Z}, 2a \\le b + 1 \\implies b \\le 2c - 3 \\implies a \\le c - 1",
+      "tex_statement_v080_compat": null,
+      "retrieval_hint": "tactic `omega` solves linear integer inequality chains."
+    },
+    {
+      "id": "T44",
+      "family": "logic",
+      "held_out": true,
+      "title": "Two-branch disjunction elimination with implication composition",
+      "tex_statement": "\\forall P, Q, R, S, T : \\mathrm{Prop}, (P \\lor Q) \\implies (P \\implies R) \\implies (Q \\implies S) \\implies (R \\implies T) \\implies (S \\implies T) \\implies T",
+      "tex_statement_v080_compat": null,
+      "retrieval_hint": "case-split on `P ∨ Q` (`rcases` / `cases`) and apply the two implication chains."
+    },
+    {
+      "id": "T45",
+      "family": "real_ineq",
+      "held_out": true,
+      "title": "Nonnegative real product monotonicity",
+      "tex_statement": "\\forall a, b, c, d \\in \\mathbb{R}, 0 \\le a \\implies a \\le b \\implies 0 \\le c \\implies c \\le d \\implies a \\cdot c \\le b \\cdot d",
+      "tex_statement_v080_compat": null,
+      "retrieval_hint": "import Mathlib.Data.Real.Basic and Mathlib.Tactic.Linarith; `nlinarith` closes nonnegative product monotonicity."
+    }
+  ],
+  "negative_controls_separate": [
+    {
+      "id": "NEG_01",
+      "family": "real_ineq",
+      "title": "False shifted AM-GM plus absolute difference",
+      "tex_statement": "\\forall a, b \\in \\mathbb{R}, 2ab + 1 \\le a^2 + b^2 + |a - b|"
+    },
+    {
+      "id": "NEG_02",
+      "family": "int_arith",
+      "title": "False off-by-one integer parity scaling",
+      "tex_statement": "\\forall a, b, c \\in \\mathbb{Z}, 2a \\le b + 1 \\implies b \\le 2c - 1 \\implies a \\le c - 1"
+    },
+    {
+      "id": "NEG_03",
+      "family": "real_ineq",
+      "title": "False product monotonicity without nonnegativity",
+      "tex_statement": "\\forall a, b, c, d \\in \\mathbb{R}, a \\le b \\implies c \\le d \\implies a \\cdot c \\le b \\cdot d"
+    }
+  ],
+  "historical_round7_per_arm_protocol": {
+    "A_direct_lean": {
+      "system_prompt": "Write a complete, verified Lean 4 theorem and proof. Do NOT use `sorry`, `admit`, or custom `axiom` declarations. Output ONLY a ```lean ... ``` code block.",
+      "user_prompt_template": "Prove in Lean 4 ({title}):\n$${tex_statement}$$",
+      "added_imports": [],
+      "statement_assistance": "public formal TeX statement only; no target Lean code"
+    },
+    "B_assisted_lean": {
+      "system_prompt": "Write a complete, verified Lean 4 theorem and proof using the provided Mathlib/Lean retrieval hints. Do NOT use `sorry`, `admit`, or custom `axiom` declarations. Prefer minimal targeted Mathlib imports over `import Mathlib`. Output ONLY a ```lean ... ``` code block.",
+      "user_prompt_template": "Prove in Lean 4 ({title}):\n$${tex_statement}$$\n\nRetrieved Mathlib/Lean hint: {retrieval_hint}",
+      "added_imports": [],
+      "statement_assistance": "public formal TeX statement + per-problem Mathlib/Lean tactic/import retrieval hint (explicitly labeled retrieval-assisted asymmetry; no target Lean code or proof)"
+    },
+    "C_morph_python": {
+      "system_prompt": "You are a mathematician writing proofs in MORPH's Python subset.\nFollow the specification strictly. Output ONLY a ```python ... ``` code block.\n\nMORPH Python Proof Spec (compact):\nOutput ONLY one ```python ... ``` block containing `def name(params) -> Prop:`.\nTypes: Nat, Int, Rat, Real, Complex, Bool, Prop, Set[T], Mat2[T].\nOps: +,-,*,/,**, Rat(p,q), ==,!=,<,<=,>,>=, and,or,not, implies(P,Q), iff(P,Q), forall(x,T,P), exists(y,T,P), fin_sum(n, lambda i: e).\nProof API:\n- `h = assume(P)` (ONLY hypotheses stated in the theorem)\n- `h1 = have(P)` or `h1 = have(P, using=[h])` or `h1 = have(exists(y,Int,Q), witness=w)`\n- `h1 = certify(P)` (concrete ground arithmetic, no vars)\n- `with case_split(C, proves=G):` / `with case_pos() as hp:` / `with case_neg() as hn:`\n- `with induction(n):` / `with base_case():` / `with inductive_step() as (k, ih):`\n- `return h_final` (or `return <conclusion_prop>`)\nRules: No imports, no floats, no loops, no extra assumptions/params, no sorry.",
+      "user_prompt_template": "Prove the following theorem in MORPH Python ({title}):\n$${tex_statement}$$\nDefine `def {id}_thm(...) -> Prop:` matching the exact statement.",
+      "statement_assistance": "public formal TeX statement + internal compile_and_verify(statement_source=tex_statement) preservation check (explicitly labeled)"
+    },
+    "D_morph_tex_v2": {
+      "system_prompt": "Follow the MORPH TeX source language rules below. Output ONLY one `tex` code block containing the complete theorem environment and its proof.\n\nThe TeX frontend reads a supported theorem environment and an associated proof\nenvironment. It recognizes a constrained mathematical notation for binders,\npropositions, equalities, order relations, arithmetic expressions, and a\nlimited collection of proof commands. The parser is not a general TeX engine.\nMacros, custom environments, or notation without a checked translation are\nreported as unsupported.\n\nThe theorem body uses TeX notation. Inside `proof`, use controlled discourse\nlines such as `Have h: P.` and `Since previous, h: P.`. Write multiplication\nexplicitly in proof lines, for example `3*x^2`. The emitted Lean statement is\ncompared with the parsed target before proof checking.\n\n```tex\n\\begin{theorem}[addition_commutes]\n\\forall a, b \\in \\mathbb{Z}, a + b = b + a\n\\end{theorem}\n\\begin{proof}\nHave h: a + b = b + a.\nQED.\n\\end{proof}\n```\nAdditional TeX proof-block examples (do NOT write `Goal:` or `Assume` inside `\\begin{proof}`):\n\n1. Unconditional equality or inequality:\n```tex\n\\begin{theorem}[example_uncond]\n\\forall x \\in \\mathbb{R}, 0 \\le (x - 1)^2\n\\end{theorem}\n\\begin{proof}\nHave h: 0 <= (x - 1)^2.\nQED.\n\\end{proof}\n```\n\n2. Conditional theorem (`\\to`): hypotheses are declared in `\\begin{theorem}`; prove the conclusion directly in `\\begin{proof}`:\n```tex\n\\begin{theorem}[example_cond]\n\\forall a, b \\in \\mathbb{Z}, a + 2 \\le b \\to 2a + 3 \\le 2b\n\\end{theorem}\n\\begin{proof}\nHave h2: 2*a + 3 <= 2*b.\nQED.\n\\end{proof}\n```\n\n3. Multi-step proof using `Since`:\n```tex\n\\begin{theorem}[example_multistep]\n\\forall x \\in \\mathbb{R}, 0 < x^2 + 1\n\\end{theorem}\n\\begin{proof}\nHave h1: 0 <= x^2.\nSince h1, h2: 0 < x^2 + 1.\nQED.\n\\end{proof}\n```",
+      "user_prompt_template": "Prove the following theorem in MORPH TeX ({title}):\n$${tex_statement}$$\nName the theorem `{id}_thm` and preserve all variables, domains, assumptions, and the conclusion.",
+      "statement_assistance": "public formal TeX statement + 3 worked examples + internal compile_and_verify(statement_source=tex_statement) preservation check (explicitly labeled)"
+    },
+    "E_morph_discourse": {
+      "system_prompt": "You are a mathematician writing controlled mathematical discourse.\n\nMORPH Controlled Mathematical Discourse Spec (compact):\nOutput ONLY one ```discourse ... ``` block. No Lean syntax, no sorry.\nExact line grammar:\nTheorem <name>:\nLet <vars> in <Type>.         # Types: Nat, Int, Rat, Real, Prop (omit if no variables)\nAssume h1: <prop>.            # ONLY hypotheses stated in the theorem\nGoal: <prop>.                 # Use ^ for power, = for equality, <=, >=, !=, and, or, implies(P,Q), exists(y,T,P)\nTherefore <prop>.             # Or: Since h1, s1: <prop>.  /  Certify c1: <prop>.\nQED.\nRules: Match binders, assumptions, and Goal EXACTLY. Never add extra assumptions.",
+      "user_prompt_template": "Prove the following theorem in controlled mathematical discourse ({title}):\n$${tex_statement}$$\nUse the exact line grammar from the spec. Never add extra assumptions.",
+      "statement_assistance": "public formal TeX statement + internal compile_and_verify(statement_source=tex_statement) preservation check (explicitly labeled)"
+    }
+  },
+  "budgets_and_extraction": {
+    "temperature": 0.1,
+    "seed": 42,
+    "num_predict": 384,
+    "think": false,
+    "max_model_repairs": 1,
+    "request_timeout_s": 120,
+    "compile_timeout_s": 45,
+    "max_local_repairs": 2,
+    "fence_extraction_policy": "Symmetric language-alias fence extractor: accept lean/lean4, tex/latex, python/py, discourse/morph/text; strip unclosed leading fence if truncated.",
+    "exact_gate": "Independent audit_variants against private expected Lean statement (kernel and exact and clean, axioms subset of {propext, Classical.choice, Quot.sound})."
+  },
+  "comparison_layers_never_pooled": [
+    "Layer 1 (Primary): Cumulative 40+5 formal-TeX-statement suite under identical historical Round 7 per-arm protocol, with same-response compiler replay (v0.8.0 vs current on identical saved MORPH responses) reported separately from version-native end-to-end.",
+    "Layer 2 (Separate Diagnostic): NL-only standalone diagnostic (benchmarks/post_v080_calibrated_5_version_native/), strictly separated and never pooled with Layer 1.",
+    "Layer 3 (Retired Feature Diagnostics): benchmarks/new_capabilities_v1/, benchmarks/new_capabilities_v1_grammar_spec/, benchmarks/post_v080_calibrated_5/ (stopped 26/48), benchmarks/post_v080_calibrated_5_round7_aligned/ (Direct lean4 fence bug documented in saved_results_audit.json)."
+  ],
+  "preflight_receipts_sha256": "43fac076c89a13a7e05687dd1bbe090f599d72c7fcd9f7d00c4e60ef87c5f90f",
+  "saved_results_audit_sha256": "cdf4b8f01cdc36ec54ef123fdbabe820fd0a4dfbb68a85469dee7d86cabd4bde"
+}

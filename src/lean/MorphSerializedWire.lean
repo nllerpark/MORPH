@@ -263,6 +263,22 @@ def wireTermToSyntax : Nat → {n : Nat} → StableIdScope n → Node →
         | some expression => some (.natural expression)
         | none => none
 
+/-- A proof argument cannot change the value of a nondependent function. -/
+theorem proof_parameter_invariance {P : Prop} {α : Sort u}
+    (f : P → α) (p q : P) : f p = f q := by
+  rfl
+
+/-- The corresponding dependent statement uses heterogeneous equality. -/
+theorem dependent_proof_invariance {P : Prop} {F : P → Sort u}
+    (f : (p : P) → F p) (p q : P) : HEq (f p) (f q) := by
+  rfl
+
+/-- Proof replacement is conservative only at the same dependent proposition.
+    This lemma does not authorize arbitrary serialized proof constants. -/
+theorem finZero_proof_replacement (n : Nat) (h : 0 < Nat.succ n) :
+    (⟨0, h⟩ : Fin (Nat.succ n)) = ⟨0, Nat.succ_pos n⟩ := by
+  rfl
+
 structure Certificate where
   original : String
   node : Node

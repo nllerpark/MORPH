@@ -2,9 +2,49 @@
 
 This document consolidates MORPH's deterministic verification benchmarks,
 internally frozen theory-sensitive paired benchmarks, historical reproductions,
-and local LLM evaluations. Every number is verified against raw archived JSON
-outputs. No private research names, private filesystem paths, or raw private
-model responses are exposed.
+and local LLM evaluations. Historical results below are retained from archived
+JSON outputs with their original protocols and compiler snapshots. No private
+research names, private filesystem paths, or raw private model responses are
+exposed.
+
+## Current Work: Original 40-Problem Continuity
+
+Start with the [recovery record](BENCHMARK_RECOVERY_20261218.md),
+[continuity audit](BENCHMARK_CONTINUITY_AUDIT.md), and
+[continuity manifest](../benchmarks/continuity_repair/manifest.json). The original
+Round 7 suite contains `40` problems, `480` historical cells and `908` saved
+attempts. The earlier fixed-response replay against `v0.8.0` and frozen
+candidate `66eb580e…` is complete. Historical Round 7 compiler `1527c98a`
+outcomes remain separate because extraction and statement-auditing rules
+also differ from the historical evaluator.
+
+TeX D on the same `40` problems is complete (`120` cells, `180` saved attempts).
+The offline compiler-only replay applying frozen candidate `aa684811…` to the
+existing `634` saved MORPH responses (`C`/`E`/`D`, `0` new LLM calls) is now
+**complete and independently audited** (`verify_completed_replay.py --phase full`
+→ `ok: true`, `0` regressions; transient host-load timeout on
+`qwen3.5:4b | D_morph_tex | T32 | T0` at `616/634` was quarantined outside
+active cache and succeeded cleanly in `28.88s` under recovered load within the
+unchanged `45s` budget); see
+[BENCHMARK_REPLAY_COMPLETION_20261218.md](BENCHMARK_REPLAY_COMPLETION_20261218.md).
+The sealed cumulative `+5` extension (`T41`–`T45` + `NEG_01`–`03` under the
+recovered Round 7 formal-TeX-statement protocol) is also complete and
+independently audited (`111/111` cells, `0/3` false accepts across all
+models/arms, `1/276` compile timeout on degenerate truncated Lean 3 output in
+`llama3.1:8b | T42 | A_direct_lean | pass1`) in
+[../benchmarks/cumulative_40_plus_5_design/DESIGN_AND_MANIFEST.md](../benchmarks/cumulative_40_plus_5_design/DESIGN_AND_MANIFEST.md)
+and
+[../benchmarks/cumulative_40_plus_5_design/independent_plus5_result_audit.json](../benchmarks/cumulative_40_plus_5_design/independent_plus5_result_audit.json).
+Existing extension fixtures are tracked separately in the local internal
+feature-delta inventory (excluded from public release)
+and do not enlarge the original-suite denominator. The v6 run was retired at
+`60/228` records; the changed-protocol `fair_3way_round7_v1` was retired at
+`53/240` cells. Both are excluded from longitudinal comparisons.
+
+All result sections below are historical snapshots. Labels such as
+`current_full`, `new`, or candidate in archived records identify the compiler
+used for that experiment, not the latest working tree. The V4 tables describe a
+separate target-supplied proof-generation protocol.
 
 > [!IMPORTANT]
 > **Provenance, Independence, and Statistical Disclosures**:
@@ -40,7 +80,7 @@ model responses are exposed.
 
 ## 1. Separated Deterministic Verification Suite (`0` LLM Calls)
 
-Measured deterministically against the release candidate (`0` LLM calls; Lean
+Measured deterministically against the then-recorded release candidate (`0` LLM calls; Lean
 `v4.36.0` core + isolated local Mathlib commit `56a005855ea17e0b0958f73ec801ae140b0a1679`,
 Lean `v4.35.0`):
 
@@ -65,8 +105,8 @@ Post-change targeted regressions additionally verified:
 
 ## 2. Internally Frozen Theory-Sensitive Paired Benchmark & Isolated Ablations
 
-Compares the last published commit (`2b07517`, pre-theory baseline), the full
-release candidate (`current_full`), and isolated feature ablations on identical
+This archived comparison used the then-published commit (`2b07517`, pre-theory baseline), the full
+recorded release candidate (`current_full`), and isolated feature ablations on identical
 fixed inputs (**compiler/theory effects**, zero LLM variance).
 
 ### 2.1 Dependent Nat/Fin/Pi Serialized Wire (`MorphSerializedWire.lean`)
@@ -134,7 +174,7 @@ inference, `0` prompt change) against `2b07517` vs. `current_full`:
 ## 3. Historical Reproduction (Development-Informed, Exact Digests, Zero Regression)
 
 Reproduced historical Round 3 Python (`n=40`) and Round 4 Discourse (`n=20`) on
-pre-curation baseline vs. current candidate with exact historical model digests,
+pre-curation baseline vs. the recorded candidate with exact historical model digests,
 identical cases, matched budgets, and independent `Lean.Meta.isDefEq` +
 `ALLOWED_AXIOMS` auditing (`exact-v2`):
 
@@ -148,6 +188,11 @@ identical cases, matched budgets, and independent `Lean.Meta.isDefEq` +
 *(Preserved public v0.7.0 longitudinal baseline on the 40-case development suite:
 `480/480` cells across 4 arms × 3 models showed no significant paired drift
 between frozen baseline and post-milestone rerun; exact McNemar `p ≥ 0.289`.)*
+
+That completed `480/480` report is an archived v0.7.0 result. It is not a
+completion report for the current `908`-attempt saved-response replay; the
+[continuity audit](BENCHMARK_CONTINUITY_AUDIT.md) records the distinct compiler
+and evaluator versions.
 
 ---
 
@@ -192,7 +237,7 @@ and `P_new` (prior prose `docs/MORPH_SOURCE_SPEC.md`, which omitted `Assume`,
 
 After adding the missing general grammar rules (`Assume`, `Therefore`, unique
 step names, no `import`/loops, `==` for equality, valid `by=` names) to
-[MORPH_SOURCE_SPEC.md](MORPH_SOURCE_SPEC.md) (zero target-answer leakage;
+[MORPH_SOURCE_SPEC.md](MORPH_SOURCE_SPEC.md) (no case-specific proof witness added;
 unchanged `morph_tex` control arm):
 
 #### Per-Model Non-Repeated Paired Results (`n=14` Common-Support Cases)
@@ -208,6 +253,11 @@ unchanged `morph_tex` control arm):
 | `qwen3.5:9b` | `morph_python` | `5 / 8` (`57.1%`) | **`8 / 9` (`64.3%`)** | `[38.8%, 83.7%]` | `3` / `2` | `1.000` |
 | `qwen3.5:9b` | `morph_discourse` | `7 / 7` (`50.0%`) | **`9 / 9` (`64.3%`)** | `[38.8%, 83.7%]` | `4` / `2` | `0.6875` |
 | `qwen3.5:9b` | `morph_tex` (unchanged control) | `4 / 4` (`28.6%`) | `4 / 4` (`28.6%`) | `[11.7%, 54.7%]` | `0` / `0` | `1.000` |
+
+**Archived targeted14 protocol:** the Lean arms below received the exact target
+proposition in Lean syntax and preloaded modules. These scores are not the
+original `40`-problem Direct Lean whole-declaration generation benchmark. The
+general grammar change above did not add a case-specific proof witness.
 
 *(Preserved baseline Lean arms on the same `14` cases: `qwen3.5:4b` `direct_lean` `2/3`, `search_assisted_lean` `3/5`; `llama3.1:8b` `direct_lean` `0/0`, `search_assisted_lean` `2/3`; `qwen3.5:9b` `direct_lean` `1/6`, `search_assisted_lean` `8/8`.)*
 
@@ -255,6 +305,8 @@ local LLM result JSONs, both the **file SHA-256** and the runner's internal
 | [llama_rca/rca_design_v1.json](../benchmarks/reproducibility/llama_rca/rca_design_v1.json) | Original | `2b4efcf25824291af067b2e3ddb0d72ad615c19b03697f044987f61f268f6e30` | identical |
 | [llama_rca/rca_results_v1.json](../benchmarks/reproducibility/llama_rca/rca_results_v1.json) | Original | `2a472d8f406ec8ec0f7dd09d5e61c005ed0744c9d07b1a421fbd383057cc963d` | identical |
 | [historical_exact_v2/summary_240.json](../benchmarks/reproducibility/historical_exact_v2/summary_240.json) (`240` records) | **Sanitized summary** (aggregated from `240` per-case JSONs) | derived from `240` archived `exact-v2` files | `4770b8169b8d5e792c00898b85e39122b0741bfb69f7b20a40ac383ce63682f5` |
+| [expanded_local_v2/cases.json](../benchmarks/expanded_local_v2/cases.json) (`240` general-math cases) | Original | `d92035ea534a0412cd56c95176feedce93682ef68b2fc10e9abb74144cf780c4` | identical |
+| [expanded_local_v2/results.json](../benchmarks/expanded_local_v2/results.json) (`288` model requests + `240` native refs) | Original (raw responses excluded) | `83c27aecb24a920b7229fc6c2d0cda5129afd388be202a2ded80b08ab67aea15` | identical |
 
 ### Explicitly Unavailable / Non-Vendored Artifacts
 
@@ -266,24 +318,172 @@ local LLM result JSONs, both the **file SHA-256** and the runner's internal
 ### Publicly Reproducible Commands (Included in Repository)
 
 ```sh
-# 1. Build Lean 4 formal library (23 modules, 318 theorem declarations)
+# 1. Build Lean 4 formal library (27 modules, 363 audited theorem declarations)
 lake build Morphed
 
 # 2. Run repo-wide axiom & forbidden-construct audit
 python3 scripts/audit_axioms.py
 
-# 3. Run deterministic Python/Lean regression & adversarial test suite
+# 3. Run deterministic Python/Lean regression & adversarial test suite (369 tests with pinned Mathlib)
 python3 -m unittest discover -s tests -p 'test_*.py'
 
-# 4. Verify all 18 reproducibility artifact hashes, privacy rules, and rerun aggregate metrics
+# 4. Verify all 18 v0.8.0 reproducibility artifact hashes, privacy rules, and rerun aggregate metrics
 python3 benchmarks/verify_reproducibility.py
 
 # 5. Run public deterministic theory-ablation checks (DAG sharing without Lean, or full with Lean)
 python3 benchmarks/run_theory_ablations.py --dag-only
 python3 benchmarks/run_theory_ablations.py
 
-# 6. Run development-informed pilot benchmark (requires local Ollama + pinned local Mathlib)
-MORPH_LEAN_WORKSPACE=/path/to/local/mathlib \
-MORPH_MATHLIB_DIR=/path/to/local/mathlib \
-python3 benchmarks/run_local.py --pilot --output /tmp/morph_pilot_results.json
+# 6. Run locked 240-case general mathematics pre-release benchmark (requires local Ollama + pinned Mathlib + baseline checkout)
+python3 benchmarks/run_general_local.py generate /path/outside/repo/model-responses.jsonl
+python3 benchmarks/run_general_local.py evaluate /path/outside/repo/model-responses.jsonl /path/to/a697d75 /path/to/local/mathlib /tmp/general_results.json
 ```
+
+---
+
+## Archived V2 General Mathematics Pre-Release Benchmark
+
+This section preserves the earlier V2 snapshot: the candidate compiler
+fingerprint is `0a0caeea439da469cdc4feda09aaa1f859814af68c6687405f0ce7b7a5025070`
+in [results.json](../benchmarks/expanded_local_v2/results.json). Its results do
+not describe the latest working tree or the original `40`-problem replay.
+
+To evaluate the then-unreleased theory-first extensions without private-research
+contamination, we locked a **240-case general mathematics corpus**
+(`morph-general-mathematics-240-v1`, [lock.json](../benchmarks/expanded_local_v2/lock.json),
+[cases.json](../benchmarks/expanded_local_v2/cases.json),
+[results.json](../benchmarks/expanded_local_v2/results.json)) covering `40` cases
+each in **logic**, **dependent types**, **linear algebra**, **topology**,
+**round trips**, and **mixed general mathematics** (`120` true propositions +
+`120` paired false propositions).
+
+### 1. Deterministic Coverage (Separated from Model Performance)
+
+- **Native reference verification**: **`240 / 240`** verified in pinned Lean
+  `4.35.0` + Mathlib `56a00585` (`120 / 120` positive propositions proved,
+  `120 / 120` false propositions refuted, `0` unclean axiom profiles).
+- **Full regression & integration suite**: **`369 / 369`** tests pass against
+  pinned Mathlib (including `R5`/`R6` Schur complement tests under the `120s`
+  Mathlib verification budget and partial-output timeout fail-closed test).
+- **Lean 4 formal library**: **`27` modules, `363 / 363`** audited top-level
+  `theorem` declarations (`0` `lemma`, `0` `sorryAx`, `0` custom axioms),
+  including `MorphScopedLogic`, `MorphDependentExtension`,
+  `MorphNatWireRoundtrip`, and `MorphIndependentAudit`.
+- **Frozen `140`-case supplied frontend probes (paired `a697d75` vs. candidate)**:
+  `56 / 62` exact acceptances (`22/24` Python, `21/23` Discourse, `13/15` TeX),
+  `0` false acceptances, `0` gains, `0` regressions (`358` case/frontend pairs
+  unprobed).
+
+### 2. Matched Local LLM Evaluation (`288` Single-Pass Requests, Zero Postselection)
+
+A predeclared stratified subset of **`48` cases** (`8` per domain: `4` positive,
+`4` false) was evaluated across all `3` pinned local Ollama models
+(`qwen3.5:4b`, `qwen3.5:9b`, `llama3.1:8b`, runtime `0.40.21`) with `max_passes=1`
+(`288` total requests: `144` Direct Lean + `144` MORPH). **Identical MORPH
+responses** were compiled and audited in both the baseline (`a697d75`) and
+candidate compiler arms (`30` unique kernel audits total; raw responses kept
+private outside git).
+
+| Arm | Positive Accepted (`/72`) | False Accepted (`/72`, Lower Is Better) | Dominant Failure Modes (Positive `/72`) |
+|---|---:|---:|---|
+| **Direct Lean (`native`)** | **`10 / 72` (`13.9%`)** | **`0 / 72` (`0.0%`)** | `55` `native_body_outside_protocol`, `6` `kernel_or_elaboration_failure`, `1` `empty_or_malformed` |
+| **Old MORPH (`a697d75`)** | `0 / 72` (`0.0%`) | **`0 / 72` (`0.0%`)** | `38` `OPEN`, `19` `abstained`, `10` `wrong_theorem_name`, `5` `empty_or_malformed` |
+| **V2 candidate MORPH** | `0 / 72` (`0.0%`) | **`0 / 72` (`0.0%`)** | `38` `OPEN`, `19` `abstained`, `10` `wrong_theorem_name`, `5` `empty_or_malformed` |
+
+Per-model positive acceptance (`/24` each):
+- `qwen3.5:9b`: Direct Lean `9/24`, Old MORPH `0/24`, V2 candidate MORPH `0/24`.
+- `qwen3.5:4b`: Direct Lean `1/24`, Old MORPH `0/24`, V2 candidate MORPH `0/24`.
+- `llama3.1:8b`: Direct Lean `0/24`, Old MORPH `0/24`, V2 candidate MORPH `0/24`.
+
+Paired Old vs. V2 candidate MORPH transitions on identical MORPH responses:
+- Positive (`n=72`): `0→1: 0`, `1→0: 0`, `0→0: 72`, `1→1: 0`.
+- Negative (`n=72`): `0→1: 0`, `1→0: 0`, `0→0: 72`, `1→1: 0` (`0` false acceptances).
+
+**Disclosed limitation & negative finding**: On this broad single-pass general
+mathematics corpus (which spans dependent types, linear algebra, topology, and
+mixed Mathlib statements largely outside that candidate's forward frontend
+grammars), **Direct Lean (`10/72`) outperformed both Old and V2 candidate MORPH (`0/72`)**
+on positive propositions, while all three arms maintained **`0/72` false
+acceptances** on false propositions. The theory-first extensions strengthen
+formal metatheory, terminal Python assumption telescopes, opt-in structured
+reverse statement transport, and Mathlib timeout diagnostics, but do **not**
+yield single-pass forward LLM synthesis gains on the measured V2 general Mathlib probe.
+
+---
+
+## Archived V4 3-Way Experiment (`primary_supported_v4`, Target-Supplied Proof Generation)
+
+To measure performance within MORPH's then-documented executable
+forward support (excluding unsupported domains like `Matrix`, `Fin`, `Sigma`,
+`Set`, `IsOpen`, `IsClosed`, and `List`, which are reported separately in the
+V2/V3 safety/diagnostic suites above), we prospectively locked `30` new
+general-mathematics cases ([lock.json](../benchmarks/primary_supported_v4/lock.json),
+[cases.json](../benchmarks/primary_supported_v4/cases.json),
+[results.json](../benchmarks/primary_supported_v4/results.json),
+`sha256: 18804ee1ea441f9d1d1782697864bb8a345cc12edeff8333666de55a853d5120`),
+classified **before inference** by construct coverage:
+- **`common_support`** (`16` positive: `6` Python, `5` Discourse, `5` TeX) — executable in both `v0.8.0` (`a697d75`) and V4 candidate MORPH.
+- **`expanded_support`** (`8` positive: Python direct-assumption scoped logic telescopes) — newly executable in V4 candidate MORPH.
+- **`negative_control`** (`6` paired false propositions: `2` Python, `2` Discourse, `2` TeX).
+
+**Protocol and snapshot:** [V4 prompts](../benchmarks/primary_supported_v4/prompts.json)
+supplied the exact Lean proposition to every arm, preloaded Mathlib modules for
+Direct Lean, and allowed Direct Lean to return a bare `by` body. This is proof
+generation with a supplied Lean target, not original-suite whole-Lean synthesis.
+The archived V4 candidate compiler fingerprint is
+`155152ff1ce981c2715935cceee09c83cf4f2809befba59b601c986014377bc6`
+([lock](../benchmarks/primary_supported_v4/lock.json)). The separately constructed
+V4 cases and results do not replace or extend the original `40`-problem score.
+
+**Environment & budget**: Local Ollama `0.40.21` (`qwen3.5:4b`, `llama3.1:8b`,
+`qwen3.5:9b`, exact SHA-256 digests in [benchmarks/models.json](../benchmarks/models.json)),
+pinned Lean `v4.35.0` / Mathlib `56a00585`, `temperature=0.1`, `seed=42`,
+`max_tokens=384`, `num_ctx=32768`, `max_passes=1`, `270` total requests, `183`
+unique kernel audits, zero retries, zero postselection. Direct Lean used a
+full-theorem (`theorem`/`lemma`/`example`) + bare `by`-body extractor with exact
+statement, kernel, and axiom gates.
+
+### 1. Deterministic Positive Controls (`24 / 24` Verified in V4 candidate MORPH)
+
+- `common_support`: **`16 / 16`** (`v0.8.0` `a697d75`) → **`16 / 16`** (V4 candidate MORPH; `0` regressions).
+- `expanded_support`: **`0 / 8`** (`v0.8.0` `a697d75`, emitted `nlinarith`) → **`8 / 8`** (V4 candidate MORPH, emits `exact <h>`).
+
+### 2. Archived 3-Way Accuracy & Secondary Same-Response Compiler Ablation
+
+| Stratum | Model | Direct Lean (V4) | MORPH `v0.8.0` (`a697d75`) | V4 candidate MORPH | Secondary Ablation (`cur_prompt` + `a697d75`) |
+|---|---|---:|---:|---:|---:|
+| **`common_support`** | `qwen3.5:4b` | `11 / 16` | `1 / 16` | `6 / 16` | `6 / 16` |
+| | `llama3.1:8b` | `5 / 16` | `0 / 16` | **`10 / 16`** | `10 / 16` |
+| | `qwen3.5:9b` | `5 / 16` | `0 / 16` | **`16 / 16`** | `16 / 16` |
+| | **Pooled (`/48`)** | `21 / 48` (`43.8%`) | `1 / 48` (`2.1%`) | **`32 / 48` (`66.7%`)** | `32 / 48` (`66.7%`) |
+| **`expanded_support`** | `qwen3.5:4b` | **`8 / 8`** | `0 / 8` | `1 / 8` | `0 / 8` |
+| | `llama3.1:8b` | `3 / 8` | `0 / 8` | **`5 / 8`** | `0 / 8` |
+| | `qwen3.5:9b` | **`8 / 8`** | `0 / 8` | `5 / 8` | `0 / 8` |
+| | **Pooled (`/24`)** | **`19 / 24` (`79.2%`)** | `0 / 24` (`0.0%`) | `11 / 24` (`45.8%`) | `0 / 24` (`0.0%`) |
+| **`all_positive`** | `qwen3.5:4b` | **`19 / 24`** | `1 / 24` | `7 / 24` | `6 / 24` |
+| | `llama3.1:8b` | `8 / 24` | `0 / 24` | **`15 / 24`** | `10 / 24` |
+| | `qwen3.5:9b` | `13 / 24` | `0 / 24` | **`21 / 24`** | `16 / 24` |
+| | **Pooled (`/72`)** | `40 / 72` (`55.6%`) | `1 / 72` (`1.4%`) | **`43 / 72` (`59.7%`)** | `32 / 72` (`44.4%`) |
+| **`negative_control`** | **All 3 Models (`/18`)** | **`0 / 18` (`0.0%`)** | **`0 / 18` (`0.0%`)** | **`0 / 18` (`0.0%`)** | **`0 / 18` (`0.0%`)** |
+
+### 3. Paired Discordances, UTF-8 Bytes, Tokens & Latency
+
+- **Direct Lean vs. V4 candidate MORPH (`all_positive`, `n = 72`)**: `21` both,
+  **`22` MORPH-only wins** (`20` common, `2` expanded), **`19` Direct-only wins**
+  (`9` common, `10` expanded), `10` neither.
+- **`v0.8.0` vs. V4 candidate MORPH (`all_positive`, `n = 72`)**: `1` both, `42`
+  passes only in the V4 candidate (`31` common, `11` expanded), `0` regressions, `29` neither.
+- **Secondary same-response compiler ablation (`a697d75` vs. V4 candidate on identical
+  V4 candidate MORPH responses)**: **`+11` pure compiler `0→1` gains** (all in
+  `expanded_support`: `llama3.1:8b` `5`, `qwen3.5:9b` `5`, `qwen3.5:4b` `1`),
+  `0` regressions.
+- **Matched verified UTF-8 bytes & tokens (`n = 21` pairs where BOTH Direct Lean
+  and V4 candidate MORPH verified; smaller bytes does NOT imply correctness)**:
+  - MORPH input source: median **`119` B**, total `2,543` B.
+  - Direct Lean full declaration (same imports/header policy): median **`148` B**, total `3,164` B (median ratio `morph_src / direct_lean = 0.775×`).
+  - MORPH emitted Lean (includes metadata, `#check`, `#print axioms`, `subject_stmt_iff`): median **`745` B**, total `16,285` B (median ratio `emitted_lean / direct_lean = 5.008×`).
+  - Raw response bytes: median `133` B (MORPH) vs. `95` B (Direct); completion tokens: median `48` (MORPH) vs. `39` (Direct).
+- **Median generation latency & completion tokens (all `30` cases per model)**:
+  - `qwen3.5:4b`: Direct `4.44s` (`42.0` tok) | `v0.8.0` `0.80s` (`2.0` tok, mostly abstentions) | V4 candidate `4.45s` (`43.5` tok).
+  - `llama3.1:8b`: Direct `6.27s` (`44.0` tok) | `v0.8.0` `7.12s` (`51.5` tok) | V4 candidate `7.32s` (`50.0` tok).
+  - `qwen3.5:9b`: Direct `4.66s` (`39.0` tok) | `v0.8.0` `6.08s` (`53.0` tok) | V4 candidate `5.27s` (`49.5` tok).

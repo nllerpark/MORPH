@@ -1,0 +1,635 @@
+{
+  "all_480_initial_prompts_match_frozen_templates": true,
+  "all_failures_retained": true,
+  "ancillary_evidence": {
+    "missing_counts_by_role": {
+      "kernel_log": 454,
+      "stmtcheck_log": 96
+    },
+    "missing_reference_count": 550,
+    "policy": "missing diagnostic logs remain unavailable; no reconstruction is represented as original evidence; source replay does not require them"
+  },
+  "archive_revision": "2b075177a8abc81055cff132f37af70a05c253e3",
+  "attempt_count": 908,
+  "case_ids_in_original_order": [
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05",
+    "T06",
+    "T07",
+    "T08",
+    "T09",
+    "T10",
+    "T11",
+    "T12",
+    "T13",
+    "T14",
+    "T15",
+    "T16",
+    "T17",
+    "T18",
+    "T19",
+    "T20",
+    "T21",
+    "T22",
+    "T23",
+    "T24",
+    "T25",
+    "T26",
+    "T27",
+    "T28",
+    "T29",
+    "T30",
+    "T31",
+    "T32",
+    "T33",
+    "T34",
+    "T35",
+    "T36",
+    "T37",
+    "T38",
+    "T39",
+    "T40"
+  ],
+  "cell_count": 480,
+  "comparison_layers": [
+    {
+      "cases": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T19",
+        "T20",
+        "T21",
+        "T22",
+        "T23",
+        "T24",
+        "T25",
+        "T26",
+        "T27",
+        "T28",
+        "T29",
+        "T30",
+        "T31",
+        "T32",
+        "T33",
+        "T34",
+        "T35",
+        "T36",
+        "T37",
+        "T38",
+        "T39",
+        "T40"
+      ],
+      "direct": "audit saved complete generated source against private reference; preserve imports and mathematical code",
+      "id": "frozen40_saved_response_replay",
+      "morph": "same saved source through v0.8.0 and current full compile_and_verify(verify=True), same profile and local-repair budget",
+      "new_inference_requests": 0,
+      "scoring": "first pass and recorded final attempt separately; evaluator corrections separate from compiler changes; no synthetic retry history"
+    },
+    {
+      "arm": "D_morph_tex",
+      "cases": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T19",
+        "T20",
+        "T21",
+        "T22",
+        "T23",
+        "T24",
+        "T25",
+        "T26",
+        "T27",
+        "T28",
+        "T29",
+        "T30",
+        "T31",
+        "T32",
+        "T33",
+        "T34",
+        "T35",
+        "T36",
+        "T37",
+        "T38",
+        "T39",
+        "T40"
+      ],
+      "historical_status": "pending_implementation",
+      "id": "tex_arm_d_on_frozen40",
+      "new_inference_requests_issued": 0,
+      "policy": "fill only genuinely missing model/case/prompt identities; replay each identical TeX response on both compiler versions; retain unsupported cases",
+      "status": "planned_only_grammar_and_support_audit_required"
+    },
+    {
+      "fixtures": [
+        {
+          "exists": true,
+          "path": "tests/test_tex_abs_syntax.py",
+          "sha256": "fc11d71d8e8ee0cbc5c264bbcf2060d7c5b843bdb19c5c3cec7ba83a078a488b",
+          "use": "inventory_only_not_a_claim_of_new_theorem_support"
+        },
+        {
+          "exists": true,
+          "path": "tests/test_tex_proof_frontend.py",
+          "sha256": "2597c5329026f966f06d1b7151205250c547bca541a386af147b749a39241e94",
+          "use": "inventory_only_not_a_claim_of_new_theorem_support"
+        },
+        {
+          "exists": true,
+          "path": "tests/test_reverse_prop_telescope.py",
+          "sha256": "7778ed88a7e05ec521ad45198596640c7221825d02cdd18b59df8f8e1ab3dc58",
+          "use": "inventory_only_not_a_claim_of_new_theorem_support"
+        },
+        {
+          "exists": true,
+          "path": "tests/test_reverse_dependent_nat_bridge.py",
+          "sha256": "cecad1df946ab016dbfa830c72b16bc336672e8d39eebdbfe21825fc251adc4d",
+          "use": "inventory_only_not_a_claim_of_new_theorem_support"
+        },
+        {
+          "exists": true,
+          "path": "tests/test_structured_adversarial.py",
+          "sha256": "ffebed0dfe6a16984298ede7493098f5b13c699c1ecd0bcb51c879f719cbe894",
+          "use": "inventory_only_not_a_claim_of_new_theorem_support"
+        },
+        {
+          "exists": true,
+          "path": "tests/test_structured_statement_roundtrip.py",
+          "sha256": "6428c186531b8e43b1ef9524719a26aeb9e6c53e3dfe0779c674be0fcd652e8c",
+          "use": "inventory_only_not_a_claim_of_new_theorem_support"
+        },
+        {
+          "exists": true,
+          "path": "benchmarks/reproducibility/suite_140/cases_v1.json",
+          "sha256": "b392d65322aaf24bd7caaf000ceb431fff8a641eff90177ad66e462a1bcc60a5",
+          "use": "inventory_only_not_a_claim_of_new_theorem_support"
+        },
+        {
+          "exists": true,
+          "path": "benchmarks/reproducibility/theory_ablations/theory_benchmark_v1.sanitized.json",
+          "sha256": "f6ffd0bc7e7a253b233701d81db990c558a0306089913461dfe730e583e5815c",
+          "use": "inventory_only_not_a_claim_of_new_theorem_support"
+        },
+        {
+          "exists": true,
+          "path": "benchmarks/partB_matched_v5/run_partB_matched_v5.py",
+          "sha256": "6fdc003b479c36f7d376d894c80bf713ac6f9e539e03f3b8c66cc22dd66fce52",
+          "use": "inventory_only_not_a_claim_of_new_theorem_support"
+        }
+      ],
+      "id": "existing_extension_fixtures",
+      "new_inference_requests": 0,
+      "policy": "map existing fixtures to changed features and historical cases; syntax support is distinct from new theorem provability; no newly fabricated constant variants",
+      "status": "inventory_only"
+    }
+  ],
+  "controls": {
+    "compile_timeout_s": 45,
+    "determinism_note": "seed=42 fixes Ollama sampling per (model, prompt); identical prompts across MORPH versions are required for longitudinal comparison.",
+    "hidden_reference_proofs": false,
+    "leak_guard": {
+      "enforcement": "assert every generated prompt (system+user) and every spec text is free of FORBIDDEN_PROMPT_LEAKS before any request",
+      "forbidden_tokens": [
+        "Mathlib",
+        "linarith",
+        "nlinarith",
+        "ring_nf",
+        "field_simp",
+        "omega",
+        "grind",
+        ":= by",
+        "#print axioms",
+        "MorphRuntime"
+      ]
+    },
+    "max_repairs": 1,
+    "num_predict": 384,
+    "request_timeout_s": 120,
+    "seed": 42,
+    "temperature": 0.1,
+    "theorem_order": "suite problem order (frozen)",
+    "think": false,
+    "think_fallback": "If the renderer rejects the think knob, retry once without it (Round 6 protocol)."
+  },
+  "current_model_manifest_sha256": "08c5fd7529c610db205caad1bc79898529bc6afc2439ea2468f2f1c4e5dfbe55",
+  "existing_arms": [
+    "A_direct_lean",
+    "B_assisted_lean",
+    "C_morph_python",
+    "E_morph_discourse"
+  ],
+  "guardrails": {
+    "all_ancillary_artifacts_available": false,
+    "all_raw_responses_and_sources_verified": true,
+    "inference_used": false,
+    "network_used": false,
+    "no_combined_frontend_oracle_score": true,
+    "raw_outputs_private": true,
+    "safe_wrapper_inspection_only": true,
+    "source_or_original_results_modified": false
+  },
+  "mandatory_raw_evidence": {
+    "all_present_and_hashed": true,
+    "missing_count": 0,
+    "response_count": 908,
+    "source_count": 908
+  },
+  "models": {
+    "llama3.1:8b": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+    "qwen3.5:4b": "7f3251fa6878a78a606bcb3c074283306e5ad2ea411a7774a9dd98a4bc7f2d13",
+    "qwen3.5:9b": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+  },
+  "original_compiler_commit": "1527c98a062f5a0e0c4c822db331eab72e0f5945",
+  "original_harness_commit": "1cb5dcf83bf138fd35e700a0b848daec99ad351d",
+  "original_input_files": {
+    "benchmarks/frozen/reference_statements_v1.json": "bebf4a64ca00f2d8475224d98e1256c8f0a6bb177c68e09920d757ddf385cdea",
+    "benchmarks/frozen/reference_suite_v1.json": "594dc86e9d73bd53f0921ad162111563314d5d6d95da1e14cb876283132bfff9",
+    "benchmarks/results/round07/baseline/runs/baseline_full/cells.jsonl": "49ba716930925509b2c2ae7f426c01e7e9f36db66a94c21c1965daa1b3021fdf",
+    "benchmarks/results/round07/baseline/runs/baseline_full/provenance.json": "7376c352ed427f7e6f3c3d90037b604b023fcd45936421b054eec85aaf6d2da4",
+    "benchmarks/results/round07/baseline/runs/baseline_full/rows.jsonl": "36fcdc698be1c3e16c4ff754770207c8e55bce3597895f5e25b29aa12c6e7c5e",
+    "benchmarks/results/round07/baseline/runs/baseline_full/summary.json": "5771c9a9feb127e817bed39b6656dd9215969d5c13fa0efe6b12c7a02b9a9955"
+  },
+  "private_index": {
+    "path": ".morph_cache/continuity_audit_20261218/round7_attempt_index.json",
+    "sha256": "a93afe226c5afcd72a51ca45ae420525aece507fb4bdca340af96da0bb8285c9"
+  },
+  "raw_evidence_file_count": 2327,
+  "raw_evidence_inventory_sha256": "998433c34e67a29f18732bd7f7e3b6a025aef5db06a3ea3f6f787f47b984ecf8",
+  "recorded_baseline": [
+    {
+      "arm": "A_direct_lean",
+      "denominator": 40,
+      "final_exact_recorded": 1,
+      "final_kernel_recorded": 1,
+      "first_pass_recorded": 1,
+      "model": "llama3.1:8b",
+      "status": "archived_observations_not_replayed"
+    },
+    {
+      "arm": "B_assisted_lean",
+      "denominator": 40,
+      "final_exact_recorded": 5,
+      "final_kernel_recorded": 5,
+      "first_pass_recorded": 3,
+      "model": "llama3.1:8b",
+      "status": "archived_observations_not_replayed"
+    },
+    {
+      "arm": "C_morph_python",
+      "denominator": 40,
+      "final_exact_recorded": 7,
+      "final_kernel_recorded": 7,
+      "first_pass_recorded": 4,
+      "model": "llama3.1:8b",
+      "status": "archived_observations_not_replayed"
+    },
+    {
+      "arm": "E_morph_discourse",
+      "denominator": 40,
+      "final_exact_recorded": 9,
+      "final_kernel_recorded": 9,
+      "first_pass_recorded": 5,
+      "model": "llama3.1:8b",
+      "status": "archived_observations_not_replayed"
+    },
+    {
+      "arm": "A_direct_lean",
+      "denominator": 40,
+      "final_exact_recorded": 11,
+      "final_kernel_recorded": 12,
+      "first_pass_recorded": 6,
+      "model": "qwen3.5:9b",
+      "status": "archived_observations_not_replayed"
+    },
+    {
+      "arm": "B_assisted_lean",
+      "denominator": 40,
+      "final_exact_recorded": 20,
+      "final_kernel_recorded": 20,
+      "first_pass_recorded": 15,
+      "model": "qwen3.5:9b",
+      "status": "archived_observations_not_replayed"
+    },
+    {
+      "arm": "C_morph_python",
+      "denominator": 40,
+      "final_exact_recorded": 12,
+      "final_kernel_recorded": 12,
+      "first_pass_recorded": 6,
+      "model": "qwen3.5:9b",
+      "status": "archived_observations_not_replayed"
+    },
+    {
+      "arm": "E_morph_discourse",
+      "denominator": 40,
+      "final_exact_recorded": 20,
+      "final_kernel_recorded": 20,
+      "first_pass_recorded": 9,
+      "model": "qwen3.5:9b",
+      "status": "archived_observations_not_replayed"
+    },
+    {
+      "arm": "A_direct_lean",
+      "denominator": 40,
+      "final_exact_recorded": 1,
+      "final_kernel_recorded": 1,
+      "first_pass_recorded": 1,
+      "model": "qwen3.5:4b",
+      "status": "archived_observations_not_replayed"
+    },
+    {
+      "arm": "B_assisted_lean",
+      "denominator": 40,
+      "final_exact_recorded": 0,
+      "final_kernel_recorded": 0,
+      "first_pass_recorded": 0,
+      "model": "qwen3.5:4b",
+      "status": "archived_observations_not_replayed"
+    },
+    {
+      "arm": "C_morph_python",
+      "denominator": 40,
+      "final_exact_recorded": 6,
+      "final_kernel_recorded": 6,
+      "first_pass_recorded": 1,
+      "model": "qwen3.5:4b",
+      "status": "archived_observations_not_replayed"
+    },
+    {
+      "arm": "E_morph_discourse",
+      "denominator": 40,
+      "final_exact_recorded": 3,
+      "final_kernel_recorded": 3,
+      "first_pass_recorded": 1,
+      "model": "qwen3.5:4b",
+      "status": "archived_observations_not_replayed"
+    }
+  ],
+  "retired_v6": {
+    "completed": 60,
+    "original_planned": 228,
+    "path": ".morph_cache/continuity_audit_20261218/results.json",
+    "sha256": "c8936e041f3c6c3482ccd8aeb8d6727f22756b10b87231d5bbfacddec2c063b4",
+    "status": "diagnostic_only_excluded_from_longitudinal_denominators"
+  },
+  "schema": "morph-continuity-manifest-v1",
+  "source_archive": ".morph_cache/continuity_audit_20261218/round7_archive",
+  "statements_sha256": "bebf4a64ca00f2d8475224d98e1256c8f0a6bb177c68e09920d757ddf385cdea",
+  "status": "evidence_indexed_replay_pending",
+  "suite_id": "morph-reference-v1",
+  "suite_sha256": "594dc86e9d73bd53f0921ad162111563314d5d6d95da1e14cb876283132bfff9",
+  "wrapper_catalogue": [
+    {
+      "arm": "A_direct_lean",
+      "counts": {
+        "attempts": 79,
+        "fence:<none>": 7,
+        "fence:lean": 72,
+        "lean3_begin_syntax": 36,
+        "lean3_lowercase_import": 20,
+        "legacy_extraction:raw_fallback": 7,
+        "legacy_extraction:tagged": 72,
+        "missing_ancillary:kernel_log": 79,
+        "missing_ancillary:stmtcheck_log": 1,
+        "recorded_failed_attempts": 78,
+        "recorded_verified_attempts": 1,
+        "safe_body_differs_from_saved_source": 0,
+        "unclosed_or_unparsed_fence": 7
+      },
+      "model": "llama3.1:8b"
+    },
+    {
+      "arm": "B_assisted_lean",
+      "counts": {
+        "attempts": 77,
+        "fence:lean": 77,
+        "lean3_begin_syntax": 23,
+        "lean3_lowercase_import": 11,
+        "legacy_extraction:tagged": 77,
+        "missing_ancillary:kernel_log": 77,
+        "missing_ancillary:stmtcheck_log": 5,
+        "recorded_failed_attempts": 72,
+        "recorded_verified_attempts": 5,
+        "safe_body_differs_from_saved_source": 0,
+        "unclosed_or_unparsed_fence": 0
+      },
+      "model": "llama3.1:8b"
+    },
+    {
+      "arm": "C_morph_python",
+      "counts": {
+        "attempts": 76,
+        "fence:<none>": 2,
+        "fence:python": 74,
+        "lean3_begin_syntax": 0,
+        "lean3_lowercase_import": 0,
+        "legacy_extraction:raw_fallback": 2,
+        "legacy_extraction:tagged": 74,
+        "missing_ancillary:stmtcheck_log": 7,
+        "recorded_failed_attempts": 69,
+        "recorded_verified_attempts": 7,
+        "safe_body_differs_from_saved_source": 0,
+        "unclosed_or_unparsed_fence": 2
+      },
+      "model": "llama3.1:8b"
+    },
+    {
+      "arm": "E_morph_discourse",
+      "counts": {
+        "attempts": 75,
+        "fence:<none>": 36,
+        "fence:discourse": 39,
+        "lean3_begin_syntax": 0,
+        "lean3_lowercase_import": 0,
+        "legacy_extraction:raw_fallback": 36,
+        "legacy_extraction:tagged": 39,
+        "missing_ancillary:stmtcheck_log": 9,
+        "recorded_failed_attempts": 66,
+        "recorded_verified_attempts": 9,
+        "safe_body_differs_from_saved_source": 0,
+        "unclosed_or_unparsed_fence": 0
+      },
+      "model": "llama3.1:8b"
+    },
+    {
+      "arm": "A_direct_lean",
+      "counts": {
+        "attempts": 79,
+        "fence:lean": 7,
+        "fence:lean4": 72,
+        "lean3_begin_syntax": 0,
+        "lean3_lowercase_import": 0,
+        "legacy_extraction:raw_fallback": 72,
+        "legacy_extraction:tagged": 7,
+        "missing_ancillary:kernel_log": 79,
+        "missing_ancillary:stmtcheck_log": 1,
+        "recorded_failed_attempts": 78,
+        "recorded_verified_attempts": 1,
+        "safe_body_differs_from_saved_source": 72,
+        "unclosed_or_unparsed_fence": 0
+      },
+      "model": "qwen3.5:4b"
+    },
+    {
+      "arm": "B_assisted_lean",
+      "counts": {
+        "attempts": 80,
+        "fence:lean": 6,
+        "fence:lean4": 74,
+        "lean3_begin_syntax": 0,
+        "lean3_lowercase_import": 0,
+        "legacy_extraction:raw_fallback": 74,
+        "legacy_extraction:tagged": 6,
+        "missing_ancillary:kernel_log": 80,
+        "recorded_failed_attempts": 80,
+        "recorded_verified_attempts": 0,
+        "safe_body_differs_from_saved_source": 74,
+        "unclosed_or_unparsed_fence": 0
+      },
+      "model": "qwen3.5:4b"
+    },
+    {
+      "arm": "C_morph_python",
+      "counts": {
+        "attempts": 79,
+        "fence:<none>": 1,
+        "fence:python": 78,
+        "lean3_begin_syntax": 0,
+        "lean3_lowercase_import": 0,
+        "legacy_extraction:raw_fallback": 1,
+        "legacy_extraction:tagged": 78,
+        "missing_ancillary:stmtcheck_log": 6,
+        "recorded_failed_attempts": 73,
+        "recorded_verified_attempts": 6,
+        "safe_body_differs_from_saved_source": 0,
+        "unclosed_or_unparsed_fence": 1
+      },
+      "model": "qwen3.5:4b"
+    },
+    {
+      "arm": "E_morph_discourse",
+      "counts": {
+        "attempts": 79,
+        "fence:<none>": 78,
+        "fence:discourse": 1,
+        "lean3_begin_syntax": 0,
+        "lean3_lowercase_import": 0,
+        "legacy_extraction:raw_fallback": 78,
+        "legacy_extraction:tagged": 1,
+        "missing_ancillary:stmtcheck_log": 3,
+        "recorded_failed_attempts": 76,
+        "recorded_verified_attempts": 3,
+        "safe_body_differs_from_saved_source": 0,
+        "unclosed_or_unparsed_fence": 0
+      },
+      "model": "qwen3.5:4b"
+    },
+    {
+      "arm": "A_direct_lean",
+      "counts": {
+        "attempts": 74,
+        "fence:<none>": 1,
+        "fence:lean": 66,
+        "fence:lean4": 7,
+        "lean3_begin_syntax": 0,
+        "lean3_lowercase_import": 0,
+        "legacy_extraction:raw_fallback": 8,
+        "legacy_extraction:tagged": 66,
+        "missing_ancillary:kernel_log": 74,
+        "missing_ancillary:stmtcheck_log": 12,
+        "recorded_failed_attempts": 62,
+        "recorded_verified_attempts": 12,
+        "safe_body_differs_from_saved_source": 7,
+        "unclosed_or_unparsed_fence": 1
+      },
+      "model": "qwen3.5:9b"
+    },
+    {
+      "arm": "B_assisted_lean",
+      "counts": {
+        "attempts": 65,
+        "fence:lean": 65,
+        "lean3_begin_syntax": 0,
+        "lean3_lowercase_import": 0,
+        "legacy_extraction:tagged": 65,
+        "missing_ancillary:kernel_log": 65,
+        "missing_ancillary:stmtcheck_log": 20,
+        "recorded_failed_attempts": 45,
+        "recorded_verified_attempts": 20,
+        "safe_body_differs_from_saved_source": 0,
+        "unclosed_or_unparsed_fence": 0
+      },
+      "model": "qwen3.5:9b"
+    },
+    {
+      "arm": "C_morph_python",
+      "counts": {
+        "attempts": 74,
+        "fence:<none>": 1,
+        "fence:python": 73,
+        "lean3_begin_syntax": 0,
+        "lean3_lowercase_import": 0,
+        "legacy_extraction:raw_fallback": 1,
+        "legacy_extraction:tagged": 73,
+        "missing_ancillary:stmtcheck_log": 12,
+        "recorded_failed_attempts": 62,
+        "recorded_verified_attempts": 12,
+        "safe_body_differs_from_saved_source": 0,
+        "unclosed_or_unparsed_fence": 1
+      },
+      "model": "qwen3.5:9b"
+    },
+    {
+      "arm": "E_morph_discourse",
+      "counts": {
+        "attempts": 71,
+        "fence:<none>": 2,
+        "fence:discourse": 69,
+        "lean3_begin_syntax": 0,
+        "lean3_lowercase_import": 0,
+        "legacy_extraction:raw_fallback": 2,
+        "legacy_extraction:tagged": 69,
+        "missing_ancillary:stmtcheck_log": 20,
+        "recorded_failed_attempts": 51,
+        "recorded_verified_attempts": 20,
+        "safe_body_differs_from_saved_source": 0,
+        "unclosed_or_unparsed_fence": 2
+      },
+      "model": "qwen3.5:9b"
+    }
+  ]
+}

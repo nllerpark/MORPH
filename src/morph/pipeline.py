@@ -34,6 +34,12 @@ from .passes.cert_builder import (
 from .passes.context_pressure_scheduling import ContextSchedulingStats, schedule_for_context_pressure
 from .passes.dependency import analyze_and_schedule
 from .passes.independent_oracle import render_independent_source_statement
+from .passes.lean_translation_bridge import (
+    BOUNDARY_UNVERIFIED_PYTHON,
+    BOUNDARY_VERIFIED_LEAN,
+    ForwardTranslationReceipt,
+    try_verified_forward_translation,
+)
 from .passes.lowering import lower_ast_to_ir
 from .passes.semantic_audit import audit_elaborated_lean_type, run_ir_semantic_audit
 from .passes.statement_check import verify_statement_preservation
@@ -93,6 +99,8 @@ class CompilationResult:
     dag_compression: DAGCompressionStats | None = None
     context_scheduling: ContextSchedulingStats | None = None
     complexity_profile: ProofComplexityProfile | None = None
+    translation_boundary: str = BOUNDARY_UNVERIFIED_PYTHON
+    verified_translation_boundary: ForwardTranslationReceipt | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -100,6 +108,12 @@ class CompilationResult:
             "theorem_name": self.theorem_name,
             "frontend": self.frontend,
             "profile": self.profile,
+            "translation_boundary": self.translation_boundary,
+            "verified_translation_boundary": (
+                self.verified_translation_boundary.to_dict()
+                if self.verified_translation_boundary
+                else None
+            ),
             "trust_stages": self.trust_stages.to_dict(),
             "translation_certificate": (
                 self.translation_certificate.to_dict() if self.translation_certificate else None
@@ -156,6 +170,7 @@ class MorphCompiler:
         enable_proof_sharing: bool = True,
         enable_context_scheduling: bool = True,
         enable_frontend_cert: bool = True,
+        enable_verified_forward_bridge: bool = True,
     ) -> None:
         self.repo_root = (repo_root or Path.cwd()).resolve()
         self.registry = TheoremRegistry(self.repo_root, profile=profile)
@@ -165,6 +180,7 @@ class MorphCompiler:
         self.enable_proof_sharing = enable_proof_sharing
         self.enable_context_scheduling = enable_context_scheduling
         self.enable_frontend_cert = enable_frontend_cert
+        self.enable_verified_forward_bridge = enable_verified_forward_bridge
         self._last_discourse_report: DiscourseAnalysisReport | None = None
 
     def parse_statement(
@@ -251,6 +267,64 @@ class MorphCompiler:
                 diagnostics=diagnostics,
                 trust_stages=trust,
             )
+
+        # 0b. Production checked forward translation boundary (`MorphForwardWire.lean`).
+        # For inputs in the certified executable fragment, replaces unverified Python
+        # lowering/emission with Lean's verified executable on independently decoded
+        # source wire, then independently kernel-verifies the emitted Lean 4 theorem.
+        bridge_receipt: ForwardTranslationReceipt | None = None
+        if verify and self.enable_verified_forward_bridge:
+            bridge_receipt = try_verified_forward_translation(
+                proof_source,
+                proof_frontend,
+                self.repo_root,
+                statement_source=statement_source,
+                timeout=45,
+            )
+            if bridge_receipt.certified and bridge_receipt.emitted_lean4:
+                thm_short = bridge_receipt.decl_name.split(".")[-1] if bridge_receipt.decl_name else "verified_theorem"
+                verification_timeout = 120 if self.registry.profile == "lean-mathlib" else 45
+                ver_res = verify_lean_code(
+                    bridge_receipt.emitted_lean4,
+                    thm_short,
+                    SourceMap(),
+                    self.env_info.workspace_dir,
+                    out_path=out_lean_path,
+                    timeout_seconds=verification_timeout,
+                )
+                diagnostics.extend(ver_res.diagnostics)
+                clean_kernel = bool(
+                    ver_res.succeeded and ver_res.axiom_audit and ver_res.axiom_audit.clean
+                )
+                trust.source_validated = True
+                trust.ir_validated = True
+                trust.target_elaborated = ver_res.target_elaborated
+                trust.kernel_verified = clean_kernel
+                trust.semantically_certified = clean_kernel
+                stmt_check_v = StatementCheckResult(
+                    preserved=clean_kernel,
+                    statement_hash=bridge_receipt.wire_sha256,
+                    proof_hash=bridge_receipt.wire_sha256,
+                    equivalence_certified=clean_kernel,
+                    independent_audit_passed=clean_kernel,
+                    elaborated_lean_type=ver_res.elaborated_type,
+                )
+                return CompilationResult(
+                    status=ProofStatus.PROVED if clean_kernel else ProofStatus.OPEN,
+                    theorem_name=thm_short,
+                    frontend=proof_frontend,
+                    profile=self.registry.profile,
+                    lean_code=bridge_receipt.emitted_lean4,
+                    diagnostics=diagnostics,
+                    statement_check=stmt_check_v,
+                    axiom_audit=ver_res.axiom_audit,
+                    trust_stages=trust,
+                    lean_file=ver_res.lean_file,
+                    translation_boundary=(
+                        BOUNDARY_VERIFIED_LEAN if clean_kernel else "verified_lean_executable_kernel_failed"
+                    ),
+                    verified_translation_boundary=bridge_receipt,
+                )
 
         # 1. Parse optional theorem statement (e.g., TeX)
         stmt_ast: TheoremAST | None = None
@@ -506,6 +580,9 @@ class MorphCompiler:
             )
 
         # 8. Invoke actual Lean 4 compiler + bounded local repair loop
+        # The process deadline includes Lake startup and loading Mathlib oleans.
+        # Keep Lean's own elaboration limits and the verification gates intact.
+        verification_timeout = 120 if self.registry.profile == "lean-mathlib" else 45
         repairs: list[LocalRepairAction] = []
         ver_res: VerificationResult = verify_lean_code(
             emitted.code,
@@ -513,6 +590,7 @@ class MorphCompiler:
             emitted.source_map,
             self.env_info.workspace_dir,
             out_path=out_lean_path,
+            timeout_seconds=verification_timeout,
         )
 
         attempt = 0
@@ -534,6 +612,7 @@ class MorphCompiler:
                 emitted.source_map,
                 self.env_info.workspace_dir,
                 out_path=out_lean_path,
+                timeout_seconds=verification_timeout,
             )
 
         diagnostics.extend(ver_res.diagnostics)
@@ -600,6 +679,8 @@ class MorphCompiler:
             dag_compression=dag_stats,
             context_scheduling=sched_stats,
             complexity_profile=complexity_prof,
+            translation_boundary=BOUNDARY_UNVERIFIED_PYTHON,
+            verified_translation_boundary=bridge_receipt,
         )
 
     def _attempt_local_repair(
