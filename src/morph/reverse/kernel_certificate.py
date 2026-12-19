@@ -39,6 +39,17 @@ _REIFIER_DEPENDENCIES = frozenset({"Function.const", "instOfNatNat"})
 _TRANSITIVE_CACHE_SEAL = object()
 _TRANSITIVE_DEPENDENCY_CACHE: dict[str, tuple[object, dict[str, Any], str]] = {}
 
+DEFAULT_MAX_DAG_NODES = 200_000
+DEFAULT_MAX_DAG_EDGES = 1_000_000
+DEFAULT_MAX_DAG_DEPTH = 4_096
+DEFAULT_MAX_EMITTED_BYTES = 10_000_000
+DEFAULT_MAX_RENDER_WORK = 2_000_000
+DEFAULT_MAX_BUNDLE_BYTES = 20_000_000
+DEFAULT_MAX_LEVEL_DEPTH = 256
+DEFAULT_MAX_LEVEL_NODES = 4_096
+DEFAULT_MAX_LEVEL_BYTES = 65_536
+_LOG10_2 = 0.3010299956639812
+
 
 def _sha(value: Any) -> str:
     data = json.dumps(value, sort_keys=True, separators=(",", ":")).encode()
@@ -259,88 +270,368 @@ def _replay_declaration(name: str, type_expr: str, proof_term: str) -> str:
     )
 
 
-def _render_kernel_expr(node: dict[str, Any], ctx: list[str], fresh: list[int]) -> str:
-    kind = node.get("k")
-    if kind == "bvar":
-        index = int(node.get("i", -1))
-        if index < 0 or index >= len(ctx):
-            raise ValueError("proof expression contains an unresolved de Bruijn variable")
-        return ctx[index]
-    if kind == "const":
-        name = str(node.get("n", ""))
-        if not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9'.]*", name):
-            raise ValueError("proof expression contains an unsafe constant name")
-        levels = node.get("ls", [])
-        if not isinstance(levels, list):
-            raise ValueError("proof expression contains malformed universe levels")
-        rendered_levels = [_universe_level_expr(level) for level in levels]
-        if any(level is None for level in rendered_levels):
-            raise ValueError("proof expression contains unresolved constant universe levels")
-        suffix = ".{" + ", ".join(level for level in rendered_levels if level is not None) + "}" if levels else ""
-        return f"_root_.{name}{suffix}"
-    if kind == "nat":
-        return str(int(node.get("v", 0)))
-    if kind == "str":
-        return json.dumps(str(node.get("v", "")), ensure_ascii=False)
-    if kind == "sort":
-        level = _universe_level_expr(node.get("level"))
-        if level is None:
-            raise ValueError("proof expression contains an unresolved universe level")
-        return f"(Sort ({level}))"
-    if kind == "proj":
-        index = node.get("i")
-        if type(index) is not int or index < 0 or not isinstance(node.get("e"), dict):
-            raise ValueError("malformed projection in extracted proof expression")
-        return f"(({_render_kernel_expr(node['e'], ctx, fresh)}).{index + 1})"
-    if kind == "app":
-        fn_node, args = node.get("fn"), node.get("args")
-        if not isinstance(fn_node, dict) or not isinstance(args, list):
-            raise ValueError("malformed application in extracted proof expression")
-        head = _render_kernel_expr(fn_node, ctx, fresh)
-        if fn_node.get("k") in ("const", "bvar"):
-            head = "@" + head
-        rendered = [_render_kernel_expr(arg, ctx, fresh) for arg in args]
-        return f"({head}{(' ' + ' '.join(rendered)) if rendered else ''})"
-    if kind in ("lam", "forall"):
-        raw_name = re.sub(r"[^A-Za-z_0-9]", "_", str(node.get("n", "x")))
-        if not raw_name or not re.match(r"[A-Za-z_]", raw_name):
-            raw_name = "x"
-        name = f"morph_{raw_name}_{fresh[0]}"
-        fresh[0] += 1
-        domain, body = node.get("dom"), node.get("body")
-        if not isinstance(domain, dict) or not isinstance(body, dict):
-            raise ValueError("malformed binder in extracted proof expression")
-        domain_s = _render_kernel_expr(domain, ctx, fresh)
-        binder_info = str(node.get("bi", "default"))
-        if binder_info == "implicit":
-            binder = f"{{{name} : {domain_s}}}"
-        elif binder_info == "strictImplicit":
-            binder = f"⦃{name} : {domain_s}⦄"
-        elif binder_info == "instImplicit":
-            binder = f"[{name} : {domain_s}]"
+def _utf8_len(text: str) -> int:
+    return len(text.encode("utf-8"))
+
+
+def _render_universe_level_bounded(
+    level: Any,
+    *,
+    max_depth: int = DEFAULT_MAX_LEVEL_DEPTH,
+    max_nodes: int = DEFAULT_MAX_LEVEL_NODES,
+    max_bytes: int = DEFAULT_MAX_LEVEL_BYTES,
+) -> str | None:
+    """Iteratively render a Lean universe level JSON tree within strict resource caps."""
+    if not isinstance(level, dict):
+        return None
+    if max_depth < 1 or max_nodes < 1 or max_bytes < 0:
+        raise ValueError("invalid universe level resource budget")
+
+    # Stack entries: ("eval", node, depth) or ("join", kind)
+    work_stack: list[tuple[Any, ...]] = [("eval", level, 1)]
+    results: list[tuple[str, int]] = []
+    visited_nodes = 0
+    active_bytes = 0
+
+    while work_stack:
+        frame = work_stack.pop()
+        tag = frame[0]
+        if tag == "eval":
+            node, depth = frame[1], frame[2]
+            if depth > max_depth:
+                raise ValueError(f"universe level exceeded bounded depth ({max_depth})")
+            visited_nodes += 1
+            if visited_nodes > max_nodes:
+                raise ValueError(f"universe level exceeded bounded work budget ({max_nodes} nodes)")
+            if not isinstance(node, dict):
+                return None
+            kind = node.get("k")
+            if kind == "zero":
+                if active_bytes + 1 > max_bytes:
+                    raise ValueError(f"emitted proof exceeded bounded byte budget ({max_bytes} bytes)")
+                results.append(("0", 1))
+                active_bytes += 1
+            elif kind == "param":
+                raw_name = node.get("n")
+                if not isinstance(raw_name, str) or not raw_name or not raw_name.replace("_", "a").isalnum():
+                    return None
+                if len(raw_name) > max_bytes:
+                    raise ValueError(f"emitted proof exceeded bounded byte budget ({max_bytes} bytes)")
+                nbytes = _utf8_len(raw_name)
+                if active_bytes + nbytes > max_bytes:
+                    raise ValueError(f"emitted proof exceeded bounded byte budget ({max_bytes} bytes)")
+                results.append((raw_name, nbytes))
+                active_bytes += nbytes
+            elif kind == "succ":
+                work_stack.append(("join", "succ"))
+                work_stack.append(("eval", node.get("of"), depth + 1))
+            elif kind in ("max", "imax"):
+                work_stack.append(("join", kind))
+                work_stack.append(("eval", node.get("b"), depth + 1))
+                work_stack.append(("eval", node.get("a"), depth + 1))
+            else:
+                return None
         else:
-            binder = f"({name} : {domain_s})"
-        body_s = _render_kernel_expr(body, [name, *ctx], fresh)
-        if kind == "lam":
-            return f"(fun {binder} => {body_s})"
-        return f"(∀ {binder}, {body_s})"
-    if kind == "let":
-        name = f"morph_let_{fresh[0]}"
-        fresh[0] += 1
-        ty, value, body = node.get("ty"), node.get("val"), node.get("body")
-        if not all(isinstance(part, dict) for part in (ty, value, body)):
-            raise ValueError("malformed let in extracted proof expression")
-        ty_s = _render_kernel_expr(ty, ctx, fresh)
-        value_s = _render_kernel_expr(value, ctx, fresh)
-        body_s = _render_kernel_expr(body, [name, *ctx], fresh)
-        return f"(let {name} : {ty_s} := {value_s}; {body_s})"
-    raise ValueError(f"unsupported extracted proof expression node `{kind}`")
+            kind = frame[1]
+            if kind == "succ":
+                inner, inner_b = results.pop()
+                active_bytes -= inner_b
+                total_b = inner_b + 6  # "(" + inner + " + 1)"
+                if active_bytes + total_b > max_bytes:
+                    raise ValueError(f"emitted proof exceeded bounded byte budget ({max_bytes} bytes)")
+                rendered = f"({inner} + 1)"
+                results.append((rendered, total_b))
+                active_bytes += total_b
+            else:
+                right, right_b = results.pop()
+                left, left_b = results.pop()
+                active_bytes -= left_b + right_b
+                overhead = len(kind) + 6  # f"{kind} ({left}) ({right})"
+                total_b = overhead + left_b + right_b
+                if active_bytes + total_b > max_bytes:
+                    raise ValueError(f"emitted proof exceeded bounded byte budget ({max_bytes} bytes)")
+                rendered = f"{kind} ({left}) ({right})"
+                results.append((rendered, total_b))
+                active_bytes += total_b
+
+    if len(results) != 1:
+        return None
+    return results[0][0]
+
+
+def _render_nat_literal(value: Any, max_bytes: int) -> str:
+    if type(value) is not int or value < 0:
+        raise ValueError("proof expression contains a malformed natural literal")
+    if value == 0:
+        if 1 > max_bytes:
+            raise ValueError(f"emitted proof exceeded bounded byte budget ({max_bytes} bytes)")
+        return "0"
+    # Sound lower bound on decimal digit count before calling str(value).
+    min_digits = int((value.bit_length() - 1) * _LOG10_2) + 1
+    if min_digits > max_bytes:
+        raise ValueError(f"emitted proof exceeded bounded byte budget ({max_bytes} bytes)")
+    rendered = str(value)
+    if len(rendered) > max_bytes:
+        raise ValueError(f"emitted proof exceeded bounded byte budget ({max_bytes} bytes)")
+    return rendered
+
+
+def _render_str_literal(value: Any, max_bytes: int) -> str:
+    if not isinstance(value, str):
+        raise ValueError("proof expression contains a malformed string literal")
+    # Every Python codepoint encodes to at least 1 UTF-8 byte, plus 2 quotes.
+    if len(value) + 2 > max_bytes:
+        raise ValueError(f"emitted proof exceeded bounded byte budget ({max_bytes} bytes)")
+    rendered = json.dumps(value, ensure_ascii=False)
+    if _utf8_len(rendered) > max_bytes:
+        raise ValueError(f"emitted proof exceeded bounded byte budget ({max_bytes} bytes)")
+    return rendered
+
+
+def _render_const_node(node: dict[str, Any], max_bytes: int) -> str:
+    raw_name = node.get("n")
+    if not isinstance(raw_name, str) or not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9'.]*", raw_name):
+        raise ValueError("proof expression contains an unsafe constant name")
+    base_bytes = 7 + _utf8_len(raw_name)  # "_root_." + name
+    if base_bytes > max_bytes:
+        raise ValueError(f"emitted proof exceeded bounded byte budget ({max_bytes} bytes)")
+    levels = node.get("ls", [])
+    if not isinstance(levels, list):
+        raise ValueError("proof expression contains malformed universe levels")
+    if not levels:
+        return f"_root_.{raw_name}"
+    # ".{" + level0 + ", " + ... + "}" -> at least 3 + len(levels) + 2*(len(levels)-1) bytes
+    min_suffix = 3 + len(levels) + 2 * (len(levels) - 1)
+    if base_bytes + min_suffix > max_bytes:
+        raise ValueError(f"emitted proof exceeded bounded byte budget ({max_bytes} bytes)")
+    rendered_levels: list[str] = []
+    used = base_bytes + 3  # "_root_." + name + ".{" + "}"
+    for idx, level in enumerate(levels):
+        sep_cost = 2 if idx > 0 else 0
+        remaining = max_bytes - used - sep_cost
+        if remaining < 1:
+            raise ValueError(f"emitted proof exceeded bounded byte budget ({max_bytes} bytes)")
+        rendered_level = _render_universe_level_bounded(
+            level,
+            max_bytes=min(DEFAULT_MAX_LEVEL_BYTES, remaining),
+        )
+        if rendered_level is None:
+            raise ValueError("proof expression contains unresolved constant universe levels")
+        used += sep_cost + _utf8_len(rendered_level)
+        if used > max_bytes:
+            raise ValueError(f"emitted proof exceeded bounded byte budget ({max_bytes} bytes)")
+        rendered_levels.append(rendered_level)
+    return f"_root_.{raw_name}.{{{', '.join(rendered_levels)}}}"
+
+
+def _render_sort_node(node: dict[str, Any], max_bytes: int) -> str:
+    overhead = 8  # "(Sort (" + "))"
+    if overhead >= max_bytes:
+        raise ValueError(f"emitted proof exceeded bounded byte budget ({max_bytes} bytes)")
+    level = _render_universe_level_bounded(
+        node.get("level"),
+        max_bytes=min(DEFAULT_MAX_LEVEL_BYTES, max_bytes - overhead),
+    )
+    if level is None:
+        raise ValueError("proof expression contains an unresolved universe level")
+    rendered = f"(Sort ({level}))"
+    if _utf8_len(rendered) > max_bytes:
+        raise ValueError(f"emitted proof exceeded bounded byte budget ({max_bytes} bytes)")
+    return rendered
+
+
+def _format_binder(name: str, domain: str, binder_info: Any) -> str:
+    if binder_info == "implicit":
+        return f"{{{name} : {domain}}}"
+    if binder_info == "strictImplicit":
+        return f"⦃{name} : {domain}⦄"
+    if binder_info == "instImplicit":
+        return f"[{name} : {domain}]"
+    return f"({name} : {domain})"
+
+
+def _binder_wrapper_bytes(kind: str, name_bytes: int, binder_info: Any) -> int:
+    # "{name : dom}" / "[name : dom]" / "(name : dom)" -> 5 bytes; "⦃name : dom⦄" -> 9 UTF-8 bytes
+    binder_overhead = 9 if binder_info == "strictImplicit" else 5
+    # "(fun <binder> => <body>)" -> 10 bytes; "(∀ <binder>, <body>)" -> 8 UTF-8 bytes
+    outer_overhead = 10 if kind == "lam" else 8
+    return outer_overhead + binder_overhead + name_bytes
+
+
+def _render_kernel_expr(
+    node: dict[str, Any],
+    ctx: list[str],
+    fresh: list[int],
+    *,
+    max_depth: int = DEFAULT_MAX_DAG_DEPTH,
+    max_emitted_bytes: int = DEFAULT_MAX_EMITTED_BYTES,
+    max_work: int = DEFAULT_MAX_RENDER_WORK,
+) -> str:
+    """Iteratively render a Lean Expr JSON tree with strict depth, work, and UTF-8 byte caps."""
+    if max_depth < 1 or max_emitted_bytes < 0 or max_work < 1:
+        raise ValueError("invalid proof expression resource budget")
+    if not isinstance(node, dict):
+        raise ValueError("malformed proof expression node")
+
+    work_stack: list[tuple[Any, ...]] = [("eval", node, tuple(ctx), 1)]
+    results: list[tuple[str, int]] = []
+    steps = 0
+    active_bytes = 0
+
+    def push_result(text: str, nbytes: int) -> None:
+        nonlocal active_bytes
+        if active_bytes + nbytes > max_emitted_bytes:
+            raise ValueError(f"emitted proof exceeded bounded byte budget ({max_emitted_bytes} bytes)")
+        results.append((text, nbytes))
+        active_bytes += nbytes
+
+    while work_stack:
+        frame = work_stack.pop()
+        tag = frame[0]
+        steps += 1
+        if steps > max_work:
+            raise ValueError(f"emitted proof exceeded bounded work budget ({max_work} steps)")
+
+        if tag == "eval":
+            cur, cur_ctx, depth = frame[1], frame[2], frame[3]
+            if depth > max_depth:
+                raise ValueError(f"proof expression exceeded bounded depth ({max_depth})")
+            if not isinstance(cur, dict):
+                raise ValueError("malformed proof expression node")
+            kind = cur.get("k")
+            if kind == "bvar":
+                index = cur.get("i", -1)
+                if type(index) is not int or index < 0 or index >= len(cur_ctx):
+                    raise ValueError("proof expression contains an unresolved de Bruijn variable")
+                text = cur_ctx[index]
+                push_result(text, _utf8_len(text))
+            elif kind == "const":
+                remaining = max_emitted_bytes - active_bytes
+                text = _render_const_node(cur, remaining)
+                push_result(text, _utf8_len(text))
+            elif kind == "nat":
+                remaining = max_emitted_bytes - active_bytes
+                text = _render_nat_literal(cur.get("v", 0), remaining)
+                push_result(text, len(text))
+            elif kind == "str":
+                remaining = max_emitted_bytes - active_bytes
+                text = _render_str_literal(cur.get("v", ""), remaining)
+                push_result(text, _utf8_len(text))
+            elif kind == "sort":
+                remaining = max_emitted_bytes - active_bytes
+                text = _render_sort_node(cur, remaining)
+                push_result(text, _utf8_len(text))
+            elif kind == "proj":
+                index = cur.get("i")
+                target = cur.get("e")
+                if type(index) is not int or index < 0 or not isinstance(target, dict):
+                    raise ValueError("malformed projection in extracted proof expression")
+                work_stack.append(("proj", index))
+                work_stack.append(("eval", target, cur_ctx, depth + 1))
+            elif kind == "app":
+                fn_node, args = cur.get("fn"), cur.get("args")
+                if not isinstance(fn_node, dict) or not isinstance(args, list):
+                    raise ValueError("malformed application in extracted proof expression")
+                if len(args) > max_emitted_bytes:
+                    raise ValueError(f"emitted proof exceeded bounded byte budget ({max_emitted_bytes} bytes)")
+                prefix_at = fn_node.get("k") in ("const", "bvar")
+                work_stack.append(("app", len(args), prefix_at))
+                for arg in reversed(args):
+                    work_stack.append(("eval", arg, cur_ctx, depth + 1))
+                work_stack.append(("eval", fn_node, cur_ctx, depth + 1))
+            elif kind in ("lam", "forall"):
+                raw_name = re.sub(r"[^A-Za-z_0-9]", "_", str(cur.get("n", "x")))
+                if not raw_name or not re.match(r"[A-Za-z_]", raw_name):
+                    raw_name = "x"
+                name = f"morph_{raw_name}_{fresh[0]}"
+                fresh[0] += 1
+                domain, body = cur.get("dom"), cur.get("body")
+                if not isinstance(domain, dict) or not isinstance(body, dict):
+                    raise ValueError("malformed binder in extracted proof expression")
+                binder_info = str(cur.get("bi", "default"))
+                wrapper_b = _binder_wrapper_bytes(kind, _utf8_len(name), binder_info)
+                if active_bytes + wrapper_b > max_emitted_bytes:
+                    raise ValueError(f"emitted proof exceeded bounded byte budget ({max_emitted_bytes} bytes)")
+                work_stack.append(("binder", kind, name, binder_info))
+                work_stack.append(("eval", body, (name, *cur_ctx), depth + 1))
+                work_stack.append(("eval", domain, cur_ctx, depth + 1))
+            elif kind == "let":
+                name = f"morph_let_{fresh[0]}"
+                fresh[0] += 1
+                ty, value, body = cur.get("ty"), cur.get("val"), cur.get("body")
+                if not all(isinstance(part, dict) for part in (ty, value, body)):
+                    raise ValueError("malformed let in extracted proof expression")
+                let_overhead = 15 + len(name)  # "(let " + name + " : " + " := " + "; " + ")"
+                if active_bytes + let_overhead > max_emitted_bytes:
+                    raise ValueError(f"emitted proof exceeded bounded byte budget ({max_emitted_bytes} bytes)")
+                work_stack.append(("let", name))
+                work_stack.append(("eval", body, (name, *cur_ctx), depth + 1))
+                work_stack.append(("eval", value, cur_ctx, depth + 1))
+                work_stack.append(("eval", ty, cur_ctx, depth + 1))
+            else:
+                raise ValueError(f"unsupported extracted proof expression node `{kind}`")
+        elif tag == "proj":
+            index = frame[1]
+            inner, inner_b = results.pop()
+            active_bytes -= inner_b
+            suffix = f".{index + 1})"
+            total_b = 3 + inner_b + len(suffix)  # "((" + inner + ")" + suffix
+            if active_bytes + total_b > max_emitted_bytes:
+                raise ValueError(f"emitted proof exceeded bounded byte budget ({max_emitted_bytes} bytes)")
+            push_result(f"(({inner}){suffix}", total_b)
+        elif tag == "app":
+            nargs, prefix_at = frame[1], frame[2]
+            arg_items = results[len(results) - nargs:] if nargs else []
+            if nargs:
+                del results[len(results) - nargs:]
+            head, head_b = results.pop()
+            args_b = sum(b for _, b in arg_items)
+            active_bytes -= head_b + args_b
+            total_b = 2 + head_b + (1 if prefix_at else 0) + (args_b + nargs if nargs else 0)
+            if active_bytes + total_b > max_emitted_bytes:
+                raise ValueError(f"emitted proof exceeded bounded byte budget ({max_emitted_bytes} bytes)")
+            if prefix_at:
+                head = "@" + head
+            if arg_items:
+                rendered = f"({head} {' '.join(s for s, _ in arg_items)})"
+            else:
+                rendered = f"({head})"
+            push_result(rendered, total_b)
+        elif tag == "binder":
+            kind, name, binder_info = frame[1], frame[2], frame[3]
+            body_s, body_b = results.pop()
+            dom_s, dom_b = results.pop()
+            active_bytes -= dom_b + body_b
+            total_b = _binder_wrapper_bytes(kind, _utf8_len(name), binder_info) + dom_b + body_b
+            if active_bytes + total_b > max_emitted_bytes:
+                raise ValueError(f"emitted proof exceeded bounded byte budget ({max_emitted_bytes} bytes)")
+            binder = _format_binder(name, dom_s, binder_info)
+            rendered = f"(fun {binder} => {body_s})" if kind == "lam" else f"(∀ {binder}, {body_s})"
+            push_result(rendered, total_b)
+        elif tag == "let":
+            name = frame[1]
+            body_s, body_b = results.pop()
+            val_s, val_b = results.pop()
+            ty_s, ty_b = results.pop()
+            active_bytes -= ty_b + val_b + body_b
+            total_b = 15 + len(name) + ty_b + val_b + body_b
+            if active_bytes + total_b > max_emitted_bytes:
+                raise ValueError(f"emitted proof exceeded bounded byte budget ({max_emitted_bytes} bytes)")
+            push_result(f"(let {name} : {ty_s} := {val_s}; {body_s})", total_b)
+
+    if len(results) != 1:
+        raise ValueError("malformed proof expression evaluation state")
+    return results[0][0]
 
 
 def _remap_proof_dag_constants(dag: dict[str, Any], mapping: dict[str, str]) -> dict[str, Any]:
+    if not isinstance(dag, dict):
+        raise ValueError("malformed proof Expr DAG")
     nodes = dag.get("nodes")
     if not isinstance(nodes, list):
         raise ValueError("malformed proof Expr DAG")
+    if len(nodes) > DEFAULT_MAX_DAG_NODES:
+        raise ValueError(f"proof Expr DAG exceeded bounded node budget ({DEFAULT_MAX_DAG_NODES} nodes)")
     copied = [dict(node) if isinstance(node, dict) else node for node in nodes]
     for node in copied:
         if isinstance(node, dict) and node.get("k") == "const" and node.get("n") in mapping:
@@ -349,49 +640,129 @@ def _remap_proof_dag_constants(dag: dict[str, Any], mapping: dict[str, str]) -> 
 
 
 def _render_kernel_expr_dag(
-    dag: dict[str, Any], ctx: list[str], fresh: list[int], *, share_threshold: int = 128,
-    minimum_expansion: int = 5_000_000, max_emitted_bytes: int = 10_000_000,
+    dag: dict[str, Any],
+    ctx: list[str],
+    fresh: list[int],
+    *,
+    share_threshold: int = 128,
+    minimum_expansion: int = 5_000_000,
+    max_emitted_bytes: int = DEFAULT_MAX_EMITTED_BYTES,
+    max_nodes: int = DEFAULT_MAX_DAG_NODES,
+    max_edges: int = DEFAULT_MAX_DAG_EDGES,
+    max_depth: int = DEFAULT_MAX_DAG_DEPTH,
+    max_work: int = DEFAULT_MAX_RENDER_WORK,
 ) -> str:
-    """Render a postorder Lean Expr DAG, sharing repeated app arguments with local lets."""
+    """Render a postorder Lean Expr DAG with pre-render saturating resource bounds."""
+    if (
+        max_emitted_bytes < 0
+        or max_nodes < 1
+        or max_edges < 0
+        or max_depth < 1
+        or max_work < 1
+        or share_threshold < 0
+        or minimum_expansion < 0
+    ):
+        raise ValueError("invalid proof Expr DAG resource budget")
+    if not isinstance(dag, dict):
+        raise ValueError("malformed proof Expr DAG root or node table")
     nodes = dag.get("nodes")
     root = dag.get("root")
-    if not isinstance(nodes, list) or not isinstance(root, int) or not (0 <= root < len(nodes)):
+    if not isinstance(nodes, list) or type(root) is not int or not (0 <= root < len(nodes)):
         raise ValueError("malformed proof Expr DAG root or node table")
-    sizes: list[int] = []
-    free_bvars: list[frozenset[int]] = []
-    incoming = [0] * len(nodes)
-    child_keys = {"fn", "dom", "body", "ty", "val", "e"}
+    if len(nodes) > max_nodes:
+        raise ValueError(f"proof Expr DAG exceeded bounded node budget ({max_nodes} nodes)")
+    if not isinstance(ctx, list) or any(not isinstance(item, str) for item in ctx):
+        raise ValueError("malformed proof Expr DAG context")
+
+    num_nodes = len(nodes)
+    sizes: list[int] = [0] * num_nodes
+    depths: list[int] = [0] * num_nodes
+    free_bvars: list[frozenset[int]] = [frozenset()] * num_nodes
+    incoming = [0] * num_nodes
+    node_refs: list[tuple[int, ...]] = [()] * num_nodes
+    total_edges = 0
+
+    # Phase 1: Single-pass O(V + E) iterative validation, postorder acyclicity,
+    # depth limit, edge budget, tree size, and free de Bruijn variable sets.
     for index, node in enumerate(nodes):
-        if not isinstance(node, dict) or node.get("k") in {"depth_limit", "node_limit"}:
-            kind = node.get("k") if isinstance(node, dict) else "malformed"
-            raise ValueError(f"proof Expr DAG is truncated or malformed ({kind})")
-        refs = [node[k] for k in child_keys if k in node]
-        if "args" in node:
-            if not isinstance(node["args"], list):
-                raise ValueError("malformed DAG application arguments")
-            refs.extend(node["args"])
-        if any(not isinstance(ref, int) or ref < 0 or ref >= index for ref in refs):
-            raise ValueError("proof Expr DAG has a forward or invalid reference")
-        for ref in refs:
-            incoming[ref] += 1
-        sizes.append(min(1_000_000_000, 1 + sum(sizes[ref] for ref in refs)))
+        if not isinstance(node, dict):
+            raise ValueError("proof Expr DAG is truncated or malformed (malformed)")
         kind = node.get("k")
+        if kind in {"depth_limit", "node_limit"}:
+            raise ValueError(f"proof Expr DAG is truncated or malformed ({kind})")
+
         if kind == "bvar":
-            free_bvars.append(frozenset({int(node.get("i", -1))}))
+            bvar_i = node.get("i")
+            if type(bvar_i) is not int:
+                raise ValueError("proof DAG contains an unresolved de Bruijn variable")
+            refs: list[int] = []
+        elif kind in {"const", "nat", "str", "sort", "fvar", "mvar"}:
+            refs = []
+        elif kind == "proj":
+            position, target = node.get("i"), node.get("e")
+            if type(position) is not int or position < 0 or type(target) is not int:
+                raise ValueError("malformed projection in proof DAG")
+            refs = [target]
+        elif kind == "app":
+            fn_id, args = node.get("fn"), node.get("args")
+            if type(fn_id) is not int or not isinstance(args, list):
+                raise ValueError("malformed DAG application")
+            if any(type(arg) is not int for arg in args):
+                raise ValueError("proof Expr DAG has a forward or invalid reference")
+            refs = [fn_id, *args]
+        elif kind in {"lam", "forall"}:
+            dom_id, body_id = node.get("dom"), node.get("body")
+            if type(dom_id) is not int or type(body_id) is not int:
+                raise ValueError("malformed binder in proof DAG")
+            refs = [dom_id, body_id]
+        elif kind == "let":
+            ty_id, val_id, body_id = node.get("ty"), node.get("val"), node.get("body")
+            if type(ty_id) is not int or type(val_id) is not int or type(body_id) is not int:
+                raise ValueError("malformed let in proof DAG")
+            refs = [ty_id, val_id, body_id]
+        else:
+            raise ValueError(f"unsupported proof expression DAG node `{kind}`")
+
+        total_edges += len(refs)
+        if total_edges > max_edges:
+            raise ValueError(f"proof Expr DAG exceeded bounded edge budget ({max_edges} edges)")
+
+        max_child_depth = 0
+        size_acc = 1
+        for ref in refs:
+            if ref < 0 or ref >= index:
+                raise ValueError("proof Expr DAG has a forward or invalid reference")
+            incoming[ref] += 1
+            if depths[ref] > max_child_depth:
+                max_child_depth = depths[ref]
+            size_acc += sizes[ref]
+            if size_acc > 1_000_000_000:
+                size_acc = 1_000_000_000
+
+        depth = max_child_depth + 1
+        if depth > max_depth:
+            raise ValueError(f"proof Expr DAG exceeded bounded depth ({max_depth})")
+        depths[index] = depth
+        sizes[index] = size_acc
+        node_refs[index] = tuple(refs)
+
+        if kind == "bvar":
+            free_bvars[index] = frozenset({node["i"]})
         elif kind in {"fvar", "mvar"}:
-            free_bvars.append(frozenset({-1}))
+            free_bvars[index] = frozenset({-1})
         elif kind in {"lam", "forall"}:
             domain_free = free_bvars[node["dom"]]
             body_free = free_bvars[node["body"]]
-            free_bvars.append(domain_free | frozenset(i - 1 for i in body_free if i > 0))
+            free_bvars[index] = domain_free | frozenset(i - 1 for i in body_free if i > 0)
         elif kind == "let":
             body_free = free_bvars[node["body"]]
-            free_bvars.append(
-                free_bvars[node["ty"]] | free_bvars[node["val"]]
+            free_bvars[index] = (
+                free_bvars[node["ty"]]
+                | free_bvars[node["val"]]
                 | frozenset(i - 1 for i in body_free if i > 0)
             )
-        else:
-            free_bvars.append(frozenset().union(*(free_bvars[r] for r in refs)))
+        elif refs:
+            free_bvars[index] = frozenset().union(*(free_bvars[r] for r in refs))
 
     # Closed repeated nodes can be bound once around the whole expression.
     # Open nodes are deliberately excluded: the same de Bruijn index under
@@ -402,126 +773,366 @@ def _render_kernel_expr_dag(
         if incoming[i] > 1 and not free_bvars[i] and node.get("k") not in {"const", "nat", "str", "sort"}
         and sizes[i] >= effective_share_threshold
     }
-    global_names: dict[int, str] = {}
+    sorted_global = sorted(globally_shared)
 
-    def render(index: int, local_ctx: list[str], local_shared: dict[int, str] | None = None) -> str:
+    # Identify nodes reachable from root (and globally shared roots) in O(V + E)
+    # so leaf pre-rendering and saturating byte bounds only touch live nodes.
+    reachable = [False] * num_nodes
+    reach_stack = [root, *sorted_global]
+    while reach_stack:
+        cur = reach_stack.pop()
+        if reachable[cur]:
+            continue
+        reachable[cur] = True
+        reach_stack.extend(node_refs[cur])
+
+    # Phase 2: O(V + E) pre-render saturating lower-bound estimator.
+    # Rejects oversized expansions BEFORE any large intermediate string allocation
+    # while guaranteeing zero false rejections of valid in-budget DAGs.
+    sat_cap = max_emitted_bytes + 1
+    ctx_byte_lens = [_utf8_len(item) for item in ctx]
+    # Any DAG-introduced binder is "morph_{raw}_{n}" (>= 8 bytes) or "morph_let_{n}" (>= 11 bytes).
+    min_bvar_bytes = min([8, *ctx_byte_lens])
+    min_shared_ref_bytes = 14  # len("morph_shared_0")
+    min_node_bytes = [0] * num_nodes
+    leaf_cache: dict[int, tuple[str, int]] = {}
+
+    def sat_add(a: int, b: int) -> int:
+        s = a + b
+        return sat_cap if s >= sat_cap else s
+
+    def ref_min_bytes(ref: int) -> int:
+        if ref in globally_shared:
+            return min_shared_ref_bytes
+        return min_node_bytes[ref]
+
+    for index in range(num_nodes):
+        if not reachable[index]:
+            continue
         node = nodes[index]
-        kind = node.get("k")
-        local_shared = local_shared or {}
-        if index in local_shared:
-            return local_shared[index]
-        if index in global_names:
-            return global_names[index]
+        kind = node["k"]
         if kind == "bvar":
-            i = node.get("i")
-            if not isinstance(i, int) or i < 0 or i >= len(local_ctx):
-                raise ValueError("proof DAG contains an unresolved de Bruijn variable")
-            return local_ctx[i]
-        if kind == "const":
-            return _render_kernel_expr(node, local_ctx, fresh)
-        if kind in {"nat", "str", "sort", "fvar", "mvar"}:
-            return _render_kernel_expr(node, local_ctx, fresh)
-        if kind == "proj":
-            position, value = node.get("i"), node.get("e")
-            if type(position) is not int or position < 0 or type(value) is not int:
-                raise ValueError("malformed projection in proof DAG")
-            return f"(({render(value, local_ctx, local_shared)}).{position + 1})"
-        if kind == "app":
-            fn_id, args = node.get("fn"), node.get("args")
-            if not isinstance(fn_id, int) or not isinstance(args, list):
-                raise ValueError("malformed DAG application")
-            def visible_nodes(start: int) -> set[int]:
-                seen: set[int] = set()
-                stack = [start]
-                while stack:
-                    current = stack.pop()
-                    if current in seen:
-                        continue
-                    seen.add(current)
-                    item = nodes[current]
-                    # Do not cross a binder body: its bvars belong to a
-                    # different scope and are considered by its own apps.
-                    keys = ("fn", "e") if item.get("k") == "app" or item.get("k") == "proj" else ("ty", "val") if item.get("k") == "let" else ()
-                    refs = [item[key] for key in keys if key in item]
-                    if item.get("k") == "app":
-                        refs.extend(item.get("args", []))
-                    if item.get("k") in {"lam", "forall"}:
-                        refs.append(item["dom"])
-                    stack.extend(refs)
-                return seen
-
-            occurrences: dict[int, int] = {}
-            for arg in args:
-                if not isinstance(arg, int) or arg < 0 or arg >= index:
-                    raise ValueError("invalid application argument reference")
-                for candidate in visible_nodes(arg):
-                    occurrences[candidate] = occurrences.get(candidate, 0) + 1
-            eligible = sorted(
-                (candidate for candidate, count in occurrences.items()
-                if count > 1 and sizes[candidate] >= effective_share_threshold
-                 and nodes[candidate].get("k") not in {"const", "nat", "str", "sort", "bvar"}
-                 and all(0 <= bvar < len(local_ctx) for bvar in free_bvars[candidate])),
-                key=lambda candidate: (-sizes[candidate], candidate),
+            min_node_bytes[index] = min(sat_cap, min_bvar_bytes)
+        elif kind == "const":
+            rendered = _render_const_node(node, max_emitted_bytes)
+            nbytes = _utf8_len(rendered)
+            leaf_cache[index] = (rendered, nbytes)
+            min_node_bytes[index] = min(sat_cap, nbytes)
+        elif kind == "nat":
+            rendered = _render_nat_literal(node.get("v", 0), max_emitted_bytes)
+            nbytes = len(rendered)
+            leaf_cache[index] = (rendered, nbytes)
+            min_node_bytes[index] = min(sat_cap, nbytes)
+        elif kind == "str":
+            rendered = _render_str_literal(node.get("v", ""), max_emitted_bytes)
+            nbytes = _utf8_len(rendered)
+            leaf_cache[index] = (rendered, nbytes)
+            min_node_bytes[index] = min(sat_cap, nbytes)
+        elif kind == "sort":
+            rendered = _render_sort_node(node, max_emitted_bytes)
+            nbytes = _utf8_len(rendered)
+            leaf_cache[index] = (rendered, nbytes)
+            min_node_bytes[index] = min(sat_cap, nbytes)
+        elif kind in {"fvar", "mvar"}:
+            min_node_bytes[index] = 1
+        elif kind == "proj":
+            suffix_b = 5 + len(str(node["i"] + 1))  # "((" + ")." + digits + ")"
+            min_node_bytes[index] = sat_add(suffix_b, ref_min_bytes(node["e"]))
+        elif kind == "app":
+            fn_id = node["fn"]
+            args = node["args"]
+            at_b = 1 if nodes[fn_id].get("k") in ("const", "bvar") else 0
+            can_local_share = (
+                effective_share_threshold < 1_000_000_000
+                and len(args) >= 2
+                and sizes[index] >= effective_share_threshold
             )
-            candidates: list[int] = []
-            covered: set[int] = set()
-            for candidate in eligible:
-                if candidate not in covered:
-                    candidates.append(candidate)
-                    covered.update(visible_nodes(candidate))
-            scoped = dict(local_shared)
-            bindings: list[tuple[str, str]] = []
-            for candidate in candidates:
-                name = f"morph_shared_{fresh[0]}"
-                fresh[0] += 1
-                scoped[candidate] = name
-            for candidate in candidates:
-                name = scoped[candidate]
-                value = render(candidate, local_ctx, local_shared)
-                bindings.append((name, value))
-            rendered_args = [render(arg, local_ctx, scoped) for arg in args]
-            fn = render(fn_id, local_ctx, scoped)
-            if nodes[fn_id].get("k") in ("const", "bvar"):
-                fn = "@" + fn
-            body = f"({fn}{(' ' + ' '.join(rendered_args)) if rendered_args else ''})"
-            for name, value in reversed(bindings):
-                body = f"(let {name} := {value}; {body})"
-            return body
-        if kind in {"lam", "forall"}:
+            acc = sat_add(2 + at_b, min(ref_min_bytes(fn_id), min_shared_ref_bytes) if can_local_share else ref_min_bytes(fn_id))
+            for arg in args:
+                arg_b = min(ref_min_bytes(arg), min_shared_ref_bytes) if can_local_share else ref_min_bytes(arg)
+                acc = sat_add(acc, sat_add(1, arg_b))
+                if acc >= sat_cap:
+                    break
+            min_node_bytes[index] = acc
+        elif kind in {"lam", "forall"}:
             raw = re.sub(r"[^A-Za-z_0-9]", "_", str(node.get("n", "x")))
-            name = f"morph_{raw}_{fresh[0]}"
-            fresh[0] += 1
-            domain = render(node["dom"], local_ctx)
-            bi = node.get("bi", "default")
-            binder = f"{{{name} : {domain}}}" if bi == "implicit" else f"⦃{name} : {domain}⦄" if bi == "strictImplicit" else f"[{name} : {domain}]" if bi == "instImplicit" else f"({name} : {domain})"
-            binder_shared = {shared: value for shared, value in local_shared.items() if not free_bvars[shared]}
-            body = render(node["body"], [name, *local_ctx], binder_shared)
-            return f"(fun {binder} => {body})" if kind == "lam" else f"(∀ {binder}, {body})"
-        if kind == "let":
-            name = f"morph_let_{fresh[0]}"
-            fresh[0] += 1
-            binder_shared = {shared: value for shared, value in local_shared.items() if not free_bvars[shared]}
-            return f"(let {name} : {render(node['ty'], local_ctx, local_shared)} := {render(node['val'], local_ctx, local_shared)}; {render(node['body'], [name, *local_ctx], binder_shared)})"
-        raise ValueError(f"unsupported proof expression DAG node `{kind}`")
+            min_name_b = 8 + len(raw)  # "morph_" + raw + "_" + >=1 digit
+            wrapper_b = _binder_wrapper_bytes(kind, min_name_b, node.get("bi", "default"))
+            min_node_bytes[index] = sat_add(
+                wrapper_b,
+                sat_add(ref_min_bytes(node["dom"]), ref_min_bytes(node["body"])),
+            )
+        elif kind == "let":
+            # "(let morph_let_0 : <ty> := <val>; <body>)" -> 26 bytes overhead
+            acc = sat_add(26, ref_min_bytes(node["ty"]))
+            acc = sat_add(acc, ref_min_bytes(node["val"]))
+            acc = sat_add(acc, ref_min_bytes(node["body"]))
+            min_node_bytes[index] = acc
 
-    shared_defs: list[tuple[str, str]] = []
-    for index in sorted(globally_shared):
+    total_min_bytes = ref_min_bytes(root)
+    for g_idx in sorted_global:
+        # "(let morph_shared_0 := <val>; <body>)" -> 26 bytes overhead + val
+        total_min_bytes = sat_add(total_min_bytes, sat_add(26, min_node_bytes[g_idx]))
+        if total_min_bytes > max_emitted_bytes:
+            break
+    if total_min_bytes > max_emitted_bytes:
+        raise ValueError(f"emitted proof exceeded bounded byte budget ({max_emitted_bytes} bytes)")
+
+    # Phase 3: Iterative bounded rendering with memoized visible_nodes and live byte/work caps.
+    visible_cache: dict[int, frozenset[int]] = {}
+    work_steps = 0
+
+    def bump_work(amount: int = 1) -> None:
+        nonlocal work_steps
+        work_steps += amount
+        if work_steps > max_work:
+            raise ValueError(f"emitted proof exceeded bounded work budget ({max_work} steps)")
+
+    def visible_nodes(start: int) -> frozenset[int]:
+        cached = visible_cache.get(start)
+        if cached is not None:
+            return cached
+        seen: set[int] = set()
+        stack = [start]
+        while stack:
+            current = stack.pop()
+            if current in seen:
+                continue
+            bump_work()
+            seen.add(current)
+            item = nodes[current]
+            item_k = item["k"]
+            # Do not cross a binder body: its bvars belong to a
+            # different scope and are considered by its own apps.
+            if item_k == "app":
+                stack.append(item["fn"])
+                stack.extend(item["args"])
+            elif item_k == "proj":
+                stack.append(item["e"])
+            elif item_k == "let":
+                stack.append(item["ty"])
+                stack.append(item["val"])
+            elif item_k in {"lam", "forall"}:
+                stack.append(item["dom"])
+        frozen = frozenset(seen)
+        visible_cache[start] = frozen
+        return frozen
+
+    global_names: dict[int, str] = {}
+    shared_defs: list[tuple[str, str, int]] = []
+    for index in sorted_global:
         name = f"morph_shared_{fresh[0]}"
         fresh[0] += 1
         global_names[index] = name
-        shared_defs.append((name, ""))
-    for index in sorted(globally_shared):
+        shared_defs.append((name, "", 0))
+
+    shared_defs_bytes = 0
+
+    def render_iterative(root_index: int, init_ctx: list[str], reserved_bytes: int) -> tuple[str, int]:
+        work_stack: list[tuple[Any, ...]] = [("eval", root_index, tuple(init_ctx), {})]
+        results: list[tuple[str, int]] = []
+        active_bytes = reserved_bytes
+
+        def push_result(text: str, nbytes: int) -> None:
+            nonlocal active_bytes
+            if active_bytes + nbytes > max_emitted_bytes:
+                raise ValueError(f"emitted proof exceeded bounded byte budget ({max_emitted_bytes} bytes)")
+            results.append((text, nbytes))
+            active_bytes += nbytes
+
+        while work_stack:
+            frame = work_stack.pop()
+            tag = frame[0]
+            bump_work()
+
+            if tag == "eval":
+                index, local_ctx, local_shared = frame[1], frame[2], frame[3]
+                if index in local_shared:
+                    text = local_shared[index]
+                    push_result(text, len(text))
+                    continue
+                if index in global_names:
+                    text = global_names[index]
+                    push_result(text, len(text))
+                    continue
+                node = nodes[index]
+                kind = node["k"]
+                if kind == "bvar":
+                    i = node["i"]
+                    if i < 0 or i >= len(local_ctx):
+                        raise ValueError("proof DAG contains an unresolved de Bruijn variable")
+                    text = local_ctx[i]
+                    push_result(text, _utf8_len(text))
+                elif kind in {"const", "nat", "str", "sort"}:
+                    cached_leaf = leaf_cache.get(index)
+                    if cached_leaf is None:
+                        raise ValueError(f"missing pre-rendered leaf at DAG node {index}")
+                    push_result(cached_leaf[0], cached_leaf[1])
+                elif kind in {"fvar", "mvar"}:
+                    raise ValueError(f"unsupported extracted proof expression node `{kind}`")
+                elif kind == "proj":
+                    work_stack.append(("proj", node["i"]))
+                    work_stack.append(("eval", node["e"], local_ctx, local_shared))
+                elif kind == "app":
+                    fn_id = node["fn"]
+                    args = node["args"]
+                    candidates: list[int] = []
+                    if (
+                        effective_share_threshold < 1_000_000_000
+                        and len(args) >= 2
+                        and sizes[index] >= effective_share_threshold
+                    ):
+                        occurrences: dict[int, int] = {}
+                        for arg in args:
+                            for candidate in visible_nodes(arg):
+                                occurrences[candidate] = occurrences.get(candidate, 0) + 1
+                        eligible = sorted(
+                            (
+                                candidate for candidate, count in occurrences.items()
+                                if count > 1
+                                and sizes[candidate] >= effective_share_threshold
+                                and nodes[candidate]["k"] not in {"const", "nat", "str", "sort", "bvar"}
+                                and all(0 <= bvar < len(local_ctx) for bvar in free_bvars[candidate])
+                            ),
+                            key=lambda candidate: (-sizes[candidate], candidate),
+                        )
+                        covered: set[int] = set()
+                        for candidate in eligible:
+                            if candidate not in covered:
+                                candidates.append(candidate)
+                                covered.update(visible_nodes(candidate))
+
+                    if candidates:
+                        scoped = dict(local_shared)
+                        cand_names: list[str] = []
+                        for candidate in candidates:
+                            name = f"morph_shared_{fresh[0]}"
+                            fresh[0] += 1
+                            scoped[candidate] = name
+                            cand_names.append(name)
+                    else:
+                        scoped = local_shared
+                        cand_names = []
+
+                    prefix_at = nodes[fn_id]["k"] in ("const", "bvar")
+                    # Preserve exact evaluation/fresh-counter order:
+                    # 1. candidates (with local_shared), 2. args (with scoped), 3. fn_id (with scoped)
+                    work_stack.append(("app", cand_names, len(args), prefix_at))
+                    work_stack.append(("eval", fn_id, local_ctx, scoped))
+                    for arg in reversed(args):
+                        work_stack.append(("eval", arg, local_ctx, scoped))
+                    for candidate in reversed(candidates):
+                        work_stack.append(("eval", candidate, local_ctx, local_shared))
+                elif kind in {"lam", "forall"}:
+                    raw = re.sub(r"[^A-Za-z_0-9]", "_", str(node.get("n", "x")))
+                    name = f"morph_{raw}_{fresh[0]}"
+                    fresh[0] += 1
+                    bi = node.get("bi", "default")
+                    wrapper_b = _binder_wrapper_bytes(kind, len(name), bi)
+                    if active_bytes + wrapper_b > max_emitted_bytes:
+                        raise ValueError(f"emitted proof exceeded bounded byte budget ({max_emitted_bytes} bytes)")
+                    binder_shared = (
+                        {shared: value for shared, value in local_shared.items() if not free_bvars[shared]}
+                        if local_shared
+                        else {}
+                    )
+                    work_stack.append(("binder", kind, name, bi))
+                    work_stack.append(("eval", node["body"], (name, *local_ctx), binder_shared))
+                    work_stack.append(("eval", node["dom"], local_ctx, {}))
+                elif kind == "let":
+                    name = f"morph_let_{fresh[0]}"
+                    fresh[0] += 1
+                    let_overhead = 15 + len(name)
+                    if active_bytes + let_overhead > max_emitted_bytes:
+                        raise ValueError(f"emitted proof exceeded bounded byte budget ({max_emitted_bytes} bytes)")
+                    binder_shared = (
+                        {shared: value for shared, value in local_shared.items() if not free_bvars[shared]}
+                        if local_shared
+                        else {}
+                    )
+                    work_stack.append(("let", name))
+                    work_stack.append(("eval", node["body"], (name, *local_ctx), binder_shared))
+                    work_stack.append(("eval", node["val"], local_ctx, local_shared))
+                    work_stack.append(("eval", node["ty"], local_ctx, local_shared))
+            elif tag == "proj":
+                position = frame[1]
+                inner, inner_b = results.pop()
+                active_bytes -= inner_b
+                suffix = f".{position + 1})"
+                total_b = 3 + inner_b + len(suffix)
+                if active_bytes + total_b > max_emitted_bytes:
+                    raise ValueError(f"emitted proof exceeded bounded byte budget ({max_emitted_bytes} bytes)")
+                push_result(f"(({inner}){suffix}", total_b)
+            elif tag == "app":
+                cand_names, nargs, prefix_at = frame[1], frame[2], frame[3]
+                ncands = len(cand_names)
+                fn_s, fn_b = results.pop()
+                arg_items = results[len(results) - nargs:] if nargs else []
+                if nargs:
+                    del results[len(results) - nargs:]
+                cand_items = results[len(results) - ncands:] if ncands else []
+                if ncands:
+                    del results[len(results) - ncands:]
+                args_b = sum(b for _, b in arg_items)
+                cands_b = sum(b for _, b in cand_items)
+                active_bytes -= fn_b + args_b + cands_b
+                body_b = 2 + fn_b + (1 if prefix_at else 0) + (args_b + nargs if nargs else 0)
+                let_wrappers_b = sum(12 + len(cname) for cname in cand_names) + cands_b  # "(let " + name + " := " + val + "; " + ")"
+                total_b = body_b + let_wrappers_b
+                if active_bytes + total_b > max_emitted_bytes:
+                    raise ValueError(f"emitted proof exceeded bounded byte budget ({max_emitted_bytes} bytes)")
+                if prefix_at:
+                    fn_s = "@" + fn_s
+                body = f"({fn_s} {' '.join(s for s, _ in arg_items)})" if arg_items else f"({fn_s})"
+                for cname, (cval, _) in reversed(list(zip(cand_names, cand_items))):
+                    body = f"(let {cname} := {cval}; {body})"
+                push_result(body, total_b)
+            elif tag == "binder":
+                kind, name, bi = frame[1], frame[2], frame[3]
+                body_s, body_b = results.pop()
+                dom_s, dom_b = results.pop()
+                active_bytes -= dom_b + body_b
+                total_b = _binder_wrapper_bytes(kind, len(name), bi) + dom_b + body_b
+                if active_bytes + total_b > max_emitted_bytes:
+                    raise ValueError(f"emitted proof exceeded bounded byte budget ({max_emitted_bytes} bytes)")
+                binder = _format_binder(name, dom_s, bi)
+                rendered = f"(fun {binder} => {body_s})" if kind == "lam" else f"(∀ {binder}, {body_s})"
+                push_result(rendered, total_b)
+            elif tag == "let":
+                name = frame[1]
+                body_s, body_b = results.pop()
+                val_s, val_b = results.pop()
+                ty_s, ty_b = results.pop()
+                active_bytes -= ty_b + val_b + body_b
+                total_b = 15 + len(name) + ty_b + val_b + body_b
+                if active_bytes + total_b > max_emitted_bytes:
+                    raise ValueError(f"emitted proof exceeded bounded byte budget ({max_emitted_bytes} bytes)")
+                push_result(f"(let {name} : {ty_s} := {val_s}; {body_s})", total_b)
+
+        if len(results) != 1:
+            raise ValueError("malformed proof Expr DAG evaluation state")
+        return results[0]
+
+    for pos, index in enumerate(sorted_global):
         name = global_names[index]
         # Temporarily render the definition itself, while references to other
         # selected nodes remain names. Topological order guarantees they exist.
         global_names.pop(index)
-        value = render(index, ctx)
+        wrapper_overhead = 12 + len(name)  # "(let " + name + " := " + "; " + ")"
+        value, val_b = render_iterative(index, ctx, shared_defs_bytes + wrapper_overhead)
         global_names[index] = name
-        shared_defs[sorted(globally_shared).index(index)] = (name, value)
-    body = render(root, ctx)
-    for name, value in reversed(shared_defs):
+        shared_defs[pos] = (name, value, val_b)
+        shared_defs_bytes += wrapper_overhead + val_b
+        if shared_defs_bytes > max_emitted_bytes:
+            raise ValueError(f"emitted proof exceeded bounded byte budget ({max_emitted_bytes} bytes)")
+
+    body, body_b = render_iterative(root, ctx, shared_defs_bytes)
+    total_final_bytes = body_b + shared_defs_bytes
+    if total_final_bytes > max_emitted_bytes:
+        raise ValueError(f"emitted proof exceeded bounded byte budget ({max_emitted_bytes} bytes)")
+    for name, value, _ in reversed(shared_defs):
         body = f"(let {name} := {value}; {body})"
-    if len(body.encode("utf-8")) > max_emitted_bytes:
+    if _utf8_len(body) > max_emitted_bytes:
         raise ValueError(f"emitted proof exceeded bounded byte budget ({max_emitted_bytes} bytes)")
     return body
 
@@ -801,6 +1412,8 @@ def reconstruct_and_kernel_check(
     *,
     bundle: list[ExtractedDeclaration] | None = None,
     structured_statement: bool = False,
+    max_emitted_bytes: int = DEFAULT_MAX_EMITTED_BYTES,
+    max_bundle_bytes: int = DEFAULT_MAX_BUNDLE_BYTES,
 ) -> KernelCertificateResult:
     """Replay a fresh declaration bundle through MORPH and check it in Lean.
 
@@ -883,6 +1496,9 @@ def reconstruct_and_kernel_check(
         module_parts: list[str] = []
         expected_dependencies: dict[str, tuple[str, ...]] = {}
         output_hashes: dict[str, str] = {}
+        if max_emitted_bytes < 0 or max_bundle_bytes < 0:
+            raise ValueError("invalid certificate bundle byte budget")
+        bundle_bytes = 0
 
         for name in selected:
             extracted = by_name[name]
@@ -925,8 +1541,16 @@ def reconstruct_and_kernel_check(
                     "original target theorem reference remains in reconstructed proof term: "
                     + ", ".join(sorted(remaining_original_targets))
                 )
-            proof_term = _render_kernel_expr_dag(proof_expr, [], [0]) if extracted.value_expr_dag is not None else _render_kernel_expr(proof_expr, [], [0])
-            exact_type = _render_kernel_expr(extracted.type_expr, [], [0])
+            remaining_bundle = max_bundle_bytes - bundle_bytes
+            if remaining_bundle < 0:
+                raise ValueError(f"replay bundle exceeded bounded byte budget ({max_bundle_bytes} bytes)")
+            item_budget = min(max_emitted_bytes, remaining_bundle)
+            proof_term = (
+                _render_kernel_expr_dag(proof_expr, [], [0], max_emitted_bytes=item_budget)
+                if extracted.value_expr_dag is not None
+                else _render_kernel_expr(proof_expr, [], [0], max_emitted_bytes=item_budget)
+            )
+            exact_type = _render_kernel_expr(extracted.type_expr, [], [0], max_emitted_bytes=item_budget)
             replay_source = _replay_declaration(replay_leaf, exact_type, proof_term)
             expected_dependencies[name] = tuple(sorted(expected))
             proof_term = _proof_call(replay_leaf, telescope) if telescope else f"@MorphCertificate.{replay_leaf}"
@@ -941,6 +1565,10 @@ def reconstruct_and_kernel_check(
             emitted_source = "\n".join(
                 line for line in emitted.code.splitlines() if not line.startswith("import ")
             )
+            part_bytes = _utf8_len(replay_source) + _utf8_len(emitted_source)
+            if bundle_bytes + part_bytes > max_bundle_bytes:
+                raise ValueError(f"replay bundle exceeded bounded byte budget ({max_bundle_bytes} bytes)")
+            bundle_bytes += part_bytes
             module_parts.extend((replay_source, emitted_source))
             output_hashes[name] = ir.canonical_statement_hash()
 
@@ -949,13 +1577,22 @@ def reconstruct_and_kernel_check(
         # heartbeat budget while checking the proof term. This only removes the
         # resource cap for this isolated verification compilation; it changes
         # no kernel rules, assumptions, or certificate predicates.
-        code = header + "\n\nset_option maxHeartbeats 0\n\nnamespace MorphCertificate\n"
+        chunks: list[str] = [header + "\n\nset_option maxHeartbeats 0\n\nnamespace MorphCertificate\n"]
+        total_code_bytes = _utf8_len(chunks[0])
         for part in module_parts:
             if part.startswith("theorem replay_"):
-                code += part + "\n"
+                chunk = part + "\n"
             else:
-                code += "end MorphCertificate\n\n" + part + "\n\nnamespace MorphCertificate\n"
-        code += "end MorphCertificate\n"
+                chunk = "end MorphCertificate\n\n" + part + "\n\nnamespace MorphCertificate\n"
+            total_code_bytes += _utf8_len(chunk)
+            if total_code_bytes > max_bundle_bytes:
+                raise ValueError(f"replay bundle exceeded bounded byte budget ({max_bundle_bytes} bytes)")
+            chunks.append(chunk)
+        footer = "end MorphCertificate\n"
+        if total_code_bytes + len(footer) > max_bundle_bytes:
+            raise ValueError(f"replay bundle exceeded bounded byte budget ({max_bundle_bytes} bytes)")
+        chunks.append(footer)
+        code = "".join(chunks)
         generated_hash = hashlib.sha256(code.encode()).hexdigest()
         requested = [replay_names[name] for name in selected]
         requested.extend(emitted_names[name] for name in selected)

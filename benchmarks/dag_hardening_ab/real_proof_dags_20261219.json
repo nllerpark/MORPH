@@ -1,0 +1,10994 @@
+[
+  {
+    "case_id": "real_generic_rfl",
+    "stratum": "real_mathlib_proof_dag",
+    "declaration": "MorphDagBenchFixture20261219.generic_replay",
+    "source_file": "/private/tmp/morph-mathlib-isolated/src/MorphDagBenchFixture20261219/RealProofDags.lean",
+    "node_count": 5,
+    "dag": {
+      "root": 4,
+      "nodes": [
+        {
+          "k": "const",
+          "n": "Nat",
+          "ls": []
+        },
+        {
+          "k": "const",
+          "n": "rfl",
+          "ls": [
+            {
+              "k": "succ",
+              "of": {
+                "k": "zero"
+              }
+            }
+          ]
+        },
+        {
+          "k": "bvar",
+          "i": 0
+        },
+        {
+          "k": "app",
+          "fn": 1,
+          "args": [
+            0,
+            2
+          ]
+        },
+        {
+          "k": "lam",
+          "n": "n",
+          "bi": "default",
+          "dom": 0,
+          "body": 3
+        }
+      ]
+    },
+    "ctx": [],
+    "kwargs": {},
+    "dag_sha256": "f2d34df54f86dcb161226e9c641a4e43d2c50253195d981be9aa34f776cf69ea"
+  },
+  {
+    "case_id": "real_tensor_add",
+    "stratum": "real_mathlib_proof_dag",
+    "declaration": "MorphDagBenchFixture20261219.tensor_add_replay",
+    "source_file": "/private/tmp/morph-mathlib-isolated/src/MorphDagBenchFixture20261219/RealProofDags.lean",
+    "node_count": 35,
+    "dag": {
+      "root": 34,
+      "nodes": [
+        {
+          "k": "sort",
+          "level": {
+            "k": "succ",
+            "of": {
+              "k": "zero"
+            }
+          }
+        },
+        {
+          "k": "const",
+          "n": "CommSemiring",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "bvar",
+          "i": 2
+        },
+        {
+          "k": "app",
+          "fn": 1,
+          "args": [
+            2
+          ]
+        },
+        {
+          "k": "const",
+          "n": "AddCommMonoid",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 4,
+          "args": [
+            2
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Module",
+          "ls": [
+            {
+              "k": "zero"
+            },
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "bvar",
+          "i": 5
+        },
+        {
+          "k": "bvar",
+          "i": 4
+        },
+        {
+          "k": "const",
+          "n": "CommSemiring.toSemiring",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 9,
+          "args": [
+            7,
+            2
+          ]
+        },
+        {
+          "k": "bvar",
+          "i": 1
+        },
+        {
+          "k": "app",
+          "fn": 6,
+          "args": [
+            7,
+            8,
+            10,
+            11
+          ]
+        },
+        {
+          "k": "bvar",
+          "i": 6
+        },
+        {
+          "k": "bvar",
+          "i": 3
+        },
+        {
+          "k": "app",
+          "fn": 9,
+          "args": [
+            13,
+            14
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 6,
+          "args": [
+            13,
+            8,
+            15,
+            11
+          ]
+        },
+        {
+          "k": "bvar",
+          "i": 7
+        },
+        {
+          "k": "const",
+          "n": "TensorProduct.add_tmul",
+          "ls": [
+            {
+              "k": "zero"
+            },
+            {
+              "k": "zero"
+            },
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "bvar",
+          "i": 10
+        },
+        {
+          "k": "bvar",
+          "i": 9
+        },
+        {
+          "k": "bvar",
+          "i": 8
+        },
+        {
+          "k": "bvar",
+          "i": 0
+        },
+        {
+          "k": "app",
+          "fn": 18,
+          "args": [
+            19,
+            17,
+            20,
+            21,
+            13,
+            7,
+            8,
+            14,
+            2,
+            11,
+            22
+          ]
+        },
+        {
+          "k": "lam",
+          "n": "n",
+          "bi": "default",
+          "dom": 17,
+          "body": 23
+        },
+        {
+          "k": "lam",
+          "n": "m\u2082",
+          "bi": "default",
+          "dom": 17,
+          "body": 24
+        },
+        {
+          "k": "lam",
+          "n": "m\u2081",
+          "bi": "default",
+          "dom": 13,
+          "body": 25
+        },
+        {
+          "k": "lam",
+          "n": "inst._@._stdin.56979982._hygCtx._hyg.18",
+          "bi": "instImplicit",
+          "dom": 16,
+          "body": 26
+        },
+        {
+          "k": "lam",
+          "n": "inst._@._stdin.56979982._hygCtx._hyg.14",
+          "bi": "instImplicit",
+          "dom": 12,
+          "body": 27
+        },
+        {
+          "k": "lam",
+          "n": "inst._@._stdin.56979982._hygCtx._hyg.11",
+          "bi": "instImplicit",
+          "dom": 5,
+          "body": 28
+        },
+        {
+          "k": "lam",
+          "n": "inst._@._stdin.56979982._hygCtx._hyg.8",
+          "bi": "instImplicit",
+          "dom": 5,
+          "body": 29
+        },
+        {
+          "k": "lam",
+          "n": "inst._@._stdin.56979982._hygCtx._hyg.5",
+          "bi": "instImplicit",
+          "dom": 3,
+          "body": 30
+        },
+        {
+          "k": "lam",
+          "n": "N",
+          "bi": "implicit",
+          "dom": 0,
+          "body": 31
+        },
+        {
+          "k": "lam",
+          "n": "M",
+          "bi": "implicit",
+          "dom": 0,
+          "body": 32
+        },
+        {
+          "k": "lam",
+          "n": "R",
+          "bi": "implicit",
+          "dom": 0,
+          "body": 33
+        }
+      ]
+    },
+    "ctx": [],
+    "kwargs": {},
+    "dag_sha256": "8edf1b93deb905280e2289dfe8a6583d4c14673e5621251e6e43874f121804b4"
+  },
+  {
+    "case_id": "real_nat_card_fintype",
+    "stratum": "real_mathlib_proof_dag",
+    "declaration": "MorphDagBenchFixture20261219.nat_card_fintype_replay",
+    "source_file": "/private/tmp/morph-mathlib-isolated/src/MorphDagBenchFixture20261219/RealProofDags.lean",
+    "node_count": 9,
+    "dag": {
+      "root": 8,
+      "nodes": [
+        {
+          "k": "sort",
+          "level": {
+            "k": "succ",
+            "of": {
+              "k": "zero"
+            }
+          }
+        },
+        {
+          "k": "const",
+          "n": "Fintype",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "bvar",
+          "i": 0
+        },
+        {
+          "k": "app",
+          "fn": 1,
+          "args": [
+            2
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Nat.card_eq_fintype_card",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "bvar",
+          "i": 1
+        },
+        {
+          "k": "app",
+          "fn": 4,
+          "args": [
+            5,
+            2
+          ]
+        },
+        {
+          "k": "lam",
+          "n": "inst._@._stdin.2713933537._hygCtx._hyg.3",
+          "bi": "instImplicit",
+          "dom": 3,
+          "body": 6
+        },
+        {
+          "k": "lam",
+          "n": "\u03b1",
+          "bi": "implicit",
+          "dom": 0,
+          "body": 7
+        }
+      ]
+    },
+    "ctx": [],
+    "kwargs": {},
+    "dag_sha256": "619148a16024be431afb1dec77a664a7ff0c3a942e0876d68d8e67141acdfb51"
+  },
+  {
+    "case_id": "real_ring_poly",
+    "stratum": "real_mathlib_proof_dag",
+    "declaration": "MorphDagBenchFixture20261219.ring_poly",
+    "source_file": "/private/tmp/morph-mathlib-isolated/src/MorphDagBenchFixture20261219/RealProofDags.lean",
+    "node_count": 499,
+    "dag": {
+      "root": 498,
+      "nodes": [
+        {
+          "k": "const",
+          "n": "Int",
+          "ls": []
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Ring.of_eq",
+          "ls": [
+            {
+              "k": "succ",
+              "of": {
+                "k": "zero"
+              }
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "HPow.hPow",
+          "ls": [
+            {
+              "k": "zero"
+            },
+            {
+              "k": "zero"
+            },
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Nat",
+          "ls": []
+        },
+        {
+          "k": "const",
+          "n": "instHPow",
+          "ls": [
+            {
+              "k": "zero"
+            },
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "NPow.toPow",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Monoid.toNPow",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Int.instMonoid",
+          "ls": []
+        },
+        {
+          "k": "app",
+          "fn": 6,
+          "args": [
+            0,
+            7
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 5,
+          "args": [
+            0,
+            8
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 4,
+          "args": [
+            0,
+            3,
+            9
+          ]
+        },
+        {
+          "k": "const",
+          "n": "HAdd.hAdd",
+          "ls": [
+            {
+              "k": "zero"
+            },
+            {
+              "k": "zero"
+            },
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "instHAdd",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Int.instAdd",
+          "ls": []
+        },
+        {
+          "k": "app",
+          "fn": 12,
+          "args": [
+            0,
+            13
+          ]
+        },
+        {
+          "k": "bvar",
+          "i": 1
+        },
+        {
+          "k": "bvar",
+          "i": 0
+        },
+        {
+          "k": "app",
+          "fn": 11,
+          "args": [
+            0,
+            0,
+            0,
+            14,
+            15,
+            16
+          ]
+        },
+        {
+          "k": "const",
+          "n": "OfNat.ofNat",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "nat",
+          "v": 3
+        },
+        {
+          "k": "const",
+          "n": "instOfNatNat",
+          "ls": []
+        },
+        {
+          "k": "app",
+          "fn": 20,
+          "args": [
+            19
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 18,
+          "args": [
+            3,
+            19,
+            21
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 2,
+          "args": [
+            0,
+            3,
+            0,
+            10,
+            17,
+            22
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 2,
+          "args": [
+            0,
+            3,
+            0,
+            10,
+            15,
+            22
+          ]
+        },
+        {
+          "k": "const",
+          "n": "HMul.hMul",
+          "ls": [
+            {
+              "k": "zero"
+            },
+            {
+              "k": "zero"
+            },
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "instHMul",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Int.instMul",
+          "ls": []
+        },
+        {
+          "k": "app",
+          "fn": 26,
+          "args": [
+            0,
+            27
+          ]
+        },
+        {
+          "k": "const",
+          "n": "instOfNat",
+          "ls": []
+        },
+        {
+          "k": "app",
+          "fn": 29,
+          "args": [
+            19
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 18,
+          "args": [
+            0,
+            19,
+            30
+          ]
+        },
+        {
+          "k": "nat",
+          "v": 2
+        },
+        {
+          "k": "app",
+          "fn": 20,
+          "args": [
+            32
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 18,
+          "args": [
+            3,
+            32,
+            33
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 2,
+          "args": [
+            0,
+            3,
+            0,
+            10,
+            15,
+            34
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 25,
+          "args": [
+            0,
+            0,
+            0,
+            28,
+            31,
+            35
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 25,
+          "args": [
+            0,
+            0,
+            0,
+            28,
+            36,
+            16
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 11,
+          "args": [
+            0,
+            0,
+            0,
+            14,
+            24,
+            37
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 25,
+          "args": [
+            0,
+            0,
+            0,
+            28,
+            31,
+            15
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 2,
+          "args": [
+            0,
+            3,
+            0,
+            10,
+            16,
+            34
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 25,
+          "args": [
+            0,
+            0,
+            0,
+            28,
+            39,
+            40
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 11,
+          "args": [
+            0,
+            0,
+            0,
+            14,
+            38,
+            41
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 2,
+          "args": [
+            0,
+            3,
+            0,
+            10,
+            16,
+            22
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 11,
+          "args": [
+            0,
+            0,
+            0,
+            14,
+            42,
+            43
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Distrib.toAdd",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "instDistribOfSemiring",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "CommSemiring.toSemiring",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Int.instCommSemiring",
+          "ls": []
+        },
+        {
+          "k": "app",
+          "fn": 47,
+          "args": [
+            0,
+            48
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 46,
+          "args": [
+            0,
+            49
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 45,
+          "args": [
+            0,
+            50
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 12,
+          "args": [
+            0,
+            51
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Distrib.toMul",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 53,
+          "args": [
+            0,
+            50
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 26,
+          "args": [
+            0,
+            54
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Semiring.toMonoid",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 56,
+          "args": [
+            0,
+            49
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 6,
+          "args": [
+            0,
+            57
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 5,
+          "args": [
+            0,
+            58
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 4,
+          "args": [
+            0,
+            3,
+            59
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Nat.rawCast",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "AddCommMonoidWithOne.toAddMonoidWithOne",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "NonAssocSemiring.toAddCommMonoidWithOne",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Semiring.toNonAssocSemiring",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Nat.instCommSemiring",
+          "ls": []
+        },
+        {
+          "k": "app",
+          "fn": 47,
+          "args": [
+            3,
+            65
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 64,
+          "args": [
+            3,
+            66
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 63,
+          "args": [
+            3,
+            67
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 62,
+          "args": [
+            3,
+            68
+          ]
+        },
+        {
+          "k": "nat",
+          "v": 1
+        },
+        {
+          "k": "app",
+          "fn": 61,
+          "args": [
+            3,
+            69,
+            70
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 2,
+          "args": [
+            0,
+            3,
+            0,
+            60,
+            15,
+            71
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 61,
+          "args": [
+            3,
+            69,
+            32
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 2,
+          "args": [
+            0,
+            3,
+            0,
+            60,
+            16,
+            73
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 64,
+          "args": [
+            0,
+            49
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 63,
+          "args": [
+            0,
+            75
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 62,
+          "args": [
+            0,
+            76
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 61,
+          "args": [
+            0,
+            77,
+            19
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 25,
+          "args": [
+            0,
+            0,
+            0,
+            55,
+            74,
+            78
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 25,
+          "args": [
+            0,
+            0,
+            0,
+            55,
+            72,
+            79
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 2,
+          "args": [
+            0,
+            3,
+            0,
+            60,
+            15,
+            73
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 2,
+          "args": [
+            0,
+            3,
+            0,
+            60,
+            16,
+            71
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 25,
+          "args": [
+            0,
+            0,
+            0,
+            55,
+            82,
+            78
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 25,
+          "args": [
+            0,
+            0,
+            0,
+            55,
+            81,
+            83
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 61,
+          "args": [
+            3,
+            69,
+            19
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 2,
+          "args": [
+            0,
+            3,
+            0,
+            60,
+            15,
+            85
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 61,
+          "args": [
+            0,
+            77,
+            70
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 25,
+          "args": [
+            0,
+            0,
+            0,
+            55,
+            86,
+            87
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 2,
+          "args": [
+            0,
+            3,
+            0,
+            60,
+            16,
+            85
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 25,
+          "args": [
+            0,
+            0,
+            0,
+            55,
+            89,
+            87
+          ]
+        },
+        {
+          "k": "nat",
+          "v": 0
+        },
+        {
+          "k": "const",
+          "n": "Zero.toOfNat0",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "MulZeroClass.toZero",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "instMulZeroClassOfSemiring",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 94,
+          "args": [
+            0,
+            49
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 93,
+          "args": [
+            0,
+            95
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 92,
+          "args": [
+            0,
+            96
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 18,
+          "args": [
+            0,
+            91,
+            97
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 11,
+          "args": [
+            0,
+            0,
+            0,
+            52,
+            90,
+            98
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 11,
+          "args": [
+            0,
+            0,
+            0,
+            52,
+            88,
+            99
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 11,
+          "args": [
+            0,
+            0,
+            0,
+            52,
+            84,
+            100
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 11,
+          "args": [
+            0,
+            0,
+            0,
+            52,
+            80,
+            101
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Ring.Common.pow_congr",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 25,
+          "args": [
+            0,
+            0,
+            0,
+            55,
+            72,
+            87
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 25,
+          "args": [
+            0,
+            0,
+            0,
+            55,
+            82,
+            87
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 11,
+          "args": [
+            0,
+            0,
+            0,
+            52,
+            105,
+            98
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 11,
+          "args": [
+            0,
+            0,
+            0,
+            52,
+            104,
+            106
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 46,
+          "args": [
+            3,
+            66
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 45,
+          "args": [
+            3,
+            108
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 12,
+          "args": [
+            3,
+            109
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 94,
+          "args": [
+            3,
+            66
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 93,
+          "args": [
+            3,
+            111
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 92,
+          "args": [
+            3,
+            112
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 18,
+          "args": [
+            3,
+            91,
+            113
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 11,
+          "args": [
+            3,
+            3,
+            3,
+            110,
+            85,
+            114
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Ring.Common.add_congr",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 11,
+          "args": [
+            0,
+            0,
+            0,
+            52,
+            104,
+            98
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Ring.Common.atom_pf",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "rfl",
+          "ls": [
+            {
+              "k": "succ",
+              "of": {
+                "k": "zero"
+              }
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 119,
+          "args": [
+            3,
+            71
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Eq.mpr",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Eq",
+          "ls": [
+            {
+              "k": "succ",
+              "of": {
+                "k": "zero"
+              }
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 122,
+          "args": [
+            0,
+            104,
+            104
+          ]
+        },
+        {
+          "k": "const",
+          "n": "id",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "sort",
+          "level": {
+            "k": "zero"
+          }
+        },
+        {
+          "k": "app",
+          "fn": 122,
+          "args": [
+            125,
+            123,
+            123
+          ]
+        },
+        {
+          "k": "const",
+          "n": "congrArg",
+          "ls": [
+            {
+              "k": "succ",
+              "of": {
+                "k": "zero"
+              }
+            },
+            {
+              "k": "succ",
+              "of": {
+                "k": "zero"
+              }
+            }
+          ]
+        },
+        {
+          "k": "bvar",
+          "i": 2
+        },
+        {
+          "k": "app",
+          "fn": 2,
+          "args": [
+            0,
+            3,
+            0,
+            60,
+            128,
+            71
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 25,
+          "args": [
+            0,
+            0,
+            0,
+            55,
+            129,
+            87
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 25,
+          "args": [
+            0,
+            0,
+            0,
+            55,
+            129,
+            16
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 122,
+          "args": [
+            0,
+            130,
+            131
+          ]
+        },
+        {
+          "k": "lam",
+          "n": "_a",
+          "bi": "default",
+          "dom": 0,
+          "body": 132
+        },
+        {
+          "k": "const",
+          "n": "Eq.symm",
+          "ls": [
+            {
+              "k": "succ",
+              "of": {
+                "k": "zero"
+              }
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 119,
+          "args": [
+            0,
+            87
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 134,
+          "args": [
+            0,
+            87,
+            87,
+            135
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 127,
+          "args": [
+            0,
+            125,
+            87,
+            87,
+            133,
+            136
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 124,
+          "args": [
+            126,
+            137
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Eq.refl",
+          "ls": [
+            {
+              "k": "succ",
+              "of": {
+                "k": "zero"
+              }
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 139,
+          "args": [
+            0,
+            104
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 121,
+          "args": [
+            123,
+            123,
+            138,
+            140
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 118,
+          "args": [
+            0,
+            48,
+            104,
+            15,
+            71,
+            120,
+            141
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 122,
+          "args": [
+            0,
+            105,
+            105
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 122,
+          "args": [
+            125,
+            143,
+            143
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 25,
+          "args": [
+            0,
+            0,
+            0,
+            55,
+            72,
+            16
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 122,
+          "args": [
+            0,
+            104,
+            145
+          ]
+        },
+        {
+          "k": "lam",
+          "n": "_a",
+          "bi": "default",
+          "dom": 0,
+          "body": 146
+        },
+        {
+          "k": "app",
+          "fn": 127,
+          "args": [
+            0,
+            125,
+            87,
+            87,
+            147,
+            136
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 124,
+          "args": [
+            144,
+            148
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 139,
+          "args": [
+            0,
+            105
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 121,
+          "args": [
+            143,
+            143,
+            149,
+            150
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 118,
+          "args": [
+            0,
+            48,
+            105,
+            16,
+            71,
+            120,
+            151
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 154,
+          "args": [
+            0,
+            48,
+            106
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 153,
+          "args": [
+            0,
+            48,
+            98,
+            106,
+            106,
+            104,
+            155
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 116,
+          "args": [
+            0,
+            48,
+            15,
+            117,
+            16,
+            106,
+            107,
+            142,
+            152,
+            156
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Ring.cast_pos",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Meta.NormNum.isNat_ofNat",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Nat.instAddMonoidWithOne",
+          "ls": []
+        },
+        {
+          "k": "app",
+          "fn": 139,
+          "args": [
+            3,
+            22
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 159,
+          "args": [
+            3,
+            160,
+            22,
+            19,
+            161
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 158,
+          "args": [
+            3,
+            65,
+            22,
+            19,
+            162
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Ring.Common.pow_add",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 11,
+          "args": [
+            0,
+            0,
+            0,
+            52,
+            87,
+            98
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 20,
+          "args": [
+            91
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 18,
+          "args": [
+            3,
+            91,
+            166
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Ring.Common.pow_nat",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Ring.Common.coeff_one",
+          "ls": []
+        },
+        {
+          "k": "app",
+          "fn": 169,
+          "args": [
+            19,
+            71,
+            120
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Meta.NormNum.IsNat.mk",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 20,
+          "args": [
+            70
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 18,
+          "args": [
+            3,
+            70,
+            173
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 172,
+          "args": [
+            3,
+            69,
+            71,
+            174,
+            120
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 171,
+          "args": [
+            0,
+            48,
+            107,
+            71,
+            175
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Ring.Common.pow_bit1",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 61,
+          "args": [
+            0,
+            77,
+            32
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 25,
+          "args": [
+            0,
+            0,
+            0,
+            55,
+            82,
+            178
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 25,
+          "args": [
+            0,
+            0,
+            0,
+            55,
+            72,
+            179
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 25,
+          "args": [
+            0,
+            0,
+            0,
+            55,
+            81,
+            87
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 25,
+          "args": [
+            0,
+            0,
+            0,
+            55,
+            74,
+            87
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 11,
+          "args": [
+            0,
+            0,
+            0,
+            52,
+            182,
+            98
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 11,
+          "args": [
+            0,
+            0,
+            0,
+            52,
+            181,
+            183
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 11,
+          "args": [
+            0,
+            0,
+            0,
+            52,
+            180,
+            184
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Ring.Common.pow_one",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 186,
+          "args": [
+            0,
+            48,
+            107
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Ring.Common.add_mul",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 25,
+          "args": [
+            0,
+            0,
+            0,
+            55,
+            72,
+            105
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 11,
+          "args": [
+            0,
+            0,
+            0,
+            52,
+            181,
+            98
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 11,
+          "args": [
+            0,
+            0,
+            0,
+            52,
+            189,
+            190
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 11,
+          "args": [
+            0,
+            0,
+            0,
+            52,
+            189,
+            183
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Ring.Common.mul_add",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 11,
+          "args": [
+            0,
+            0,
+            0,
+            52,
+            189,
+            98
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 11,
+          "args": [
+            3,
+            3,
+            3,
+            110,
+            71,
+            71
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Meta.NormNum.isNat_add",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 11,
+          "args": [
+            3,
+            3,
+            3,
+            110
+          ]
+        },
+        {
+          "k": "forall",
+          "n": "[anonymous]",
+          "bi": "default",
+          "dom": 3,
+          "body": 3
+        },
+        {
+          "k": "forall",
+          "n": "[anonymous]",
+          "bi": "default",
+          "dom": 3,
+          "body": 200
+        },
+        {
+          "k": "app",
+          "fn": 139,
+          "args": [
+            201,
+            199
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Meta.NormNum.IsNat.of_raw",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 203,
+          "args": [
+            3,
+            69,
+            70
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 139,
+          "args": [
+            3,
+            32
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 198,
+          "args": [
+            3,
+            69,
+            199,
+            71,
+            71,
+            70,
+            70,
+            32,
+            202,
+            204,
+            204,
+            205
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 196,
+          "args": [
+            3,
+            197,
+            32,
+            69,
+            206
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 25,
+          "args": [
+            0,
+            0,
+            0,
+            55,
+            87,
+            87
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Meta.NormNum.isNat_mul",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 25,
+          "args": [
+            0,
+            0,
+            0,
+            55
+          ]
+        },
+        {
+          "k": "forall",
+          "n": "[anonymous]",
+          "bi": "default",
+          "dom": 0,
+          "body": 0
+        },
+        {
+          "k": "forall",
+          "n": "[anonymous]",
+          "bi": "default",
+          "dom": 0,
+          "body": 211
+        },
+        {
+          "k": "app",
+          "fn": 139,
+          "args": [
+            212,
+            210
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 203,
+          "args": [
+            0,
+            77,
+            70
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 139,
+          "args": [
+            3,
+            70
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 209,
+          "args": [
+            0,
+            49,
+            210,
+            87,
+            87,
+            70,
+            70,
+            70,
+            213,
+            214,
+            214,
+            215
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 196,
+          "args": [
+            0,
+            208,
+            70,
+            77,
+            216
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 195,
+          "args": [
+            0,
+            48,
+            87,
+            87,
+            87,
+            71,
+            71,
+            73,
+            15,
+            207,
+            217
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Ring.Common.mul_pf_left",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Ring.Common.mul_pf_right",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 220,
+          "args": [
+            0,
+            48,
+            87,
+            87,
+            87,
+            16,
+            71,
+            217
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 219,
+          "args": [
+            0,
+            48,
+            87,
+            105,
+            105,
+            15,
+            71,
+            221
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Ring.Common.mul_zero",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 223,
+          "args": [
+            0,
+            48,
+            104
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 225,
+          "args": [
+            0,
+            48,
+            194
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 193,
+          "args": [
+            0,
+            48,
+            104,
+            105,
+            98,
+            189,
+            98,
+            194,
+            222,
+            224,
+            226
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 225,
+          "args": [
+            0,
+            48,
+            190
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 228,
+          "args": [
+            0,
+            48,
+            190,
+            98,
+            190,
+            189,
+            229
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 193,
+          "args": [
+            0,
+            48,
+            104,
+            104,
+            106,
+            181,
+            194,
+            191,
+            218,
+            227,
+            230
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 219,
+          "args": [
+            0,
+            48,
+            87,
+            87,
+            87,
+            16,
+            71,
+            217
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 220,
+          "args": [
+            0,
+            48,
+            105,
+            87,
+            105,
+            15,
+            71,
+            232
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 195,
+          "args": [
+            0,
+            48,
+            87,
+            87,
+            87,
+            71,
+            71,
+            73,
+            16,
+            207,
+            217
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 223,
+          "args": [
+            0,
+            48,
+            105
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 225,
+          "args": [
+            0,
+            48,
+            183
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 193,
+          "args": [
+            0,
+            48,
+            105,
+            105,
+            98,
+            182,
+            98,
+            183,
+            234,
+            235,
+            236
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 154,
+          "args": [
+            0,
+            48,
+            183
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 153,
+          "args": [
+            0,
+            48,
+            98,
+            183,
+            183,
+            189,
+            238
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 193,
+          "args": [
+            0,
+            48,
+            105,
+            104,
+            106,
+            189,
+            183,
+            192,
+            233,
+            237,
+            239
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Ring.Common.zero_mul",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 241,
+          "args": [
+            0,
+            48,
+            107
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 225,
+          "args": [
+            0,
+            48,
+            192
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 188,
+          "args": [
+            0,
+            48,
+            105,
+            98,
+            107,
+            192,
+            98,
+            192,
+            240,
+            242,
+            243
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 11,
+          "args": [
+            0,
+            0,
+            0,
+            52,
+            87,
+            87
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 11,
+          "args": [
+            0,
+            0,
+            0,
+            52
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 139,
+          "args": [
+            212,
+            248
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 198,
+          "args": [
+            0,
+            77,
+            248,
+            87,
+            87,
+            70,
+            70,
+            32,
+            249,
+            214,
+            214,
+            205
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 196,
+          "args": [
+            0,
+            247,
+            32,
+            77,
+            250
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 246,
+          "args": [
+            0,
+            48,
+            87,
+            87,
+            178,
+            16,
+            71,
+            251
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 246,
+          "args": [
+            0,
+            48,
+            105,
+            105,
+            179,
+            15,
+            71,
+            252
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 153,
+          "args": [
+            0,
+            48,
+            98,
+            183,
+            183,
+            181,
+            238
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 245,
+          "args": [
+            0,
+            48,
+            189,
+            190,
+            189,
+            183,
+            180,
+            184,
+            253,
+            254
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 188,
+          "args": [
+            0,
+            48,
+            104,
+            106,
+            107,
+            191,
+            192,
+            185,
+            231,
+            244,
+            255
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 25,
+          "args": [
+            0,
+            0,
+            0,
+            55,
+            74,
+            178
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 25,
+          "args": [
+            0,
+            0,
+            0,
+            55,
+            72,
+            257
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 25,
+          "args": [
+            0,
+            0,
+            0,
+            55,
+            81,
+            179
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 11,
+          "args": [
+            0,
+            0,
+            0,
+            52,
+            259,
+            98
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 11,
+          "args": [
+            0,
+            0,
+            0,
+            52,
+            258,
+            260
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 25,
+          "args": [
+            0,
+            0,
+            0,
+            55,
+            72,
+            182
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 25,
+          "args": [
+            0,
+            0,
+            0,
+            55,
+            81,
+            105
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 11,
+          "args": [
+            0,
+            0,
+            0,
+            52,
+            263,
+            100
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 11,
+          "args": [
+            0,
+            0,
+            0,
+            52,
+            262,
+            264
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 11,
+          "args": [
+            0,
+            0,
+            0,
+            52,
+            258,
+            98
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 25,
+          "args": [
+            0,
+            0,
+            0,
+            55,
+            178,
+            87
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 203,
+          "args": [
+            0,
+            77,
+            32
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 209,
+          "args": [
+            0,
+            49,
+            210,
+            178,
+            87,
+            32,
+            70,
+            32,
+            213,
+            268,
+            214,
+            205
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 196,
+          "args": [
+            0,
+            267,
+            32,
+            77,
+            269
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 219,
+          "args": [
+            0,
+            48,
+            178,
+            87,
+            178,
+            16,
+            71,
+            270
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 195,
+          "args": [
+            0,
+            48,
+            179,
+            87,
+            179,
+            71,
+            71,
+            73,
+            15,
+            207,
+            271
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 195,
+          "args": [
+            0,
+            48,
+            178,
+            87,
+            178,
+            71,
+            71,
+            73,
+            16,
+            207,
+            270
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 219,
+          "args": [
+            0,
+            48,
+            179,
+            105,
+            257,
+            15,
+            71,
+            273
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 223,
+          "args": [
+            0,
+            48,
+            180
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 225,
+          "args": [
+            0,
+            48,
+            266
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 193,
+          "args": [
+            0,
+            48,
+            180,
+            105,
+            98,
+            258,
+            98,
+            266,
+            274,
+            275,
+            276
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 225,
+          "args": [
+            0,
+            48,
+            260
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 228,
+          "args": [
+            0,
+            48,
+            260,
+            98,
+            260,
+            258,
+            278
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 193,
+          "args": [
+            0,
+            48,
+            180,
+            104,
+            106,
+            259,
+            266,
+            261,
+            272,
+            277,
+            279
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 11,
+          "args": [
+            0,
+            0,
+            0,
+            52,
+            88,
+            98
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 11,
+          "args": [
+            0,
+            0,
+            0,
+            52,
+            263,
+            281
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 11,
+          "args": [
+            0,
+            0,
+            0,
+            52,
+            262,
+            99
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 11,
+          "args": [
+            0,
+            0,
+            0,
+            52,
+            263,
+            98
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 11,
+          "args": [
+            3,
+            3,
+            3,
+            110,
+            73,
+            71
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 203,
+          "args": [
+            3,
+            69,
+            32
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 139,
+          "args": [
+            3,
+            19
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 198,
+          "args": [
+            3,
+            69,
+            199,
+            73,
+            71,
+            32,
+            70,
+            19,
+            202,
+            286,
+            204,
+            287
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 196,
+          "args": [
+            3,
+            285,
+            19,
+            69,
+            288
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 195,
+          "args": [
+            0,
+            48,
+            87,
+            87,
+            87,
+            73,
+            71,
+            85,
+            15,
+            289,
+            217
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 219,
+          "args": [
+            0,
+            48,
+            87,
+            105,
+            105,
+            15,
+            73,
+            221
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 223,
+          "args": [
+            0,
+            48,
+            181
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 225,
+          "args": [
+            0,
+            48,
+            284
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 193,
+          "args": [
+            0,
+            48,
+            181,
+            105,
+            98,
+            263,
+            98,
+            284,
+            291,
+            292,
+            293
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 225,
+          "args": [
+            0,
+            48,
+            281
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 228,
+          "args": [
+            0,
+            48,
+            281,
+            98,
+            281,
+            263,
+            295
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 193,
+          "args": [
+            0,
+            48,
+            181,
+            104,
+            106,
+            88,
+            284,
+            282,
+            290,
+            294,
+            296
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 219,
+          "args": [
+            0,
+            48,
+            87,
+            87,
+            87,
+            16,
+            73,
+            217
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 220,
+          "args": [
+            0,
+            48,
+            182,
+            87,
+            182,
+            15,
+            71,
+            298
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 195,
+          "args": [
+            0,
+            48,
+            87,
+            87,
+            87,
+            73,
+            71,
+            85,
+            16,
+            289,
+            217
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 223,
+          "args": [
+            0,
+            48,
+            182
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 225,
+          "args": [
+            0,
+            48,
+            99
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 193,
+          "args": [
+            0,
+            48,
+            182,
+            105,
+            98,
+            90,
+            98,
+            99,
+            300,
+            301,
+            302
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 154,
+          "args": [
+            0,
+            48,
+            99
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 153,
+          "args": [
+            0,
+            48,
+            98,
+            99,
+            99,
+            262,
+            304
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 193,
+          "args": [
+            0,
+            48,
+            182,
+            104,
+            106,
+            262,
+            99,
+            283,
+            299,
+            303,
+            305
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 225,
+          "args": [
+            0,
+            48,
+            283
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 188,
+          "args": [
+            0,
+            48,
+            182,
+            98,
+            107,
+            283,
+            98,
+            283,
+            306,
+            242,
+            307
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 153,
+          "args": [
+            0,
+            48,
+            98,
+            99,
+            99,
+            88,
+            304
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 153,
+          "args": [
+            0,
+            48,
+            281,
+            99,
+            100,
+            263,
+            309
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 228,
+          "args": [
+            0,
+            48,
+            282,
+            99,
+            264,
+            262,
+            310
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 188,
+          "args": [
+            0,
+            48,
+            181,
+            183,
+            107,
+            282,
+            283,
+            265,
+            297,
+            308,
+            311
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 11,
+          "args": [
+            0,
+            0,
+            0,
+            52,
+            178,
+            87
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 198,
+          "args": [
+            0,
+            77,
+            248,
+            178,
+            87,
+            32,
+            70,
+            19,
+            249,
+            268,
+            214,
+            287
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 196,
+          "args": [
+            0,
+            313,
+            19,
+            77,
+            314
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 246,
+          "args": [
+            0,
+            48,
+            178,
+            87,
+            78,
+            16,
+            73,
+            315
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 246,
+          "args": [
+            0,
+            48,
+            257,
+            182,
+            79,
+            15,
+            71,
+            316
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 246,
+          "args": [
+            0,
+            48,
+            178,
+            87,
+            78,
+            16,
+            71,
+            315
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 246,
+          "args": [
+            0,
+            48,
+            179,
+            105,
+            83,
+            15,
+            73,
+            318
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 154,
+          "args": [
+            0,
+            48,
+            100
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 245,
+          "args": [
+            0,
+            48,
+            259,
+            98,
+            263,
+            100,
+            84,
+            100,
+            319,
+            320
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 245,
+          "args": [
+            0,
+            48,
+            258,
+            260,
+            262,
+            264,
+            80,
+            101,
+            317,
+            321
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 188,
+          "args": [
+            0,
+            48,
+            180,
+            184,
+            107,
+            261,
+            265,
+            102,
+            280,
+            312,
+            322
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 177,
+          "args": [
+            0,
+            48,
+            107,
+            107,
+            185,
+            70,
+            102,
+            187,
+            256,
+            323
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 168,
+          "args": [
+            0,
+            48,
+            107,
+            85,
+            71,
+            19,
+            107,
+            102,
+            170,
+            176,
+            324
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Ring.Common.pow_zero",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 326,
+          "args": [
+            0,
+            48,
+            107,
+            87,
+            135
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 11,
+          "args": [
+            0,
+            0,
+            0,
+            52,
+            80,
+            98
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 25,
+          "args": [
+            0,
+            0,
+            0,
+            55,
+            78,
+            87
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 203,
+          "args": [
+            0,
+            77,
+            19
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 209,
+          "args": [
+            0,
+            49,
+            210,
+            78,
+            87,
+            19,
+            70,
+            19,
+            213,
+            330,
+            214,
+            287
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 196,
+          "args": [
+            0,
+            329,
+            19,
+            77,
+            331
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 219,
+          "args": [
+            0,
+            48,
+            78,
+            87,
+            78,
+            16,
+            73,
+            332
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 219,
+          "args": [
+            0,
+            48,
+            79,
+            87,
+            79,
+            15,
+            71,
+            333
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 223,
+          "args": [
+            0,
+            48,
+            80
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 225,
+          "args": [
+            0,
+            48,
+            328
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 193,
+          "args": [
+            0,
+            48,
+            80,
+            87,
+            98,
+            80,
+            98,
+            328,
+            334,
+            335,
+            336
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 11,
+          "args": [
+            0,
+            0,
+            0,
+            52,
+            84,
+            98
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 219,
+          "args": [
+            0,
+            48,
+            78,
+            87,
+            78,
+            16,
+            71,
+            332
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 219,
+          "args": [
+            0,
+            48,
+            83,
+            87,
+            83,
+            15,
+            73,
+            339
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 223,
+          "args": [
+            0,
+            48,
+            84
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 225,
+          "args": [
+            0,
+            48,
+            338
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 193,
+          "args": [
+            0,
+            48,
+            84,
+            87,
+            98,
+            84,
+            98,
+            338,
+            340,
+            341,
+            342
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 219,
+          "args": [
+            0,
+            48,
+            87,
+            87,
+            87,
+            15,
+            85,
+            217
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 223,
+          "args": [
+            0,
+            48,
+            88
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 193,
+          "args": [
+            0,
+            48,
+            88,
+            87,
+            98,
+            88,
+            98,
+            281,
+            344,
+            345,
+            295
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 219,
+          "args": [
+            0,
+            48,
+            87,
+            87,
+            87,
+            16,
+            85,
+            217
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 223,
+          "args": [
+            0,
+            48,
+            90
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 193,
+          "args": [
+            0,
+            48,
+            90,
+            87,
+            98,
+            90,
+            98,
+            99,
+            347,
+            348,
+            302
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 241,
+          "args": [
+            0,
+            48,
+            165
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 188,
+          "args": [
+            0,
+            48,
+            90,
+            98,
+            165,
+            99,
+            98,
+            99,
+            349,
+            350,
+            302
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 188,
+          "args": [
+            0,
+            48,
+            88,
+            99,
+            165,
+            281,
+            99,
+            100,
+            346,
+            351,
+            309
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 153,
+          "args": [
+            0,
+            48,
+            98,
+            100,
+            100,
+            84,
+            320
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 188,
+          "args": [
+            0,
+            48,
+            84,
+            100,
+            165,
+            338,
+            100,
+            101,
+            343,
+            352,
+            353
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 154,
+          "args": [
+            0,
+            48,
+            101
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 153,
+          "args": [
+            0,
+            48,
+            98,
+            101,
+            101,
+            80,
+            355
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 188,
+          "args": [
+            0,
+            48,
+            80,
+            101,
+            165,
+            328,
+            101,
+            102,
+            337,
+            354,
+            356
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 164,
+          "args": [
+            0,
+            48,
+            107,
+            102,
+            165,
+            85,
+            167,
+            102,
+            325,
+            327,
+            357
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 103,
+          "args": [
+            0,
+            48,
+            17,
+            107,
+            102,
+            22,
+            115,
+            157,
+            163,
+            358
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 11,
+          "args": [
+            0,
+            0,
+            0,
+            52,
+            84,
+            281
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 11,
+          "args": [
+            0,
+            0,
+            0,
+            52,
+            80,
+            360
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Ring.Common.single_pow",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 53,
+          "args": [
+            3,
+            108
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 26,
+          "args": [
+            3,
+            364
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 25,
+          "args": [
+            3,
+            3,
+            3,
+            365,
+            71,
+            85
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 25,
+          "args": [
+            3,
+            3,
+            3,
+            365
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 139,
+          "args": [
+            201,
+            367
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 203,
+          "args": [
+            3,
+            69,
+            19
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 209,
+          "args": [
+            3,
+            66,
+            367,
+            71,
+            85,
+            70,
+            19,
+            19,
+            368,
+            204,
+            369,
+            287
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 196,
+          "args": [
+            3,
+            366,
+            19,
+            69,
+            370
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Ring.Common.one_pow",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 172,
+          "args": [
+            0,
+            77,
+            87,
+            174,
+            135
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 372,
+          "args": [
+            0,
+            48,
+            87,
+            85,
+            373
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 122,
+          "args": [
+            0,
+            88,
+            88
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 122,
+          "args": [
+            125,
+            375,
+            375
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 2,
+          "args": [
+            0,
+            3,
+            0,
+            60,
+            128,
+            85
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 25,
+          "args": [
+            0,
+            0,
+            0,
+            55,
+            377,
+            87
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 25,
+          "args": [
+            0,
+            0,
+            0,
+            55,
+            377,
+            16
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 122,
+          "args": [
+            0,
+            378,
+            379
+          ]
+        },
+        {
+          "k": "lam",
+          "n": "_a",
+          "bi": "default",
+          "dom": 0,
+          "body": 380
+        },
+        {
+          "k": "app",
+          "fn": 127,
+          "args": [
+            0,
+            125,
+            87,
+            87,
+            381,
+            136
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 124,
+          "args": [
+            376,
+            382
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 139,
+          "args": [
+            0,
+            88
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 121,
+          "args": [
+            375,
+            375,
+            383,
+            384
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 363,
+          "args": [
+            0,
+            48,
+            87,
+            87,
+            71,
+            85,
+            85,
+            15,
+            88,
+            88,
+            371,
+            374,
+            385,
+            344
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 362,
+          "args": [
+            0,
+            48,
+            104,
+            88,
+            85,
+            386
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 326,
+          "args": [
+            0,
+            48,
+            117,
+            87,
+            135
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 188,
+          "args": [
+            0,
+            48,
+            88,
+            98,
+            165,
+            281,
+            98,
+            281,
+            346,
+            350,
+            295
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 164,
+          "args": [
+            0,
+            48,
+            117,
+            281,
+            165,
+            85,
+            167,
+            281,
+            387,
+            388,
+            389
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 103,
+          "args": [
+            0,
+            48,
+            15,
+            117,
+            281,
+            22,
+            115,
+            142,
+            163,
+            390
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Ring.Common.mul_congr",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 25,
+          "args": [
+            0,
+            0,
+            0,
+            55,
+            81,
+            78
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 11,
+          "args": [
+            0,
+            0,
+            0,
+            52,
+            393,
+            98
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 11,
+          "args": [
+            0,
+            0,
+            0,
+            52,
+            78,
+            98
+          ]
+        },
+        {
+          "k": "const",
+          "n": "AddGroupWithOne.toAddMonoidWithOne",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Ring.toAddGroupWithOne",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Int.instRing",
+          "ls": []
+        },
+        {
+          "k": "app",
+          "fn": 397,
+          "args": [
+            0,
+            398
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 396,
+          "args": [
+            0,
+            399
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 139,
+          "args": [
+            0,
+            31
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 159,
+          "args": [
+            0,
+            400,
+            31,
+            19,
+            401
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 158,
+          "args": [
+            0,
+            48,
+            31,
+            19,
+            402
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 11,
+          "args": [
+            3,
+            3,
+            3,
+            110,
+            73,
+            114
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 139,
+          "args": [
+            3,
+            34
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 159,
+          "args": [
+            3,
+            160,
+            34,
+            32,
+            405
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 158,
+          "args": [
+            3,
+            65,
+            34,
+            32,
+            406
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 25,
+          "args": [
+            3,
+            3,
+            3,
+            365,
+            71,
+            73
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 209,
+          "args": [
+            3,
+            66,
+            367,
+            71,
+            73,
+            70,
+            32,
+            32,
+            368,
+            204,
+            286,
+            205
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 196,
+          "args": [
+            3,
+            408,
+            32,
+            69,
+            409
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 372,
+          "args": [
+            0,
+            48,
+            87,
+            73,
+            373
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 122,
+          "args": [
+            0,
+            181,
+            181
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 122,
+          "args": [
+            125,
+            412,
+            412
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 2,
+          "args": [
+            0,
+            3,
+            0,
+            60,
+            128,
+            73
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 25,
+          "args": [
+            0,
+            0,
+            0,
+            55,
+            414,
+            87
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 25,
+          "args": [
+            0,
+            0,
+            0,
+            55,
+            414,
+            16
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 122,
+          "args": [
+            0,
+            415,
+            416
+          ]
+        },
+        {
+          "k": "lam",
+          "n": "_a",
+          "bi": "default",
+          "dom": 0,
+          "body": 417
+        },
+        {
+          "k": "app",
+          "fn": 127,
+          "args": [
+            0,
+            125,
+            87,
+            87,
+            418,
+            136
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 124,
+          "args": [
+            413,
+            419
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 139,
+          "args": [
+            0,
+            181
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 121,
+          "args": [
+            412,
+            412,
+            420,
+            421
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 219,
+          "args": [
+            0,
+            48,
+            87,
+            87,
+            87,
+            15,
+            73,
+            217
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 363,
+          "args": [
+            0,
+            48,
+            87,
+            87,
+            71,
+            73,
+            73,
+            15,
+            181,
+            181,
+            410,
+            411,
+            422,
+            423
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 362,
+          "args": [
+            0,
+            48,
+            104,
+            181,
+            73,
+            424
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 193,
+          "args": [
+            0,
+            48,
+            181,
+            87,
+            98,
+            181,
+            98,
+            190,
+            423,
+            292,
+            229
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 188,
+          "args": [
+            0,
+            48,
+            181,
+            98,
+            165,
+            190,
+            98,
+            190,
+            426,
+            350,
+            229
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 164,
+          "args": [
+            0,
+            48,
+            117,
+            190,
+            165,
+            73,
+            167,
+            190,
+            425,
+            388,
+            427
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 103,
+          "args": [
+            0,
+            48,
+            15,
+            117,
+            190,
+            34,
+            404,
+            142,
+            407,
+            428
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 220,
+          "args": [
+            0,
+            48,
+            78,
+            87,
+            78,
+            15,
+            73,
+            332
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 223,
+          "args": [
+            0,
+            48,
+            78
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 225,
+          "args": [
+            0,
+            48,
+            394
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 193,
+          "args": [
+            0,
+            48,
+            78,
+            181,
+            98,
+            393,
+            98,
+            394,
+            430,
+            431,
+            432
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 241,
+          "args": [
+            0,
+            48,
+            190
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 188,
+          "args": [
+            0,
+            48,
+            78,
+            98,
+            190,
+            394,
+            98,
+            394,
+            433,
+            434,
+            432
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 392,
+          "args": [
+            0,
+            48,
+            31,
+            395,
+            35,
+            190,
+            394,
+            403,
+            429,
+            435
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 220,
+          "args": [
+            0,
+            48,
+            78,
+            87,
+            78,
+            16,
+            71,
+            332
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 219,
+          "args": [
+            0,
+            48,
+            78,
+            105,
+            83,
+            15,
+            73,
+            437
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 223,
+          "args": [
+            0,
+            48,
+            393
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 193,
+          "args": [
+            0,
+            48,
+            393,
+            105,
+            98,
+            84,
+            98,
+            338,
+            438,
+            439,
+            342
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 241,
+          "args": [
+            0,
+            48,
+            106
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 188,
+          "args": [
+            0,
+            48,
+            393,
+            98,
+            106,
+            338,
+            98,
+            338,
+            440,
+            441,
+            342
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 392,
+          "args": [
+            0,
+            48,
+            36,
+            394,
+            16,
+            106,
+            338,
+            436,
+            152,
+            442
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 228,
+          "args": [
+            0,
+            48,
+            281,
+            98,
+            281,
+            84,
+            295
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 116,
+          "args": [
+            0,
+            48,
+            24,
+            281,
+            37,
+            338,
+            360,
+            391,
+            443,
+            444
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 25,
+          "args": [
+            0,
+            0,
+            0,
+            55,
+            72,
+            78
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 11,
+          "args": [
+            0,
+            0,
+            0,
+            52,
+            446,
+            98
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 220,
+          "args": [
+            0,
+            48,
+            78,
+            87,
+            78,
+            15,
+            71,
+            332
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 225,
+          "args": [
+            0,
+            48,
+            447
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 193,
+          "args": [
+            0,
+            48,
+            78,
+            104,
+            98,
+            446,
+            98,
+            447,
+            448,
+            431,
+            449
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 241,
+          "args": [
+            0,
+            48,
+            117
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 188,
+          "args": [
+            0,
+            48,
+            78,
+            98,
+            117,
+            447,
+            98,
+            447,
+            450,
+            451,
+            449
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 392,
+          "args": [
+            0,
+            48,
+            31,
+            395,
+            15,
+            117,
+            447,
+            403,
+            142,
+            452
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 122,
+          "args": [
+            0,
+            182,
+            182
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 122,
+          "args": [
+            125,
+            454,
+            454
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 25,
+          "args": [
+            0,
+            0,
+            0,
+            55,
+            81,
+            16
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 122,
+          "args": [
+            0,
+            181,
+            456
+          ]
+        },
+        {
+          "k": "lam",
+          "n": "_a",
+          "bi": "default",
+          "dom": 0,
+          "body": 457
+        },
+        {
+          "k": "app",
+          "fn": 127,
+          "args": [
+            0,
+            125,
+            87,
+            87,
+            458,
+            136
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 124,
+          "args": [
+            455,
+            459
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 139,
+          "args": [
+            0,
+            182
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 121,
+          "args": [
+            454,
+            454,
+            460,
+            461
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 363,
+          "args": [
+            0,
+            48,
+            87,
+            87,
+            71,
+            73,
+            73,
+            16,
+            182,
+            182,
+            410,
+            411,
+            462,
+            298
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 362,
+          "args": [
+            0,
+            48,
+            105,
+            182,
+            73,
+            463
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 326,
+          "args": [
+            0,
+            48,
+            106,
+            87,
+            135
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 193,
+          "args": [
+            0,
+            48,
+            182,
+            87,
+            98,
+            182,
+            98,
+            183,
+            298,
+            301,
+            236
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 188,
+          "args": [
+            0,
+            48,
+            182,
+            98,
+            165,
+            183,
+            98,
+            183,
+            466,
+            350,
+            236
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 164,
+          "args": [
+            0,
+            48,
+            106,
+            183,
+            165,
+            73,
+            167,
+            183,
+            464,
+            465,
+            467
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 103,
+          "args": [
+            0,
+            48,
+            16,
+            106,
+            183,
+            34,
+            404,
+            152,
+            407,
+            468
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 220,
+          "args": [
+            0,
+            48,
+            78,
+            87,
+            78,
+            16,
+            73,
+            332
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 219,
+          "args": [
+            0,
+            48,
+            78,
+            182,
+            79,
+            15,
+            71,
+            470
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 223,
+          "args": [
+            0,
+            48,
+            446
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 193,
+          "args": [
+            0,
+            48,
+            446,
+            182,
+            98,
+            80,
+            98,
+            328,
+            471,
+            472,
+            336
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 241,
+          "args": [
+            0,
+            48,
+            183
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 188,
+          "args": [
+            0,
+            48,
+            446,
+            98,
+            183,
+            328,
+            98,
+            328,
+            473,
+            474,
+            336
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 392,
+          "args": [
+            0,
+            48,
+            39,
+            447,
+            40,
+            183,
+            328,
+            453,
+            469,
+            475
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 225,
+          "args": [
+            0,
+            48,
+            360
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 228,
+          "args": [
+            0,
+            48,
+            360,
+            98,
+            360,
+            80,
+            477
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 116,
+          "args": [
+            0,
+            48,
+            38,
+            360,
+            41,
+            328,
+            361,
+            445,
+            476,
+            478
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 122,
+          "args": [
+            0,
+            90,
+            90
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 122,
+          "args": [
+            125,
+            480,
+            480
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 25,
+          "args": [
+            0,
+            0,
+            0,
+            55,
+            86,
+            16
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 122,
+          "args": [
+            0,
+            88,
+            482
+          ]
+        },
+        {
+          "k": "lam",
+          "n": "_a",
+          "bi": "default",
+          "dom": 0,
+          "body": 483
+        },
+        {
+          "k": "app",
+          "fn": 127,
+          "args": [
+            0,
+            125,
+            87,
+            87,
+            484,
+            136
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 124,
+          "args": [
+            481,
+            485
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 139,
+          "args": [
+            0,
+            90
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 121,
+          "args": [
+            480,
+            480,
+            486,
+            487
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 363,
+          "args": [
+            0,
+            48,
+            87,
+            87,
+            71,
+            85,
+            85,
+            16,
+            90,
+            90,
+            371,
+            374,
+            488,
+            347
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 362,
+          "args": [
+            0,
+            48,
+            105,
+            90,
+            85,
+            489
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 164,
+          "args": [
+            0,
+            48,
+            106,
+            99,
+            165,
+            85,
+            167,
+            99,
+            490,
+            465,
+            351
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 103,
+          "args": [
+            0,
+            48,
+            16,
+            106,
+            99,
+            22,
+            115,
+            152,
+            163,
+            491
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 153,
+          "args": [
+            0,
+            48,
+            281,
+            99,
+            100,
+            84,
+            309
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 153,
+          "args": [
+            0,
+            48,
+            360,
+            99,
+            101,
+            80,
+            493
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 116,
+          "args": [
+            0,
+            48,
+            42,
+            361,
+            43,
+            99,
+            102,
+            479,
+            492,
+            494
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 1,
+          "args": [
+            0,
+            23,
+            44,
+            102,
+            359,
+            495
+          ]
+        },
+        {
+          "k": "lam",
+          "n": "b",
+          "bi": "default",
+          "dom": 0,
+          "body": 496
+        },
+        {
+          "k": "lam",
+          "n": "a",
+          "bi": "default",
+          "dom": 0,
+          "body": 497
+        }
+      ]
+    },
+    "ctx": [],
+    "kwargs": {},
+    "dag_sha256": "29df09cf7c3809077901a76855c2022f8c34a5a762cf90ce5ecfb2fbd6db5c51"
+  },
+  {
+    "case_id": "real_linarith_chain",
+    "stratum": "real_mathlib_proof_dag",
+    "declaration": "MorphDagBenchFixture20261219.linarith_chain",
+    "source_file": "/private/tmp/morph-mathlib-isolated/src/MorphDagBenchFixture20261219/RealProofDags.lean",
+    "node_count": 484,
+    "dag": {
+      "root": 483,
+      "nodes": [
+        {
+          "k": "const",
+          "n": "Rat",
+          "ls": []
+        },
+        {
+          "k": "const",
+          "n": "LE.le",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Rat.instLE",
+          "ls": []
+        },
+        {
+          "k": "bvar",
+          "i": 3
+        },
+        {
+          "k": "bvar",
+          "i": 2
+        },
+        {
+          "k": "app",
+          "fn": 1,
+          "args": [
+            0,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "k": "const",
+          "n": "le_of_not_gt",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Rat.linearOrder",
+          "ls": []
+        },
+        {
+          "k": "const",
+          "n": "HAdd.hAdd",
+          "ls": [
+            {
+              "k": "zero"
+            },
+            {
+              "k": "zero"
+            },
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "instHAdd",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Rat.instAdd",
+          "ls": []
+        },
+        {
+          "k": "app",
+          "fn": 9,
+          "args": [
+            0,
+            10
+          ]
+        },
+        {
+          "k": "bvar",
+          "i": 6
+        },
+        {
+          "k": "bvar",
+          "i": 5
+        },
+        {
+          "k": "app",
+          "fn": 8,
+          "args": [
+            0,
+            0,
+            0,
+            11,
+            12,
+            13
+          ]
+        },
+        {
+          "k": "bvar",
+          "i": 4
+        },
+        {
+          "k": "app",
+          "fn": 8,
+          "args": [
+            0,
+            0,
+            0,
+            11,
+            15,
+            3
+          ]
+        },
+        {
+          "k": "const",
+          "n": "LT.lt",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Preorder.toLT",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "PartialOrder.toPreorder",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "LinearOrder.toPartialOrder",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 20,
+          "args": [
+            0,
+            7
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 19,
+          "args": [
+            0,
+            21
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 18,
+          "args": [
+            0,
+            22
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 17,
+          "args": [
+            0,
+            23,
+            16,
+            14
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Linarith.lt_irrefl",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Rat.instPreorder",
+          "ls": []
+        },
+        {
+          "k": "const",
+          "n": "OfNat.ofNat",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "nat",
+          "v": 0
+        },
+        {
+          "k": "const",
+          "n": "Zero.toOfNat0",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "MulZeroClass.toZero",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "instMulZeroClassOfSemiring",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Rat.semiring",
+          "ls": []
+        },
+        {
+          "k": "app",
+          "fn": 31,
+          "args": [
+            0,
+            32
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 30,
+          "args": [
+            0,
+            33
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 29,
+          "args": [
+            0,
+            34
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 27,
+          "args": [
+            0,
+            28,
+            35
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Eq.mp",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Rat.instPartialOrder",
+          "ls": []
+        },
+        {
+          "k": "app",
+          "fn": 19,
+          "args": [
+            0,
+            38
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 18,
+          "args": [
+            0,
+            39
+          ]
+        },
+        {
+          "k": "const",
+          "n": "AddSemigroup.toAdd",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "AddMonoid.toAddSemigroup",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Rat.addMonoid",
+          "ls": []
+        },
+        {
+          "k": "app",
+          "fn": 42,
+          "args": [
+            0,
+            43
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 41,
+          "args": [
+            0,
+            44
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 9,
+          "args": [
+            0,
+            45
+          ]
+        },
+        {
+          "k": "const",
+          "n": "HSub.hSub",
+          "ls": [
+            {
+              "k": "zero"
+            },
+            {
+              "k": "zero"
+            },
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "instHSub",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "SubNegMonoid.toSub",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "AddGroup.toSubNegMonoid",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "AddGroupWithOne.toAddGroup",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Ring.toAddGroupWithOne",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "DivisionRing.toRing",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Rat.instDivisionRing",
+          "ls": []
+        },
+        {
+          "k": "app",
+          "fn": 53,
+          "args": [
+            0,
+            54
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 52,
+          "args": [
+            0,
+            55
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 51,
+          "args": [
+            0,
+            56
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 50,
+          "args": [
+            0,
+            57
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 49,
+          "args": [
+            0,
+            58
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 48,
+          "args": [
+            0,
+            59
+          ]
+        },
+        {
+          "k": "bvar",
+          "i": 7
+        },
+        {
+          "k": "app",
+          "fn": 47,
+          "args": [
+            0,
+            0,
+            0,
+            60,
+            61,
+            12
+          ]
+        },
+        {
+          "k": "const",
+          "n": "HMul.hMul",
+          "ls": [
+            {
+              "k": "zero"
+            },
+            {
+              "k": "zero"
+            },
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "instHMul",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Distrib.toMul",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "instDistribOfSemiring",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 66,
+          "args": [
+            0,
+            32
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 65,
+          "args": [
+            0,
+            67
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 64,
+          "args": [
+            0,
+            68
+          ]
+        },
+        {
+          "k": "nat",
+          "v": 2
+        },
+        {
+          "k": "const",
+          "n": "instOfNatAtLeastTwo",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "AddMonoidWithOne.toNatCast",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "AddCommMonoidWithOne.toAddMonoidWithOne",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "NonAssocSemiring.toAddCommMonoidWithOne",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Semiring.toNonAssocSemiring",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 75,
+          "args": [
+            0,
+            32
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 74,
+          "args": [
+            0,
+            76
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 73,
+          "args": [
+            0,
+            77
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 72,
+          "args": [
+            0,
+            78
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Nat.instAtLeastTwoHAddOfNat",
+          "ls": []
+        },
+        {
+          "k": "const",
+          "n": "Nat",
+          "ls": []
+        },
+        {
+          "k": "const",
+          "n": "instAddNat",
+          "ls": []
+        },
+        {
+          "k": "app",
+          "fn": 9,
+          "args": [
+            81,
+            82
+          ]
+        },
+        {
+          "k": "nat",
+          "v": 1
+        },
+        {
+          "k": "const",
+          "n": "instOfNatNat",
+          "ls": []
+        },
+        {
+          "k": "app",
+          "fn": 85,
+          "args": [
+            84
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 27,
+          "args": [
+            81,
+            84,
+            86
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 8,
+          "args": [
+            81,
+            81,
+            81,
+            83,
+            28,
+            87
+          ]
+        },
+        {
+          "k": "const",
+          "n": "instNeZeroNatHAdd_1",
+          "ls": []
+        },
+        {
+          "k": "const",
+          "n": "Nat.instNeZeroSucc",
+          "ls": []
+        },
+        {
+          "k": "app",
+          "fn": 85,
+          "args": [
+            28
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 27,
+          "args": [
+            81,
+            28,
+            91
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 90,
+          "args": [
+            92
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 89,
+          "args": [
+            28,
+            87,
+            93
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 80,
+          "args": [
+            88,
+            94
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 71,
+          "args": [
+            0,
+            70,
+            79,
+            95
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 27,
+          "args": [
+            0,
+            70,
+            96
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 47,
+          "args": [
+            0,
+            0,
+            0,
+            60,
+            12,
+            13
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 63,
+          "args": [
+            0,
+            0,
+            0,
+            69,
+            97,
+            98
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 8,
+          "args": [
+            0,
+            0,
+            0,
+            46,
+            62,
+            99
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 47,
+          "args": [
+            0,
+            0,
+            0,
+            60,
+            13,
+            15
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 8,
+          "args": [
+            0,
+            0,
+            0,
+            46,
+            100,
+            101
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 8,
+          "args": [
+            0,
+            0,
+            0,
+            11,
+            13,
+            15
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 8,
+          "args": [
+            0,
+            0,
+            0,
+            11,
+            61,
+            12
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 47,
+          "args": [
+            0,
+            0,
+            0,
+            60,
+            103,
+            104
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 8,
+          "args": [
+            0,
+            0,
+            0,
+            46,
+            102,
+            105
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 17,
+          "args": [
+            0,
+            40,
+            106,
+            36
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 17,
+          "args": [
+            0,
+            40,
+            36,
+            36
+          ]
+        },
+        {
+          "k": "const",
+          "n": "congrArg",
+          "ls": [
+            {
+              "k": "succ",
+              "of": {
+                "k": "zero"
+              }
+            },
+            {
+              "k": "succ",
+              "of": {
+                "k": "zero"
+              }
+            }
+          ]
+        },
+        {
+          "k": "sort",
+          "level": {
+            "k": "zero"
+          }
+        },
+        {
+          "k": "bvar",
+          "i": 0
+        },
+        {
+          "k": "app",
+          "fn": 17,
+          "args": [
+            0,
+            40,
+            111,
+            36
+          ]
+        },
+        {
+          "k": "lam",
+          "n": "_a",
+          "bi": "default",
+          "dom": 0,
+          "body": 112
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Ring.of_eq",
+          "ls": [
+            {
+              "k": "succ",
+              "of": {
+                "k": "zero"
+              }
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "CommSemiring.toSemiring",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Rat.commSemiring",
+          "ls": []
+        },
+        {
+          "k": "app",
+          "fn": 115,
+          "args": [
+            0,
+            116
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 31,
+          "args": [
+            0,
+            117
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 30,
+          "args": [
+            0,
+            118
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 29,
+          "args": [
+            0,
+            119
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 27,
+          "args": [
+            0,
+            28,
+            120
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Ring.Common.add_congr",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Distrib.toAdd",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 66,
+          "args": [
+            0,
+            117
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 123,
+          "args": [
+            0,
+            124
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 9,
+          "args": [
+            0,
+            125
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 65,
+          "args": [
+            0,
+            124
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 64,
+          "args": [
+            0,
+            127
+          ]
+        },
+        {
+          "k": "const",
+          "n": "HPow.hPow",
+          "ls": [
+            {
+              "k": "zero"
+            },
+            {
+              "k": "zero"
+            },
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "instHPow",
+          "ls": [
+            {
+              "k": "zero"
+            },
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "NPow.toPow",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Monoid.toNPow",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Semiring.toMonoid",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 133,
+          "args": [
+            0,
+            117
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 132,
+          "args": [
+            0,
+            134
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 131,
+          "args": [
+            0,
+            135
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 130,
+          "args": [
+            0,
+            81,
+            136
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Nat.rawCast",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Nat.instCommSemiring",
+          "ls": []
+        },
+        {
+          "k": "app",
+          "fn": 115,
+          "args": [
+            81,
+            139
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 75,
+          "args": [
+            81,
+            140
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 74,
+          "args": [
+            81,
+            141
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 73,
+          "args": [
+            81,
+            142
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 138,
+          "args": [
+            81,
+            143,
+            84
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 129,
+          "args": [
+            0,
+            81,
+            0,
+            137,
+            61,
+            144
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 75,
+          "args": [
+            0,
+            117
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 74,
+          "args": [
+            0,
+            146
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 73,
+          "args": [
+            0,
+            147
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 138,
+          "args": [
+            0,
+            148,
+            84
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 63,
+          "args": [
+            0,
+            0,
+            0,
+            128,
+            145,
+            149
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 129,
+          "args": [
+            0,
+            81,
+            0,
+            137,
+            12,
+            144
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "inferInstance",
+          "ls": [
+            {
+              "k": "succ",
+              "of": {
+                "k": "zero"
+              }
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Ring",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 154,
+          "args": [
+            0
+          ]
+        },
+        {
+          "k": "const",
+          "n": "CommRing.toRing",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Rat.commRing",
+          "ls": []
+        },
+        {
+          "k": "app",
+          "fn": 156,
+          "args": [
+            0,
+            157
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 153,
+          "args": [
+            155,
+            158
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 152,
+          "args": [
+            0,
+            159
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 138,
+          "args": [
+            0,
+            160,
+            84
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 63,
+          "args": [
+            0,
+            0,
+            0,
+            128,
+            151,
+            161
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 129,
+          "args": [
+            0,
+            81,
+            0,
+            137,
+            13,
+            144
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Int.rawCast",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Int.negOfNat",
+          "ls": []
+        },
+        {
+          "k": "app",
+          "fn": 165,
+          "args": [
+            84
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 164,
+          "args": [
+            0,
+            159,
+            166
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 63,
+          "args": [
+            0,
+            0,
+            0,
+            128,
+            163,
+            167
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 129,
+          "args": [
+            0,
+            81,
+            0,
+            137,
+            15,
+            144
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 63,
+          "args": [
+            0,
+            0,
+            0,
+            128,
+            169,
+            167
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 8,
+          "args": [
+            0,
+            0,
+            0,
+            126,
+            170,
+            121
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 8,
+          "args": [
+            0,
+            0,
+            0,
+            126,
+            168,
+            171
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 8,
+          "args": [
+            0,
+            0,
+            0,
+            126,
+            162,
+            172
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 8,
+          "args": [
+            0,
+            0,
+            0,
+            126,
+            150,
+            173
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 63,
+          "args": [
+            0,
+            0,
+            0,
+            128,
+            145,
+            167
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 63,
+          "args": [
+            0,
+            0,
+            0,
+            128,
+            151,
+            167
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 63,
+          "args": [
+            0,
+            0,
+            0,
+            128,
+            163,
+            149
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 63,
+          "args": [
+            0,
+            0,
+            0,
+            128,
+            169,
+            149
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 8,
+          "args": [
+            0,
+            0,
+            0,
+            126,
+            178,
+            121
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 8,
+          "args": [
+            0,
+            0,
+            0,
+            126,
+            177,
+            179
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 8,
+          "args": [
+            0,
+            0,
+            0,
+            126,
+            176,
+            180
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 8,
+          "args": [
+            0,
+            0,
+            0,
+            126,
+            175,
+            181
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 165,
+          "args": [
+            70
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 164,
+          "args": [
+            0,
+            159,
+            183
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 63,
+          "args": [
+            0,
+            0,
+            0,
+            128,
+            163,
+            184
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 8,
+          "args": [
+            0,
+            0,
+            0,
+            126,
+            185,
+            121
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 8,
+          "args": [
+            0,
+            0,
+            0,
+            126,
+            162,
+            186
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 8,
+          "args": [
+            0,
+            0,
+            0,
+            126,
+            150,
+            187
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 8,
+          "args": [
+            0,
+            0,
+            0,
+            126,
+            177,
+            171
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 8,
+          "args": [
+            0,
+            0,
+            0,
+            126,
+            176,
+            121
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 8,
+          "args": [
+            0,
+            0,
+            0,
+            126,
+            150,
+            190
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 138,
+          "args": [
+            0,
+            148,
+            70
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 63,
+          "args": [
+            0,
+            0,
+            0,
+            128,
+            151,
+            192
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 8,
+          "args": [
+            0,
+            0,
+            0,
+            126,
+            193,
+            186
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Ring.Common.sub_congr",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 8,
+          "args": [
+            0,
+            0,
+            0,
+            126,
+            150,
+            121
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 63,
+          "args": [
+            0,
+            0,
+            0,
+            128,
+            151,
+            149
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 8,
+          "args": [
+            0,
+            0,
+            0,
+            126,
+            197,
+            121
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Ring.Common.atom_pf",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "rfl",
+          "ls": [
+            {
+              "k": "succ",
+              "of": {
+                "k": "zero"
+              }
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 200,
+          "args": [
+            81,
+            144
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Eq.mpr",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Eq",
+          "ls": [
+            {
+              "k": "succ",
+              "of": {
+                "k": "zero"
+              }
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 203,
+          "args": [
+            0,
+            150,
+            150
+          ]
+        },
+        {
+          "k": "const",
+          "n": "id",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 203,
+          "args": [
+            110,
+            204,
+            204
+          ]
+        },
+        {
+          "k": "bvar",
+          "i": 8
+        },
+        {
+          "k": "app",
+          "fn": 129,
+          "args": [
+            0,
+            81,
+            0,
+            137,
+            207,
+            144
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 63,
+          "args": [
+            0,
+            0,
+            0,
+            128,
+            208,
+            149
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 63,
+          "args": [
+            0,
+            0,
+            0,
+            128,
+            208,
+            111
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 203,
+          "args": [
+            0,
+            209,
+            210
+          ]
+        },
+        {
+          "k": "lam",
+          "n": "_a",
+          "bi": "default",
+          "dom": 0,
+          "body": 211
+        },
+        {
+          "k": "const",
+          "n": "Eq.symm",
+          "ls": [
+            {
+              "k": "succ",
+              "of": {
+                "k": "zero"
+              }
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 200,
+          "args": [
+            0,
+            149
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 213,
+          "args": [
+            0,
+            149,
+            149,
+            214
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 109,
+          "args": [
+            0,
+            110,
+            149,
+            149,
+            212,
+            215
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 205,
+          "args": [
+            206,
+            216
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Eq.refl",
+          "ls": [
+            {
+              "k": "succ",
+              "of": {
+                "k": "zero"
+              }
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 218,
+          "args": [
+            0,
+            150
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 202,
+          "args": [
+            204,
+            204,
+            217,
+            219
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 199,
+          "args": [
+            0,
+            116,
+            150,
+            61,
+            144,
+            201,
+            220
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 203,
+          "args": [
+            0,
+            197,
+            197
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 203,
+          "args": [
+            110,
+            222,
+            222
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 63,
+          "args": [
+            0,
+            0,
+            0,
+            128,
+            145,
+            111
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 203,
+          "args": [
+            0,
+            150,
+            224
+          ]
+        },
+        {
+          "k": "lam",
+          "n": "_a",
+          "bi": "default",
+          "dom": 0,
+          "body": 225
+        },
+        {
+          "k": "app",
+          "fn": 109,
+          "args": [
+            0,
+            110,
+            149,
+            149,
+            226,
+            215
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 205,
+          "args": [
+            223,
+            227
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 218,
+          "args": [
+            0,
+            197
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 202,
+          "args": [
+            222,
+            222,
+            228,
+            229
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 199,
+          "args": [
+            0,
+            116,
+            197,
+            12,
+            144,
+            201,
+            230
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Ring.Common.sub_pf",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Ring.Common.neg_add",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Ring.Common.neg_mul",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Neg.neg",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "NegZeroClass.toNeg",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "SubNegZeroMonoid.toNegZeroClass",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "SubtractionMonoid.toSubNegZeroMonoid",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "SubtractionCommMonoid.toSubtractionMonoid",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "AddCommGroup.toDivisionAddCommMonoid",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Ring.toAddCommGroup",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 242,
+          "args": [
+            0,
+            159
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 241,
+          "args": [
+            0,
+            243
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 240,
+          "args": [
+            0,
+            244
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 239,
+          "args": [
+            0,
+            245
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 238,
+          "args": [
+            0,
+            246
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 237,
+          "args": [
+            0,
+            247
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 236,
+          "args": [
+            0,
+            248,
+            149
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Meta.NormNum.isInt_neg",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 236,
+          "args": [
+            0,
+            248
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Int.ofNat",
+          "ls": []
+        },
+        {
+          "k": "app",
+          "fn": 252,
+          "args": [
+            84
+          ]
+        },
+        {
+          "k": "forall",
+          "n": "[anonymous]",
+          "bi": "default",
+          "dom": 0,
+          "body": 0
+        },
+        {
+          "k": "app",
+          "fn": 218,
+          "args": [
+            254,
+            251
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Meta.NormNum.IsNat.to_isInt",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Meta.NormNum.IsNat.of_raw",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 257,
+          "args": [
+            0,
+            148,
+            84
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 256,
+          "args": [
+            0,
+            159,
+            149,
+            84,
+            258
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Int",
+          "ls": []
+        },
+        {
+          "k": "app",
+          "fn": 218,
+          "args": [
+            260,
+            166
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 250,
+          "args": [
+            0,
+            159,
+            251,
+            149,
+            253,
+            166,
+            255,
+            259,
+            261
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 235,
+          "args": [
+            0,
+            249,
+            166,
+            159,
+            262
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 234,
+          "args": [
+            0,
+            157,
+            12,
+            144,
+            149,
+            167,
+            263
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Ring.Common.neg_zero",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 265,
+          "args": [
+            0,
+            157
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 233,
+          "args": [
+            0,
+            157,
+            197,
+            121,
+            176,
+            121,
+            264,
+            266
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 269,
+          "args": [
+            0,
+            116,
+            190
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 268,
+          "args": [
+            0,
+            116,
+            121,
+            190,
+            190,
+            150,
+            270
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 232,
+          "args": [
+            0,
+            157,
+            196,
+            198,
+            190,
+            191,
+            267,
+            271
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 195,
+          "args": [
+            0,
+            157,
+            61,
+            196,
+            12,
+            198,
+            191,
+            221,
+            231,
+            272
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Ring.Common.mul_congr",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 8,
+          "args": [
+            0,
+            0,
+            0,
+            126,
+            192,
+            121
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 8,
+          "args": [
+            0,
+            0,
+            0,
+            126,
+            168,
+            121
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 8,
+          "args": [
+            0,
+            0,
+            0,
+            126,
+            197,
+            276
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Ring.cast_pos",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Meta.NormNum.isNat_ofNat",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "AddGroupWithOne.toAddMonoidWithOne",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 280,
+          "args": [
+            0,
+            56
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Rat.instOfNat",
+          "ls": []
+        },
+        {
+          "k": "app",
+          "fn": 282,
+          "args": [
+            70
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 27,
+          "args": [
+            0,
+            70,
+            283
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 218,
+          "args": [
+            0,
+            284
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 279,
+          "args": [
+            0,
+            281,
+            97,
+            70,
+            285
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 278,
+          "args": [
+            0,
+            116,
+            97,
+            70,
+            286
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 8,
+          "args": [
+            0,
+            0,
+            0,
+            126,
+            177,
+            121
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 203,
+          "args": [
+            0,
+            177,
+            177
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 203,
+          "args": [
+            110,
+            289,
+            289
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 63,
+          "args": [
+            0,
+            0,
+            0,
+            128,
+            151,
+            111
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 203,
+          "args": [
+            0,
+            197,
+            291
+          ]
+        },
+        {
+          "k": "lam",
+          "n": "_a",
+          "bi": "default",
+          "dom": 0,
+          "body": 292
+        },
+        {
+          "k": "app",
+          "fn": 109,
+          "args": [
+            0,
+            110,
+            149,
+            149,
+            293,
+            215
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 205,
+          "args": [
+            290,
+            294
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 218,
+          "args": [
+            0,
+            177
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 202,
+          "args": [
+            289,
+            289,
+            295,
+            296
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 199,
+          "args": [
+            0,
+            116,
+            177,
+            13,
+            144,
+            201,
+            297
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 234,
+          "args": [
+            0,
+            157,
+            13,
+            144,
+            149,
+            167,
+            263
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 233,
+          "args": [
+            0,
+            157,
+            177,
+            121,
+            168,
+            121,
+            299,
+            266
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 269,
+          "args": [
+            0,
+            116,
+            276
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 268,
+          "args": [
+            0,
+            116,
+            121,
+            276,
+            276,
+            197,
+            301
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 232,
+          "args": [
+            0,
+            157,
+            198,
+            288,
+            276,
+            277,
+            300,
+            302
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 195,
+          "args": [
+            0,
+            157,
+            12,
+            198,
+            13,
+            288,
+            277,
+            231,
+            298,
+            303
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Ring.Common.add_mul",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Ring.Common.mul_add",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Ring.Common.mul_pf_right",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 63,
+          "args": [
+            0,
+            0,
+            0,
+            128,
+            192,
+            149
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Meta.NormNum.isNat_mul",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 63,
+          "args": [
+            0,
+            0,
+            0,
+            128
+          ]
+        },
+        {
+          "k": "forall",
+          "n": "[anonymous]",
+          "bi": "default",
+          "dom": 0,
+          "body": 254
+        },
+        {
+          "k": "app",
+          "fn": 218,
+          "args": [
+            312,
+            311
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 257,
+          "args": [
+            0,
+            148,
+            70
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 218,
+          "args": [
+            81,
+            70
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 310,
+          "args": [
+            0,
+            117,
+            311,
+            192,
+            149,
+            70,
+            84,
+            70,
+            313,
+            314,
+            258,
+            315
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 308,
+          "args": [
+            0,
+            309,
+            70,
+            148,
+            316
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 307,
+          "args": [
+            0,
+            116,
+            192,
+            149,
+            192,
+            12,
+            144,
+            317
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 63,
+          "args": [
+            0,
+            0,
+            0,
+            128,
+            192,
+            167
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Meta.NormNum.isInt_mul",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Ring.toSemiring",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 321,
+          "args": [
+            0,
+            159
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 66,
+          "args": [
+            0,
+            322
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 65,
+          "args": [
+            0,
+            323
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 64,
+          "args": [
+            0,
+            324
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 63,
+          "args": [
+            0,
+            0,
+            0,
+            325
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 252,
+          "args": [
+            70
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 218,
+          "args": [
+            312,
+            326
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 256,
+          "args": [
+            0,
+            159,
+            192,
+            70,
+            314
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Meta.NormNum.IsInt.of_raw",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 330,
+          "args": [
+            0,
+            159,
+            166
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 218,
+          "args": [
+            260,
+            183
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 320,
+          "args": [
+            0,
+            159,
+            326,
+            192,
+            167,
+            327,
+            166,
+            183,
+            328,
+            329,
+            331,
+            332
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 235,
+          "args": [
+            0,
+            319,
+            183,
+            159,
+            333
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 307,
+          "args": [
+            0,
+            116,
+            192,
+            167,
+            184,
+            13,
+            144,
+            334
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Ring.Common.mul_zero",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 336,
+          "args": [
+            0,
+            116,
+            192
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 338,
+          "args": [
+            0,
+            116,
+            186
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 306,
+          "args": [
+            0,
+            116,
+            192,
+            168,
+            121,
+            185,
+            121,
+            186,
+            335,
+            337,
+            339
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 269,
+          "args": [
+            0,
+            116,
+            186
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 268,
+          "args": [
+            0,
+            116,
+            121,
+            186,
+            186,
+            193,
+            341
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 306,
+          "args": [
+            0,
+            116,
+            192,
+            197,
+            276,
+            193,
+            186,
+            194,
+            318,
+            340,
+            342
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Ring.Common.zero_mul",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 344,
+          "args": [
+            0,
+            116,
+            277
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 338,
+          "args": [
+            0,
+            116,
+            194
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 305,
+          "args": [
+            0,
+            116,
+            192,
+            121,
+            277,
+            194,
+            121,
+            194,
+            343,
+            345,
+            346
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 274,
+          "args": [
+            0,
+            116,
+            97,
+            275,
+            98,
+            277,
+            194,
+            287,
+            304,
+            347
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 8,
+          "args": [
+            0,
+            0,
+            0,
+            126,
+            167,
+            192
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Meta.NormNum.IsInt.to_isNat",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Meta.NormNum.isInt_add",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 8,
+          "args": [
+            0,
+            0,
+            0,
+            126
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 218,
+          "args": [
+            312,
+            354
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 218,
+          "args": [
+            260,
+            253
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 353,
+          "args": [
+            0,
+            159,
+            354,
+            167,
+            192,
+            166,
+            327,
+            253,
+            355,
+            331,
+            329,
+            356
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 352,
+          "args": [
+            0,
+            159,
+            351,
+            84,
+            357
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 308,
+          "args": [
+            0,
+            351,
+            84,
+            160,
+            358
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 350,
+          "args": [
+            0,
+            116,
+            167,
+            192,
+            161,
+            12,
+            144,
+            359
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 349,
+          "args": [
+            0,
+            116,
+            176,
+            121,
+            193,
+            186,
+            162,
+            186,
+            360,
+            341
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 268,
+          "args": [
+            0,
+            116,
+            190,
+            194,
+            187,
+            150,
+            361
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 122,
+          "args": [
+            0,
+            116,
+            62,
+            191,
+            99,
+            194,
+            188,
+            273,
+            348,
+            362
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 203,
+          "args": [
+            0,
+            178,
+            178
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 203,
+          "args": [
+            110,
+            364,
+            364
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 63,
+          "args": [
+            0,
+            0,
+            0,
+            128,
+            163,
+            111
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 203,
+          "args": [
+            0,
+            177,
+            366
+          ]
+        },
+        {
+          "k": "lam",
+          "n": "_a",
+          "bi": "default",
+          "dom": 0,
+          "body": 367
+        },
+        {
+          "k": "app",
+          "fn": 109,
+          "args": [
+            0,
+            110,
+            149,
+            149,
+            368,
+            215
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 205,
+          "args": [
+            365,
+            369
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 218,
+          "args": [
+            0,
+            178
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 202,
+          "args": [
+            364,
+            364,
+            370,
+            371
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 199,
+          "args": [
+            0,
+            116,
+            178,
+            15,
+            144,
+            201,
+            372
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 234,
+          "args": [
+            0,
+            157,
+            15,
+            144,
+            149,
+            167,
+            263
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 233,
+          "args": [
+            0,
+            157,
+            178,
+            121,
+            170,
+            121,
+            374,
+            266
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 269,
+          "args": [
+            0,
+            116,
+            171
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 268,
+          "args": [
+            0,
+            116,
+            121,
+            171,
+            171,
+            177,
+            376
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 232,
+          "args": [
+            0,
+            157,
+            288,
+            179,
+            171,
+            189,
+            375,
+            377
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 195,
+          "args": [
+            0,
+            157,
+            13,
+            288,
+            15,
+            179,
+            189,
+            298,
+            373,
+            378
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 8,
+          "args": [
+            0,
+            0,
+            0,
+            126,
+            184,
+            149
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 330,
+          "args": [
+            0,
+            159,
+            183
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 353,
+          "args": [
+            0,
+            159,
+            354,
+            184,
+            149,
+            183,
+            253,
+            166,
+            355,
+            381,
+            259,
+            261
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 235,
+          "args": [
+            0,
+            380,
+            166,
+            159,
+            382
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 350,
+          "args": [
+            0,
+            116,
+            184,
+            149,
+            167,
+            13,
+            144,
+            383
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 349,
+          "args": [
+            0,
+            116,
+            185,
+            121,
+            177,
+            171,
+            168,
+            171,
+            384,
+            376
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 268,
+          "args": [
+            0,
+            116,
+            186,
+            189,
+            172,
+            162,
+            385
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 268,
+          "args": [
+            0,
+            116,
+            187,
+            189,
+            173,
+            150,
+            386
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 122,
+          "args": [
+            0,
+            116,
+            100,
+            188,
+            101,
+            189,
+            174,
+            363,
+            379,
+            387
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 8,
+          "args": [
+            0,
+            0,
+            0,
+            126,
+            150,
+            198
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 269,
+          "args": [
+            0,
+            116,
+            179
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 268,
+          "args": [
+            0,
+            116,
+            121,
+            179,
+            179,
+            177,
+            390
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 122,
+          "args": [
+            0,
+            116,
+            13,
+            288,
+            15,
+            179,
+            180,
+            298,
+            373,
+            391
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 269,
+          "args": [
+            0,
+            116,
+            198
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 268,
+          "args": [
+            0,
+            116,
+            121,
+            198,
+            198,
+            150,
+            393
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 122,
+          "args": [
+            0,
+            116,
+            61,
+            196,
+            12,
+            198,
+            389,
+            221,
+            231,
+            394
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 8,
+          "args": [
+            0,
+            0,
+            0,
+            126,
+            175,
+            190
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 234,
+          "args": [
+            0,
+            157,
+            61,
+            144,
+            149,
+            167,
+            263
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 233,
+          "args": [
+            0,
+            157,
+            150,
+            198,
+            175,
+            190,
+            397,
+            267
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 338,
+          "args": [
+            0,
+            116,
+            180
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 399,
+          "args": [
+            0,
+            116,
+            180,
+            121,
+            180,
+            176,
+            400
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 399,
+          "args": [
+            0,
+            116,
+            180,
+            190,
+            181,
+            175,
+            401
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 232,
+          "args": [
+            0,
+            157,
+            180,
+            389,
+            396,
+            182,
+            398,
+            402
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 195,
+          "args": [
+            0,
+            157,
+            103,
+            180,
+            104,
+            389,
+            182,
+            392,
+            395,
+            403
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 8,
+          "args": [
+            0,
+            0,
+            0,
+            126,
+            149,
+            167
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 252,
+          "args": [
+            28
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 218,
+          "args": [
+            260,
+            408
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 353,
+          "args": [
+            0,
+            159,
+            354,
+            149,
+            167,
+            253,
+            166,
+            408,
+            355,
+            259,
+            331,
+            409
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 352,
+          "args": [
+            0,
+            159,
+            407,
+            28,
+            410
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 406,
+          "args": [
+            0,
+            116,
+            149,
+            167,
+            61,
+            144,
+            411
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 8,
+          "args": [
+            0,
+            0,
+            0,
+            126,
+            161,
+            167
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 257,
+          "args": [
+            0,
+            160,
+            84
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 256,
+          "args": [
+            0,
+            159,
+            161,
+            84,
+            414
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 353,
+          "args": [
+            0,
+            159,
+            354,
+            161,
+            167,
+            253,
+            166,
+            408,
+            355,
+            415,
+            331,
+            409
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 352,
+          "args": [
+            0,
+            159,
+            413,
+            28,
+            416
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 406,
+          "args": [
+            0,
+            116,
+            161,
+            167,
+            12,
+            144,
+            417
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 8,
+          "args": [
+            0,
+            0,
+            0,
+            126,
+            167,
+            149
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 353,
+          "args": [
+            0,
+            159,
+            354,
+            167,
+            149,
+            166,
+            253,
+            408,
+            355,
+            331,
+            259,
+            409
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 352,
+          "args": [
+            0,
+            159,
+            419,
+            28,
+            420
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 406,
+          "args": [
+            0,
+            116,
+            167,
+            149,
+            13,
+            144,
+            421
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 406,
+          "args": [
+            0,
+            116,
+            167,
+            149,
+            15,
+            144,
+            421
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 269,
+          "args": [
+            0,
+            116,
+            121
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 405,
+          "args": [
+            0,
+            116,
+            170,
+            121,
+            178,
+            121,
+            121,
+            423,
+            424
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 405,
+          "args": [
+            0,
+            116,
+            168,
+            171,
+            177,
+            179,
+            121,
+            422,
+            425
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 405,
+          "args": [
+            0,
+            116,
+            162,
+            172,
+            176,
+            180,
+            121,
+            418,
+            426
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 405,
+          "args": [
+            0,
+            116,
+            150,
+            173,
+            175,
+            181,
+            121,
+            412,
+            427
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 122,
+          "args": [
+            0,
+            116,
+            102,
+            174,
+            105,
+            182,
+            121,
+            388,
+            404,
+            428
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Ring.cast_zero",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 282,
+          "args": [
+            28
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 27,
+          "args": [
+            0,
+            28,
+            431
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 218,
+          "args": [
+            0,
+            432
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 279,
+          "args": [
+            0,
+            281,
+            36,
+            28,
+            433
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 430,
+          "args": [
+            0,
+            116,
+            36,
+            434
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 114,
+          "args": [
+            0,
+            106,
+            36,
+            121,
+            429,
+            435
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 109,
+          "args": [
+            0,
+            110,
+            106,
+            36,
+            113,
+            436
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Linarith.add_lt_of_le_of_neg",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Rat.instIsStrictOrderedRing",
+          "ls": []
+        },
+        {
+          "k": "app",
+          "fn": 123,
+          "args": [
+            0,
+            67
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 9,
+          "args": [
+            0,
+            440
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 321,
+          "args": [
+            0,
+            55
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 66,
+          "args": [
+            0,
+            442
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 65,
+          "args": [
+            0,
+            443
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 64,
+          "args": [
+            0,
+            444
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 63,
+          "args": [
+            0,
+            0,
+            0,
+            445,
+            284,
+            98
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 8,
+          "args": [
+            0,
+            0,
+            0,
+            441,
+            62,
+            446
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 8,
+          "args": [
+            0,
+            0,
+            0,
+            441,
+            447,
+            101
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Linarith.add_nonpos",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "IsStrictOrderedRing.toIsOrderedRing",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 450,
+          "args": [
+            0,
+            32,
+            38,
+            439
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 450,
+          "args": [
+            0,
+            442,
+            38,
+            439
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 452,
+          "args": [
+            0,
+            55,
+            38,
+            453,
+            61,
+            12,
+            3
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Linarith.mul_nonpos",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 452,
+          "args": [
+            0,
+            55,
+            38,
+            453,
+            12,
+            13,
+            4
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Meta.NormNum.isNat_lt_true",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Rat.instCharZero",
+          "ls": []
+        },
+        {
+          "k": "app",
+          "fn": 279,
+          "args": [
+            0,
+            281,
+            432,
+            28,
+            433
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 279,
+          "args": [
+            0,
+            281,
+            284,
+            70,
+            285
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Bool",
+          "ls": []
+        },
+        {
+          "k": "const",
+          "n": "Bool.false",
+          "ls": []
+        },
+        {
+          "k": "app",
+          "fn": 218,
+          "args": [
+            461,
+            462
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 457,
+          "args": [
+            0,
+            32,
+            38,
+            451,
+            458,
+            432,
+            284,
+            28,
+            70,
+            459,
+            460,
+            463
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 455,
+          "args": [
+            0,
+            55,
+            38,
+            453,
+            98,
+            284,
+            456,
+            464
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 449,
+          "args": [
+            0,
+            32,
+            38,
+            451,
+            62,
+            446,
+            454,
+            465
+          ]
+        },
+        {
+          "k": "bvar",
+          "i": 1
+        },
+        {
+          "k": "app",
+          "fn": 452,
+          "args": [
+            0,
+            55,
+            38,
+            453,
+            13,
+            15,
+            467
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 449,
+          "args": [
+            0,
+            32,
+            38,
+            451,
+            447,
+            101,
+            466,
+            468
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Mathlib.Tactic.Linarith.sub_neg_of_lt",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 470,
+          "args": [
+            0,
+            55,
+            38,
+            453,
+            103,
+            104,
+            111
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 438,
+          "args": [
+            0,
+            32,
+            38,
+            439,
+            105,
+            448,
+            36,
+            469,
+            471
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 37,
+          "args": [
+            107,
+            108,
+            437,
+            472
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 25,
+          "args": [
+            0,
+            26,
+            36,
+            473
+          ]
+        },
+        {
+          "k": "lam",
+          "n": "a._@._internal._hyg.0",
+          "bi": "default",
+          "dom": 24,
+          "body": 474
+        },
+        {
+          "k": "app",
+          "fn": 6,
+          "args": [
+            0,
+            7,
+            14,
+            16,
+            475
+          ]
+        },
+        {
+          "k": "lam",
+          "n": "h3",
+          "bi": "default",
+          "dom": 5,
+          "body": 476
+        },
+        {
+          "k": "lam",
+          "n": "h2",
+          "bi": "default",
+          "dom": 5,
+          "body": 477
+        },
+        {
+          "k": "lam",
+          "n": "h1",
+          "bi": "default",
+          "dom": 5,
+          "body": 478
+        },
+        {
+          "k": "lam",
+          "n": "d",
+          "bi": "default",
+          "dom": 0,
+          "body": 479
+        },
+        {
+          "k": "lam",
+          "n": "c",
+          "bi": "default",
+          "dom": 0,
+          "body": 480
+        },
+        {
+          "k": "lam",
+          "n": "b",
+          "bi": "default",
+          "dom": 0,
+          "body": 481
+        },
+        {
+          "k": "lam",
+          "n": "a",
+          "bi": "default",
+          "dom": 0,
+          "body": 482
+        }
+      ]
+    },
+    "ctx": [],
+    "kwargs": {},
+    "dag_sha256": "15635295e303b1eb32e4e8919bc1652db0df9bf7bf1b919a078fe79fb853a026"
+  },
+  {
+    "case_id": "real_omega_add",
+    "stratum": "real_mathlib_proof_dag",
+    "declaration": "MorphDagBenchFixture20261219.omega_add_comm_assoc",
+    "source_file": "/private/tmp/morph-mathlib-isolated/src/MorphDagBenchFixture20261219/RealProofDags.lean",
+    "node_count": 27,
+    "dag": {
+      "root": 26,
+      "nodes": [
+        {
+          "k": "const",
+          "n": "Nat",
+          "ls": []
+        },
+        {
+          "k": "const",
+          "n": "Decidable.byContradiction",
+          "ls": []
+        },
+        {
+          "k": "const",
+          "n": "Eq",
+          "ls": [
+            {
+              "k": "succ",
+              "of": {
+                "k": "zero"
+              }
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "HAdd.hAdd",
+          "ls": [
+            {
+              "k": "zero"
+            },
+            {
+              "k": "zero"
+            },
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "instHAdd",
+          "ls": [
+            {
+              "k": "zero"
+            }
+          ]
+        },
+        {
+          "k": "const",
+          "n": "instAddNat",
+          "ls": []
+        },
+        {
+          "k": "app",
+          "fn": 4,
+          "args": [
+            0,
+            5
+          ]
+        },
+        {
+          "k": "bvar",
+          "i": 2
+        },
+        {
+          "k": "bvar",
+          "i": 1
+        },
+        {
+          "k": "bvar",
+          "i": 0
+        },
+        {
+          "k": "app",
+          "fn": 3,
+          "args": [
+            0,
+            0,
+            0,
+            6,
+            8,
+            9
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 3,
+          "args": [
+            0,
+            0,
+            0,
+            6,
+            7,
+            10
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 3,
+          "args": [
+            0,
+            0,
+            0,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 3,
+          "args": [
+            0,
+            0,
+            0,
+            6,
+            9,
+            12
+          ]
+        },
+        {
+          "k": "app",
+          "fn": 2,
+          "args": [
+            0,
+            11,
+            13
+          ]
+        },
+        {
+          "k": "const",
+          "n": "instDecidableEqNat",
+          "ls": []
+        },
+        {
+          "k": "app",
+          "fn": 15,
+          "args": [
+            11,
+            13
+          ]
+        },
+        {
+          "k": "const",
+          "n": "Not",
+          "ls": []
+        },
+        {
+          "k": "app",
+          "fn": 17,
+          "args": [
+            14
+          ]
+        },
+        {
+          "k": "const",
+          "n": "MorphDagBenchFixture20261219.omega_add_comm_assoc._proof_1_1",
+          "ls": []
+        },
+        {
+          "k": "bvar",
+          "i": 3
+        },
+        {
+          "k": "app",
+          "fn": 19,
+          "args": [
+            20,
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "k": "lam",
+          "n": "a._@._internal.0._stdin.26395828._hygCtx._hyg.22",
+          "bi": "default",
+          "dom": 18,
+          "body": 21
+        },
+        {
+          "k": "app",
+          "fn": 1,
+          "args": [
+            14,
+            16,
+            22
+          ]
+        },
+        {
+          "k": "lam",
+          "n": "c",
+          "bi": "default",
+          "dom": 0,
+          "body": 23
+        },
+        {
+          "k": "lam",
+          "n": "b",
+          "bi": "default",
+          "dom": 0,
+          "body": 24
+        },
+        {
+          "k": "lam",
+          "n": "a",
+          "bi": "default",
+          "dom": 0,
+          "body": 25
+        }
+      ]
+    },
+    "ctx": [],
+    "kwargs": {},
+    "dag_sha256": "02db1f79abd66f0c490ff551cc1dfadde28091dd0ae2816434609263c38f05c3"
+  }
+]

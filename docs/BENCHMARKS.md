@@ -487,3 +487,14 @@ statement, kernel, and axiom gates.
   - `qwen3.5:4b`: Direct `4.44s` (`42.0` tok) | `v0.8.0` `0.80s` (`2.0` tok, mostly abstentions) | V4 candidate `4.45s` (`43.5` tok).
   - `llama3.1:8b`: Direct `6.27s` (`44.0` tok) | `v0.8.0` `7.12s` (`51.5` tok) | V4 candidate `7.32s` (`50.0` tok).
   - `qwen3.5:9b`: Direct `4.66s` (`39.0` tok) | `v0.8.0` `6.08s` (`53.0` tok) | V4 candidate `5.27s` (`49.5` tok).
+
+---
+
+## Reverse Kernel Certificate DAG Hardening A/B Benchmark (2026-12-19)
+
+Controlled paired A/B comparison of frozen baseline `90855e16dd7094e8474bd6e901d8a70e5af5c306` (`A`) vs. the hardened reverse kernel-certificate renderer (`B`) on identical overlays, isolated subprocesses, alternating `A/B` order, separate uninstrumented timing and memory trials, `22` renderer fixtures (`6` real Mathlib proof DAGs, `8` synthetic strata, `8` bounded adversarial cases), and `3` end-to-end Mathlib kernel certification theorems:
+
+- **Equivalence & parity**: `15 / 15` mutually accepted renderer cases and `3 / 3` end-to-end kernel certification theorems (`generic_replay`, `tensor_add_replay`, `ring_poly`) are **byte-for-byte identical** (`output_sha256`, `fresh[0]`, `generated_lean` SHA-256, and kernel receipts); `0` old-only acceptances; `1` new-only acceptance (`adv_deep_proj_1500`, where baseline hit `RecursionError` and candidate succeeded iteratively in `14.17 ms`).
+- **Real Mathlib proof DAGs**: `real_ring_poly` (`499` nodes, `1.34 MB` output) improved `1.062 s -> 0.364 s` (`2.92×`, P95 `5.985 s -> 0.367 s`) and `real_linarith_chain` (`484` nodes) improved `0.470 s -> 0.163 s` (`2.88×`), trading `+2.72 MB` / `+1.13 MB` peak `tracemalloc` from explicit iterative frames and leaf caching; tiny `5–35`-node DAGs incur `+39–53 µs` fixed preflight overhead. End-to-end Lean replay times (`~31–55 s`) showed no regression.
+- **Bounded adversarial cases**: `adv_binop_diamond_22_10mb` (`25.83 s -> 0.69 ms`, `37,711×`, `11.1 KB` peak), `adv_open_selfapp_22_10mb` (`23.86 s -> 0.32 ms`, `74,805×`, `9.6 KB` peak), `adv_open_lam_barrier_25` (baseline `3/3` timeouts at `15 s` -> `20.4 ms`, `219 KB` peak), `adv_alias_level_diamond_20` (`1.55 s` / `31.5 MB` -> `7.7 ms` / `26.9 KB`).
+- **Qualified scope**: Measured on `Apple M3 Ultra` (`macOS 27.2.1`, Python `3.15.2`, isolated Mathlib Lean `v4.35.0`); full raw samples, fixture hashes, and trade-offs are in [DAG_HARDENING_BENCHMARK_20261219.md](DAG_HARDENING_BENCHMARK_20261219.md), [results_20261219.json](../benchmarks/dag_hardening_ab/results_20261219.json), and [run_dag_hardening_ab.py](../benchmarks/dag_hardening_ab/run_dag_hardening_ab.py).

@@ -20,10 +20,12 @@ exposition with optional isolated kernel replay.
 
 ## What Changed in This Update (Since `v0.8.0` / `a697d75`)
 
-- **Formal metatheory & checked production raw-source boundary (`23 → 32` Lean modules, `318 → 467` audited top-level `theorem` declarations)**:
-  - Added `MorphScopedLogic.lean` (`11` theorems), `MorphDependentExtension.lean` (`13` theorems), `MorphNatWireRoundtrip.lean` (`13` theorems), `MorphIndependentAudit.lean` (`7` theorems), `MorphExecutableRefinement.lean` (`43` theorems), `MorphForwardWire.lean` (`12` theorems), `MorphRawSourceParser.lean` (`15` theorems), **`MorphSymbolicRoundtrip.lean`** (`21` theorems: universal symbolic `∀ w, CanonicalWireWF w → parseCanonicalSource (encodeCanonicalSource w) = some w`, compositional suffix lemmas, acceptance soundness, constructive non-vacuity), and **`MorphNatArithmetic.lean`** (`13` theorems: certified `Nat` arithmetic with exact Lean truncated subtraction `natSub_truncates_when_le`, `natSub_add_cancel_of_ge`, `natSub_differs_from_intSub`, `certifyRawNatSource_sound`, and fail-closed rejection of unguarded `(a - b) + b = a`), and extended `MorphSerializedWire.lean` (`certificate_source_semantics`).
+- **Formal metatheory & checked production raw-source boundary (`23 → 33` Lean modules, `318 → 487` audited top-level `theorem` declarations)**:
+  - Added `MorphScopedLogic.lean` (`11` theorems), `MorphDependentExtension.lean` (`13` theorems), `MorphNatWireRoundtrip.lean` (`13` theorems), `MorphIndependentAudit.lean` (`7` theorems), `MorphExecutableRefinement.lean` (`43` theorems), `MorphForwardWire.lean` (`12` theorems), `MorphRawSourceParser.lean` (`15` theorems), **`MorphSymbolicRoundtrip.lean`** (`21` theorems: universal symbolic `∀ w, CanonicalWireWF w → parseCanonicalSource (encodeCanonicalSource w) = some w`, compositional suffix lemmas, acceptance soundness, constructive non-vacuity), **`MorphNatArithmetic.lean`** (`13` theorems: certified `Nat` arithmetic with exact Lean truncated subtraction `natSub_truncates_when_le`, `natSub_add_cancel_of_ge`, `natSub_differs_from_intSub`, `certifyRawNatSource_sound`, and fail-closed rejection of unguarded `(a - b) + b = a`), and **`MorphDAGBounds.lean`** (`20` theorems: abstract postorder saturating-bound equivalence `satTable_eq_min_exactTable`, `guardedRender_preserves_accepted`, `guardedRender_rejects_oversized`, and `diamond22_exact_bytes = 22020083`), and extended `MorphSerializedWire.lean` (`certificate_source_semantics`).
   - Wired **`src/morph/passes/lean_translation_bridge.py`** directly into `MorphCompiler.compile_and_verify`: for inputs in the certified `Int`/`Prop` and `Nat` (`\mathbb{N}`) executable fragments, Python passes the **exact unmodified raw `proof_source` string** directly to Lean (`MorphRawSourceParser` / `MorphNatArithmetic`, eliminating unverified Python source-to-JSON serialization and `emit_lean` from the trust boundary), runs Lean's total raw parser, checker, and emitter (`translation_boundary = "verified_lean_executable"`), and independently kernel-verifies the emitted Lean 4 theorem. Outside the certified fragment, the bridge fails closed and falls back under the explicit label `unverified_python_compiler_kernel_checked`.
-  - Zero `lemma`, zero `sorry`, zero `admit`, zero custom `axiom`, zero `unsafe`/`implemented_by` ([docs/AXIOM_AUDIT_20261219_symbolic_roundtrip_nat.md](docs/AXIOM_AUDIT_20261219_symbolic_roundtrip_nat.md), `467/467` passed).
+  - Zero `lemma`, zero `sorry`, zero `admit`, zero custom `axiom`, zero `unsafe`/`implemented_by` ([docs/AXIOM_AUDIT_20261219_dag_bounds.md](docs/AXIOM_AUDIT_20261219_dag_bounds.md), `487/487` passed).
+- **Reverse kernel certificate DAG resource hardening (`src/morph/reverse/kernel_certificate.py`)**:
+  - Pre-render $O(V + E)$ saturating UTF-8 byte lower bounds (Phase 2), iterative stack rendering with live byte/work guards (Phase 3), bounded universe levels/literals/replay bundles, and `434/434` deterministic tests (`0` failed, `0` skipped with `MORPH_LEAN_WORKSPACE`). Controlled A/B comparison against `90855e16` ([docs/DAG_HARDENING_BENCHMARK_20261219.md](docs/DAG_HARDENING_BENCHMARK_20261219.md), [docs/DAG_RESOURCE_HARDENING_20261219.md](docs/DAG_RESOURCE_HARDENING_20261219.md)) shows byte-identical parity on the `15` mutually accepted renderer fixtures and `3` end-to-end Mathlib theorems, `2.9×` faster rendering on `real_ring_poly`/`real_linarith_chain` (trading `+1.1–2.7 MB` peak `tracemalloc` on large proofs and `+39–180 µs` on tiny DAGs), and `37,711×` faster pre-render rejection on the reproduced 22-node 21 MiB diamond (`25.83 s → 0.69 ms`, `11.1 KB` peak). `MorphDAGBounds.lean` proves the formal saturating-bound model; Python correspondence is empirically tested, and raw JSON deserialization before `kernel_certificate.py` remains governed by Lean-side extraction caps.
 - **Frontend & compiler extensions (`src/morph/`)**:
   - **TeX frontend** (`src/morph/frontends/tex_frontend.py`): general token-safe absolute value syntax (`|e|`), general anonymous `Since` proof steps with hygienic deterministic fresh names, token-aware relation/logical alias normalization (`\ge`, `\le`, `\to`), and fail-closed rejection of ambiguous bars.
   - **Python frontend** (`src/morph/frontends/python_frontend.py`): scoped assumption telescopes (`with assume(...) as h:`) and direct term returns (`return h`), with stricter rejection of unsupported AST constructs.
@@ -89,13 +91,13 @@ Requirements: Lean 4 (`lean-toolchain`: `leanprover/lean4:v4.36.0`) and Python
 network access or LLM service.
 
 ```sh
-# 1. Build the Lean 4 formal library (32 modules, 467 audited theorems)
+# 1. Build the Lean 4 formal library (33 modules, 487 audited theorems)
 lake build Morphed
 
 # 2. Verify repo-wide axiom & forbidden-construct hygiene
 python3 scripts/audit_axioms.py
 
-# 3. Run the deterministic unit, integration & differential suite (422 tests)
+# 3. Run the deterministic unit, integration & differential suite (434 tests)
 PYTHONPATH=src python3 -m unittest discover -s tests -p 'test_*.py'
 ```
 
